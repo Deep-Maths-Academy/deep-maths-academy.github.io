@@ -341,5 +341,133 @@ const PYQ_PAPERS = [
     title: "NBHM Oct 2005 Master's (M.Sc.) Question Paper",
     paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc05.pdf",
     solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc05key.pdf"
+  },
+    // ==================== TIFR GS (MATHEMATICS) ====================
+  {
+    exam: "TIFR GS",
+    year: "2027",
+    title: "TIFR GS 2027 Mathematics Question Paper (Provisional Key)",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/provisional_keys/Mathematics.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2026",
+    title: "TIFR GS 2026 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2026_QP_Mathematics.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2025",
+    title: "TIFR GS 2025 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2025_QP_Mathematics.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2024",
+    title: "TIFR GS 2024 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2024_QP_Maths.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2023",
+    title: "TIFR GS 2023 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2023_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2022",
+    title: "TIFR GS 2022 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2022_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2021",
+    title: "TIFR GS 2021 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2021_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2020",
+    title: "TIFR GS 2020 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2020_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2019",
+    title: "TIFR GS 2019 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2019_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2018",
+    title: "TIFR GS 2018 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2018_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2017",
+    title: "TIFR GS 2017 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2017_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2016",
+    title: "TIFR GS 2016 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2016_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2015",
+    title: "TIFR GS 2015 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2015_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2014",
+    title: "TIFR GS 2014 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2013_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2013",
+    title: "TIFR GS 2013 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2013_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2012",
+    title: "TIFR GS 2012 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2012_QP_MTH.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2011",
+    title: "TIFR GS 2011 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2011_QP_Maths.pdf",
+    solutionPdfUrl: ""
+  },
+  {
+    exam: "TIFR GS",
+    year: "2010",
+    title: "TIFR GS 2010 Mathematics Question Paper",
+    paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2010-QP-MTH.PDF",
+    solutionPdfUrl: ""
   }
+
 ];
