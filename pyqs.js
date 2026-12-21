@@ -1,4 +1,5 @@
 const PYQ_PAPERS = [
+  // ==================== IIT JAM (MATHEMATICS) ====================
   {
     exam: "IIT JAM",
     year: "2025",
@@ -75,5 +76,270 @@ const PYQ_PAPERS = [
     title: "IIT JAM 2014 Mathematics (MA) Question Paper",
     paperPdfUrl: "https://drive.google.com/file/d/1JmzJT8ixlFA_HYOHompxJKT_uzRnJ97j/view?usp=sharing",
     solutionPdfUrl: ""
+  },
+
+  // ==================== NBHM COMBINED (M.Sc. + PhD) ====================
+  {
+    exam: "NBHM",
+    year: "2026",
+    title: "NBHM Jan 2026 Combined (M.Sc. + PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/comb26.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/comb26key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2025",
+    title: "NBHM Jan 2025 Combined (M.Sc. + PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/comb25.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/comb25key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2024",
+    title: "NBHM Jan 2024 Combined (M.Sc. + PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/comb24.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/comb24key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2023",
+    title: "NBHM April 2023 Combined (M.Sc. + PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/comb23.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/comb23key.pdf"
+  },
+
+  // ==================== NBHM DOCTORAL (PhD) ====================
+  {
+    exam: "NBHM",
+    year: "2022",
+    title: "NBHM June 2022 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra22.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra22key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2021",
+    title: "NBHM Aug 2021 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra21.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra21key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2020",
+    title: "NBHM Jan 2020 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra20.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra20key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2019",
+    title: "NBHM Jan 2019 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra19.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra19key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2018",
+    title: "NBHM Jan 2018 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra18.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra18key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2017",
+    title: "NBHM Jan 2017 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra17.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra17key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2016",
+    title: "NBHM Jan 2016 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra16.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra16key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2015",
+    title: "NBHM Jan 2015 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra15.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra15key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2014",
+    title: "NBHM Jan 2014 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra14.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra14key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2013",
+    title: "NBHM Jan 2013 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra13.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra13key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2012",
+    title: "NBHM Jan 2012 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra12.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra12key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2011",
+    title: "NBHM Jan 2011 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra11.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra11key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2010",
+    title: "NBHM Jan 2010 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra10.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra10key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2009",
+    title: "NBHM Jan 2009 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra09.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra09key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2008",
+    title: "NBHM Feb 2008 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra08.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra08key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2007",
+    title: "NBHM Jan 2007 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra07.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra07key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2006",
+    title: "NBHM Feb 2006 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra06.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra06key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2005",
+    title: "NBHM June 2005 Doctoral (PhD) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra05.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/nbhmra05key.pdf"
+  },
+
+  // ==================== NBHM MASTER'S (M.Sc.) ====================
+  {
+    exam: "NBHM",
+    year: "2019",
+    title: "NBHM Oct 2019 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc19.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc19key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2018",
+    title: "NBHM Sep 2018 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc18.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc18key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2017",
+    title: "NBHM Sep 2017 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc17.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc17key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2016",
+    title: "NBHM Sep 2016 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc16.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc16key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2015",
+    title: "NBHM Sep 2015 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc15.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc15key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2014",
+    title: "NBHM Sep 2014 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc14.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc14key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2013",
+    title: "NBHM Sep 2013 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc13.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc13key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2012",
+    title: "NBHM Sep 2012 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc12.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc12key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2011",
+    title: "NBHM Sep 2011 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc11.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc11key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2010",
+    title: "NBHM Sep 2010 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc10.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc10key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2009",
+    title: "NBHM Sep 2009 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc09.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc09key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2008",
+    title: "NBHM Sep 2008 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc08.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc08key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2007",
+    title: "NBHM Sep 2007 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc07.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc07key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2006",
+    title: "NBHM Sep 2006 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc06.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc06key.pdf"
+  },
+  {
+    exam: "NBHM",
+    year: "2005",
+    title: "NBHM Oct 2005 Master's (M.Sc.) Question Paper",
+    paperPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc05.pdf",
+    solutionPdfUrl: "https://www.imsc.res.in/~nbhm/qp/msc05key.pdf"
   }
 ];
