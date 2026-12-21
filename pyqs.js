@@ -468,6 +468,127 @@ const PYQ_PAPERS = [
     title: "TIFR GS 2010 Mathematics Question Paper",
     paperPdfUrl: "https://www.tifr.res.in/~academics/docs/past_QP/GS2010-QP-MTH.PDF",
     solutionPdfUrl: ""
+  },
+    // ==================== CMI (M.Sc. / PhD MATHEMATICS) ====================
+  {
+    exam: "CMI",
+    year: "2026",
+    title: "CMI 2026 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2026.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2026-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2025",
+    title: "CMI 2025 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2025.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2025-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2024",
+    title: "CMI 2024 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2024.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2024-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2023",
+    title: "CMI 2023 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2023.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2023-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2022",
+    title: "CMI 2022 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2022.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2022-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2021",
+    title: "CMI 2021 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2021.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2021-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2020",
+    title: "CMI 2020 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2020.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2020-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2019",
+    title: "CMI 2019 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2019.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2019-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2018",
+    title: "CMI 2018 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2018.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2018-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2017",
+    title: "CMI 2017 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2017.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2017-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2016",
+    title: "CMI 2016 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2016.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2016-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2015",
+    title: "CMI 2015 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2015.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2015-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2014",
+    title: "CMI 2014 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2014.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2014-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2013",
+    title: "CMI 2013 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2013.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2013-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2012",
+    title: "CMI 2012 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2012.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2012-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2011",
+    title: "CMI 2011 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2011.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2011-solutions.pdf"
+  },
+  {
+    exam: "CMI",
+    year: "2010",
+    title: "CMI 2010 M.Sc. / PhD Mathematics Question Paper",
+    paperPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2010.pdf",
+    solutionPdfUrl: "https://www.cmi.ac.in/admissions/sample-qp/pgmath2010-solutions.pdf"
   }
+
 
 ];
