@@ -58,31 +58,106 @@
     };
   </script>
 
-  <style>
+    <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; }
 
-    /* CLEAN A4 PDF EXPORT STYLES */
+    /* CRISP A4 PDF EXPORT + GOODNOTES TEMPLATE STYLE */
     @media print {
-      @page { size: A4; margin: 16mm; }
-      body { background: #ffffff !important; color: #000000 !important; }
+      @page { size: A4; margin: 18mm 15mm 16mm 15mm; }
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       header, nav, footer, .no-print { display: none !important; }
       main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
       .print-only { display: block !important; }
+
+      /* Pure black text & math on questions (fixes Dark Mode faintness) */
+      .practice-card,
+      .practice-card *,
+      .print-header,
+      .print-header *,
+      .katex,
+      .katex * {
+        color: #000000 !important;
+        opacity: 1 !important;
+      }
+
+      /* 1. Small original logo fixed at top-right of every page */
+      .print-corner-logo {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        z-index: 50;
+      }
+
+      /* 2. Light centered logo watermark on every page */
+      .print-watermark-logo {
+        display: block !important;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        object-fit: cover;
+        opacity: 0.08 !important;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      /* 3. Subtle diagonal text watermark on every page */
+      .print-watermark-text {
+        display: block !important;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-38deg);
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        color: #000000 !important;
+        opacity: 0.06 !important;
+        white-space: nowrap;
+        z-index: 0;
+        pointer-events: none;
+      }
+
       .practice-card {
+        position: relative;
+        z-index: 10;
         break-inside: avoid;
         page-break-inside: avoid;
         border: none !important;
-        border-bottom: 1px solid #cbd5e1 !important;
+        border-bottom: 1px solid #334155 !important;
         border-radius: 0 !important;
         box-shadow: none !important;
-        background: #ffffff !important;
-        color: #000000 !important;
+        background: transparent !important;
         padding: 12px 0 !important;
+        font-size: 11pt !important;
+        line-height: 1.55 !important;
+        font-weight: 500 !important;
+      }
+
+      .practice-card span[class*="bg-gold"] {
+        background: #f1f5f9 !important;
+        border: 1px solid #000000 !important;
+        font-weight: 700 !important;
       }
     }
   </style>
+
 </head>
 
 <body class="bg-ivory-50 text-slate-900 dark:bg-obsidian-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
@@ -270,12 +345,18 @@
 
     <!-- TAB 4: CHAPTER-WISE QUESTIONS & PDF GENERATOR -->
     <section id="tab-practice" class="tab-panel hidden space-y-6">
+            <!-- Print-Only Watermarks & Top-Right Original Logo (Repeats on Every A4 Page) -->
+      <img src="logo.png" alt="" class="print-corner-logo hidden" />
+      <img src="logo.png" alt="" class="print-watermark-logo hidden" />
+      <div class="print-watermark-text hidden">DEEP MATHS ACADEMY</div>
+
       <!-- Print-Only A4 Paper Header -->
-      <div class="print-only hidden border-b-2 border-slate-800 pb-3 mb-5 text-center">
+      <div class="print-only print-header hidden border-b-2 border-slate-900 pb-3 mb-5 text-center relative z-10">
         <div class="font-serif text-2xl font-bold">Deep Maths Academy</div>
-        <div class="text-xs tracking-widest uppercase text-slate-600 mt-0.5">Learn Deep &bull; Think Deep &bull; Prove Deep</div>
-        <div id="print-paper-meta" class="text-xs font-mono mt-2 text-slate-700"></div>
+        <div class="text-xs tracking-widest uppercase mt-0.5">Learn Deep &bull; Think Deep &bull; Prove Deep</div>
+        <div id="print-paper-meta" class="text-xs font-mono mt-2"></div>
       </div>
+
 
       <!-- Filter Controls (Hidden when printing PDF) -->
       <div class="no-print space-y-5">
