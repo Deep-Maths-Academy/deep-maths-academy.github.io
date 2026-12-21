@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- =====================================================================
-       PRIMARY SEO META TAGS
-       ===================================================================== -->
+  <!-- PRIMARY SEO META TAGS -->
   <title>Deep Maths Academy | Higher Mathematics PYQs, Updates & Notes</title>
   <meta name="description" content="Deep Maths Academy — Learn Deep • Think Deep • Prove Deep. Founded by Deep Mandal (M.Sc. Mathematics, IIT Gandhinagar). Previous Year Question Papers (PYQs), Exam Updates, Lecture Notes, and Solution PDFs for IIT JAM, CSIR NET, GATE, TIFR GS, NBHM, ISI, CMI, and CUET PG." />
   <meta name="keywords" content="Deep Maths Academy, Deep Mandal, IIT JAM Mathematics PYQ, CSIR NET Mathematical Sciences PYQ, GATE Mathematics, TIFR GS Mathematics, NBHM, ISI M.Math, CMI, CUET PG, Higher Mathematics" />
@@ -14,16 +12,12 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://deepmathsacademy.github.io/" />
 
-  <!-- =====================================================================
-       GOOGLE FONTS
-       ===================================================================== -->
+  <!-- GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- =====================================================================
-       TAILWIND CSS CDN & THEME
-       ===================================================================== -->
+  <!-- TAILWIND CSS CDN & THEME -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -76,7 +70,6 @@
 
         <!-- Brand & Founder Basic Details -->
         <div class="flex items-start sm:items-center gap-4">
-          <!-- Replace this SVG with <img src="assets/logo.jpg" ...> anytime -->
           <svg viewBox="0 0 100 100" class="w-14 h-14 rounded-full border border-gold-500/80 shadow-md shrink-0" aria-label="Deep Maths Academy Emblem">
             <circle cx="50" cy="50" r="49" fill="#060A13"/>
             <circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="1.8"/>
@@ -93,8 +86,18 @@
               Learn Deep &bull; Think Deep &bull; Prove Deep
             </p>
             <p class="text-sm text-slate-300 mt-1">
-              Founded by <strong class="text-white">Deep Mandal</strong> &bull; M.Sc. Mathematics, IIT Gandhinagar (CGPA 8.89/10)
-           
+              Founded by <strong class="text-white">Deep Mandal</strong> &bull; M.Sc. Mathematics, IIT Gandhinagar (CGPA 8.7/10)
+            </p>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-gold-300/90 mt-1">
+              <span>IIT JAM AIR 292 (2024) &amp; AIR 499 (2023)</span>
+              <span class="text-slate-600">|</span>
+              <span>GATE 2026 Qualified</span>
+              <span class="text-slate-600">|</span>
+              <span>B.Sc. (Hons.) Maths, NSOU</span>
+            </div>
+          </div>
+        </div>
+
         <!-- Quick Links & Theme Toggle -->
         <div class="flex flex-wrap items-center gap-2">
           <a href="https://www.youtube.com/@DeepMaths-e1y" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-colors">
@@ -121,7 +124,6 @@
 
   <!-- =====================================================================
        CLEAN STICKY TAB NAVIGATION BAR
-       (To add a new section in the future, add 1 button here + 1 <section> below)
        ===================================================================== -->
   <nav class="sticky top-0 z-30 bg-white/95 dark:bg-obsidian-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -141,11 +143,6 @@
         <button data-tab-btn="founder" onclick="switchTab('founder')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
           Founder &amp; CV
         </button>
-        <!-- FUTURE TAB EXAMPLE:
-        <button data-tab-btn="test-series" onclick="switchTab('test-series')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
-          Test Series
-        </button>
-        -->
       </div>
     </div>
   </nav>
@@ -155,9 +152,7 @@
        ===================================================================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
 
-    <!-- -----------------------------------------------------------------
-         TAB 1: LECTURE NOTES (Empty — Ready for Future Uploads)
-         ----------------------------------------------------------------- -->
+    <!-- TAB 1: LECTURE NOTES -->
     <section id="tab-lecture-notes" class="tab-panel hidden space-y-6">
       <div>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Lecture Notes</h2>
@@ -166,9 +161,7 @@
       <div id="lecture-notes-container"></div>
     </section>
 
-    <!-- -----------------------------------------------------------------
-         TAB 2: UPDATES (Upcoming Examinations & Detailed Notifications)
-         ----------------------------------------------------------------- -->
+    <!-- TAB 2: UPDATES -->
     <section id="tab-updates" class="tab-panel hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
@@ -185,9 +178,7 @@
       <div id="updates-container" class="space-y-4"></div>
     </section>
 
-    <!-- -----------------------------------------------------------------
-         TAB 3: PREVIOUS YEAR QUESTIONS (Primary Upload Hub)
-         ----------------------------------------------------------------- -->
+    <!-- TAB 3: PREVIOUS YEAR QUESTIONS -->
     <section id="tab-pyqs" class="tab-panel space-y-6">
       <div>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Previous Year Question Papers (PYQs)</h2>
@@ -235,17 +226,13 @@
                 <th class="py-3.5 px-5">Solution PDF</th>
               </tr>
             </thead>
-            <tbody id="pyq-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/70 text-sm">
-              <!-- Populated by JS -->
-            </tbody>
+            <tbody id="pyq-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-700/70 text-sm"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- -----------------------------------------------------------------
-         TAB 4: SOLUTION PDF (Empty — Ready for Future Solution PDFs)
-         ----------------------------------------------------------------- -->
+    <!-- TAB 4: SOLUTION PDF -->
     <section id="tab-solution-pdfs" class="tab-panel hidden space-y-6">
       <div>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Solution PDFs</h2>
@@ -254,9 +241,7 @@
       <div id="solution-pdfs-container"></div>
     </section>
 
-    <!-- -----------------------------------------------------------------
-         TAB 5: FOUNDER & ACADEMIC CV
-         ----------------------------------------------------------------- -->
+    <!-- TAB 5: FOUNDER & ACADEMIC CV -->
     <section id="tab-founder" class="tab-panel hidden space-y-6">
       <div>
         <span class="text-xs font-mono uppercase tracking-widest text-gold-600 dark:text-gold-400 font-semibold">Academic Profile</span>
@@ -276,7 +261,6 @@
               Pure mathematics researcher and educator specializing in Analytic Number Theory, Special Functions, and Modular Forms. Dedicated to making rigorous graduate-level mathematics accessible to students across India and beyond.
             </p>
 
-            <!-- Direct Contact Links -->
             <div class="mt-5 pt-5 border-t border-white/10 space-y-2.5 text-sm">
               <a href="mailto:24510040@iitgn.ac.in" class="flex items-center gap-2.5 text-slate-300 hover:text-gold-300 transition-colors">
                 <span class="font-mono text-xs text-gold-400">EMAIL</span> 24510040@iitgn.ac.in
@@ -293,7 +277,6 @@
             </div>
           </div>
 
-          <!-- National Exam Achievements -->
           <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
             <h4 class="font-serif font-bold text-lg mb-4">National Exam Achievements</h4>
             <ul class="space-y-3 text-sm">
@@ -301,7 +284,10 @@
                 <span class="px-2 py-0.5 rounded bg-gold-500/15 text-gold-700 dark:text-gold-300 font-mono text-xs font-semibold shrink-0">AIR 292</span>
                 <span><strong>IIT JAM 2024</strong> (Mathematics)</span>
               </li>
-              
+              <li class="flex items-start gap-3">
+                <span class="px-2 py-0.5 rounded bg-gold-500/15 text-gold-700 dark:text-gold-300 font-mono text-xs font-semibold shrink-0">AIR 499</span>
+                <span><strong>IIT JAM 2023</strong> (Mathematics)</span>
+              </li>
               <li class="flex items-start gap-3">
                 <span class="px-2 py-0.5 rounded bg-gold-500/15 text-gold-700 dark:text-gold-300 font-mono text-xs font-semibold shrink-0">Qualified</span>
                 <span><strong>GATE 2026</strong> (Mathematics)</span>
@@ -309,7 +295,6 @@
             </ul>
           </div>
 
-          <!-- Technical Stack -->
           <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
             <h4 class="font-serif font-bold text-lg mb-3">Technical &amp; Typesetting Stack</h4>
             <div class="flex flex-wrap gap-2">
@@ -324,7 +309,6 @@
 
         <!-- Right Academic Timeline & Research -->
         <div class="lg:col-span-8 space-y-6">
-          <!-- Education Timeline -->
           <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
             <h4 class="font-serif font-bold text-xl mb-5">Education</h4>
             <div class="space-y-5 border-l-2 border-gold-500/40 pl-5">
@@ -334,7 +318,7 @@
                   <h5 class="font-bold text-base">M.Sc. in Mathematics — Indian Institute of Technology (IIT) Gandhinagar</h5>
                   <span class="text-xs font-mono text-gold-600 dark:text-gold-400">2024 – 2026</span>
                 </div>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">CGPA: <strong>8.89 / 10</strong></p>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">CGPA: <strong>8.7 / 10</strong></p>
               </div>
               <div class="relative">
                 <span class="w-3 h-3 rounded-full bg-gold-500/70 absolute -left-[27px] top-1.5"></span>
@@ -355,7 +339,6 @@
             </div>
           </div>
 
-          <!-- Research & Academic Projects -->
           <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
             <h4 class="font-serif font-bold text-xl mb-5">Research &amp; Academic Projects</h4>
             <div class="grid sm:grid-cols-2 gap-4">
@@ -382,7 +365,6 @@
             </div>
           </div>
 
-          <!-- Research Interests & Coursework Pills -->
           <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
             <h4 class="font-serif font-bold text-xl mb-4">Research Interests &amp; Core Coursework</h4>
             <div class="flex flex-wrap gap-2">
@@ -401,23 +383,9 @@
       </div>
     </section>
 
-    <!-- =================================================================
-         FUTURE SECTION TEMPLATE (Copy & uncomment when adding a new tab)
-         =================================================================
-    <section id="tab-test-series" class="tab-panel hidden space-y-6">
-      <div>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Test Series</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Description of your new section.</p>
-      </div>
-      <div>Your content here...</div>
-    </section>
-    -->
-
   </main>
 
-  <!-- =====================================================================
-       MINIMAL FOOTER
-       ===================================================================== -->
+  <!-- MINIMAL FOOTER -->
   <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-950 py-6 text-xs text-slate-500 dark:text-slate-400">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
       <div>&copy; 2026 Deep Maths Academy &bull; Learn Deep &bull; Think Deep &bull; Prove Deep</div>
@@ -425,163 +393,11 @@
     </div>
   </footer>
 
-  <!-- =====================================================================
-       MODULAR DATA ARRAYS — EDIT ONLY THIS SCRIPT SECTION TO UPDATE SITE
-       ===================================================================== -->
+  <!-- LOAD YOUR CONTENT DATA FILE FIRST -->
+  <script src="data.js"></script>
+
+  <!-- UI RENDERING ENGINE (NO NEED TO EDIT) -->
   <script>
-    /* ===================================================================
-       1. PREVIOUS YEAR QUESTION PAPERS (UPLOAD YOUR PAPERS HERE)
-       - Place your PDF files in a folder named `pyqs/` in your GitHub repo.
-       - Leave `solutionPdfUrl: ""` empty for now. Whenever you upload a
-         Solution PDF later, it will automatically appear in BOTH the PYQ
-         table and the Solution PDF tab!
-       =================================================================== */
-    const PYQ_PAPERS = [
-      {
-        exam: "IIT JAM",
-        year: "2026",
-        title: "IIT JAM 2026 Mathematics (MA) Question Paper",
-        paperPdfUrl: "pyqs/iit-jam-2026-ma.pdf",
-        solutionPdfUrl: ""
-      },
-      {
-        exam: "CSIR NET",
-        year: "2025",
-        title: "CSIR NET Dec 2025 Mathematical Sciences Question Paper",
-        paperPdfUrl: "pyqs/csir-net-dec-2025.pdf",
-        solutionPdfUrl: ""
-      },
-      {
-        exam: "TIFR GS",
-        year: "2026",
-        title: "TIFR GS 2026 Mathematics Question Paper",
-        paperPdfUrl: "pyqs/tifr-gs-2026.pdf",
-        solutionPdfUrl: ""
-      }
-      // ADD MORE PAPERS BELOW:
-      // {
-      //   exam: "GATE",
-      //   year: "2026",
-      //   title: "GATE 2026 Mathematics (MA) Question Paper",
-      //   paperPdfUrl: "pyqs/gate-2026-ma.pdf",
-      //   solutionPdfUrl: ""
-      // },
-    ];
-
-    /* ===================================================================
-       2. EXAM UPDATES & DETAILED NOTIFICATIONS
-       =================================================================== */
-    const EXAM_UPDATES = [
-      {
-        exam: "CSIR-UGC NET December 2026 (Mathematical Sciences)",
-        status: "Active",
-        tag: "NTA National Exam",
-        summary: "Exam scheduled for December 27, 2026 for Junior Research Fellowship (JRF), Assistant Professor, and PhD admission.",
-        dates: [
-          "Exam Date: December 27, 2026",
-          "Admit Card: Released on NTA CSIR NET portal",
-          "Provisional Answer Key: Expected January 2027"
-        ],
-        details: "Computer-Based Test (CBT), 3 hours, 200 marks. Part A (General Aptitude), Part B (Core MCQs with negative marking), Part C (Higher-order Multiple-Select / Analytical questions with no negative marking). Core weightage: Real Analysis, Linear Algebra, Complex Analysis, Modern Algebra, ODE/PDE, Topology, and Functional Analysis.",
-        officialUrl: "https://csirnet.nta.ac.in/"
-      },
-      {
-        exam: "IIT JAM 2027 — Mathematics (MA)",
-        status: "Upcoming",
-        tag: "Organizing Institute: IIT Kharagpur",
-        summary: "Joint Admission Test for M.Sc., Joint M.Sc.-Ph.D., and Integrated Ph.D. programs across IITs, IISc, and NITs.",
-        dates: [
-          "Admit Card Release: January 5, 2027",
-          "Examination Date: February 14, 2027",
-          "Result Declaration: March 18, 2027"
-        ],
-        details: "3-hour CBT paper for 100 marks (60 questions): Section A (30 MCQs), Section B (10 MSQs, no negative marking), Section C (20 NAT questions, no negative marking). Key areas: Real Analysis, Multivariable Calculus, Differential Equations, Linear Algebra, and Group Theory.",
-        officialUrl: "https://jam2027.iitkgp.ac.in/"
-      },
-      {
-        exam: "GATE 2027 — Mathematics (MA)",
-        status: "Upcoming",
-        tag: "M.Tech / PhD / PSU Gateway",
-        summary: "Graduate Aptitude Test in Engineering for PhD admissions at IITs/IISc/NITs and research fellowships.",
-        dates: [
-          "Admit Card: January 2027",
-          "Exam Window: February 6, 7, 13, 14, 20, 21, 2027",
-          "Result Declaration: March 2027"
-        ],
-        details: "3-hour CBT, 100 marks (15 marks General Aptitude + 85 marks Core Mathematics). Covers Calculus, Linear Algebra, Real Analysis, Complex Analysis, ODE, Algebra, Functional Analysis, Numerical Analysis, PDE, Topology, and Linear Programming.",
-        officialUrl: "https://gate.iitg.ac.in/"
-      },
-      {
-        exam: "TIFR GS 2027 — Mathematics",
-        status: "Result Awaited",
-        tag: "Integrated PhD & PhD",
-        summary: "Written exam conducted on December 13, 2026 for TIFR Mumbai, CAM Bengaluru, and ICTS Bengaluru.",
-        dates: [
-          "Written Exam Held: December 13, 2026",
-          "Answer Key & Interview Shortlist: Expected Jan–Feb 2027",
-          "Interviews: Expected March–April 2027"
-        ],
-        details: "Two-part screening exam featuring MCQs and True/False conceptual questions testing deep understanding of Real Analysis, Linear Algebra, Group/Ring Theory, and basic Topology. Shortlisted candidates proceed to rigorous subject interviews.",
-        officialUrl: "https://www.tifr.res.in/academics/gs_admissions.php"
-      },
-      {
-        exam: "NBHM 2027 — M.Sc. & PhD Scholarships",
-        status: "Upcoming",
-        tag: "Department of Atomic Energy",
-        summary: "National Board for Higher Mathematics written test for PhD/M.Sc. scholarships and admission to HRI, IMSc, NISER, and IISERs.",
-        dates: [
-          "Notification & Application: Watch Jan–Feb 2027",
-          "Written Test: Expected Early 2027"
-        ],
-        details: "Short-answer written examination focusing heavily on Algebra, Analysis, Topology, and Number Theory. Widely accepted for PhD interview shortlisting at premier pure mathematics research institutes in India.",
-        officialUrl: "https://www.nbhm.dae.gov.in/"
-      },
-      {
-        exam: "July 2027 PhD Admissions (IITs, IISERs, NITs, ISI, CMI)",
-        status: "Upcoming",
-        tag: "PhD Admission Cycle",
-        summary: "Institute-wise PhD portals open across India for the Autumn / July 2027 semester.",
-        dates: [
-          "Application Windows: February – April 2027",
-          "Written Tests & Interviews: May – June 2027"
-        ],
-        details: "Keep CSIR NET JRF / GATE / NBHM scorecards, Statement of Purpose (SOP), academic transcripts, and referee details ready. Individual notifications for IITs, IISERs, NITs, ISI, CMI, HRI, and IMSc will be posted here as portals open.",
-        officialUrl: "#"
-      }
-    ];
-
-    /* ===================================================================
-       3. LECTURE NOTES (Empty Now — Add items here anytime)
-       =================================================================== */
-    const LECTURE_NOTES = [
-      // EXAMPLE:
-      // {
-      //   subject: "Real Analysis",
-      //   title: "Sequences & Series — Complete Notes",
-      //   pdfUrl: "notes/real-analysis-sequences.pdf",
-      //   meta: "LaTeX PDF • 24 Pages"
-      // }
-    ];
-
-    /* ===================================================================
-       4. STANDALONE SOLUTION PDFs (Empty Now — Upload future Solution PDFs here)
-       Note: Any PYQ with a `solutionPdfUrl` filled in automatically appears here too!
-       =================================================================== */
-    const EXTRA_SOLUTION_PDFS = [
-      // EXAMPLE:
-      // {
-      //   exam: "IIT JAM",
-      //   year: "2026",
-      //   title: "IIT JAM 2026 Detailed Solution PDF",
-      //   solutionPdfUrl: "solutions/iit-jam-2026-solutions.pdf"
-      // }
-    ];
-
-    /* ===================================================================
-       CORE UI & TAB ENGINE
-       =================================================================== */
-
-    // Theme Setup
     if (localStorage.getItem("dma_theme") === "dark" || (!localStorage.getItem("dma_theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
       document.documentElement.classList.add("dark");
     }
@@ -591,7 +407,6 @@
       localStorage.setItem("dma_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
     }
 
-    // Tab Switcher
     function switchTab(tabId) {
       document.querySelectorAll(".tab-panel").forEach(panel => {
         panel.classList.toggle("hidden", panel.id !== `tab-${tabId}`);
@@ -614,9 +429,6 @@
       `;
     }
 
-    /* -------------------------------------------------------------------
-       RENDER: PREVIOUS YEAR QUESTIONS (PYQs)
-       ------------------------------------------------------------------- */
     function renderPYQs() {
       const selectedExam = document.getElementById("pyq-exam-select").value;
       const query = (document.getElementById("pyq-search").value || "").toLowerCase();
@@ -657,9 +469,6 @@
       `).join("");
     }
 
-    /* -------------------------------------------------------------------
-       RENDER: UPDATES (Upcoming Exams & Detailed Notifications)
-       ------------------------------------------------------------------- */
     function renderUpdates() {
       const status = document.getElementById("updates-status-filter").value;
       const filtered = EXAM_UPDATES.filter(u => status === "All" || u.status === status);
@@ -707,9 +516,6 @@
       }).join("");
     }
 
-    /* -------------------------------------------------------------------
-       RENDER: LECTURE NOTES (Empty State Ready)
-       ------------------------------------------------------------------- */
     function renderLectureNotes() {
       const container = document.getElementById("lecture-notes-container");
       if (!LECTURE_NOTES.length) {
@@ -732,9 +538,6 @@
       `;
     }
 
-    /* -------------------------------------------------------------------
-       RENDER: SOLUTION PDF TAB (Empty Now)
-       ------------------------------------------------------------------- */
     function renderSolutionPdfs() {
       const container = document.getElementById("solution-pdfs-container");
       const allSolPdfs = [
@@ -762,16 +565,12 @@
       `;
     }
 
-    /* -------------------------------------------------------------------
-       INIT ON LOAD
-       ------------------------------------------------------------------- */
     window.addEventListener("DOMContentLoaded", () => {
       renderPYQs();
       renderUpdates();
       renderLectureNotes();
       renderSolutionPdfs();
 
-      // Open tab from URL hash if present, otherwise default to PYQs
       const initialHash = (window.location.hash || "").replace("#", "");
       const validTabs = ["lecture-notes", "updates", "pyqs", "solution-pdfs", "founder"];
       switchTab(validTabs.includes(initialHash) ? initialHash : "pyqs");
