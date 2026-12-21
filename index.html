@@ -58,17 +58,17 @@
     };
   </script>
 
-    <style>
+   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; }
 
-    /* CRISP A4 PDF EXPORT + GOODNOTES TEMPLATE STYLE */
+    /* COLORFUL A4 PDF EXPORT (DEEP BLUE, GOLD & MAROON ACADEMIC THEME) */
     @media print {
-      @page { size: A4; margin: 18mm 15mm 16mm 15mm; }
+      @page { size: A4; margin: 16mm 14mm 16mm 14mm; }
       html, body {
         background: #ffffff !important;
-        color: #000000 !important;
+        color: #0f172a !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -76,18 +76,7 @@
       main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
       .print-only { display: block !important; }
 
-      /* Pure black text & math on questions (fixes Dark Mode faintness) */
-      .practice-card,
-      .practice-card *,
-      .print-header,
-      .print-header *,
-      .katex,
-      .katex * {
-        color: #000000 !important;
-        opacity: 1 !important;
-      }
-
-      /* 1. Small original logo fixed at top-right of every page */
+      /* 1. Top-Right Original Logo on every page */
       .print-corner-logo {
         display: block !important;
         position: fixed;
@@ -96,11 +85,12 @@
         width: 44px;
         height: 44px;
         border-radius: 50%;
+        border: 1.5px solid #D4AF37 !important;
         object-fit: cover;
         z-index: 50;
       }
 
-      /* 2. Light centered logo watermark on every page */
+      /* 2. Light Centered Logo Watermark */
       .print-watermark-logo {
         display: block !important;
         position: fixed;
@@ -116,7 +106,7 @@
         pointer-events: none;
       }
 
-      /* 3. Subtle diagonal text watermark on every page */
+      /* 3. Subtle Gold-Tinted Diagonal Watermark */
       .print-watermark-text {
         display: block !important;
         position: fixed;
@@ -127,36 +117,83 @@
         font-size: 46px;
         font-weight: 800;
         letter-spacing: 0.14em;
-        color: #000000 !important;
+        color: #003366 !important;
         opacity: 0.06 !important;
         white-space: nowrap;
         z-index: 0;
         pointer-events: none;
       }
 
+      /* Colorful Academy Banner Header */
+      .print-header {
+        background: #0B1120 !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-bottom: 3px solid #D4AF37 !important;
+        border-radius: 10px !important;
+        padding: 14px 18px !important;
+        margin-bottom: 18px !important;
+      }
+      .print-header > div:nth-child(1) {
+        color: #ffffff !important;
+      }
+      .print-header > div:nth-child(2) {
+        color: #E5C158 !important;
+        font-weight: 700 !important;
+      }
+      .print-header #print-paper-meta {
+        color: #cbd5e1 !important;
+      }
+
+      /* Question Cards with Deep Blue Left Accent */
       .practice-card {
         position: relative;
         z-index: 10;
         break-inside: avoid;
         page-break-inside: avoid;
-        border: none !important;
-        border-bottom: 1px solid #334155 !important;
-        border-radius: 0 !important;
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-left: 4px solid #003366 !important;
+        border-radius: 8px !important;
         box-shadow: none !important;
-        background: transparent !important;
-        padding: 12px 0 !important;
-        font-size: 11pt !important;
+        padding: 12px 14px !important;
+        margin-bottom: 12px !important;
+        font-size: 10.8pt !important;
         line-height: 1.55 !important;
-        font-weight: 500 !important;
       }
 
+      /* Crisp Dark Charcoal Body Text & Math */
+      .practice-card div,
+      .practice-card p,
+      .practice-card li,
+      .katex,
+      .katex * {
+        color: #0f172a !important;
+        opacity: 1 !important;
+      }
+
+      /* Deep Blue "Question X" Title */
+      .practice-card > div:first-child > span:first-child {
+        color: #003366 !important;
+        font-size: 12pt !important;
+      }
+
+      /* Deep Blue Option Labels (A), (B), (C), (D) */
+      .practice-card li > span:first-child {
+        color: #003366 !important;
+        font-weight: 700 !important;
+      }
+
+      /* Maroon & Warm Gold Exam Tag Badge */
       .practice-card span[class*="bg-gold"] {
-        background: #f1f5f9 !important;
-        border: 1px solid #000000 !important;
+        background: #FEF3C7 !important;
+        color: #800000 !important;
+        border: 1px solid #D4AF37 !important;
         font-weight: 700 !important;
       }
     }
   </style>
+
 
 </head>
 
