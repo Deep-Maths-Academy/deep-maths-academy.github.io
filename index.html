@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- PRIMARY SEO META TAGS -->
-  <title>Deep Maths Academy | Higher Mathematics PYQs, Updates & Notes</title>
-  <meta name="description" content="Deep Maths Academy — Learn Deep • Think Deep • Prove Deep. Founded by Deep Mandal (M.Sc. Mathematics, IIT Gandhinagar). Previous Year Question Papers (PYQs), Exam Updates, Lecture Notes, and Solution PDFs for IIT JAM, CSIR NET, GATE, TIFR GS, NBHM, ISI, CMI, and CUET PG." />
+  <title>Deep Maths Academy | Higher Mathematics PYQs, Practice & Notes</title>
+  <meta name="description" content="Deep Maths Academy — Learn Deep • Think Deep • Prove Deep. Founded by Deep Mandal (M.Sc. Mathematics, IIT Gandhinagar). Previous Year Question Papers (PYQs), Chapter-Wise Practice, Exam Updates, Lecture Notes, and Solution PDFs for IIT JAM, CSIR NET, GATE, TIFR GS, NBHM, ISI, CMI, and CUET PG." />
   <meta name="keywords" content="Deep Maths Academy, Deep Mandal, IIT JAM Mathematics PYQ, CSIR NET Mathematical Sciences PYQ, GATE Mathematics, TIFR GS Mathematics, NBHM, ISI M.Math, CMI, CUET PG, Higher Mathematics" />
   <meta name="author" content="Deep Mandal" />
   <meta name="robots" content="index, follow" />
@@ -16,6 +16,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KATEX FOR CRISP LATEX MATH RENDERING -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
   <!-- TAILWIND CSS CDN & THEME -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -56,6 +61,27 @@
   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; }
+
+    /* CLEAN A4 PDF EXPORT STYLES */
+    @media print {
+      @page { size: A4; margin: 16mm; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      header, nav, footer, .no-print { display: none !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .print-only { display: block !important; }
+      .practice-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: none !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 12px 0 !important;
+      }
+    }
   </style>
 </head>
 
@@ -87,7 +113,8 @@
             </p>
             <p class="text-sm text-slate-300 mt-1">
               Founded by <strong class="text-white">Deep Mandal</strong> &bull; M.Sc. Mathematics, IIT Gandhinagar
-           
+            </p>
+          </div>
         </div>
 
         <!-- Quick Links & Theme Toggle -->
@@ -128,6 +155,9 @@
         </button>
         <button type="button" data-tab-btn="pyqs" onclick="switchTab('pyqs')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
           Previous Year Questions
+        </button>
+        <button type="button" data-tab-btn="practice" onclick="switchTab('practice')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
+          Chapter-Wise Questions
         </button>
         <button type="button" data-tab-btn="solution-pdfs" onclick="switchTab('solution-pdfs')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
           Solution PDF
@@ -238,7 +268,70 @@
       </div>
     </section>
 
-    <!-- TAB 4: SOLUTION PDF -->
+    <!-- TAB 4: CHAPTER-WISE QUESTIONS & PDF GENERATOR -->
+    <section id="tab-practice" class="tab-panel hidden space-y-6">
+      <!-- Print-Only A4 Paper Header -->
+      <div class="print-only hidden border-b-2 border-slate-800 pb-3 mb-5 text-center">
+        <div class="font-serif text-2xl font-bold">Deep Maths Academy</div>
+        <div class="text-xs tracking-widest uppercase text-slate-600 mt-0.5">Learn Deep &bull; Think Deep &bull; Prove Deep</div>
+        <div id="print-paper-meta" class="text-xs font-mono mt-2 text-slate-700"></div>
+      </div>
+
+      <!-- Filter Controls (Hidden when printing PDF) -->
+      <div class="no-print space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Chapter-Wise Questions</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Select a chapter and one or more exams to practice online or download a custom A4 PDF.</p>
+          </div>
+          <button type="button" onclick="generatePracticePDF()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian-950 font-semibold text-sm shadow-md hover:brightness-110 transition-all shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Generate PDF
+          </button>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 space-y-4">
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label for="practice-chapter-select" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Select Chapter</label>
+              <select id="practice-chapter-select" onchange="renderPracticeQuestions()" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:border-gold-500">
+                <option value="All">All Chapters</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="practice-limit-select" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Number of Questions</label>
+              <select id="practice-limit-select" onchange="renderPracticeQuestions()" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:border-gold-500">
+                <option value="20">First 20 Questions</option>
+                <option value="50">First 50 Questions</option>
+                <option value="100">First 100 Questions</option>
+                <option value="All">All Matching Questions</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Multi-Select Exam Checkboxes -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Select Exam(s)</span>
+              <div class="flex items-center gap-3 text-xs">
+                <button type="button" onclick="toggleAllPracticeExams(true)" class="text-gold-700 dark:text-gold-400 hover:underline font-medium">Select All</button>
+                <button type="button" onclick="toggleAllPracticeExams(false)" class="text-slate-500 hover:underline">Clear</button>
+                <button type="button" onclick="shufflePracticeQuestions()" class="px-2.5 py-1 rounded-lg bg-ivory-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 font-medium hover:border-gold-500">Shuffle</button>
+              </div>
+            </div>
+            <div id="practice-exam-checkboxes" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div id="practice-summary" class="text-xs font-mono text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/70 dark:border-slate-700/70"></div>
+        </div>
+      </div>
+
+      <!-- Rendered Practice Questions List -->
+      <div id="practice-questions-container" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 5: SOLUTION PDF -->
     <section id="tab-solution-pdfs" class="tab-panel hidden space-y-6">
       <div>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Solution PDFs</h2>
@@ -247,7 +340,7 @@
       <div id="solution-pdfs-container"></div>
     </section>
 
-    <!-- TAB 5: FOUNDER & ACADEMIC CV -->
+    <!-- TAB 6: FOUNDER & ACADEMIC CV -->
     <section id="tab-founder" class="tab-panel hidden space-y-6">
       <div>
         <span class="text-xs font-mono uppercase tracking-widest text-gold-600 dark:text-gold-400 font-semibold">Academic Profile</span>
@@ -399,10 +492,12 @@
   <script src="pyqs.js"></script>
   <script src="updates.js"></script>
   <script src="notes.js"></script>
+  <script src="questions.js"></script>
 
   <!-- UI RENDERING ENGINE -->
   <script>
     let activeUpdateCategory = "All";
+    let practiceOrder = [];
 
     if (localStorage.getItem("dma_theme") === "dark" || (!localStorage.getItem("dma_theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
       document.documentElement.classList.add("dark");
@@ -411,6 +506,20 @@
     function toggleTheme() {
       document.documentElement.classList.toggle("dark");
       localStorage.setItem("dma_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    }
+
+    function renderMathIn(el) {
+      if (typeof renderMathInElement === "function" && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false
+        });
+      }
     }
 
     function switchTab(tabId) {
@@ -424,6 +533,9 @@
           : "tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-800";
       });
       history.replaceState(null, "", `#${tabId}`);
+      if (tabId === "practice") {
+        renderPracticeQuestions();
+      }
     }
 
     function renderEmptyState(title, subtitle) {
@@ -435,6 +547,7 @@
       `;
     }
 
+    /* ---------------------- PYQs ---------------------- */
     function renderPYQs() {
       const selectedExam = document.getElementById("pyq-exam-select").value;
       const query = (document.getElementById("pyq-search").value || "").toLowerCase();
@@ -475,6 +588,99 @@
       `).join("");
     }
 
+    /* ---------------------- CHAPTER-WISE QUESTIONS ---------------------- */
+    function initPracticeFilters() {
+      const qs = typeof PRACTICE_QUESTIONS !== "undefined" ? PRACTICE_QUESTIONS : [];
+      practiceOrder = [...qs];
+
+      const chapSelect = document.getElementById("practice-chapter-select");
+      const chapters = [...new Set(qs.map(q => q.chapter))];
+      chapSelect.innerHTML = `<option value="All">All Chapters (${qs.length})</option>` +
+        chapters.map(c => {
+          const count = qs.filter(q => q.chapter === c).length;
+          return `<option value="${c}">${c} (${count})</option>`;
+        }).join("");
+
+      const exams = [...new Set(qs.map(q => q.exam))].sort();
+      const box = document.getElementById("practice-exam-checkboxes");
+      box.innerHTML = exams.map(ex => `
+        <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-ivory-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer hover:border-gold-500/60 select-none">
+          <input type="checkbox" value="${ex}" checked onchange="renderPracticeQuestions()" class="practice-exam-cb accent-amber-600 rounded" />
+          <span>${ex}</span>
+        </label>
+      `).join("");
+    }
+
+    function toggleAllPracticeExams(checked) {
+      document.querySelectorAll(".practice-exam-cb").forEach(cb => { cb.checked = checked; });
+      renderPracticeQuestions();
+    }
+
+    function shufflePracticeQuestions() {
+      for (let i = practiceOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [practiceOrder[i], practiceOrder[j]] = [practiceOrder[j], practiceOrder[i]];
+      }
+      renderPracticeQuestions();
+    }
+
+    function renderPracticeQuestions() {
+      const container = document.getElementById("practice-questions-container");
+      const summary = document.getElementById("practice-summary");
+      const printMeta = document.getElementById("print-paper-meta");
+
+      if (!practiceOrder.length) {
+        summary.textContent = "Database not loaded yet.";
+        container.innerHTML = renderEmptyState(
+          "Question Database Not Uploaded Yet",
+          "Upload your questions.js file to the root folder of your GitHub repository to activate Chapter-Wise Questions."
+        );
+        return;
+      }
+
+      const chapter = document.getElementById("practice-chapter-select").value;
+      const limitVal = document.getElementById("practice-limit-select").value;
+      const selectedExams = [...document.querySelectorAll(".practice-exam-cb:checked")].map(cb => cb.value);
+
+      const matched = practiceOrder.filter(q => {
+        const mChap = chapter === "All" || q.chapter === chapter;
+        const mExam = selectedExams.includes(q.exam);
+        return mChap && mExam;
+      });
+
+      const shown = limitVal === "All" ? matched : matched.slice(0, parseInt(limitVal, 10));
+
+      summary.textContent = `Showing ${shown.length} of ${matched.length} matching questions | Chapter: ${chapter} | Exams: ${selectedExams.length ? selectedExams.join(", ") : "None"}`;
+      printMeta.textContent = `Chapter: ${chapter}  |  Exams: ${selectedExams.join(", ")}  |  Total Questions: ${shown.length}`;
+
+      if (!shown.length) {
+        container.innerHTML = renderEmptyState("No Matching Questions", "Select at least one exam checkbox or choose another chapter.");
+        return;
+      }
+
+      container.innerHTML = shown.map((q, idx) => `
+        <article class="practice-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-serif font-bold text-base text-obsidian-900 dark:text-gold-300">Question ${idx + 1}</span>
+            <div class="flex items-center gap-2">
+              <span class="no-print text-[11px] font-mono text-slate-500 dark:text-slate-400">${q.chapter}</span>
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-gold-500/15 text-gold-800 dark:text-gold-300 border border-gold-500/30">${q.tag}</span>
+            </div>
+          </div>
+          <div class="text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 overflow-x-auto">
+            ${q.html}
+          </div>
+        </article>
+      `).join("");
+
+      renderMathIn(container);
+    }
+
+    function generatePracticePDF() {
+      window.print();
+    }
+
+    /* ---------------------- UPDATES ---------------------- */
     function setUpdateCategory(cat) {
       activeUpdateCategory = cat;
       document.querySelectorAll(".update-cat-btn").forEach(btn => {
@@ -537,6 +743,7 @@
       }).join("");
     }
 
+    /* ---------------------- LECTURE NOTES & SOLUTION PDFs ---------------------- */
     function renderLectureNotes() {
       const container = document.getElementById("lecture-notes-container");
       const notesList = typeof LECTURE_NOTES !== "undefined" ? LECTURE_NOTES : [];
@@ -594,10 +801,19 @@
       renderUpdates();
       renderLectureNotes();
       renderSolutionPdfs();
+      initPracticeFilters();
 
       const initialHash = (window.location.hash || "").replace("#", "");
-      const validTabs = ["lecture-notes", "updates", "pyqs", "solution-pdfs", "founder"];
+      const validTabs = ["lecture-notes", "updates", "pyqs", "practice", "solution-pdfs", "founder"];
       switchTab(validTabs.includes(initialHash) ? initialHash : "pyqs");
+    });
+
+    // Ensure KaTeX renders cleanly after deferred scripts finish loading
+    window.addEventListener("load", () => {
+      const practiceContainer = document.getElementById("practice-questions-container");
+      if (practiceContainer && practiceContainer.children.length) {
+        renderMathIn(practiceContainer);
+      }
     });
   </script>
 </body>
