@@ -1,10 +1,13 @@
 /* =========================================================================
-   EXAM UPDATES & DETAILED NOTIFICATIONS
-   Status options: "Active", "Upcoming", "Result Awaited"
+   EXAM & PHD ADMISSION UPDATES
+   category options: "exam" | "phd"
+   status options:   "Active" | "Upcoming" | "Result Awaited"
    ========================================================================= */
 
 const EXAM_UPDATES = [
+  /* -------------------- COMPETITIVE EXAM NOTIFICATIONS -------------------- */
   {
+    category: "exam",
     exam: "CSIR-UGC NET December 2026 (Mathematical Sciences)",
     status: "Active",
     tag: "NTA National Exam",
@@ -18,6 +21,7 @@ const EXAM_UPDATES = [
     officialUrl: "https://csirnet.nta.ac.in/"
   },
   {
+    category: "exam",
     exam: "IIT JAM 2027 — Mathematics (MA)",
     status: "Upcoming",
     tag: "Organizing Institute: IIT Kharagpur",
@@ -31,6 +35,7 @@ const EXAM_UPDATES = [
     officialUrl: "https://jam2027.iitkgp.ac.in/"
   },
   {
+    category: "exam",
     exam: "GATE 2027 — Mathematics (MA)",
     status: "Upcoming",
     tag: "M.Tech / PhD / PSU Gateway",
@@ -44,6 +49,7 @@ const EXAM_UPDATES = [
     officialUrl: "https://gate.iitg.ac.in/"
   },
   {
+    category: "exam",
     exam: "TIFR GS 2027 — Mathematics",
     status: "Result Awaited",
     tag: "Integrated PhD & PhD",
@@ -57,6 +63,7 @@ const EXAM_UPDATES = [
     officialUrl: "https://www.tifr.res.in/academics/gs_admissions.php"
   },
   {
+    category: "exam",
     exam: "NBHM 2027 — M.Sc. & PhD Scholarships",
     status: "Upcoming",
     tag: "Department of Atomic Energy",
@@ -68,16 +75,45 @@ const EXAM_UPDATES = [
     details: "Short-answer written examination focusing heavily on Algebra, Analysis, Topology, and Number Theory. Widely accepted for PhD interview shortlisting at premier pure mathematics research institutes in India.",
     officialUrl: "https://www.nbhm.dae.gov.in/"
   },
+
+  /* ------------------------ PHD ADMISSION UPDATES ------------------------- */
   {
-    exam: "July 2027 PhD Admissions (IITs, IISERs, NITs, ISI, CMI)",
+    category: "phd",
+    exam: "IITs & IISERs — July 2027 Mathematics PhD Admissions",
     status: "Upcoming",
     tag: "PhD Admission Cycle",
-    summary: "Institute-wise PhD portals open across India for the Autumn / July 2027 semester.",
+    summary: "Autumn / July 2027 PhD application portals for Mathematics across IITs and IISERs.",
     dates: [
-      "Application Windows: February – April 2027",
+      "Application Window: March – April 2027",
       "Written Tests & Interviews: May – June 2027"
     ],
-    details: "Keep CSIR NET JRF / GATE / NBHM scorecards, Statement of Purpose (SOP), academic transcripts, and referee details ready. Individual notifications for IITs, IISERs, NITs, ISI, CMI, HRI, and IMSc will be posted here as portals open.",
+    details: "Eligibility typically requires M.Sc. in Mathematics with a valid CSIR-UGC NET JRF, GATE, or NBHM score (some IITs also offer rolling applications). Keep your Statement of Purpose (SOP), transcripts, and referee contacts ready.",
+    officialUrl: "#"
+  },
+  {
+    category: "phd",
+    exam: "NITs & IIITs — July 2027 Mathematics PhD Admissions",
+    status: "Upcoming",
+    tag: "PhD Admission Cycle",
+    summary: "Department of Mathematics PhD notifications across NITs and IIITs for the July 2027 session.",
+    dates: [
+      "Application Window: March – May 2027",
+      "Selection Process: Written Test + Interview"
+    ],
+    details: "Check individual institute portals for GATE/NET-qualified institute fellowship seats as well as self-financed/project JRF openings.",
+    officialUrl: "#"
+  },
+  {
+    category: "phd",
+    exam: "ISI, CMI, HRI & IMSc — 2027 PhD Admissions",
+    status: "Upcoming",
+    tag: "Pure Math Research Institutes",
+    summary: "PhD Mathematics admission cycles for premier pure mathematics research institutes.",
+    dates: [
+      "ISI / CMI Portals: Expected Feb – Mar 2027",
+      "HRI / IMSc Interviews: Shortlisting via NBHM / CSIR NET"
+    ],
+    details: "ISI and CMI conduct their own national written tests followed by interviews, while HRI and IMSc primarily shortlist candidates through NBHM and CSIR NET JRF scores.",
     officialUrl: "#"
   }
 ];
