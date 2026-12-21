@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =====================================================================
+       PRIMARY SEO META TAGS
+       ===================================================================== -->
+  <title>Deep Maths Academy | Higher Mathematics for IIT JAM, CSIR NET, GATE, TIFR & NBHM</title>
+  <meta name="description" content="Deep Maths Academy, founded by Deep Mandal (M.Sc. Mathematics, IIT Gandhinagar), offers rigorous video lectures, LaTeX & GoodNotes PDFs, PYQ solutions, and pure mathematics articles for IIT JAM, CSIR NET, GATE, TIFR GS, NBHM, ISI, CMI, CUET PG, and Foreign PhD Quals." />
+  <meta name="keywords" content="Deep Maths Academy, Deep Mandal, IIT JAM Mathematics, CSIR NET Mathematical Sciences, GATE Mathematics, TIFR GS Mathematics, NBHM, ISI M.Math, CMI, CUET PG Mathematics, Real Analysis, Linear Algebra, Complex Analysis, Topology, Functional Analysis, Measure Theory, Analytic Number Theory, Higher Mathematics PYQ Solutions" />
+  <meta name="author" content="Deep Mandal" />
+  <meta name="robots" content="index, follow" />
+  <!-- Replace with your actual GitHub Pages / custom domain URL -->
+  <link rel="canonical" href="https://deepmathsacademy.github.io/" />
+
+  <!-- =====================================================================
+       OPEN GRAPH & TWITTER CARD META TAGS
+       ===================================================================== -->
+  <meta property="og:title" content="Deep Maths Academy — Learn Deep • Think Deep • Prove Deep" />
+  <meta property="og:description" content="Premier higher mathematics academy by Deep Mandal (IIT Gandhinagar). Free structured PYQ solutions, LaTeX lecture notes, and research-grade pure math articles." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://deepmathsacademy.github.io/" />
+  <meta property="og:site_name" content="Deep Maths Academy" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Deep Maths Academy | Higher Mathematics Portal" />
+  <meta name="twitter:description" content="Rigorous lectures, LaTeX notes, and PYQ solutions for IIT JAM, CSIR NET, GATE, TIFR GS, NBHM, ISI & CMI." />
+
+  <!-- =====================================================================
+       STRUCTURED DATA (JSON-LD SCHEMA FOR SEO)
+       ===================================================================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "Deep Maths Academy",
+        "url": "https://deepmathsacademy.github.io/",
+        "slogan": "Learn Deep • Think Deep • Prove Deep",
+        "description": "Premier higher mathematics online academy offering rigorous lectures, LaTeX notes, and PYQ solutions for IIT JAM, CSIR NET, GATE, TIFR GS, NBHM, ISI, CMI, and Foreign PhD Qualifying Exams.",
+        "sameAs": [
+          "https://www.youtube.com/@DeepMaths-e1y",
+          "https://t.me/Deepmathsugpg",
+          "https://www.linkedin.com/in/deep-mandal-3398a6271/"
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "Deep Mandal"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Deep Mandal",
+        "jobTitle": "Founder & Lead Mathematics Educator",
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Indian Institute of Technology Gandhinagar"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Netaji Subhas Open University"
+          }
+        ],
+        "knowsAbout": [
+          "Real Analysis",
+          "Linear Algebra",
+          "Analytic Number Theory",
+          "Topology",
+          "Functional Analysis",
+          "Measure Theory",
+          "Complex Analysis",
+          "Modular Forms"
+        ],
+        "email": "mailto:24510040@iitgn.ac.in",
+        "sameAs": [
+          "https://www.linkedin.com/in/deep-mandal-3398a6271/",
+          "https://www.youtube.com/@DeepMaths-e1y"
+        ]
+      },
+      {
+        "@type": "Course",
+        "name": "Foundation 2027: Higher Mathematics & Complete PYQ Series",
+        "description": "Comprehensive proof-based mathematics preparation covering Real Analysis, Linear Algebra, Modern Algebra, Complex Analysis, Topology, Functional Analysis, Measure Theory, and Number Theory for IIT JAM, CSIR NET, GATE, TIFR GS, and NBHM.",
+        "provider": {
+          "@type": "EducationalOrganization",
+          "name": "Deep Maths Academy",
+          "sameAs": "https://www.youtube.com/@DeepMaths-e1y"
+        },
+        "isAccessibleForFree": true,
+        "educationalLevel": "Undergraduate and Postgraduate Mathematics"
+      }
+    ]
+  }
+  </script>
+
+  <!-- =====================================================================
+       GOOGLE FONTS (PLAYFAIR DISPLAY, INTER, JETBRAINS MONO)
+       ===================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- =====================================================================
+       KATEX CSS & JS (FOR CRISP LATEX RENDERING)
+       ===================================================================== -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- =====================================================================
+       TAILWIND CSS CDN & THEME CONFIGURATION
+       ===================================================================== -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#060A13',
+              900: '#0B1120',
+              800: '#111827',
+              700: '#1E293B',
+            },
+            gold: {
+              300: '#F3DC99',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#B59024',
+              700: '#8F6E17',
+            },
+            ivory: {
+              50: '#FAFAF8',
+              100: '#F4F3EE',
+              200: '#E8E5DC',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle academic paper grid & custom scrollbar */
+    .math-grid-bg {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0;
+    }
+    /* Hide scrollbar for horizontal filter bars on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-ivory-50 text-slate-900 dark:bg-obsidian-900 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-gold-500/30 selection:text-gold-700 dark:selection:text-gold-300">
+
+  <!-- =====================================================================
+       1. LIVE EXAM COUNTDOWN ALERT BAR
+       ===================================================================== -->
+  <div class="bg-obsidian-950 text-ivory-50 border-b border-gold-500/30 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+        <span class="text-gold-400 font-mono uppercase tracking-wider text-[11px]">Exam Radar:</span>
+        <span>CSIR-UGC NET (Dec 27, 2026) in <strong id="cd-csir" class="font-mono text-gold-300">--</strong></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>IIT JAM 2027 (Feb 14, 2027) in <strong id="cd-jam" class="font-mono text-gold-300">--</strong></span>
+        <a href="#articles" class="hidden md:inline-flex items-center text-gold-400 hover:text-gold-300 underline underline-offset-2 text-xs">All Dates &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY NAVIGATION BAR
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-obsidian-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <!--
+            GITHUB PAGES TIP: To use your original logo image, replace the inline <svg> below with:
+            <img src="assets/logo.jpg" alt="Deep Maths Academy Logo" class="w-10 h-10 rounded-full object-cover border border-gold-500/70 shadow-sm" />
+          -->
+          <svg viewBox="0 0 100 100" class="w-10 h-10 rounded-full shadow-md border border-gold-500/70 shrink-0" aria-label="Deep Maths Academy Emblem">
+            <circle cx="50" cy="50" r="49" fill="#060A13"/>
+            <circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="1.8"/>
+            <circle cx="50" cy="50" r="39" fill="none" stroke="#D4AF37" stroke-width="0.6" stroke-dasharray="3 2" opacity="0.7"/>
+            <!-- Integral Symbol -->
+            <path d="M56 22 C50 20, 48 26, 47 36 L43 62 C42 71, 39 76, 33 74" fill="none" stroke="#E5C158" stroke-width="4.2" stroke-linecap="round"/>
+            <!-- Infinity Symbol -->
+            <path d="M55 48 C55 43, 62 43, 65 48 C68 53, 75 53, 75 48 C75 43, 68 43, 65 48 C62 53, 55 53, 55 48 Z" fill="none" stroke="#D4AF37" stroke-width="2.2"/>
+            <!-- Open Book -->
+            <path d="M27 78 Q38 72 50 79 Q62 72 73 78" fill="none" stroke="#E5C158" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M31 82 Q40 77 50 83 Q60 77 69 82" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+          </svg>
+          <div>
+            <div class="font-serif font-bold text-lg leading-tight tracking-tight text-obsidian-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition-colors">
+              Deep Maths Academy
+            </div>
+            <div class="text-[10px] font-mono uppercase tracking-widest text-gold-700 dark:text-gold-400">
+              Learn • Think • Prove
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+          <a href="#lectures" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-gold-600 dark:hover:text-gold-400 transition-colors">Lectures</a>
+          <a href="#notes" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-gold-600 dark:hover:text-gold-400 transition-colors">Notes Vault</a>
+          <a href="#articles" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-gold-600 dark:hover:text-gold-400 transition-colors">Articles &amp; Radar</a>
+          <a href="#community" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-gold-600 dark:hover:text-gold-400 transition-colors">Community</a>
+          <a href="#founder" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-gold-600 dark:hover:text-gold-400 transition-colors">Founder &amp; CV</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Publisher Studio Button -->
+          <button onclick="openPublisherModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-gold-500/40 text-gold-700 dark:text-gold-300 bg-gold-500/10 hover:bg-gold-500/20 transition-colors" title="Add Notes, Videos, or Articles">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Publisher Studio
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-gold-300 hover:bg-slate-100 dark:hover:bg-obsidian-800 transition-colors" aria-label="Toggle Light/Dark Mode">
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <!-- Mobile Menu Toggle -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200" aria-label="Open Navigation Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+        <a href="#lectures" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-obsidian-800">Video Lectures</a>
+        <a href="#notes" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-obsidian-800">Lecture Notes Vault</a>
+        <a href="#articles" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-obsidian-800">Articles &amp; Exam Radar</a>
+        <a href="#community" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-obsidian-800">Discussion Community</a>
+        <a href="#founder" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-obsidian-800">Founder &amp; Academic CV</a>
+        <button onclick="toggleMobileMenu(); openPublisherModal();" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-gold-600 dark:text-gold-400 hover:bg-gold-500/10">+ Open Publisher Studio</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION
+       ===================================================================== -->
+  <section id="hero" class="relative overflow-hidden bg-obsidian-900 text-ivory-50 math-grid-bg border-b border-gold-500/20">
+    <!-- Ambient Gold Glow -->
+    <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 left-0 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs font-mono tracking-wide">
+            <span>HIGHER MATHEMATICS INSTITUTION</span>
+            <span class="text-gold-500">&bull;</span>
+            <span>FOUNDED BY DEEP MANDAL (IIT GANDHINAGAR)</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12]">
+            Learn Deep. Think Deep.<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500">Prove Deep.</span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+            A rigorous, proof-first digital academy dedicated to undergraduate, postgraduate, and research-level mathematics. Master complete PYQ archives, LaTeX lecture notes, and conceptual foundations for <strong class="text-white">IIT JAM, CSIR NET, GATE, TIFR GS, NBHM, ISI, CMI, CUET PG</strong>, and <strong class="text-white">Foreign PhD Qualifying Exams</strong>.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#notes" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian-950 font-semibold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Explore Lecture Notes
+            </a>
+            <a href="https://www.youtube.com/@DeepMaths-e1y" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition-all">
+              <svg class="w-4 h-4 text-red-400" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              Watch on YouTube (@DeepMaths-e1y)
+            </a>
+            <a href="https://t.me/Deepmathsugpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-gold-500/40 text-gold-300 hover:bg-gold-500/10 font-medium text-sm transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              Join Telegram Community
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Emblem Showcase -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="relative p-6 rounded-3xl bg-obsidian-950/80 border border-gold-500/30 shadow-2xl max-w-xs w-full text-center">
+            <!--
+              GITHUB PAGES TIP: Replace the inline SVG below with your uploaded image:
+              <img src="assets/logo.jpg" alt="Deep Maths Academy" class="w-40 h-40 mx-auto rounded-full border-2 border-gold-500 shadow-lg object-cover" />
+            -->
+            <svg viewBox="0 0 160 160" class="w-40 h-40 mx-auto rounded-full shadow-xl border-2 border-gold-500/80" aria-label="Deep Maths Academy Crest">
+              <circle cx="80" cy="80" r="78" fill="#060A13"/>
+              <circle cx="80" cy="80" r="71" fill="none" stroke="#D4AF37" stroke-width="2.2"/>
+              <circle cx="80" cy="80" r="64" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.65"/>
+              <text x="50" y="54" fill="#F3DC99" font-family="Georgia, serif" font-size="11" font-style="italic">∫ e⁻ˣ² dx = √π</text>
+              <path d="M90 36 C81 33, 78 43, 76 58 L70 98 C68 112, 63 120, 54 117" fill="none" stroke="#E5C158" stroke-width="6" stroke-linecap="round"/>
+              <path d="M88 78 C88 70, 99 70, 104 78 C109 86, 120 86, 120 78 C120 70, 109 70, 104 78 C99 86, 88 86, 88 78 Z" fill="none" stroke="#D4AF37" stroke-width="3"/>
+              <path d="M44 124 Q62 114 80 125 Q98 114 116 124" fill="none" stroke="#E5C158" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M50 131 Q65 123 80 132 Q95 123 110 131" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+            </svg>
+            <div class="mt-4 font-serif text-lg font-bold text-gold-300">Deep Maths Academy</div>
+            <div class="mt-1 text-xs font-mono text-slate-400">$\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academy Metrics Strip -->
+      <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">9+</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">Core Pure Math Subjects</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">10+</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">National &amp; Foreign Exams</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">Free</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">Foundation 2027 Course Series</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">LaTeX</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">Structured PYQ &amp; Notes Vault</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. VIDEO LECTURES & PLAYLISTS HUB (#lectures)
+       ===================================================================== -->
+  <section id="lectures" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-gold-600 dark:text-gold-400 font-semibold">YouTube Archive</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-obsidian-900 dark:text-white mt-1">Video Lectures &amp; PYQ Solutions</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">Complete paper walkthroughs, conceptual Foundation 2027 lectures, and Question of the Day problem-solving sessions.</p>
+      </div>
+      <a href="https://www.youtube.com/@DeepMaths-e1y" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-gold-700 dark:text-gold-400 hover:underline shrink-0">
+        Visit Full YouTube Channel &rarr;
+      </a>
+    </div>
+
+    <!-- Structured Playlists Strip -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <a href="https://www.youtube.com/@DeepMaths-e1y/playlists" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700/80 hover:border-gold-500/60 transition-all group">
+        <div class="text-xs font-mono text-gold-600 dark:text-gold-400 mb-1">PLAYLIST 01</div>
+        <div class="font-serif font-bold text-base group-hover:text-gold-600 dark:group-hover:text-gold-400">Foundation 2027 Series</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Metric Spaces, Topology &amp; Real Analysis from first principles.</div>
+      </a>
+      <a href="https://www.youtube.com/@DeepMaths-e1y/playlists" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700/80 hover:border-gold-500/60 transition-all group">
+        <div class="text-xs font-mono text-gold-600 dark:text-gold-400 mb-1">PLAYLIST 02</div>
+        <div class="font-serif font-bold text-base group-hover:text-gold-600 dark:group-hover:text-gold-400">Most Probable Concepts</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">High-yield theorems &amp; tricks for GATE &amp; CSIR NET.</div>
+      </a>
+      <a href="https://www.youtube.com/@DeepMaths-e1y/playlists" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700/80 hover:border-gold-500/60 transition-all group">
+        <div class="text-xs font-mono text-gold-600 dark:text-gold-400 mb-1">PLAYLIST 03</div>
+        <div class="font-serif font-bold text-base group-hover:text-gold-600 dark:group-hover:text-gold-400">Exam-Wise PYQ Archives</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Full solutions for TIFR GS, IIT JAM, CSIR NET &amp; NBHM.</div>
+      </a>
+      <a href="https://www.youtube.com/@DeepMaths-e1y/playlists" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700/80 hover:border-gold-500/60 transition-all group">
+        <div class="text-xs font-mono text-gold-600 dark:text-gold-400 mb-1">PLAYLIST 04</div>
+        <div class="font-serif font-bold text-base group-hover:text-gold-600 dark:group-hover:text-gold-400">Subject-Wise Masters</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cross-exam progression from JAM to PhD Quals.</div>
+      </a>
+    </div>
+
+    <!-- Filter Tabs & Search -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+      <div id="lecture-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated by JS -->
+      </div>
+      <div class="relative w-full lg:w-72 shrink-0">
+        <input id="lecture-search" type="text" placeholder="Search lectures, exams, topics..." oninput="renderLectures()" class="w-full pl-9 pr-4 py-2 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </div>
+    </div>
+
+    <!-- Video Cards Grid -->
+    <div id="lectures-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. CATEGORIZED LECTURE NOTES & PDF VAULT (#notes)
+       ===================================================================== -->
+  <section id="notes" class="py-16 lg:py-24 bg-white dark:bg-obsidian-950/60 border-y border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-gold-600 dark:text-gold-400 font-semibold">Study Resources</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-obsidian-900 dark:text-white mt-1">Categorized Lecture Notes &amp; PDF Vault</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">Typeset LaTeX book chapters, GoodNotes annotated lecture PDFs, formula sheets, and complete PYQ compendiums.</p>
+        </div>
+        <button onclick="openPublisherModal('note')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 text-xs font-semibold hover:opacity-90 transition-opacity shrink-0">
+          + Upload New Note Entry
+        </button>
+      </div>
+
+      <!-- Dual Filter System + Search -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-ivory-50 dark:bg-obsidian-800/80 border border-slate-200 dark:border-slate-700/80 mb-8 space-y-4">
+        <div class="grid md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Subject</label>
+            <select id="notes-subject-filter" onchange="renderNotes()" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500">
+              <option value="All">All Subjects</option>
+              <option value="Real Analysis">Real Analysis</option>
+              <option value="Linear Algebra">Linear Algebra</option>
+              <option value="Modern Algebra">Modern Algebra</option>
+              <option value="Complex Analysis">Complex Analysis</option>
+              <option value="Topology">Topology</option>
+              <option value="Functional Analysis">Functional Analysis</option>
+              <option value="Measure Theory">Measure Theory</option>
+              <option value="Number Theory & ANT">Number Theory &amp; ANT</option>
+              <option value="ODE/PDE">ODE/PDE</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Resource Type</label>
+            <select id="notes-type-filter" onchange="renderNotes()" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500">
+              <option value="All">All Resource Types</option>
+              <option value="Lecture Notes">Lecture Notes</option>
+              <option value="PYQ Solutions">PYQ Solutions</option>
+              <option value="LaTeX Book Chapter">LaTeX Book Chapter</option>
+              <option value="Formula Sheet">Formula Sheet</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Search Vault</label>
+            <input id="notes-search" type="text" placeholder="Search theorems, chapters, exams..." oninput="renderNotes()" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes Grid -->
+      <div id="notes-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. ARTICLES, MATH HAPPENINGS & EXAM RADAR (#articles)
+       ===================================================================== -->
+  <section id="articles" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-10">
+      <span class="text-xs font-mono uppercase tracking-widest text-gold-600 dark:text-gold-400 font-semibold">Editorial &amp; Notifications</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-obsidian-900 dark:text-white mt-1">Articles, Proofs &amp; Live Exam Radar</h2>
+      <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">In-depth mathematical expositions, exam strategy blueprints, and verified national examination timelines.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left/Main: Articles -->
+      <div class="lg:col-span-8 space-y-6">
+        <div id="article-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated by JS -->
+        </div>
+        <div id="articles-list" class="space-y-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Live Exam Radar -->
+      <aside class="lg:col-span-4 space-y-5">
+        <div class="p-6 rounded-2xl bg-obsidian-900 text-ivory-50 border border-gold-500/30 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-serif text-xl font-bold text-gold-300">Live Exam Radar</h3>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase bg-gold-500/20 text-gold-300 border border-gold-500/30">2026–2027</span>
+          </div>
+          <div id="exam-radar-list" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. DISCUSSION COMMUNITY HUB (#community)
+       ===================================================================== -->
+  <section id="community" class="py-16 lg:py-24 bg-white dark:bg-obsidian-950/60 border-y border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-gold-600 dark:text-gold-400 font-semibold">Peer &amp; Mentor Forum</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-obsidian-900 dark:text-white mt-1">Mathematics Discussion Community</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">Post proof doubts with live LaTeX rendering (`$...$` and `$$...$$`), discuss PYQ strategies, and connect with fellow aspirants.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Main Interactive Forum -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Post New Doubt Card -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-ivory-50 dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+            <h3 class="font-serif text-lg font-bold mb-3">Ask a Mathematics Doubt or Start a Thread</h3>
+            <div class="grid sm:grid-cols-2 gap-3 mb-3">
+              <input id="doubt-author" type="text" placeholder="Your Name (e.g., Ananya, B.Sc. Math)" class="px-3.5 py-2 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500" />
+              <select id="doubt-category" class="px-3.5 py-2 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500">
+                <option value="Real Analysis">Real Analysis</option>
+                <option value="Linear/Abstract Algebra">Linear/Abstract Algebra</option>
+                <option value="Topology & Functional">Topology &amp; Functional</option>
+                <option value="Exam & PhD Guidance">Exam &amp; PhD Guidance</option>
+              </select>
+            </div>
+            <input id="doubt-title" type="text" placeholder="Thread Title (e.g., Uniform convergence of $\sum x^n/n^2$ on $[0,1]$)" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm mb-3 focus:outline-none focus:border-gold-500" />
+            <textarea id="doubt-body" rows="3" oninput="updateLatexPreview()" placeholder="Write your question or proof attempt... Use $...$ for inline LaTeX and $$...$$ for display equations." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500"></textarea>
+
+            <!-- Live KaTeX Preview -->
+            <div id="doubt-preview-box" class="hidden mt-3 p-3 rounded-xl bg-white dark:bg-obsidian-900/80 border border-gold-500/30 text-sm">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-gold-600 dark:text-gold-400 mb-1">Live LaTeX Preview</div>
+              <div id="doubt-preview-content" class="text-slate-700 dark:text-slate-200"></div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between">
+              <span class="text-xs text-slate-500 dark:text-slate-400">Tip: Try <code class="font-mono text-gold-600 dark:text-gold-400">$\lim_{n\to\infty} a_n$</code></span>
+              <button onclick="postNewDiscussion()" class="px-5 py-2 rounded-xl bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 font-semibold text-sm hover:opacity-90 transition-opacity">
+                Post Thread
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div id="discussion-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Discussion Threads List -->
+          <div id="discussions-list" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Side Panel: GitHub Giscus + Telegram -->
+        <aside class="lg:col-span-4 space-y-5">
+          <!-- Telegram Card -->
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-obsidian-900 to-obsidian-800 text-white border border-gold-500/30 shadow-lg">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-mono mb-3">
+              ACTIVE COMMUNITY
+            </div>
+            <h3 class="font-serif text-xl font-bold">Join Deep Maths Telegram</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Get instant PDF drops, daily problem discussions, live class alerts, and peer doubt-solving for UG &amp; PG mathematics.
+            </p>
+            <a href="https://t.me/Deepmathsugpg" target="_blank" rel="noopener noreferrer" class="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold text-sm transition-colors">
+              Join @Deepmathsugpg &rarr;
+            </a>
+          </div>
+
+          <!-- Giscus Integration Guide Card -->
+          <div class="p-6 rounded-2xl bg-ivory-50 dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-gold-600 dark:text-gold-400 font-semibold mb-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub Discussions Ready
+            </div>
+            <h4 class="font-serif font-bold text-base">Powered by Giscus (Optional)</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              The forum on the left works immediately with <code class="font-mono">localStorage</code> for testing. When deployed on GitHub Pages, enable <strong>GitHub Discussions</strong> in your repository settings and paste your <a href="https://giscus.app" target="_blank" rel="noopener noreferrer" class="text-gold-600 dark:text-gold-400 underline">giscus.app</a> script tag into the designated comment block in <code class="font-mono">index.html</code> for free, multi-user GitHub-hosted math discussions.
+            </p>
+            <!-- GISCUS EMBED PLACEHOLDER: Paste your giscus.app <script> tag here after deploying to GitHub Pages -->
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. FOUNDER & ACADEMIC CV SECTION (#founder)
+       ===================================================================== -->
+  <section id="founder" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-10">
+      <span class="text-xs font-mono uppercase tracking-widest text-gold-600 dark:text-gold-400 font-semibold">Academic Profile</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-obsidian-900 dark:text-white mt-1">Founder &amp; Lead Educator</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8">
+      <!-- Left Profile Card -->
+      <div class="lg:col-span-4 space-y-6">
+        <div class="p-6 rounded-2xl bg-obsidian-900 text-ivory-50 border border-gold-500/30 shadow-xl">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-obsidian-950 font-serif font-bold text-3xl flex items-center justify-center shadow-lg mb-4">
+            DM
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-white">Deep Mandal</h3>
+          <p class="text-gold-300 text-sm font-medium mt-0.5">M.Sc. Mathematics, IIT Gandhinagar</p>
+          <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+            Pure mathematics researcher and educator specializing in Analytic Number Theory, Special Functions, and Modular Forms. Dedicated to making rigorous graduate-level mathematics accessible to students across India and beyond.
+          </p>
+
+          <!-- Direct Contact Links -->
+          <div class="mt-5 pt-5 border-t border-white/10 space-y-2.5 text-sm">
+            <a href="mailto:24510040@iitgn.ac.in" class="flex items-center gap-2.5 text-slate-300 hover:text-gold-300 transition-colors">
+              <span class="font-mono text-xs text-gold-400">EMAIL</span> 24510040@iitgn.ac.in
+            </a>
+            <a href="https://www.linkedin.com/in/deep-mandal-3398a6271/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-slate-300 hover:text-gold-300 transition-colors">
+              <span class="font-mono text-xs text-gold-400">LINKEDIN</span> deep-mandal-3398a6271
+            </a>
+            <a href="https://www.youtube.com/@DeepMaths-e1y" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-slate-300 hover:text-gold-300 transition-colors">
+              <span class="font-mono text-xs text-gold-400">YOUTUBE</span> @DeepMaths-e1y
+            </a>
+            <a href="https://t.me/Deepmathsugpg" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-slate-300 hover:text-gold-300 transition-colors">
+              <span class="font-mono text-xs text-gold-400">TELEGRAM</span> t.me/Deepmathsugpg
+            </a>
+          </div>
+        </div>
+
+        <!-- National Exam Achievements -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+          <h4 class="font-serif font-bold text-lg mb-4">National Exam Achievements</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-gold-500/15 text-gold-700 dark:text-gold-300 font-mono text-xs font-semibold shrink-0">AIR 292</span>
+              <span><strong>IIT JAM 2024</strong> (Mathematics)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-gold-500/15 text-gold-700 dark:text-gold-300 font-mono text-xs font-semibold shrink-0">AIR 499</span>
+              <span><strong>IIT JAM 2023</strong> (Mathematics)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-gold-500/15 text-gold-700 dark:text-gold-300 font-mono text-xs font-semibold shrink-0">AIR 1368</span>
+              <span><strong>GATE 2026</strong> (Mathematics — Qualified)</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Technical Stack -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+          <h4 class="font-serif font-bold text-lg mb-3">Technical &amp; Typesetting Stack</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">LaTeX (Book Authoring)</span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Python</span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">C++</span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">MATLAB</span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Manim</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Academic Timeline & Research -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Education Timeline -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+          <h4 class="font-serif font-bold text-xl mb-5">Education</h4>
+          <div class="space-y-5 border-l-2 border-gold-500/40 pl-5">
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-gold-500 absolute -left-[27px] top-1.5"></span>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h5 class="font-bold text-base">M.Sc. in Mathematics — Indian Institute of Technology (IIT) Gandhinagar</h5>
+                <span class="text-xs font-mono text-gold-600 dark:text-gold-400">2024 – 2026</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">CGPA: <strong>8.7 / 10</strong></p>
+            </div>
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-gold-500/70 absolute -left-[27px] top-1.5"></span>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h5 class="font-bold text-base">B.Sc. (Honours) in Mathematics — Netaji Subhas Open University</h5>
+                <span class="text-xs font-mono text-gold-600 dark:text-gold-400">2020 – 2024</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Score: <strong>81.16%</strong></p>
+            </div>
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-slate-400 absolute -left-[27px] top-1.5"></span>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h5 class="font-bold text-base">Simlapal Madan Mohan High School, West Bengal</h5>
+                <span class="text-xs font-mono text-slate-500">2017 &amp; 2019</span>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Higher Secondary (WBCHSE 2019): <strong>90%</strong> &bull; Secondary (WBBSE 2017): <strong>93%</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Research & Academic Projects -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+          <h4 class="font-serif font-bold text-xl mb-5">Research &amp; Academic Projects</h4>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-ivory-50 dark:bg-obsidian-900/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-mono uppercase text-gold-600 dark:text-gold-400 font-semibold">M.Sc. Thesis • IIT Gandhinagar</div>
+              <h5 class="font-bold text-sm mt-1">Ramanujan–Hardy–Littlewood and Voronoi Summation Formulas for Arithmetic Functions</h5>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Advisor: Prof. Atul Abhay Dixit</p>
+            </div>
+            <div class="p-4 rounded-xl bg-ivory-50 dark:bg-obsidian-900/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-mono uppercase text-gold-600 dark:text-gold-400 font-semibold">Graduate Seminar</div>
+              <h5 class="font-bold text-sm mt-1">On Dirichlet Series Attached to Quasimodular Forms</h5>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Exposition based on Bhand &amp; Shankhadhar</p>
+            </div>
+            <div class="p-4 rounded-xl bg-ivory-50 dark:bg-obsidian-900/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-mono uppercase text-gold-600 dark:text-gold-400 font-semibold">Mathematical Modeling • IIT Tirupati</div>
+              <h5 class="font-bold text-sm mt-1">SIR Epidemic Model via Ordinary Differential Equations</h5>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Advisor: Dr. Durga Prasad Challa</p>
+            </div>
+            <div class="p-4 rounded-xl bg-ivory-50 dark:bg-obsidian-900/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-mono uppercase text-gold-600 dark:text-gold-400 font-semibold">Statistical Data Analysis • IIT Tirupati</div>
+              <h5 class="font-bold text-sm mt-1">Correlation &amp; Insurance Dataset Modeling in Python</h5>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Advisor: Dr. Panchatcharam Mariappan</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Research Interests & Coursework Pills -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+          <h4 class="font-serif font-bold text-xl mb-4">Research Interests &amp; Core Coursework</h4>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500/10 text-gold-800 dark:text-gold-300 border border-gold-500/25">Analytic Number Theory</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500/10 text-gold-800 dark:text-gold-300 border border-gold-500/25">Special Functions</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500/10 text-gold-800 dark:text-gold-300 border border-gold-500/25">Riemann Zeta Function</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500/10 text-gold-800 dark:text-gold-300 border border-gold-500/25">Modular &amp; Quasimodular Forms</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Measure Theory</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Functional Analysis</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Differential Topology</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Complex Analysis</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Matrix Analysis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. PROFESSIONAL FOOTER
+       ===================================================================== -->
+  <footer class="bg-obsidian-950 text-slate-300 border-t border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-4 gap-8">
+        <!-- Brand -->
+        <div class="md:col-span-1 space-y-3">
+          <div class="font-serif text-xl font-bold text-white">Deep Maths Academy</div>
+          <p class="text-xs font-mono text-gold-400">Learn Deep • Think Deep • Prove Deep</p>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Built for serious undergraduate, postgraduate, and PhD mathematics aspirants. Hosted cleanly on GitHub Pages.
+          </p>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div>
+          <h5 class="font-semibold text-white text-sm mb-3">Quick Navigation</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#lectures" class="hover:text-gold-400 transition-colors">Video Lectures &amp; Playlists</a></li>
+            <li><a href="#notes" class="hover:text-gold-400 transition-colors">Lecture Notes &amp; PDF Vault</a></li>
+            <li><a href="#articles" class="hover:text-gold-400 transition-colors">Articles &amp; Exam Radar</a></li>
+            <li><a href="#community" class="hover:text-gold-400 transition-colors">Discussion Community</a></li>
+            <li><a href="#founder" class="hover:text-gold-400 transition-colors">Founder &amp; Academic CV</a></li>
+          </ul>
+        </div>
+
+        <!-- Exam Syllabus Index (SEO) -->
+        <div>
+          <h5 class="font-semibold text-white text-sm mb-3">Exam Syllabus Index</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#notes" class="hover:text-gold-400 transition-colors">IIT JAM &amp; CUET PG Mathematics</a></li>
+            <li><a href="#notes" class="hover:text-gold-400 transition-colors">CSIR-UGC NET &amp; GATE (MA)</a></li>
+            <li><a href="#lectures" class="hover:text-gold-400 transition-colors">TIFR GS &amp; NBHM Scholarships</a></li>
+            <li><a href="#notes" class="hover:text-gold-400 transition-colors">ISI M.Math, CMI &amp; Foreign PhD Quals</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect & Admin -->
+        <div>
+          <h5 class="font-semibold text-white text-sm mb-3">Connect &amp; Manage</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="https://www.youtube.com/@DeepMaths-e1y" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">YouTube (@DeepMaths-e1y)</a></li>
+            <li><a href="https://t.me/Deepmathsugpg" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">Telegram Community</a></li>
+            <li><a href="https://www.linkedin.com/in/deep-mandal-3398a6271/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors">LinkedIn (Deep Mandal)</a></li>
+            <li><button onclick="openPublisherModal()" class="text-gold-400 hover:underline mt-1">Open Publisher Studio (Admin)</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div>&copy; 2026 Deep Maths Academy &bull; Founded by Deep Mandal. All rights reserved.</div>
+        <div>Powered by GitHub Pages &amp; KaTeX</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       READER MODAL (FOR NOTES PREVIEW & FULL ARTICLES)
+       ===================================================================== -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian-950/80 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-gold-500/30 rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div>
+          <div id="reader-badge" class="text-[11px] font-mono uppercase tracking-wider text-gold-600 dark:text-gold-400 font-semibold"></div>
+          <h3 id="reader-title" class="font-serif text-xl sm:text-2xl font-bold text-obsidian-900 dark:text-white mt-0.5"></h3>
+        </div>
+        <button onclick="closeReaderModal()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-obsidian-800 text-slate-500" aria-label="Close Reader">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="reader-body" class="p-6 overflow-y-auto text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200 space-y-4">
+        <!-- Rendered content with KaTeX -->
+      </div>
+      <div id="reader-footer" class="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-ivory-50 dark:bg-obsidian-950/60 flex items-center justify-end gap-3">
+        <!-- Dynamic actions -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       7. BUILT-IN PUBLISHER STUDIO MODAL (FOR EASY GITHUB CONTENT UPLOADS)
+       ===================================================================== -->
+  <div id="publisher-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian-950/80 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-gold-500/40 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-gold-600 dark:text-gold-400 font-semibold">GitHub Pages Helper</span>
+          <h3 class="font-serif text-xl font-bold">Deep Maths Publisher Studio</h3>
+        </div>
+        <button onclick="closePublisherModal()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-obsidian-800 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div>
+          <label class="block text-xs font-mono uppercase text-slate-500 mb-1">Content Type to Publish</label>
+          <select id="pub-kind" onchange="updatePublisherFields()" class="w-full px-3.5 py-2 rounded-xl bg-ivory-50 dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 text-sm">
+            <option value="note">Lecture Note / PDF Entry</option>
+            <option value="lecture">YouTube Video Lecture</option>
+            <option value="article">Article / Proof Essay</option>
+            <option value="alert">Exam Radar Alert</option>
+          </select>
+        </div>
+
+        <div id="pub-dynamic-fields" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <button onclick="publishEntry()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian-950 font-semibold text-sm hover:brightness-110 transition-all">
+          Add to Live Preview &amp; Generate GitHub Code
+        </button>
+
+        <!-- Generated Code Snippet -->
+        <div id="pub-output-box" class="hidden space-y-2 pt-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-gold-600 dark:text-gold-400">Paste this object into the matching array in index.html:</span>
+            <button onclick="copyPublisherCode()" class="px-3 py-1 rounded-lg bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 text-xs font-semibold">
+              Copy Code for GitHub
+            </button>
+          </div>
+          <pre id="pub-code-output" class="p-3.5 rounded-xl bg-obsidian-950 text-gold-300 font-mono text-xs overflow-x-auto border border-gold-500/20"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification (No alert() used) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-obsidian-900 text-gold-300 border border-gold-500/40 shadow-2xl text-sm font-medium"></div>
+
+  <!-- =====================================================================
+       DATA-DRIVEN MODULAR JAVASCRIPT ARCHITECTURE
+       Edit these arrays directly on GitHub to update your entire academy!
+       ===================================================================== -->
+  <script>
+    /* -------------------------------------------------------------------
+       1. YOUTUBE LECTURES DATA
+       ------------------------------------------------------------------- */
+    const LECTURES = [
+      {
+        title: "Quadratic Forms | GATE 2025 Linear Algebra | Most Probable Concepts",
+        duration: "13:13",
+        subject: "Linear Algebra",
+        exam: "GATE",
+        tags: ["GATE", "CSIR NET"],
+        url: "https://www.youtube.com/@DeepMaths-e1y"
+      },
+      {
+        title: "TIFR GS Mathematics 2026 | Full Solution — All MCQs Solved",
+        duration: "1:19:53",
+        subject: "Complete Paper",
+        exam: "TIFR GS",
+        tags: ["TIFR GS"],
+        url: "https://www.youtube.com/@DeepMaths-e1y"
+      },
+      {
+        title: "TIFR GS Mathematics 2026 | Full Solution — All True/False Analysis",
+        duration: "1:19:52",
+        subject: "Complete Paper",
+        exam: "TIFR GS",
+        tags: ["TIFR GS"],
+        url: "https://www.youtube.com/@DeepMaths-e1y"
+      },
+      {
+        title: "TIFR GS 2025 Mathematics | Full MCQ Solutions",
+        duration: "1:47:29",
+        subject: "Complete Paper",
+        exam: "TIFR GS",
+        tags: ["TIFR GS"],
+        url: "https://www.youtube.com/@DeepMaths-e1y"
+      },
+      {
+        title: "Metric Spaces | Lecture 1: Definition, Examples, New Metrics & PYQs",
+        duration: "1:40:05",
+        subject: "Topology / Metric Spaces",
+        exam: "Metric Spaces",
+        tags: ["Metric Spaces", "Foundation 2027"],
+        url: "https://www.youtube.com/@DeepMaths-e1y"
+      },
+      {
+        title: "Question of the Day #5 | Can You Solve This Limit? (TIFR 2024)",
+        duration: "6:59",
+        subject: "Real Analysis",
+        exam: "Question of the Day",
+        tags: ["Question of the Day", "TIFR GS"],
+        url: "https://www.youtube.com/@DeepMaths-e1y"
+      },
+      {
+        title: "Question of the Day #4 | Functional Equation Problem",
+        duration: "13:47",
+        subject: "Real Analysis",
+        exam: "Question of the Day",
+        tags: ["Question of the Day", "TIFR GS", "IIT JAM"],
+        url: "https://www.youtube.com/@DeepMaths-e1y"
+      },
+      {
+        title: "Question of the Day #3 | Real Analysis Problem",
+        duration: "10:14",
+        subject: "Real Analysis",
+        exam: "Question of the Day",
+        tags: ["Question of the Day", "NBHM", "CSIR NET"],
+        url: "https://www.youtube.com/watch?v=hHXVBMLxbm0"
+      },
+      {
+        title: "CSIR NET Dec 2023 Real Analysis PYQ | Full Solution",
+        duration: "5:32",
+        subject: "Real Analysis",
+        exam: "CSIR NET",
+        tags: ["CSIR NET"],
+        url: "https://www.youtube.com/@DeepMaths-e1y"
+      },
+      {
+        title: "NBHM Mathematics | Largest Value of x for Sequence Convergence",
+        duration: "7:59",
+        subject: "Real Analysis",
+        exam: "NBHM",
+        tags: ["NBHM"],
+        url: "https://www.youtube.com/@DeepMaths-e1y"
+      },
+      {
+        title: "IIT JAM 2021 PYQ | Series Convergence & Comparison Test",
+        duration: "6:17",
+        subject: "Real Analysis",
+        exam: "IIT JAM",
+        tags: ["IIT JAM"],
+        url: "https://www.youtube.com/@DeepMaths-e1y"
+      },
+      {
+        title: "IIT JAM 2024 Mathematics Q47 | Detailed Solution",
+        duration: "7:43",
+        subject: "Real Analysis",
+        exam: "IIT JAM",
+        tags: ["IIT JAM"],
+        url: "https://www.youtube.com/@DeepMaths-e1y"
+      }
+    ];
+
+    /* -------------------------------------------------------------------
+       2. CATEGORIZED LECTURE NOTES & PDF VAULT DATA
+       ------------------------------------------------------------------- */
+    const NOTES = [
+      {
+        title: "Real Analysis Guide — Chapter 1: Sequences, Completeness & Limsup/Liminf",
+        subject: "Real Analysis",
+        type: "LaTeX Book Chapter",
+        format: "LaTeX PDF",
+        pages: "28 Pages",
+        exams: ["IIT JAM", "CSIR NET", "TIFR"],
+        pdfUrl: "notes/real-analysis-ch1.pdf",
+        excerpt: `<p><strong>Theorem (Bolzano–Weierstrass &amp; Limit Superior):</strong> Let $(a_n)$ be a bounded real sequence. Then $\\limsup_{n\\to\\infty} a_n$ is the largest subsequential limit of $(a_n)$, and $(a_n)$ converges if and only if</p>$$\\liminf_{n\\to\\infty} a_n = \\limsup_{n\\to\\infty} a_n.$$<p>Includes 15 solved PYQs from IIT JAM, CSIR NET, and TIFR GS with complete $\\varepsilon$-$N$ proofs.</p>`
+      },
+      {
+        title: "Metric Spaces & General Topology — Lecture 1 Complete Notes",
+        subject: "Topology",
+        type: "Lecture Notes",
+        format: "GoodNotes + LaTeX PDF",
+        pages: "22 Pages",
+        exams: ["CSIR NET", "GATE", "TIFR"],
+        pdfUrl: "notes/metric-spaces-lec1.pdf",
+        excerpt: `<p><strong>Definition (Metric Space):</strong> A metric on a non-empty set $X$ is a function $d: X \\times X \\to [0, \\infty)$ satisfying positivity, symmetry, and the triangle inequality:</p>$$d(x, z) \\le d(x, y) + d(y, z) \\quad \\forall x,y,z \\in X.$$<p>Covers discrete, $p$-adic, and bounded metrics $d'(x,y) = \\frac{d(x,y)}{1+d(x,y)}$ with complete Foundation 2027 class problems.</p>`
+      },
+      {
+        title: "Quadratic Forms & Sylvester's Law of Inertia — High-Yield Sheet",
+        subject: "Linear Algebra",
+        type: "Lecture Notes",
+        format: "LaTeX PDF",
+        pages: "14 Pages",
+        exams: ["GATE", "CSIR NET"],
+        pdfUrl: "notes/quadratic-forms-sylvester.pdf",
+        excerpt: `<p><strong>Sylvester's Law of Inertia:</strong> Every real quadratic form $Q(x) = x^T A x$ (with $A = A^T$) can be reduced by a congruence transformation $P^T A P$ to a diagonal form whose number of positive eigenvalues $p$ and negative eigenvalues $q$ are invariant. The signature is $s = p - q$ and rank is $r = p + q$.</p>`
+      },
+      {
+        title: "TIFR GS 2025 & 2026 Mathematics — Annotated Solution Compendium",
+        subject: "Real Analysis",
+        type: "PYQ Solutions",
+        format: "GoodNotes PDF",
+        pages: "46 Pages",
+        exams: ["TIFR", "NBHM"],
+        pdfUrl: "notes/tifr-gs-2025-2026-solutions.pdf",
+        excerpt: `<p>Full handwritten and typeset counterexamples for every True/False and MCQ problem from TIFR GS 2025 and 2026, emphasizing rapid counterexample construction in Real Analysis, Linear Algebra, and Group Theory.</p>`
+      },
+      {
+        title: "Complex Analysis — Cauchy's Integral Theorem, Residues & Isolated Singularities",
+        subject: "Complex Analysis",
+        type: "Lecture Notes",
+        format: "LaTeX PDF",
+        pages: "31 Pages",
+        exams: ["CSIR NET", "GATE"],
+        pdfUrl: "notes/complex-analysis-residues.pdf",
+        excerpt: `<p><strong>Cauchy's Residue Theorem:</strong> If $f$ is meromorphic inside and on a positively oriented simple closed contour $\\gamma$, then</p>$$\\oint_{\\gamma} f(z)\\,dz = 2\\pi i \\sum_{k=1}^{m} \\operatorname{Res}(f, z_k).$$<p>Includes classification of removable, pole, and essential singularities via Laurent series and Casorati–Weierstrass.</p>`
+      },
+      {
+        title: "Measure Theory & Lebesgue Integration — Convergence Theorems Summary",
+        subject: "Measure Theory",
+        type: "Formula Sheet",
+        format: "LaTeX PDF",
+        pages: "10 Pages",
+        exams: ["CSIR NET", "ISI JRF"],
+        pdfUrl: "notes/measure-theory-convergence.pdf",
+        excerpt: `<p>Side-by-side comparison of <strong>Monotone Convergence Theorem (MCT)</strong>, <strong>Fatou's Lemma</strong>, and <strong>Lebesgue Dominated Convergence Theorem (LDCT)</strong>:</p>$$\\int_X \\liminf_{n\\to\\infty} f_n\\,d\\mu \\le \\liminf_{n\\to\\infty} \\int_X f_n\\,d\\mu.$$<p>Includes counterexamples showing why non-negativity or dominating integrable functions cannot be dropped.</p>`
+      },
+      {
+        title: "Introduction to Analytic Number Theory — Dirichlet Series & Zeta Function Notes",
+        subject: "Number Theory & ANT",
+        type: "LaTeX Book Chapter",
+        format: "LaTeX Monograph",
+        pages: "38 Pages",
+        exams: ["Research", "NBHM", "PhD"],
+        pdfUrl: "notes/analytic-number-theory-dirichlet.pdf",
+        excerpt: `<p><strong>Euler Product Formula:</strong> For $\\operatorname{Re}(s) > 1$, the Riemann zeta function satisfies</p>$$\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s} = \\prod_{p\\text{ prime}} \\left(1 - \\frac{1}{p^s}\\right)^{-1}.$$<p>Covers abscissa of convergence, Mellin transforms, and a gateway to Voronoi summation formulas.</p>`
+      },
+      {
+        title: "Group & Ring Theory — Sylow Theorems & Polynomial Irreducibility PYQ Pack",
+        subject: "Modern Algebra",
+        type: "PYQ Solutions",
+        format: "LaTeX PDF",
+        pages: "26 Pages",
+        exams: ["IIT JAM", "CSIR NET", "CMI"],
+        pdfUrl: "notes/group-ring-sylow-pyq.pdf",
+        excerpt: `<p><strong>Sylow's Third Theorem:</strong> The number $n_p$ of Sylow $p$-subgroups of a finite group $G$ of order $p^k m$ ($p \\nmid m$) satisfies $n_p \\equiv 1 \\pmod p$ and $n_p \\mid m$. Includes Eisenstein's criterion and reduction modulo $p$ techniques.</p>`
+      }
+    ];
+
+    /* -------------------------------------------------------------------
+       3. ARTICLES & ESSAYS DATA
+       ------------------------------------------------------------------- */
+    const ARTICLES = [
+      {
+        title: "Why the Cofinite Topology on an Uncountable Set Fails First-Countability",
+        category: "Pure Math Proofs",
+        date: "Dec 18, 2026",
+        readTime: "6 min read",
+        summary: "A complete, exam-ready proof by contradiction demonstrating why countable local bases cannot exist in the cofinite topology on an uncountable set.",
+        content: `
+          <p>Let $X$ be an uncountable set equipped with the <strong>cofinite topology</strong> $\\tau_{\\mathrm{cf}}$, where $U \\subseteq X$ is open if and only if $U = \\emptyset$ or $X \\setminus U$ is finite. We prove that $(X, \\tau_{\\mathrm{cf}})$ is <em>not first-countable</em>.</p>
+          <p><strong>Proof:</strong> Fix any point $x \\in X$. Suppose for contradiction that $\\mathcal{B}_x = \\{B_1, B_2, B_3, \\dots\\}$ is a countable local base at $x$. Because each $B_n$ is non-empty and open, its complement $F_n = X \\setminus B_n$ is finite.</p>
+          <p>Consider the countable union of these finite complements:</p>
+          $$F = \\bigcup_{n=1}^{\\infty} F_n = \\bigcup_{n=1}^{\\infty} (X \\setminus B_n).$$
+          <p>Since a countable union of finite sets is at most countable, and $X$ is uncountable, the set $X \\setminus (F \\cup \\{x\\})$ is non-empty. Pick any point $y \\in X \\setminus (F \\cup \\{x\\})$ and define:</p>
+          $$U = X \\setminus \\{y\\}.$$
+          <p>Then $U$ is open in $\\tau_{\\mathrm{cf}}$ and $x \\in U$. However, for every $n \\in \\mathbb{N}$, since $y \\notin F$, we have $y \\notin F_n$, which implies $y \\in B_n$. Thus $B_n \\not\\subseteq U$ for all $n$, contradicting the local-base property. $\\blacksquare$</p>
+        `
+      },
+      {
+        title: "IIT JAM 2027 & GATE 2027: A 55-Day Pure Mathematics Revision Blueprint",
+        category: "Exam Strategy",
+        date: "Dec 15, 2026",
+        readTime: "8 min read",
+        summary: "How to balance Real Analysis, Linear Algebra, and Abstract Algebra in the final stretch before February 2027 without burning out.",
+        content: `
+          <p>With <strong>IIT JAM 2027 scheduled for February 14, 2027</strong> and <strong>GATE 2027 Mathematics</strong> running across February 2027 weekends, the final 55 days should shift decisively from passive reading to active PYQ synthesis.</p>
+          <p><strong>Phase 1 (Days 1–25): High-Weightage Core</strong> — Lock down Real Analysis (sequences, series, uniform convergence, Riemann integration) and Linear Algebra (eigenvalues, diagonalization, quadratic forms, inner products). Together these account for over 50% of JAM and a huge share of GATE.</p>
+          <p><strong>Phase 2 (Days 26–45): Timed Full-Length PYQs</strong> — Solve 2018–2026 papers under strict 3-hour conditions. Maintain a dedicated <em>Counterexample Notebook</em> for MSQ and True/False traps.</p>
+          <p><strong>Phase 3 (Days 46–55): Formula &amp; Theorem Recall</strong> — Revise only your condensed LaTeX summary sheets and error logs.</p>
+        `
+      },
+      {
+        title: "Beyond the Quadratic Formula: Fast Algebraic Tricks for Complex & Linear Algebra PYQs",
+        category: "Paper Analysis",
+        date: "Dec 10, 2026",
+        readTime: "5 min read",
+        summary: "Why isolating terms and squaring or using Cayley–Hamilton beats brute-force computation in timed competitive mathematics exams.",
+        content: `
+          <p>Consider finding $\\sum_{z \\in S} z^8$ where $S = \\{z \\in \\mathbb{C} : z^2 + \\sqrt{6}iz - 3 = 0\\}$. Instead of computing roots via the quadratic formula and raising them to the 8th power, rewrite the equation as:</p>
+          $$z^2 - 3 = -\\sqrt{6}iz.$$
+          <p>Squaring both sides immediately cancels the $z^2$ term:</p>
+          $$z^4 - 6z^2 + 9 = -6z^2 \\implies z^4 = -9 \\implies z^8 = 81.$$
+          <p>Finally, check the discriminant $\\Delta = (\\sqrt{6}i)^2 - 4(1)(-3) = 6 \\neq 0$ to confirm $S$ has two distinct roots, yielding $\\sum_{z \\in S} z^8 = 81 + 81 = 162$ in under 20 seconds.</p>
+        `
+      },
+      {
+        title: "From B.Sc. Honours to Analytic Number Theory: Reading List & PhD Roadmap",
+        category: "Research Insights",
+        date: "Dec 02, 2026",
+        readTime: "7 min read",
+        summary: "A curated progression from Apostol's Introduction to Analytic Number Theory to modular forms, Dirichlet series, and summation formulas.",
+        content: `
+          <p>Students interested in pursuing a PhD in <strong>Analytic Number Theory</strong> often wonder how to bridge undergraduate calculus and research-level papers on the Riemann zeta function and modular forms.</p>
+          <p><strong>Stage 1 (Foundations):</strong> Master Apostol's <em>Introduction to Analytic Number Theory</em> alongside Stein &amp; Shakarchi's <em>Complex Analysis</em>. Focus deeply on arithmetic functions, Möbius inversion, and Euler products.</p>
+          <p><strong>Stage 2 (Intermediate):</strong> Study Davenport's <em>Multiplicative Number Theory</em> and Titchmarsh's <em>Theory of the Riemann Zeta-Function</em> to build fluency with Mellin transforms, Perron's formula, and zero-free regions.</p>
+          <p><strong>Stage 3 (Research Gateway):</strong> Explore modular and quasimodular forms, Voronoi summation formulas, and Ramanujan–Hardy–Littlewood identities.</p>
+        `
+      }
+    ];
+
+    /* -------------------------------------------------------------------
+       4. LIVE EXAM RADAR DATA
+       ------------------------------------------------------------------- */
+    const EXAM_ALERTS = [
+      {
+        exam: "CSIR-UGC NET Dec 2026",
+        status: "Active",
+        dates: "Exam: Dec 27, 2026 — Final Week",
+        note: "Mathematical Sciences (Part A, B & C). Revise Real Analysis & Linear Algebra."
+      },
+      {
+        exam: "IIT JAM 2027 (IIT Kharagpur)",
+        status: "Upcoming",
+        dates: "Admit Card: Jan 5, 2027 | Exam: Feb 14, 2027 | Result: Mar 18, 2027",
+        note: "Complete Mathematics (MA) syllabus & Foundation 2027 revision active."
+      },
+      {
+        exam: "GATE 2027 Mathematics",
+        status: "Upcoming",
+        dates: "Exams: Feb 6, 7, 13, 14, 20, 21, 2027",
+        note: "Focus on Functional Analysis, Topology, ODE/PDE & Linear Algebra."
+      },
+      {
+        exam: "TIFR GS 2027 Mathematics",
+        status: "Result Awaited",
+        dates: "Held Dec 13, 2026 — Answer Key & Shortlist Expected Jan–Feb 2027",
+        note: "Watch our full TIFR GS PYQ walkthroughs for interview preparation."
+      },
+      {
+        exam: "July 2027 PhD Admissions Tracker",
+        status: "Upcoming",
+        dates: "Portals open Feb–Apr 2027",
+        note: "IITs, IISERs, ISI, CMI, HRI, and IMSc PhD written & interview cycles."
+      }
+    ];
+
+    /* -------------------------------------------------------------------
+       5. INITIAL COMMUNITY DISCUSSIONS DATA
+       ------------------------------------------------------------------- */
+    const DEFAULT_DISCUSSIONS = [
+      {
+        id: 1,
+        author: "Rohan Das (M.Sc. Aspirant)",
+        category: "Real Analysis",
+        title: "Completeness vs Supremum Property in $\\mathbb{Q}$",
+        body: "Why does the set $S = \\{q \\in \\mathbb{Q} : q^2 < 2\\}$ show that $\\mathbb{Q}$ fails the least upper bound property, and how does this directly connect to Cauchy completeness?",
+        votes: 14,
+        time: "2 days ago",
+        replies: [
+          {
+            author: "Deep Mandal (Founder)",
+            body: "Every rational upper bound of $S$ can be strictly lowered inside $\\mathbb{Q}$ because $\\sqrt{2} \\notin \\mathbb{Q}$. Equivalently, a rational sequence converging to $\\sqrt{2}$ is Cauchy in $\\mathbb{Q}$ but has no limit in $\\mathbb{Q}$."
+          }
+        ]
+      },
+      {
+        id: 2,
+        author: "Sneha Iyer",
+        category: "Exam & PhD Guidance",
+        title: "Best Strategy for TIFR GS True/False Questions?",
+        body: "I often get trapped by edge cases in TIFR True/False questions (especially in metric spaces and continuous functions). How should I train for counterexamples?",
+        votes: 19,
+        time: "4 days ago",
+        replies: [
+          {
+            author: "Deep Mandal (Founder)",
+            body: "Keep a standard toolkit of pathological examples: discrete metric, $f(x) = x^2 \\sin(1/x)$, Cantor function, and non-diagonalizable nilpotent matrices like $\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$. Test every statement against these first!"
+          }
+        ]
+      },
+      {
+        id: 3,
+        author: "Arjun Verma",
+        category: "Topology & Functional",
+        title: "Uniform Convergence of Function Series in CSIR NET Part C",
+        body: "When Weierstrass M-test fails for $\\sum \\frac{(-1)^n}{n + x^2}$ on $\\mathbb{R}$, is Dirichlet's test the fastest way to prove uniform convergence?",
+        votes: 11,
+        time: "5 days ago",
+        replies: []
+      }
+    ];
+
+    /* ===================================================================
+       STATE & INITIALIZATION
+       =================================================================== */
+    let activeLectureFilter = "All";
+    let activeArticleFilter = "All";
+    let activeDiscussionFilter = "All";
+    let DISCUSSIONS = JSON.parse(localStorage.getItem("dma_discussions_v1") || "null") || DEFAULT_DISCUSSIONS;
+
+    // Theme Initialization
+    if (localStorage.getItem("dma_theme") === "dark" || (!localStorage.getItem("dma_theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("dma_theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    function renderMathIn(el) {
+      if (typeof renderMathInElement === "function" && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    /* ===================================================================
+       LIVE EXAM COUNTDOWNS
+       =================================================================== */
+    function updateCountdowns() {
+      const now = new Date();
+      const csirDate = new Date("2026-12-27T09:00:00+05:30");
+      const jamDate = new Date("2027-02-14T09:30:00+05:30");
+
+      const formatDiff = (target) => {
+        const diff = target - now;
+        if (diff <= 0) return "Exam Day / Completed";
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        return `${days}d ${hrs}h`;
+      };
+
+      const elCsir = document.getElementById("cd-csir");
+      const elJam = document.getElementById("cd-jam");
+      if (elCsir) elCsir.textContent = formatDiff(csirDate);
+      if (elJam) elJam.textContent = formatDiff(jamDate);
+    }
+
+    /* ===================================================================
+       RENDER LECTURES
+       =================================================================== */
+    const LECTURE_TABS = ["All", "TIFR GS", "GATE", "CSIR NET", "IIT JAM", "NBHM", "Metric Spaces", "Question of the Day"];
+
+    function renderLectureFilters() {
+      const container = document.getElementById("lecture-filters");
+      container.innerHTML = LECTURE_TABS.map(tab => `
+        <button onclick="setLectureFilter('${tab}')" class="px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all ${
+          activeLectureFilter === tab
+            ? "bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 font-semibold shadow-sm"
+            : "bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold-500/50"
+        }">${tab}</button>
+      `).join("");
+    }
+
+    function setLectureFilter(tab) {
+      activeLectureFilter = tab;
+      renderLectureFilters();
+      renderLectures();
+    }
+
+    function renderLectures() {
+      const query = (document.getElementById("lecture-search").value || "").toLowerCase();
+      const filtered = LECTURES.filter(v => {
+        const matchesTab = activeLectureFilter === "All" || v.exam === activeLectureFilter || v.tags.includes(activeLectureFilter);
+        const matchesSearch = v.title.toLowerCase().includes(query) || v.subject.toLowerCase().includes(query) || v.tags.join(" ").toLowerCase().includes(query);
+        return matchesTab && matchesSearch;
+      });
+
+      const grid = document.getElementById("lectures-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">No lectures match your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(v => `
+        <article class="flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700/80 hover:border-gold-500/60 hover:shadow-lg transition-all group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-gold-500/15 text-gold-700 dark:text-gold-300">${v.exam}</span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${v.duration}</span>
+            </div>
+            <h3 class="font-serif font-bold text-base sm:text-lg leading-snug text-obsidian-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition-colors">
+              ${v.title}
+            </h3>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-2">${v.subject}</div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5">
+              ${v.tags.map(t => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-obsidian-900 text-slate-600 dark:text-slate-300">${t}</span>`).join("")}
+            </div>
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:underline shrink-0">
+              Watch &rarr;
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /* ===================================================================
+       RENDER NOTES VAULT
+       =================================================================== */
+    function renderNotes() {
+      const subj = document.getElementById("notes-subject-filter").value;
+      const type = document.getElementById("notes-type-filter").value;
+      const query = (document.getElementById("notes-search").value || "").toLowerCase();
+
+      const filtered = NOTES.filter(n => {
+        const mSubj = subj === "All" || n.subject === subj;
+        const mType = type === "All" || n.type === type;
+        const mQuery = n.title.toLowerCase().includes(query) || n.subject.toLowerCase().includes(query) || n.exams.join(" ").toLowerCase().includes(query);
+        return mSubj && mType && mQuery;
+      });
+
+      const grid = document.getElementById("notes-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">No notes found for the selected filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((n, idx) => {
+        const realIdx = NOTES.indexOf(n);
+        return `
+        <div class="flex flex-col justify-between p-5 rounded-2xl bg-ivory-50 dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700/80 hover:border-gold-500/60 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-mono uppercase font-semibold bg-obsidian-900 dark:bg-gold-500/20 text-gold-300">${n.format}</span>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${n.pages}</span>
+            </div>
+            <div class="text-xs font-mono text-gold-700 dark:text-gold-400 mb-1">${n.subject} &bull; ${n.type}</div>
+            <h3 class="font-serif font-bold text-base sm:text-lg text-obsidian-900 dark:text-white leading-snug">${n.title}</h3>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              ${n.exams.map(e => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">${e}</span>`).join("")}
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-700/70 flex items-center gap-2">
+            <button onclick="openNotePreview(${realIdx})" class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-600 hover:border-gold-500 text-slate-700 dark:text-slate-200 transition-colors">
+              Preview Excerpt
+            </button>
+            <a href="${n.pdfUrl}" download onclick="showToast('Ready for GitHub PDF path: ${n.pdfUrl}')" class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-semibold bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 hover:opacity-90 transition-opacity">
+              Download PDF
+            </a>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function openNotePreview(index) {
+      const n = NOTES[index];
+      document.getElementById("reader-badge").textContent = `${n.subject} • ${n.format} • ${n.pages}`;
+      document.getElementById("reader-title").textContent = n.title;
+      document.getElementById("reader-body").innerHTML = n.excerpt;
+      document.getElementById("reader-footer").innerHTML = `
+        <button onclick="closeReaderModal()" class="px-4 py-2 rounded-xl text-xs font-medium border border-slate-300 dark:border-slate-700">Close</button>
+        <a href="${n.pdfUrl}" download class="px-4 py-2 rounded-xl text-xs font-semibold bg-gold-500 text-obsidian-950">Download Full PDF</a>
+      `;
+      openReaderModal();
+    }
+
+    /* ===================================================================
+       RENDER ARTICLES & EXAM RADAR
+       =================================================================== */
+    const ARTICLE_TABS = ["All", "Pure Math Proofs", "Exam Strategy", "Research Insights", "Paper Analysis"];
+
+    function renderArticleFilters() {
+      const container = document.getElementById("article-filters");
+      container.innerHTML = ARTICLE_TABS.map(tab => `
+        <button onclick="setArticleFilter('${tab}')" class="px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all ${
+          activeArticleFilter === tab
+            ? "bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 font-semibold"
+            : "bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+        }">${tab}</button>
+      `).join("");
+    }
+
+    function setArticleFilter(tab) {
+      activeArticleFilter = tab;
+      renderArticleFilters();
+      renderArticles();
+    }
+
+    function renderArticles() {
+      const filtered = ARTICLES.filter(a => activeArticleFilter === "All" || a.category === activeArticleFilter);
+      const list = document.getElementById("articles-list");
+      list.innerHTML = filtered.map(a => {
+        const idx = ARTICLES.indexOf(a);
+        return `
+        <article class="p-6 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700/80 hover:border-gold-500/60 transition-all">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-gold-600 dark:text-gold-400 mb-2">
+            <span>${a.category}</span>
+            <span>&bull;</span>
+            <span class="text-slate-500 dark:text-slate-400">${a.date}</span>
+            <span>&bull;</span>
+            <span class="text-slate-500 dark:text-slate-400">${a.readTime}</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-obsidian-900 dark:text-white">${a.title}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">${a.summary}</p>
+          <button onclick="openArticleReader(${idx})" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-700 dark:text-gold-400 hover:underline">
+            Read Full Article &rarr;
+          </button>
+        </article>`;
+      }).join("");
+    }
+
+    function openArticleReader(index) {
+      const a = ARTICLES[index];
+      document.getElementById("reader-badge").textContent = `${a.category} • ${a.date} • ${a.readTime}`;
+      document.getElementById("reader-title").textContent = a.title;
+      document.getElementById("reader-body").innerHTML = a.content;
+      document.getElementById("reader-footer").innerHTML = `
+        <button onclick="closeReaderModal()" class="px-5 py-2 rounded-xl text-xs font-semibold bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950">Done Reading</button>
+      `;
+      openReaderModal();
+    }
+
+    function renderExamRadar() {
+      const container = document.getElementById("exam-radar-list");
+      container.innerHTML = EXAM_ALERTS.map(item => {
+        const badgeClass = item.status === "Active"
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/30"
+          : item.status === "Result Awaited"
+          ? "bg-amber-500/20 text-amber-300 border-amber-500/30"
+          : "bg-sky-500/20 text-sky-300 border-sky-500/30";
+        return `
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="font-semibold text-sm text-white">${item.exam}</div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono border ${badgeClass} shrink-0">${item.status}</span>
+          </div>
+          <div class="text-xs font-mono text-gold-300">${item.dates}</div>
+          <p class="text-xs text-slate-400 mt-1">${item.note}</p>
+        </div>`;
+      }).join("");
+    }
+
+    /* ===================================================================
+       READER MODAL HELPERS
+       =================================================================== */
+    function openReaderModal() {
+      const modal = document.getElementById("reader-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      renderMathIn(document.getElementById("reader-body"));
+    }
+
+    function closeReaderModal() {
+      const modal = document.getElementById("reader-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /* ===================================================================
+       COMMUNITY DISCUSSION FORUM (LOCALSTORAGE + LIVE KATEX)
+       =================================================================== */
+    const DISCUSSION_TABS = ["All", "Real Analysis", "Linear/Abstract Algebra", "Topology & Functional", "Exam & PhD Guidance"];
+
+    function renderDiscussionFilters() {
+      const container = document.getElementById("discussion-filters");
+      container.innerHTML = DISCUSSION_TABS.map(tab => `
+        <button onclick="setDiscussionFilter('${tab}')" class="px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all ${
+          activeDiscussionFilter === tab
+            ? "bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 font-semibold"
+            : "bg-ivory-50 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+        }">${tab}</button>
+      `).join("");
+    }
+
+    function setDiscussionFilter(tab) {
+      activeDiscussionFilter = tab;
+      renderDiscussionFilters();
+      renderDiscussions();
+    }
+
+    function updateLatexPreview() {
+      const text = document.getElementById("doubt-body").value.trim();
+      const box = document.getElementById("doubt-preview-box");
+      const content = document.getElementById("doubt-preview-content");
+      if (!text) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      content.textContent = text;
+      renderMathIn(content);
+    }
+
+    function postNewDiscussion() {
+      const author = document.getElementById("doubt-author").value.trim() || "Math Aspirant";
+      const category = document.getElementById("doubt-category").value;
+      const title = document.getElementById("doubt-title").value.trim();
+      const body = document.getElementById("doubt-body").value.trim();
+
+      if (!title || !body) {
+        showToast("Please enter both a thread title and your math question.");
+        return;
+      }
+
+      DISCUSSIONS.unshift({
+        id: Date.now(),
+        author,
+        category,
+        title,
+        body,
+        votes: 1,
+        time: "Just now",
+        replies: []
+      });
+      localStorage.setItem("dma_discussions_v1", JSON.stringify(DISCUSSIONS));
+      document.getElementById("doubt-title").value = "";
+      document.getElementById("doubt-body").value = "";
+      document.getElementById("doubt-preview-box").classList.add("hidden");
+      renderDiscussions();
+      showToast("Discussion thread posted!");
+    }
+
+    function upvoteDiscussion(id) {
+      const d = DISCUSSIONS.find(x => x.id === id);
+      if (d) {
+        d.votes += 1;
+        localStorage.setItem("dma_discussions_v1", JSON.stringify(DISCUSSIONS));
+        renderDiscussions();
+      }
+    }
+
+    function addReply(id) {
+      const input = document.getElementById(`reply-input-${id}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const d = DISCUSSIONS.find(x => x.id === id);
+      if (d) {
+        d.replies.push({ author: "Community Member", body: text });
+        localStorage.setItem("dma_discussions_v1", JSON.stringify(DISCUSSIONS));
+        renderDiscussions();
+        showToast("Reply added!");
+      }
+    }
+
+    function renderDiscussions() {
+      const filtered = DISCUSSIONS.filter(d => activeDiscussionFilter === "All" || d.category === activeDiscussionFilter);
+      const list = document.getElementById("discussions-list");
+
+      list.innerHTML = filtered.map(d => `
+        <div class="p-5 rounded-2xl bg-ivory-50 dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
+                <span class="font-mono text-gold-600 dark:text-gold-400 font-semibold">${d.category}</span>
+                <span>&bull;</span>
+                <span>${d.author}</span>
+                <span>&bull;</span>
+                <span>${d.time}</span>
+              </div>
+              <h4 class="font-serif font-bold text-base sm:text-lg text-obsidian-900 dark:text-white">${d.title}</h4>
+            </div>
+            <button onclick="upvoteDiscussion(${d.id})" class="px-2.5 py-1 rounded-lg bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-xs font-mono hover:border-gold-500 shrink-0">
+              &#9650; ${d.votes}
+            </button>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 mt-2 leading-relaxed">${d.body}</p>
+
+          <!-- Replies -->
+          ${d.replies.length ? `
+            <div class="mt-4 pl-4 border-l-2 border-gold-500/40 space-y-2.5">
+              ${d.replies.map(r => `
+                <div class="text-xs sm:text-sm bg-white dark:bg-obsidian-900/70 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+                  <div class="font-semibold text-gold-700 dark:text-gold-400 text-xs mb-0.5">${r.author}</div>
+                  <div class="text-slate-700 dark:text-slate-300">${r.body}</div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          <!-- Quick Reply Box -->
+          <div class="mt-4 flex gap-2">
+            <input id="reply-input-${d.id}" type="text" placeholder="Write a reply (supports $LaTeX$)..." class="flex-1 px-3 py-1.5 rounded-xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-gold-500" />
+            <button onclick="addReply(${d.id})" class="px-3.5 py-1.5 rounded-xl bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 text-xs font-semibold">Reply</button>
+          </div>
+        </div>
+      `).join("");
+
+      renderMathIn(list);
+    }
+
+    /* ===================================================================
+       BUILT-IN PUBLISHER STUDIO MODAL
+       =================================================================== */
+    function openPublisherModal(defaultKind) {
+      if (defaultKind) document.getElementById("pub-kind").value = defaultKind;
+      updatePublisherFields();
+      document.getElementById("pub-output-box").classList.add("hidden");
+      const modal = document.getElementById("publisher-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closePublisherModal() {
+      const modal = document.getElementById("publisher-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function updatePublisherFields() {
+      const kind = document.getElementById("pub-kind").value;
+      const box = document.getElementById("pub-dynamic-fields");
+      const inputCls = "w-full px-3.5 py-2 rounded-xl bg-ivory-50 dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 text-sm";
+
+      if (kind === "note") {
+        box.innerHTML = `
+          <input id="pub-title" type="text" placeholder="Note Title (e.g., Functional Analysis — Hahn-Banach Notes)" class="${inputCls}" />
+          <div class="grid grid-cols-2 gap-3">
+            <input id="pub-subject" type="text" placeholder="Subject (e.g., Functional Analysis)" class="${inputCls}" />
+            <input id="pub-type" type="text" placeholder="Type (Lecture Notes / PYQ Solutions)" value="Lecture Notes" class="${inputCls}" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <input id="pub-pages" type="text" placeholder="Pages (e.g., 18 Pages)" class="${inputCls}" />
+            <input id="pub-url" type="text" placeholder="PDF Path (e.g., notes/hahn-banach.pdf)" class="${inputCls}" />
+          </div>
+          <textarea id="pub-desc" rows="2" placeholder="Short LaTeX excerpt for preview modal..." class="${inputCls}"></textarea>
+        `;
+      } else if (kind === "lecture") {
+        box.innerHTML = `
+          <input id="pub-title" type="text" placeholder="Video Title" class="${inputCls}" />
+          <div class="grid grid-cols-2 gap-3">
+            <input id="pub-subject" type="text" placeholder="Subject (e.g., Real Analysis)" class="${inputCls}" />
+            <input id="pub-exam" type="text" placeholder="Exam Tab (e.g., IIT JAM, CSIR NET)" class="${inputCls}" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <input id="pub-duration" type="text" placeholder="Duration (e.g., 24:15)" class="${inputCls}" />
+            <input id="pub-url" type="text" placeholder="YouTube URL" value="https://www.youtube.com/@DeepMaths-e1y" class="${inputCls}" />
+          </div>
+        `;
+      } else if (kind === "article") {
+        box.innerHTML = `
+          <input id="pub-title" type="text" placeholder="Article Title" class="${inputCls}" />
+          <input id="pub-category" type="text" placeholder="Category (Pure Math Proofs / Exam Strategy)" value="Pure Math Proofs" class="${inputCls}" />
+          <input id="pub-summary" type="text" placeholder="Short 1-line summary" class="${inputCls}" />
+          <textarea id="pub-content" rows="3" placeholder="Full article paragraph (supports $LaTeX$)..." class="${inputCls}"></textarea>
+        `;
+      } else {
+        box.innerHTML = `
+          <input id="pub-exam" type="text" placeholder="Exam Name (e.g., NBHM 2027 PhD)" class="${inputCls}" />
+          <input id="pub-dates" type="text" placeholder="Key Dates" class="${inputCls}" />
+          <input id="pub-note" type="text" placeholder="Short advisory note" class="${inputCls}" />
+        `;
+      }
+    }
+
+    function publishEntry() {
+      const kind = document.getElementById("pub-kind").value;
+      let obj = {};
+
+      if (kind === "note") {
+        obj = {
+          title: document.getElementById("pub-title").value.trim() || "Untitled Notes",
+          subject: document.getElementById("pub-subject").value.trim() || "Real Analysis",
+          type: document.getElementById("pub-type").value.trim() || "Lecture Notes",
+          format: "LaTeX PDF",
+          pages: document.getElementById("pub-pages").value.trim() || "12 Pages",
+          exams: ["IIT JAM", "CSIR NET"],
+          pdfUrl: document.getElementById("pub-url").value.trim() || "notes/new-note.pdf",
+          excerpt: `<p>${document.getElementById("pub-desc").value.trim() || "Deep Maths Academy typeset lecture notes."}</p>`
+        };
+        NOTES.unshift(obj);
+        renderNotes();
+      } else if (kind === "lecture") {
+        const exam = document.getElementById("pub-exam").value.trim() || "IIT JAM";
+        obj = {
+          title: document.getElementById("pub-title").value.trim() || "New Video Lecture",
+          duration: document.getElementById("pub-duration").value.trim() || "15:00",
+          subject: document.getElementById("pub-subject").value.trim() || "Real Analysis",
+          exam,
+          tags: [exam],
+          url: document.getElementById("pub-url").value.trim() || "https://www.youtube.com/@DeepMaths-e1y"
+        };
+        LECTURES.unshift(obj);
+        renderLectures();
+      } else if (kind === "article") {
+        obj = {
+          title: document.getElementById("pub-title").value.trim() || "New Mathematical Article",
+          category: document.getElementById("pub-category").value.trim() || "Pure Math Proofs",
+          date: "Dec 21, 2026",
+          readTime: "5 min read",
+          summary: document.getElementById("pub-summary").value.trim() || "New exposition from Deep Maths Academy.",
+          content: `<p>${document.getElementById("pub-content").value.trim() || "Article content goes here."}</p>`
+        };
+        ARTICLES.unshift(obj);
+        renderArticles();
+      } else {
+        obj = {
+          exam: document.getElementById("pub-exam").value.trim() || "New Exam Alert",
+          status: "Upcoming",
+          dates: document.getElementById("pub-dates").value.trim() || "TBA",
+          note: document.getElementById("pub-note").value.trim() || "Check official portal."
+        };
+        EXAM_ALERTS.unshift(obj);
+        renderExamRadar();
+      }
+
+      document.getElementById("pub-code-output").textContent = JSON.stringify(obj, null, 2) + ",";
+      document.getElementById("pub-output-box").classList.remove("hidden");
+      showToast("Added to live preview! Copy the code snippet for GitHub.");
+    }
+
+    function copyPublisherCode() {
+      const code = document.getElementById("pub-code-output").textContent;
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Code snippet copied to clipboard!");
+      } catch (e) {
+        showToast("Could not copy automatically — please select and copy.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ===================================================================
+       BOOT ON LOAD
+       =================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      updateCountdowns();
+      setInterval(updateCountdowns, 60000);
+      renderLectureFilters();
+      renderLectures();
+      renderNotes();
+      renderArticleFilters();
+      renderArticles();
+      renderExamRadar();
+      renderDiscussionFilters();
+      renderDiscussions();
+      setTimeout(() => renderMathIn(document.body), 250);
+    });
+  </script>
+</body>
+</html>
