@@ -8,8 +8,8 @@
        PRIMARY SEO META TAGS
        ===================================================================== -->
   <title>Deep Maths Academy | Higher Mathematics PYQs, Updates & Notes</title>
-  <meta name="description" content="Deep Maths Academy by Deep Mandal (M.Sc. Mathematics, IIT Gandhinagar). Previous Year Question Papers (PYQs), Exam Updates, Lecture Notes, and Solutions for IIT JAM, CSIR NET, GATE, TIFR GS, NBHM, ISI, and CMI." />
-  <meta name="keywords" content="Deep Maths Academy, Deep Mandal, IIT JAM Mathematics PYQ, CSIR NET Mathematical Sciences PYQ, GATE Mathematics, TIFR GS Mathematics, NBHM, ISI M.Math, CMI, Higher Mathematics" />
+  <meta name="description" content="Deep Maths Academy — Learn Deep • Think Deep • Prove Deep. Founded by Deep Mandal (M.Sc. Mathematics, IIT Gandhinagar). Previous Year Question Papers (PYQs), Exam Updates, Lecture Notes, and Solution PDFs for IIT JAM, CSIR NET, GATE, TIFR GS, NBHM, ISI, CMI, and CUET PG." />
+  <meta name="keywords" content="Deep Maths Academy, Deep Mandal, IIT JAM Mathematics PYQ, CSIR NET Mathematical Sciences PYQ, GATE Mathematics, TIFR GS Mathematics, NBHM, ISI M.Math, CMI, CUET PG, Higher Mathematics" />
   <meta name="author" content="Deep Mandal" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://deepmathsacademy.github.io/" />
@@ -86,21 +86,19 @@
           </svg>
 
           <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                Deep Maths Academy
-              </h1>
-              <span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/30">
-                Learn • Think • Prove
-              </span>
-            </div>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Deep Maths Academy
+            </h1>
+            <p class="font-serif text-sm sm:text-base font-semibold text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 mt-0.5">
+              Learn Deep &bull; Think Deep &bull; Prove Deep
+            </p>
             <p class="text-sm text-slate-300 mt-1">
               Founded by <strong class="text-white">Deep Mandal</strong> &bull; M.Sc. Mathematics, IIT Gandhinagar (CGPA 8.7/10)
             </p>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-gold-300/90 mt-1">
               <span>IIT JAM AIR 292 (2024) &amp; AIR 499 (2023)</span>
               <span class="text-slate-600">|</span>
-              <span>GATE 2026 Qualified (AIR 1368)</span>
+              <span>GATE 2026 Qualified</span>
               <span class="text-slate-600">|</span>
               <span>B.Sc. (Hons.) Maths, NSOU</span>
             </div>
@@ -147,14 +145,11 @@
         <button data-tab-btn="pyqs" onclick="switchTab('pyqs')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
           Previous Year Questions
         </button>
-        <button data-tab-btn="solutions" onclick="switchTab('solutions')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
-          Solutions
-        </button>
         <button data-tab-btn="solution-pdfs" onclick="switchTab('solution-pdfs')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
           Solution PDF
         </button>
-        <button data-tab-btn="videos" onclick="switchTab('videos')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
-          Videos
+        <button data-tab-btn="founder" onclick="switchTab('founder')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
+          Founder &amp; CV
         </button>
         <!-- FUTURE TAB EXAMPLE:
         <button data-tab-btn="test-series" onclick="switchTab('test-series')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
@@ -204,19 +199,40 @@
          TAB 3: PREVIOUS YEAR QUESTIONS (Primary Upload Hub)
          ----------------------------------------------------------------- -->
     <section id="tab-pyqs" class="tab-panel space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Previous Year Question Papers (PYQs)</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Click any paper to open or download the PDF. Video and PDF solutions will be linked beside each paper as they are released.</p>
-        </div>
-        <div class="relative w-full md:w-72 shrink-0">
-          <input id="pyq-search" type="text" placeholder="Search exam or year (e.g., JAM 2026)..." oninput="renderPYQs()" class="w-full pl-9 pr-4 py-2 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        </div>
+      <div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Previous Year Question Papers (PYQs)</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Select an examination below and click any paper to open or download the PDF.</p>
       </div>
 
-      <!-- Exam Filter Chips -->
-      <div id="pyq-exam-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      <!-- Exam Name Select Dropdown + Search Bar -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="pyq-exam-select" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Exam Name
+          </label>
+          <select id="pyq-exam-select" onchange="renderPYQs()" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:border-gold-500">
+            <option value="All">All Examinations</option>
+            <option value="IIT JAM">IIT JAM (Mathematics)</option>
+            <option value="CSIR NET">CSIR-UGC NET (Mathematical Sciences)</option>
+            <option value="GATE">GATE (Mathematics)</option>
+            <option value="TIFR GS">TIFR GS (Mathematics)</option>
+            <option value="NBHM">NBHM (M.Sc. &amp; PhD)</option>
+            <option value="ISI">ISI (M.Math / JRF)</option>
+            <option value="CMI">CMI (M.Sc. / PhD)</option>
+            <option value="CUET PG">CUET PG (Mathematics)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="pyq-search" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+            Search Paper or Year
+          </label>
+          <div class="relative">
+            <input id="pyq-search" type="text" placeholder="e.g., 2026, JAM, Dec 2025..." oninput="renderPYQs()" class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-ivory-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:border-gold-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+      </div>
 
       <!-- Clean PYQ Table -->
       <div class="bg-white dark:bg-obsidian-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
@@ -226,7 +242,6 @@
               <tr class="bg-ivory-100 dark:bg-obsidian-950/70 border-b border-slate-200 dark:border-slate-700 text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400">
                 <th class="py-3.5 px-5">Exam &amp; Year</th>
                 <th class="py-3.5 px-5">Question Paper (PDF)</th>
-                <th class="py-3.5 px-5">Video Solution</th>
                 <th class="py-3.5 px-5">Solution PDF</th>
               </tr>
             </thead>
@@ -239,18 +254,7 @@
     </section>
 
     <!-- -----------------------------------------------------------------
-         TAB 4: SOLUTIONS (Empty — Ready for Future Video Links)
-         ----------------------------------------------------------------- -->
-    <section id="tab-solutions" class="tab-panel hidden space-y-6">
-      <div>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Solutions</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Video walkthroughs and detailed solution links for previous year papers.</p>
-      </div>
-      <div id="solutions-container"></div>
-    </section>
-
-    <!-- -----------------------------------------------------------------
-         TAB 5: SOLUTION PDF (Empty — Ready for Future Solution PDFs)
+         TAB 4: SOLUTION PDF (Empty — Ready for Future Solution PDFs)
          ----------------------------------------------------------------- -->
     <section id="tab-solution-pdfs" class="tab-panel hidden space-y-6">
       <div>
@@ -261,14 +265,153 @@
     </section>
 
     <!-- -----------------------------------------------------------------
-         TAB 6: VIDEOS (Empty — Ready for Future Content)
+         TAB 5: FOUNDER & ACADEMIC CV
          ----------------------------------------------------------------- -->
-    <section id="tab-videos" class="tab-panel hidden space-y-6">
+    <section id="tab-founder" class="tab-panel hidden space-y-6">
       <div>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Videos</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Recorded lectures, playlists, and conceptual sessions.</p>
+        <span class="text-xs font-mono uppercase tracking-widest text-gold-600 dark:text-gold-400 font-semibold">Academic Profile</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white mt-1">Founder &amp; Academic CV</h2>
       </div>
-      <div id="videos-container"></div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Left Profile Card -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="p-6 rounded-2xl bg-obsidian-900 text-ivory-50 border border-gold-500/30 shadow-xl">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-obsidian-950 font-serif font-bold text-3xl flex items-center justify-center shadow-lg mb-4">
+              DM
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white">Deep Mandal</h3>
+            <p class="text-gold-300 text-sm font-medium mt-0.5">M.Sc. Mathematics, IIT Gandhinagar</p>
+            <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+              Pure mathematics researcher and educator specializing in Analytic Number Theory, Special Functions, and Modular Forms. Dedicated to making rigorous graduate-level mathematics accessible to students across India and beyond.
+            </p>
+
+            <!-- Direct Contact Links -->
+            <div class="mt-5 pt-5 border-t border-white/10 space-y-2.5 text-sm">
+              <a href="mailto:24510040@iitgn.ac.in" class="flex items-center gap-2.5 text-slate-300 hover:text-gold-300 transition-colors">
+                <span class="font-mono text-xs text-gold-400">EMAIL</span> 24510040@iitgn.ac.in
+              </a>
+              <a href="https://www.linkedin.com/in/deep-mandal-3398a6271/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-slate-300 hover:text-gold-300 transition-colors">
+                <span class="font-mono text-xs text-gold-400">LINKEDIN</span> deep-mandal-3398a6271
+              </a>
+              <a href="https://www.youtube.com/@DeepMaths-e1y" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-slate-300 hover:text-gold-300 transition-colors">
+                <span class="font-mono text-xs text-gold-400">YOUTUBE</span> @DeepMaths-e1y
+              </a>
+              <a href="https://t.me/Deepmathsugpg" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-slate-300 hover:text-gold-300 transition-colors">
+                <span class="font-mono text-xs text-gold-400">TELEGRAM</span> t.me/Deepmathsugpg
+              </a>
+            </div>
+          </div>
+
+          <!-- National Exam Achievements -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-serif font-bold text-lg mb-4">National Exam Achievements</h4>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="px-2 py-0.5 rounded bg-gold-500/15 text-gold-700 dark:text-gold-300 font-mono text-xs font-semibold shrink-0">AIR 292</span>
+                <span><strong>IIT JAM 2024</strong> (Mathematics)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="px-2 py-0.5 rounded bg-gold-500/15 text-gold-700 dark:text-gold-300 font-mono text-xs font-semibold shrink-0">AIR 499</span>
+                <span><strong>IIT JAM 2023</strong> (Mathematics)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="px-2 py-0.5 rounded bg-gold-500/15 text-gold-700 dark:text-gold-300 font-mono text-xs font-semibold shrink-0">Qualified</span>
+                <span><strong>GATE 2026</strong> (Mathematics)</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Technical Stack -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-serif font-bold text-lg mb-3">Technical &amp; Typesetting Stack</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">LaTeX (Book Authoring)</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Python</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">C++</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">MATLAB</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700">Manim</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Academic Timeline & Research -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Education Timeline -->
+          <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-serif font-bold text-xl mb-5">Education</h4>
+            <div class="space-y-5 border-l-2 border-gold-500/40 pl-5">
+              <div class="relative">
+                <span class="w-3 h-3 rounded-full bg-gold-500 absolute -left-[27px] top-1.5"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h5 class="font-bold text-base">M.Sc. in Mathematics — Indian Institute of Technology (IIT) Gandhinagar</h5>
+                  <span class="text-xs font-mono text-gold-600 dark:text-gold-400">2024 – 2026</span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">CGPA: <strong>8.7 / 10</strong></p>
+              </div>
+              <div class="relative">
+                <span class="w-3 h-3 rounded-full bg-gold-500/70 absolute -left-[27px] top-1.5"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h5 class="font-bold text-base">B.Sc. (Honours) in Mathematics — Netaji Subhas Open University</h5>
+                  <span class="text-xs font-mono text-gold-600 dark:text-gold-400">2020 – 2024</span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Score: <strong>81.16%</strong></p>
+              </div>
+              <div class="relative">
+                <span class="w-3 h-3 rounded-full bg-slate-400 absolute -left-[27px] top-1.5"></span>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h5 class="font-bold text-base">Simlapal Madan Mohan High School, West Bengal</h5>
+                  <span class="text-xs font-mono text-slate-500">2017 &amp; 2019</span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Higher Secondary (WBCHSE 2019): <strong>90%</strong> &bull; Secondary (WBBSE 2017): <strong>93%</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Research & Academic Projects -->
+          <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-serif font-bold text-xl mb-5">Research &amp; Academic Projects</h4>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-ivory-50 dark:bg-obsidian-900/70 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="text-[11px] font-mono uppercase text-gold-600 dark:text-gold-400 font-semibold">M.Sc. Thesis &bull; IIT Gandhinagar</div>
+                <h5 class="font-bold text-sm mt-1">Ramanujan–Hardy–Littlewood and Voronoi Summation Formulas for Arithmetic Functions</h5>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Advisor: Prof. Atul Abhay Dixit</p>
+              </div>
+              <div class="p-4 rounded-xl bg-ivory-50 dark:bg-obsidian-900/70 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="text-[11px] font-mono uppercase text-gold-600 dark:text-gold-400 font-semibold">Graduate Seminar</div>
+                <h5 class="font-bold text-sm mt-1">On Dirichlet Series Attached to Quasimodular Forms</h5>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Exposition based on Bhand &amp; Shankhadhar</p>
+              </div>
+              <div class="p-4 rounded-xl bg-ivory-50 dark:bg-obsidian-900/70 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="text-[11px] font-mono uppercase text-gold-600 dark:text-gold-400 font-semibold">Mathematical Modeling &bull; IIT Tirupati</div>
+                <h5 class="font-bold text-sm mt-1">SIR Epidemic Model via Ordinary Differential Equations</h5>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Advisor: Dr. Durga Prasad Challa</p>
+              </div>
+              <div class="p-4 rounded-xl bg-ivory-50 dark:bg-obsidian-900/70 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="text-[11px] font-mono uppercase text-gold-600 dark:text-gold-400 font-semibold">Statistical Data Analysis &bull; IIT Tirupati</div>
+                <h5 class="font-bold text-sm mt-1">Correlation &amp; Insurance Dataset Modeling in Python</h5>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Advisor: Dr. Panchatcharam Mariappan</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Research Interests & Coursework Pills -->
+          <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-serif font-bold text-xl mb-4">Research Interests &amp; Core Coursework</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500/10 text-gold-800 dark:text-gold-300 border border-gold-500/25">Analytic Number Theory</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500/10 text-gold-800 dark:text-gold-300 border border-gold-500/25">Special Functions</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500/10 text-gold-800 dark:text-gold-300 border border-gold-500/25">Riemann Zeta Function</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gold-500/10 text-gold-800 dark:text-gold-300 border border-gold-500/25">Modular &amp; Quasimodular Forms</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Measure Theory</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Functional Analysis</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Differential Topology</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Complex Analysis</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-obsidian-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Matrix Analysis</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- =================================================================
@@ -290,7 +433,7 @@
        ===================================================================== -->
   <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-obsidian-950 py-6 text-xs text-slate-500 dark:text-slate-400">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div>&copy; 2026 Deep Maths Academy &bull; Deep Mandal</div>
+      <div>&copy; 2026 Deep Maths Academy &bull; Learn Deep &bull; Think Deep &bull; Prove Deep</div>
       <div>Hosted on GitHub Pages</div>
     </div>
   </footer>
@@ -302,27 +445,23 @@
     /* ===================================================================
        1. PREVIOUS YEAR QUESTION PAPERS (UPLOAD YOUR PAPERS HERE)
        - Place your PDF files in a folder named `pyqs/` in your GitHub repo.
-       - Leave `videoUrl: ""` and `solutionPdfUrl: ""` empty for now.
-       - Whenever you add a YouTube link or Solution PDF later, it will
-         automatically appear both in the PYQ table AND in the Solutions /
-         Solution PDF tabs!
+       - Leave `solutionPdfUrl: ""` empty for now. Whenever you upload a
+         Solution PDF later, it will automatically appear in BOTH the PYQ
+         table and the Solution PDF tab!
        =================================================================== */
     const PYQ_PAPERS = [
-      // EXAMPLE ENTRIES (Replace with your actual uploaded PDF filenames in /pyqs/)
       {
         exam: "IIT JAM",
         year: "2026",
         title: "IIT JAM 2026 Mathematics (MA) Question Paper",
         paperPdfUrl: "pyqs/iit-jam-2026-ma.pdf",
-        videoUrl: "",        // Paste YouTube link here in future
-        solutionPdfUrl: ""   // Paste e.g. "solutions/iit-jam-2026-sol.pdf" in future
+        solutionPdfUrl: ""
       },
       {
         exam: "CSIR NET",
         year: "2025",
         title: "CSIR NET Dec 2025 Mathematical Sciences Question Paper",
         paperPdfUrl: "pyqs/csir-net-dec-2025.pdf",
-        videoUrl: "",
         solutionPdfUrl: ""
       },
       {
@@ -330,7 +469,6 @@
         year: "2026",
         title: "TIFR GS 2026 Mathematics Question Paper",
         paperPdfUrl: "pyqs/tifr-gs-2026.pdf",
-        videoUrl: "",
         solutionPdfUrl: ""
       }
       // ADD MORE PAPERS BELOW:
@@ -339,7 +477,6 @@
       //   year: "2026",
       //   title: "GATE 2026 Mathematics (MA) Question Paper",
       //   paperPdfUrl: "pyqs/gate-2026-ma.pdf",
-      //   videoUrl: "",
       //   solutionPdfUrl: ""
       // },
     ];
@@ -440,21 +577,7 @@
     ];
 
     /* ===================================================================
-       4. STANDALONE VIDEO SOLUTIONS (Empty Now — Add future video links here)
-       Note: Any PYQ with a `videoUrl` filled in automatically appears here too!
-       =================================================================== */
-    const EXTRA_SOLUTIONS = [
-      // EXAMPLE:
-      // {
-      //   exam: "IIT JAM",
-      //   year: "2026",
-      //   title: "IIT JAM 2026 Full Paper Video Solution",
-      //   videoUrl: "https://www.youtube.com/watch?v=YOUR_VIDEO_ID"
-      // }
-    ];
-
-    /* ===================================================================
-       5. STANDALONE SOLUTION PDFs (Empty Now — Upload future Solution PDFs here)
+       4. STANDALONE SOLUTION PDFs (Empty Now — Upload future Solution PDFs here)
        Note: Any PYQ with a `solutionPdfUrl` filled in automatically appears here too!
        =================================================================== */
     const EXTRA_SOLUTION_PDFS = [
@@ -468,23 +591,8 @@
     ];
 
     /* ===================================================================
-       6. VIDEOS TAB (Empty Now — Decide & populate later)
-       =================================================================== */
-    const VIDEOS = [
-      // EXAMPLE:
-      // {
-      //   title: "Metric Spaces — Lecture 1",
-      //   category: "Foundation 2027",
-      //   duration: "1:35:00",
-      //   url: "https://www.youtube.com/@DeepMaths-e1y"
-      // }
-    ];
-
-    /* ===================================================================
        CORE UI & TAB ENGINE
        =================================================================== */
-    let activePyqExam = "All";
-    const PYQ_EXAMS = ["All", "IIT JAM", "CSIR NET", "GATE", "TIFR GS", "NBHM", "ISI", "CMI", "CUET PG"];
 
     // Theme Setup
     if (localStorage.getItem("dma_theme") === "dark" || (!localStorage.getItem("dma_theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
@@ -522,34 +630,19 @@
     /* -------------------------------------------------------------------
        RENDER: PREVIOUS YEAR QUESTIONS (PYQs)
        ------------------------------------------------------------------- */
-    function renderPyqFilters() {
-      const container = document.getElementById("pyq-exam-filters");
-      container.innerHTML = PYQ_EXAMS.map(exam => `
-        <button onclick="setPyqExam('${exam}')" class="px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all ${
-          activePyqExam === exam
-            ? "bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 font-semibold"
-            : "bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold-500/50"
-        }">${exam}</button>
-      `).join("");
-    }
-
-    function setPyqExam(exam) {
-      activePyqExam = exam;
-      renderPyqFilters();
-      renderPYQs();
-    }
-
     function renderPYQs() {
+      const selectedExam = document.getElementById("pyq-exam-select").value;
       const query = (document.getElementById("pyq-search").value || "").toLowerCase();
+
       const filtered = PYQ_PAPERS.filter(p => {
-        const matchExam = activePyqExam === "All" || p.exam === activePyqExam;
+        const matchExam = selectedExam === "All" || p.exam === selectedExam;
         const matchQuery = p.title.toLowerCase().includes(query) || p.exam.toLowerCase().includes(query) || p.year.toLowerCase().includes(query);
         return matchExam && matchQuery;
       });
 
       const tbody = document.getElementById("pyq-table-body");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-slate-500 dark:text-slate-400">No question papers uploaded for this filter yet.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="3" class="py-10 text-center text-slate-500 dark:text-slate-400">No question papers uploaded for this examination yet.</td></tr>`;
         return;
       }
 
@@ -566,12 +659,6 @@
             <a href="${p.paperPdfUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 hover:opacity-90 transition-opacity">
               Open PDF &rarr;
             </a>
-          </td>
-          <td class="py-4 px-5">
-            ${p.videoUrl
-              ? `<a href="${p.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-600/10 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-600/20 transition-colors">Watch Video &rarr;</a>`
-              : `<span class="text-xs font-mono text-slate-400 dark:text-slate-500">Coming Soon</span>`
-            }
           </td>
           <td class="py-4 px-5">
             ${p.solutionPdfUrl
@@ -596,7 +683,7 @@
         return;
       }
 
-      container.innerHTML = filtered.map((u, idx) => {
+      container.innerHTML = filtered.map(u => {
         const badgeCls = u.status === "Active"
           ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
           : u.status === "Result Awaited"
@@ -616,7 +703,6 @@
               ${u.dates.map(d => `<li class="text-xs font-mono px-2.5 py-1 rounded-lg bg-ivory-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">${d}</li>`).join("")}
             </ul>
 
-            <!-- Expandable Full Details -->
             <details class="mt-4 group">
               <summary class="cursor-pointer text-xs font-semibold text-gold-700 dark:text-gold-400 hover:underline select-none">
                 View Detailed Notification &amp; Pattern
@@ -660,36 +746,6 @@
     }
 
     /* -------------------------------------------------------------------
-       RENDER: SOLUTIONS TAB (Video Solutions — Empty Now)
-       ------------------------------------------------------------------- */
-    function renderSolutions() {
-      const container = document.getElementById("solutions-container");
-      const allVideoSolutions = [
-        ...PYQ_PAPERS.filter(p => p.videoUrl),
-        ...EXTRA_SOLUTIONS
-      ];
-
-      if (!allVideoSolutions.length) {
-        container.innerHTML = renderEmptyState("Solutions Coming Soon", "Video solution links for uploaded PYQs will appear here.");
-        return;
-      }
-
-      container.innerHTML = `
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          ${allVideoSolutions.map(s => `
-            <div class="p-5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
-              <div>
-                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-gold-500/15 text-gold-700 dark:text-gold-300">${s.exam} ${s.year || ""}</span>
-                <h3 class="font-serif font-bold text-base mt-2">${s.title}</h3>
-              </div>
-              <a href="${s.videoUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-red-600 text-white hover:bg-red-500 transition-colors">Watch Video Solution &rarr;</a>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    /* -------------------------------------------------------------------
        RENDER: SOLUTION PDF TAB (Empty Now)
        ------------------------------------------------------------------- */
     function renderSolutionPdfs() {
@@ -720,47 +776,17 @@
     }
 
     /* -------------------------------------------------------------------
-       RENDER: VIDEOS TAB (Empty Now)
-       ------------------------------------------------------------------- */
-    function renderVideos() {
-      const container = document.getElementById("videos-container");
-      if (!VIDEOS.length) {
-        container.innerHTML = renderEmptyState("Videos Coming Soon", "This section is reserved for upcoming video lectures and playlists.");
-        return;
-      }
-      container.innerHTML = `
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          ${VIDEOS.map(v => `
-            <div class="p-5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
-              <div>
-                <div class="flex justify-between text-xs font-mono text-gold-700 dark:text-gold-400">
-                  <span>${v.category || "Lecture"}</span>
-                  <span>${v.duration || ""}</span>
-                </div>
-                <h3 class="font-serif font-bold text-base mt-2">${v.title}</h3>
-              </div>
-              <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-red-600 text-white">Watch on YouTube &rarr;</a>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    /* -------------------------------------------------------------------
        INIT ON LOAD
        ------------------------------------------------------------------- */
     window.addEventListener("DOMContentLoaded", () => {
-      renderPyqFilters();
       renderPYQs();
       renderUpdates();
       renderLectureNotes();
-      renderSolutions();
       renderSolutionPdfs();
-      renderVideos();
 
       // Open tab from URL hash if present, otherwise default to PYQs
       const initialHash = (window.location.hash || "").replace("#", "");
-      const validTabs = ["lecture-notes", "updates", "pyqs", "solutions", "solution-pdfs", "videos"];
+      const validTabs = ["lecture-notes", "updates", "pyqs", "solution-pdfs", "founder"];
       switchTab(validTabs.includes(initialHash) ? initialHash : "pyqs");
     });
   </script>
