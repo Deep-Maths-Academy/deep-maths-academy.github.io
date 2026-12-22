@@ -800,7 +800,7 @@
             </div>
           </div>
           <div class="text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 overflow-x-auto">
-            ${q.html}
+            ${solutions[idx]?.questionHtml ?? q.html}
           </div>
           ${solutions[idx] ? `
             <details class="no-print mt-4">
