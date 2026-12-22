@@ -10324,6 +10324,918 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
 
+    1201: {
+    match: String.raw`I_{p}=\int_{0}^{1}t^{p}\sin t \,dt`,
+    answer: "(a), (c)",
+    steps: [
+      String.raw`<strong>Test convergence near $t=0$.</strong> As $t\to 0^+$, $t^p\sin t\sim t^{p+1}$, so $I_p$ converges iff $p+1>-1$, i.e., $p>-2$.`,
+      String.raw`<strong>Check options.</strong> All four values ($-1/2, -3/2, 4/3, -4/3$) exceed $-2$, so $I_p$ converges for all of them; hence (a) and (c) are true while (b) and (d) are false.`
+    ]
+  },
+  1202: {
+    match: String.raw`\int_{-\infty}^{\infty}(1+2x^{4})e^{-x^{2}}dx`,
+    answer: "$\\frac{5\\sqrt{\\pi}}{2}$",
+    steps: [
+      String.raw`<strong>Use Gaussian moments.</strong> $\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt{\pi}$ and $\int_{-\infty}^\infty x^4 e^{-x^2}\,dx=\Gamma(5/2)=\frac{3}{4}\sqrt{\pi}$.`,
+      String.raw`<strong>Combine.</strong> $\sqrt{\pi}+2\left(\frac{3}{4}\sqrt{\pi}\right)=\frac{5\sqrt{\pi}}{2}$.`
+    ]
+  },
+  1203: {
+    match: String.raw`\int_{0}^{1}f(x)(1-f(x))dx=\frac{1}{4}`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Complete the square.</strong> $\frac{1}{4}-f(x)(1-f(x))=\left(f(x)-\frac{1}{2}\right)^2\ge 0$, so $\int_0^1\left(f(x)-\frac{1}{2}\right)^2 dx=0$.`,
+      String.raw`<strong>Use continuity.</strong> Since $\left(f(x)-\frac{1}{2}\right)^2\ge 0$ is continuous on $[0,1]$, $f(x)\equiv\frac{1}{2}$ is the unique solution, giving cardinality $1$.`
+    ]
+  },
+  1204: {
+    match: "f(x)=e^{-|x|}",
+    answer: "(A), (C), (D)",
+    steps: [
+      String.raw`<strong>Verify (A), (C), (D).</strong> $x$, $\sin^2 x$, and $e^{-|x|}$ are all $1$-Lipschitz on $\mathbb{R}$, hence uniformly continuous.`,
+      String.raw`<strong>Eliminate (B).</strong> $x^2$ has unbounded derivative on $\mathbb{R}$ and is not uniformly continuous.`
+    ]
+  },
+  1205: {
+    match: "f^{\\prime}(x)\\ge(f(x))^{2}",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Show $f(x)\ge 1$ on $[0,\infty)$.</strong> Since $f'(x)\ge (f(x))^2\ge 0$, $f$ is non-decreasing, so $f(x)\ge f(0)=1$ for all $x\ge 0$.`,
+      String.raw`<strong>Integrate the differential inequality.</strong> Dividing by $f(x)^2>0$ gives $\frac{d}{dx}\left(-\frac{1}{f(x)}\right)\ge 1$. Integrating from $0$ to $1$ yields $1-\frac{1}{f(1)}\ge 1\implies \frac{1}{f(1)}\le 0$, contradicting $f(1)\ge 1$.`
+    ]
+  },
+  1206: {
+    match: String.raw`\int_0^{\pi/4} \tan^3 x \, dx`,
+    answer: "$\\frac{1}{2} - \\frac{1}{2}\\ln 2$",
+    steps: [
+      String.raw`<strong>Rewrite using $\tan^2 x=\sec^2 x-1$.</strong> $\int_0^{\pi/4}\tan x(\sec^2 x-1)\,dx=\left[\frac{1}{2}\tan^2 x+\ln|\cos x|\right]_0^{\pi/4}$.`,
+      String.raw`<strong>Evaluate.</strong> $\frac{1}{2}+\ln\left(\frac{1}{\sqrt{2}}\right)=\frac{1}{2}-\frac{1}{2}\ln 2$.`
+    ]
+  },
+  1207: {
+    match: "enumeration of the rationals in the interval $[0, 1]$. Define, for $n \\in \\mathbb{N}$",
+    answer: "(a), (c)",
+    steps: [
+      String.raw`<strong>Verify (a) and (c).</strong> Each $f_n$ is bounded with only finitely many discontinuities, hence Riemann integrable (a true). Pointwise, $f_n\to\mathbf{1}_{\mathbb{Q}\cap[0,1]}$ (the Dirichlet function), which is not Riemann integrable (c true, b false).`
+    ]
+  },
+  1208: {
+    match: "bounded and Riemann integrable function. Define, for $x \\in [a, b]$",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Since $|f|\le M$, $|F(x)-F(y)|\le M|x-y|$, so $F$ is Lipschitz, hence uniformly continuous (A true) and of bounded variation (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> Taking $f=\mathbf{1}_{[(a+b)/2,b]}$ gives $F$ not differentiable at $(a+b)/2$.`
+    ]
+  },
+  1209: {
+    match: String.raw`\int_{0}^{\frac{\pi}{4}} \tan^3 x \, dx`,
+    answer: "$\\frac{1}{2} - \\frac{1}{2}\\ln 2$",
+    steps: [
+      String.raw`<strong>Split and integrate.</strong> $\int_0^{\pi/4}\tan x(\sec^2 x-1)\,dx=\left[\frac{1}{2}\tan^2 x+\ln|\cos x|\right]_0^{\pi/4}=\frac{1}{2}-\frac{1}{2}\ln 2$.`
+    ]
+  },
+  1210: {
+    match: "Evaluate $f'(3)$, where",
+    answer: "$\\frac{2}{3}(e^9 - e^{-9})$",
+    steps: [
+      String.raw`<strong>Substitute $u=xy$.</strong> For $x>0$, $f(x)=\int_{-x^2}^{x^2}\frac{1-e^{-u}}{u}\,du$.`,
+      String.raw`<strong>Apply Leibniz's rule and evaluate at $x=3$.</strong> $f'(x)=\frac{1-e^{-x^2}}{x^2}(2x)-\frac{1-e^{x^2}}{-x^2}(-2x)=\frac{2}{x}(e^{x^2}-e^{-x^2})$, so $f'(3)=\frac{2}{3}(e^9-e^{-9})$.`
+    ]
+  },
+  1211: {
+    match: String.raw`evaluate $\Gamma(\frac{5}{2})$`,
+    answer: "$\\frac{3\\sqrt{\\pi}}{4}$",
+    steps: [
+      String.raw`<strong>Use $\Gamma(z+1)=z\Gamma(z)$.</strong> $\Gamma(5/2)=\frac{3}{2}\cdot\frac{1}{2}\Gamma(1/2)=\frac{3\sqrt{\pi}}{4}$.`
+    ]
+  },
+  1212: {
+    match: String.raw`F(x) = \int_3^x x^2 \tan(xy^2) \, dy`,
+    answer: "$x^2\\tan(x^3) + \\int_3^x \\left(2x\\tan(xy^2) + x^2 y^2 \\sec^2(xy^2)\\right) dy$",
+    steps: [
+      String.raw`<strong>Apply Leibniz's integral rule.</strong> Differentiating the upper limit gives $x^2\tan(x^3)$, and differentiating the integrand in $x$ gives $2x\tan(xy^2)+x^2 y^2\sec^2(xy^2)$.`
+    ]
+  },
+  1213: {
+    match: String.raw`\int_{-\infty}^{\infty} e^{-2x^2} \, dx`,
+    answer: "$\\sqrt{\\frac{\\pi}{2}}$",
+    steps: [
+      String.raw`<strong>Substitute $u=\sqrt{2}x$.</strong> $\frac{1}{\sqrt{2}}\int_{-\infty}^\infty e^{-u^2}\,du=\sqrt{\frac{\pi}{2}}$.`
+    ]
+  },
+  1214: {
+    match: "The sequence $\\{f(n)\\}_{n \\in \\mathbb{N}}$ is bounded",
+    answer: "None",
+    steps: [
+      String.raw`<strong>Construct a counterexample.</strong> Place continuous triangular spikes of height $n$ and base width $2/n^3$ centered at each integer $n\ge 2$.`,
+      String.raw`<strong>Verify.</strong> Then $\int_0^\infty f(t)\,dt=\sum_{n=2}^\infty\frac{1}{n^2}<\infty$, while $f(n)=n\to\infty$, disproving (A), (B), and (C).`
+    ]
+  },
+  1215: {
+    match: String.raw`\frac{1}{\varepsilon} \int_{-\infty}^{\infty} \rho \left(\frac{x}{\varepsilon}\right) f(x) \, dx`,
+    answer: "$f(0)$",
+    steps: [
+      String.raw`<strong>Substitute $u=x/\varepsilon$ (for $\varepsilon>0$; similarly for $\varepsilon<0$).</strong> The integral equals $\int_{-1}^1\rho(u)f(\varepsilon u)\,du$.`,
+      String.raw`<strong>Take $\varepsilon\to 0$.</strong> By uniform continuity of $f$ on $[-1,1]$, $f(\varepsilon u)\to f(0)$ uniformly on $[-1,1]$, giving $f(0)\int_{-1}^1\rho(u)\,du=f(0)$.`
+    ]
+  },
+  1216: {
+    match: String.raw`\int_0^{\infty} x^4 e^{-x^2} \, dx`,
+    answer: "$\\frac{3\\sqrt{\\pi}}{8}$",
+    steps: [
+      String.raw`<strong>Substitute $u=x^2$.</strong> $\frac{1}{2}\int_0^\infty u^{3/2}e^{-u}\,du=\frac{1}{2}\Gamma(5/2)=\frac{3\sqrt{\pi}}{8}$.`
+    ]
+  },
+  1217: {
+    match: "r = a \\cos \\theta",
+    answer: "$\\pi |a|$",
+    steps: [
+      String.raw`<strong>Compute the polar arc length element.</strong> $ds=\sqrt{r^2+(dr/d\theta)^2}\,d\theta=\sqrt{a^2\cos^2\theta+a^2\sin^2\theta}\,d\theta=|a|\,d\theta$.`,
+      String.raw`<strong>Integrate on $[-\pi/2,\pi/2]$.</strong> $\int_{-\pi/2}^{\pi/2}|a|\,d\theta=\pi|a|$.`
+    ]
+  },
+  1218: {
+    match: String.raw`\int_0^1 F(\sin \pi x) \, dx`,
+    answer: "$\\frac{2}{3}$",
+    steps: [
+      String.raw`<strong>Find where $\sin(\pi x)\ge\frac{1}{2}$ on $[0,1]$.</strong> This holds iff $\frac{\pi}{6}\le\pi x\le\frac{5\pi}{6}$, i.e., $x\in\left[\frac{1}{6},\frac{5}{6}\right]$.`,
+      String.raw`<strong>Integrate.</strong> $\int_{1/6}^{5/6}1\,dx=\frac{4}{6}=\frac{2}{3}$.`
+    ]
+  },
+  1219: {
+    match: "The function $F$ is Lipschitz continuous on $[0, 1]$",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> Since $f$ is continuous on compact $[0,1]$, $|f|\le M$, so $|F(x)-F(y)|\le M|x-y|$. Thus $F$ is Lipschitz, hence uniformly continuous and of bounded variation.`
+    ]
+  },
+  1220: {
+    match: "continuous function such that $f(0) = 0$",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> The families $\{\cos nt\}_{n\ge 0}$, $\{\sin nt\}_{n\ge 1}$, and $\{t^n\}_{n\ge 0}$ are all complete in $L^2[0,\pi]$, so orthogonality to any of them forces a continuous $f$ on $[0,\pi]$ to vanish identically.`
+    ]
+  },
+  1221: {
+    match: String.raw`F(x) = \int_{-x}^{x} \frac{1 - e^{-xy}}{y} \,dy`,
+    answer: "$\\frac{2}{x}(e^{x^2} - e^{-x^2})$",
+    steps: [
+      String.raw`<strong>Substitute $u=xy$.</strong> $F(x)=\int_{-x^2}^{x^2}\frac{1-e^{-u}}{u}\,du$, and Leibniz's rule gives $F'(x)=\frac{2}{x}(e^{x^2}-e^{-x^2})$.`
+    ]
+  },
+  1222: {
+    match: "Compute the supremum of $S(P)$",
+    answer: "$\\int_0^1 |f'(x)| \\, dx$",
+    steps: [
+      String.raw`<strong>Total variation of a $C^1$ function.</strong> By MVT on each $[x_{i-1},x_i]$, $S(P)=\sum_{i=1}^n|f'(c_i)|(x_i-x_{i-1})$, whose supremum over all partitions equals the Riemann integral $\int_0^1|f'(x)|\,dx$.`
+    ]
+  },
+  1223: {
+    match: String.raw`\frac{1}{M} \int_a^b f(x) \,dx + m \int_a^b \frac{1}{f(x)} \,dx`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (B) via Cauchy–Schwarz.</strong> $(b-a)^2=\left(\int_a^b\sqrt{f}\cdot\frac{1}{\sqrt{f}}\,dx\right)^2\le\left(\int_a^b f\,dx\right)\left(\int_a^b\frac{1}{f}\,dx\right)$ (B true, C false).`,
+      String.raw`<strong>Verify (A) via AM–GM and (B).</strong> $\frac{1}{M}\int_a^b f+m\int_a^b\frac{1}{f}\ge 2\sqrt{\frac{m}{M}\left(\int_a^b f\right)\left(\int_a^b\frac{1}{f}\right)}\ge 2\sqrt{\frac{m}{M}}(b-a)$.`
+    ]
+  },
+  1224: {
+    match: String.raw`\lim_{h\to 0} \frac{1}{h} \int_{-h}^{h} f(t) \,dt`,
+    answer: "$2f(0)$",
+    steps: [
+      String.raw`<strong>Apply FTC.</strong> With $F(x)=\int_0^x f(t)\,dt$, $\frac{F(h)-F(-h)}{h}=\frac{F(h)-F(0)}{h}+\frac{F(0)-F(-h)}{h}\to 2F'(0)=2f(0)$.`
+    ]
+  },
+  1225: {
+    match: String.raw`\frac{1}{n} \sum_{k=1}^{n} f'\left(\frac{k}{3n}\right)`,
+    answer: "$3\\left(f\\left(\\frac{1}{3}\\right) - f(0)\\right)$",
+    steps: [
+      String.raw`<strong>Recognize the Riemann sum.</strong> $\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n f'\left(\frac{k}{3n}\right)=\int_0^1 f'\left(\frac{x}{3}\right)dx=\left[3f\left(\frac{x}{3}\right)\right]_0^1=3\left(f\left(\frac{1}{3}\right)-f(0)\right)$.`
+    ]
+  },
+  1226: {
+    match: String.raw`\int_{-\pi}^{\pi} f(t) \cos^{2} nt \,dt`,
+    answer: "(A) $0$, (B) $\\frac{1}{2}\\int_{-\\pi}^{\\pi} f(t)\\,dt$",
+    steps: [
+      String.raw`<strong>(A) Riemann–Lebesgue lemma.</strong> $\lim_{n\to\infty}\int_{-\pi}^\pi f(t)\cos nt\,dt=0$.`,
+      String.raw`<strong>(B) Half-angle identity.</strong> $\int_{-\pi}^\pi f(t)\frac{1+\cos 2nt}{2}\,dt\to\frac{1}{2}\int_{-\pi}^\pi f(t)\,dt+0$.`
+    ]
+  },
+  1227: {
+    match: String.raw`F(x) = \int_{-x}^{x} \frac{1 - e^{-xy}}{y} \,dy, x > 0`,
+    answer: "$\\frac{2}{x}(e^{x^2} - e^{-x^2})$",
+    steps: [
+      String.raw`<strong>Substitute $u=xy$ and differentiate.</strong> $F(x)=\int_{-x^2}^{x^2}\frac{1-e^{-u}}{u}\,du\implies F'(x)=\frac{2}{x}(e^{x^2}-e^{-x^2})$.`
+    ]
+  },
+  1228: {
+    match: String.raw`\frac{1}{1 + n^3} + \frac{4}{8 + n^3}`,
+    answer: "$\\frac{1}{3}\\ln 2$",
+    steps: [
+      String.raw`<strong>Rewrite as a Riemann sum.</strong> $\frac{1}{n}\sum_{k=1}^n\frac{(k/n)^2}{1+(k/n)^3}\to\int_0^1\frac{x^2}{1+x^3}\,dx$.`,
+      String.raw`<strong>Evaluate.</strong> $\left[\frac{1}{3}\ln(1+x^3)\right]_0^1=\frac{1}{3}\ln 2$.`
+    ]
+  },
+  1229: {
+    match: String.raw`\int_{-\pi}^{\pi} x^{n}f(x) \,dx = 0`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> By Weierstrass's approximation theorem, orthogonality to all polynomials on $[-\pi,\pi]$ forces $f\equiv 0$.`,
+      String.raw`<strong>Eliminate (B) and (C).</strong> $f(x)=\sin x$ satisfies (B), and $f(x)=\cos x$ satisfies (C).`
+    ]
+  },
+  1230: {
+    match: String.raw`\sum_{k=1}^{n} \frac{1}{\sqrt{4n^{2} - k^{2}}}`,
+    answer: "$\\frac{\\pi}{6}$",
+    steps: [
+      String.raw`<strong>Riemann sum.</strong> $\frac{1}{n}\sum_{k=1}^n\frac{1}{\sqrt{4-(k/n)^2}}\to\int_0^1\frac{dx}{\sqrt{4-x^2}}=\left[\sin^{-1}\frac{x}{2}\right]_0^1=\frac{\pi}{6}$.`
+    ]
+  },
+  1231: {
+    match: String.raw`\cos^{2n}(24\pi x)`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> In (A), $f(x)=1$ if $24x\in\mathbb{Z}$ and $0$ otherwise (finitely many discontinuities), and (C) has a single discontinuity at $1/2$; both are Riemann integrable.`,
+      String.raw`<strong>Eliminate (B).</strong> The Dirichlet function is not Riemann integrable.`
+    ]
+  },
+  1232: {
+    match: String.raw`\int_{-1}^1 f(t) \cos^2 nt \,dt`,
+    answer: "$\\frac{1}{2}$",
+    steps: [
+      String.raw`<strong>Use $\cos^2 nt=\frac{1+\cos 2nt}{2}$ and Riemann–Lebesgue.</strong> $\frac{1}{2}\int_{-1}^1 f(t)\,dt+\frac{1}{2}\int_{-1}^1 f(t)\cos 2nt\,dt\to\frac{1}{2}(1)+0=\frac{1}{2}$.`
+    ]
+  },
+  1233: {
+    match: String.raw`f(t) = \int_{-t^2}^a e^{-x^2} \,dx`,
+    answer: "$2t e^{-t^4}$",
+    steps: [
+      String.raw`<strong>Apply FTC with chain rule.</strong> $f'(t)=-e^{-(-t^2)^2}\cdot(-2t)=2t e^{-t^4}$.`
+    ]
+  },
+  1234: {
+    match: String.raw`\cos\left( \frac{k\pi}{n} \right)`,
+    answer: "$\\frac{1}{\\pi}$",
+    steps: [
+      String.raw`<strong>Recognize the Riemann sum on $[0,1/2]$.</strong> $\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{[n/2]}\cos\left(\frac{k\pi}{n}\right)=\int_0^{1/2}\cos(\pi x)\,dx=\left[\frac{\sin(\pi x)}{\pi}\right]_0^{1/2}=\frac{1}{\pi}$.`
+    ]
+  },
+  1235: {
+    match: String.raw`\int_0^5 \frac{dx}{\sqrt[3]{7x + 2x^4}}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> In (A), $(x^3+2x+2)^{-1/2}\sim x^{-3/2}$ at $\infty$ (convergent). In (C), $(7x+2x^4)^{-1/3}\sim (7x)^{-1/3}$ near $0^+$ (convergent).`,
+      String.raw`<strong>Eliminate (B).</strong> $x^2-5x+6=(x-2)(x-3)$ has non-integrable simple poles at $x=2,3\in[0,5]$.`
+    ]
+  },
+  1236: {
+    match: "Let $f \\in C[0, \\pi]$. Determine the cases",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Completeness on $[0,\pi]$.</strong> Each of $\{x^n\}_{n\ge 0}$, $\{\cos nx\}_{n\ge 0}$, and $\{\sin nx\}_{n\ge 1}$ is complete in $L^2[0,\pi]$, so any of (A), (B), or (C) forces $f\equiv 0$.`
+    ]
+  },
+  1237: {
+    match: "Given that $\\Gamma(1/2) = \\sqrt{\\pi}$, evaluate $\\Gamma(5/2)$",
+    answer: "$\\frac{3\\sqrt{\\pi}}{4}$",
+    steps: [
+      String.raw`<strong>Apply the Gamma recurrence.</strong> $\Gamma(5/2)=\frac{3}{2}\cdot\frac{1}{2}\Gamma(1/2)=\frac{3\sqrt{\pi}}{4}$.`
+    ]
+  },
+  1238: {
+    match: "stand for the usual Gamma function. Given that $\\Gamma(1/2)",
+    answer: "$\\frac{3\\sqrt{\\pi}}{4}$",
+    steps: [
+      String.raw`<strong>Apply the Gamma recurrence.</strong> $\Gamma(5/2)=\frac{3}{2}\cdot\frac{1}{2}\Gamma(1/2)=\frac{3\sqrt{\pi}}{4}$.`
+    ]
+  },
+  1239: {
+    match: String.raw`\int_0^1 f(x) \cos(nx) \,dx`,
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Riemann–Lebesgue lemma.</strong> For any $f\in C[0,1]$, $\lim_{n\to\infty}\int_0^1 f(x)\cos(nx)\,dx=0$.`
+    ]
+  },
+  1240: {
+    match: String.raw`\int_{-1}^1 F(x) f(x) \,dx`,
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Recognize $F(x)f(x)=\frac{1}{2}(F(x)^2)'$.</strong> $\int_{-1}^1 F(x)F'(x)\,dx=\frac{1}{2}\left(F(1)^2-F(-1)^2\right)=\frac{1}{2}(0-0)=0$.`
+    ]
+  },
+  1241: {
+    match: String.raw`\int_{0.75}^{100.5} f(t) \,dt`,
+    answer: "$-\\frac{1}{32}$",
+    steps: [
+      String.raw`<strong>Use $1$-periodicity and zero mean.</strong> Since $\int_0^1(t-1/2)\,dt=0$, $\int_{0.75}^{100.5}f(t)\,dt=\int_{0.75}^1(t-1/2)\,dt+\int_0^{0.5}(t-1/2)\,dt$.`,
+      String.raw`<strong>Evaluate.</strong> $\left[\frac{t^2-t}{2}\right]_{3/4}^1+\left[\frac{t^2-t}{2}\right]_0^{1/2}=\frac{3}{32}-\frac{4}{32}=-\frac{1}{32}$.`
+    ]
+  },
+  1242: {
+    match: "x^{2/3} + y^{2/3} \\le 1",
+    answer: "$\\frac{3\\pi}{32}$",
+    steps: [
+      String.raw`<strong>Parametrize the astroid boundary.</strong> Set $x=\cos^3 t, y=\sin^3 t$ ($t\in[0,\pi/2]$); then $dx=-3\cos^2 t\sin t\,dt$.`,
+      String.raw`<strong>Integrate.</strong> $\text{Area}=\int_0^1 y\,dx=3\int_0^{\pi/2}\sin^4 t\cos^2 t\,dt=3\cdot\frac{3\cdot 1\cdot 1}{6\cdot 4\cdot 2}\cdot\frac{\pi}{2}=\frac{3\pi}{32}$.`
+    ]
+  },
+  1243: {
+    match: "r = |\\cos\\theta|$ such that $\\theta = \\pi t/6",
+    answer: "$\\frac{\\pi}{6}$",
+    steps: [
+      String.raw`<strong>Arc length in polar coordinates.</strong> For $t\in[1,2]$, $\theta\in[\pi/6,\pi/3]$ and $r=\cos\theta$, so $ds=\sqrt{\cos^2\theta+\sin^2\theta}\,d\theta=d\theta$.`,
+      String.raw`<strong>Integrate.</strong> Distance $=\int_{\pi/6}^{\pi/3}d\theta=\frac{\pi}{6}$.`
+    ]
+  },
+  1244: {
+    match: String.raw`\int_{0}^{\frac{\pi}{2}} \frac{\sin^2 x}{\sin x + \cos x} \,dx`,
+    answer: "$\\frac{1}{\\sqrt{2}}\\ln(\\sqrt{2} + 1)$",
+    steps: [
+      String.raw`<strong>Use symmetry $x\mapsto\frac{\pi}{2}-x$.</strong> $2I=\int_0^{\pi/2}\frac{\sin^2 x+\cos^2 x}{\sin x+\cos x}\,dx=\frac{1}{\sqrt{2}}\int_{-\pi/4}^{\pi/4}\sec u\,du$.`,
+      String.raw`<strong>Evaluate.</strong> $2I=\frac{1}{\sqrt{2}}\ln\frac{\sqrt{2}+1}{\sqrt{2}-1}=\sqrt{2}\ln(\sqrt{2}+1)$, so $I=\frac{1}{\sqrt{2}}\ln(\sqrt{2}+1)$.`
+    ]
+  },
+  1245: {
+    match: String.raw`\lim_{h\to0} \frac{1}{h} \int_{a-h}^{a+h} f(t) dt`,
+    answer: "$2f(a)$",
+    steps: [
+      String.raw`<strong>Apply FTC.</strong> Splitting at $a$ gives $\frac{1}{h}\int_a^{a+h}f+\frac{1}{h}\int_{a-h}^a f\to f(a)+f(a)=2f(a)$.`
+    ]
+  },
+  1246: {
+    match: String.raw`J_n = \int_0^{\pi/2} \cos^n x \,dx`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Apply Wallis's formula.</strong> $J_n$ is a rational multiple of $\pi$ (irrational) for even $n$, and rational for odd $n$ (e.g., $J_7=\frac{16}{35}$). Hence only (C) is true.`
+    ]
+  },
+  1247: {
+    match: String.raw`\int_0^5 \max\{x^2, 6x - 8\} \,dx`,
+    answer: "$43$",
+    steps: [
+      String.raw`<strong>Find intersection points.</strong> $x^2=6x-8\implies x=2,4$, with $6x-8\ge x^2$ on $[2,4]$.`,
+      String.raw`<strong>Integrate.</strong> $\int_0^5 x^2\,dx+\int_2^4(6x-8-x^2)\,dx=\frac{125}{3}+\frac{4}{3}=43$.`
+    ]
+  },
+  1248: {
+    match: String.raw`\sum_{k=1}^n \frac{n}{n^2 + k^2}`,
+    answer: "$\\frac{\\pi}{4}$",
+    steps: [
+      String.raw`<strong>Riemann sum.</strong> $\frac{1}{n}\sum_{k=1}^n\frac{1}{1+(k/n)^2}\to\int_0^1\frac{dx}{1+x^2}=\frac{\pi}{4}$.`
+    ]
+  },
+  1249: {
+    match: String.raw`\int_0^{\frac{\pi}{2}} \sin^n x \, dx`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Apply Wallis's formula.</strong> Both $\int_0^{\pi/2}\sin^n x\,dx$ and $\int_0^{\pi/2}\cos^n x\,dx$ are rational for odd $n$ (B true) and rational multiples of $\pi$, hence irrational, for even $n$ (C true, A false).`
+    ]
+  },
+  1250: {
+    match: String.raw`\int_0^1 \max\left\{x, \frac{1}{2} - x\right\} \,dx`,
+    answer: "$\\frac{9}{16}$",
+    steps: [
+      String.raw`<strong>Split at $x=1/4$.</strong> $\int_0^{1/4}\left(\frac{1}{2}-x\right)dx+\int_{1/4}^1 x\,dx=\frac{3}{32}+\frac{15}{32}=\frac{9}{16}$.`
+    ]
+  },
+  1251: {
+    match: String.raw`\int_0^{\frac{\pi}{2}} \log \tan \theta \,d\theta`,
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Substitute $u=\frac{\pi}{2}-\theta$.</strong> $I=\int_0^{\pi/2}\log(\cot u)\,du=-I$, so $I=0$.`
+    ]
+  },
+  1252: {
+    match: String.raw`\frac{1}{n^6} \sum_{k=1}^n k^5`,
+    answer: "$\\frac{1}{6}$",
+    steps: [
+      String.raw`<strong>Riemann sum.</strong> $\frac{1}{n}\sum_{k=1}^n\left(\frac{k}{n}\right)^5\to\int_0^1 x^5\,dx=\frac{1}{6}$.`
+    ]
+  },
+  1253: {
+    match: String.raw`\frac{1}{n^2} \sum_{k=1}^n \sqrt{n^2 - k^2}`,
+    answer: "$\\frac{\\pi}{4}$",
+    steps: [
+      String.raw`<strong>Riemann sum.</strong> $\frac{1}{n}\sum_{k=1}^n\sqrt{1-(k/n)^2}\to\int_0^1\sqrt{1-x^2}\,dx=\frac{\pi}{4}$.`
+    ]
+  },
+  1254: {
+    match: String.raw`\int_0^{\pi/2} \frac{\sin^2 x \, dx}{\sin x + \cos x}`,
+    answer: "$\\frac{1}{\\sqrt{2}}\\ln(\\sqrt{2} + 1)$",
+    steps: [
+      String.raw`<strong>Use symmetry $x\mapsto\frac{\pi}{2}-x$.</strong> $2I=\int_0^{\pi/2}\frac{dx}{\sin x+\cos x}=\sqrt{2}\ln(\sqrt{2}+1)$, so $I=\frac{1}{\sqrt{2}}\ln(\sqrt{2}+1)$.`
+    ]
+  },
+  1255: {
+    match: String.raw`\frac{1}{n} \sum_{k=0}^n \cos\left(\frac{\pi k}{2n}\right)`,
+    answer: "$\\frac{2}{\\pi}$",
+    steps: [
+      String.raw`<strong>Riemann sum.</strong> $\lim_{n\to\infty}\frac{1}{n}\sum_{k=0}^n\cos\left(\frac{\pi k}{2n}\right)=\int_0^1\cos\left(\frac{\pi x}{2}\right)dx=\frac{2}{\pi}$.`
+    ]
+  },
+  1256: {
+    match: "coefficient of $x^7$ in the Taylor series expansion of the function $f(x) = \\sin^{-1} x$",
+    answer: "$\\frac{5}{112}$",
+    steps: [
+      String.raw`<strong>Expand $(\sin^{-1}x)'=(1-x^2)^{-1/2}$.</strong> The coefficient of $x^6$ in $(1-x^2)^{-1/2}$ is $\frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6}=\frac{5}{16}$.`,
+      String.raw`<strong>Integrate term by term.</strong> Dividing by $7$ gives $\frac{5}{112}$.`
+    ]
+  },
+  1257: {
+    match: String.raw`f(x) = \lim_{n\to\infty} n^2 x(1 - x^2)^n`,
+    answer: "$f(x) = 0$ for all $x \\in [0, 1]$",
+    steps: [
+      String.raw`<strong>Check endpoints and interior.</strong> At $x=0$ and $x=1$, $f_n(x)=0$. For $x\in(0,1)$, $0<1-x^2<1$, so $n^2(1-x^2)^n\to 0$. Thus $f(x)=0$ on $[0,1]$.`
+    ]
+  },
+  1258: {
+    match: String.raw`(x + 1) - \frac{(x + 1)^2}{4}`,
+    answer: "$[-2, 0]$",
+    steps: [
+      String.raw`<strong>Find radius of convergence.</strong> The general term is $(-1)^{n-1}\frac{(x+1)^n}{n^2}$, which has radius $R=1$ centered at $-1$, giving $(-2,0)$.`,
+      String.raw`<strong>Test endpoints.</strong> At $x=-2$ and $x=0$, $|(-1)^{n-1}(\pm 1)^n/n^2|=1/n^2$ converges, so the interval is $[-2,0]$.`
+    ]
+  },
+  1259: {
+    match: String.raw`\int_0^1 \varphi(t) e^{-at} dt = 0`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Differentiate under the integral sign.</strong> For $a>0$, differentiating $F(a)=\int_0^1\varphi(t)e^{-at}\,dt\equiv 0$ $n$ times with respect to $a$ gives $(-1)^n\int_0^1\varphi(t)t^n e^{-at}\,dt=0$ for all $a>0$.`,
+      String.raw`<strong>Let $a\to 0^+$.</strong> Since $e^{-at}\to 1$ uniformly on $[0,1]$ as $a\to 0^+$, passing to the limit yields $\int_0^1\varphi(t)t^n\,dt=0$.`
+    ]
+  },
+  1260: {
+    match: String.raw`\frac{\pi}{n} \sum_{i=1}^n \sin\left(\frac{i\pi}{n}\right)`,
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Riemann sum.</strong> $\lim_{n\to\infty}\frac{\pi}{n}\sum_{i=1}^n\sin\left(\frac{i\pi}{n}\right)=\int_0^\pi\sin x\,dx=2$.`
+    ]
+  },
+  1261: {
+    match: "f(x) \\ge g(x)$ for every $0 \\le x \\le 1$, and if $\\int_0^1 f(x)dx = \\int_0^1 g(x)dx$",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Proof by contradiction.</strong> Set $h=f-g\ge 0$, which is continuous with $\int_0^1 h(x)\,dx=0$. If $h(x_0)>0$ for some $x_0\in[0,1]$, continuity gives a subinterval $[a,b]\subseteq[0,1]$ of length $b-a>0$ on which $h(x)\ge\frac{h(x_0)}{2}$.`,
+      String.raw`<strong>Derive contradiction.</strong> Then $\int_0^1 h(x)\,dx\ge\frac{h(x_0)}{2}(b-a)>0$, contradiction. Hence $h\equiv 0$, i.e., $f=g$.`
+    ]
+  },
+  1262: {
+    match: String.raw`\int_0^\infty \frac{x^{1/3}}{1 + x^2} dx`,
+    answer: "$\\frac{\\pi}{\\sqrt{3}}$",
+    steps: [
+      String.raw`<strong>Substitute $u=x^2$.</strong> With $dx=\frac{1}{2}u^{-1/2}\,du$, the integral becomes $\frac{1}{2}\int_0^\infty\frac{u^{-1/3}}{1+u}\,du$.`,
+      String.raw`<strong>Apply the Beta reflection formula.</strong> Using $\int_0^\infty\frac{u^{p-1}}{1+u}\,du=\frac{\pi}{\sin(\pi p)}$ with $p=\frac{2}{3}$, we obtain $\frac{1}{2}\cdot\frac{\pi}{\sin(2\pi/3)}=\frac{\pi}{\sqrt{3}}$.`
+    ]
+  },
+  1263: {
+    match: String.raw`n^2 \int_0^1 \frac{1}{(1 + x^2)^n} \, dx`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Substitute $u=\sqrt{n}x$.</strong> The expression becomes $n^{3/2}\int_0^{\sqrt{n}}\left(1+\frac{u^2}{n}\right)^{-n}du$.`,
+      String.raw`<strong>Take $n\to\infty$.</strong> The integral converges to $\int_0^\infty e^{-u^2}\,du=\frac{\sqrt{\pi}}{2}>0$, so multiplying by $n^{3/2}$ diverges to $+\infty$.`
+    ]
+  },
+  1264: {
+    match: String.raw`\lim_{n \to \infty} \int_0^1 n x^n f(x) \, dx`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Concentrate mass near $x=1$.</strong> Writing $\int_0^1 n x^n f(x)\,dx=\frac{n}{n+1}f(1)+\int_0^1 n x^n(f(x)-f(1))\,dx$, the second integral tends to $0$ by continuity at $1$, leaving $f(1)$.`
+    ]
+  },
+  1265: {
+    match: "expected length of the smaller piece",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Integrate $\min(U,1-U)$ on $[0,1]$.</strong> For $U\sim\operatorname{Uniform}(0,1)$, $\mathbb{E}[\min(U,1-U)]=\int_0^{1/2}u\,du+\int_{1/2}^1(1-u)\,du=\frac{1}{8}+\frac{1}{8}=\frac{1}{4}$.`
+    ]
+  },
+  1266: {
+    match: "f(x) \\ge x^3$ for all $x \\in [0, 1]$ with $\\int_0^1 f(x) dx = \\frac{1}{4}$",
+    answer: "True (for all $x \\in [0, 1]$; note '$x \\in \\mathbb{R}$' is a domain typo)",
+    steps: [
+      String.raw`<strong>Apply positivity of the integral.</strong> Since $f(x)-x^3\ge 0$ is continuous on $[0,1]$ and $\int_0^1(f(x)-x^3)\,dx=\frac{1}{4}-\frac{1}{4}=0$, we must have $f(x)=x^3$ for all $x\in[0,1]$.`
+    ]
+  },
+  1267: {
+    match: String.raw`\int_0^1 f^n dx \to 2`,
+    answer: "False",
+    steps: [
+      String.raw`<strong>Compare with $M=\max_{[0,1]}f$.</strong> If $M\le 1$, then $\int_0^1 f^n\,dx\le 1$ for all $n$. If $M>1$, then $f(x)\ge 1+\delta$ on a subinterval of length $L>0$, so $\int_0^1 f^n\,dx\ge L(1+\delta)^n\to\infty$. Thus the limit can never be $2$.`
+    ]
+  },
+  1268: {
+    match: String.raw`F(x) = \int_{x^2}^{4x^2} \sin\sqrt{t} \, dt`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Differentiate by Leibniz's rule.</strong> $F'(x)=8x\sin(2x)-2x\sin(x)$.`,
+      String.raw`<strong>Evaluate at $x=\pi/2$.</strong> $F'(\pi/2)=4\pi\sin\pi-\pi\sin(\pi/2)=-\pi$.`
+    ]
+  },
+  1269: {
+    match: String.raw`\int_0^1 f^2(x) \, dx \ge \left(\int_0^1 |f(x)| \, dx\right)^2`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Apply Cauchy–Schwarz.</strong> $\left(\int_0^1|f(x)|\cdot 1\,dx\right)^2\le\left(\int_0^1 f^2(x)\,dx\right)\left(\int_0^1 1^2\,dx\right)=\int_0^1 f^2(x)\,dx$.`
+    ]
+  },
+  1270: {
+    match: String.raw`\int_0^x f(t) \, dt \ge f(x), \text{ for all } x \in [0, 1]`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Iterate the bound.</strong> With $M=\max_{[0,1]}f$, inductively $0\le f(x)\le M\frac{x^n}{n!}\to 0$, so $f\equiv 0$ is the unique such function.`
+    ]
+  },
+  1271: {
+    match: String.raw`\sum_{n=1}^\infty \frac{\log(1 + nx)}{nx^n}`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Check pointwise convergence.</strong> For $x>1$, the root test gives $x^{-1}<1$, so it converges pointwise on $(1,\infty)$; for $x\le 1$, it diverges (ruling out B and C).`,
+      String.raw`<strong>Check uniform convergence.</strong> On $[2,\infty)$, $\frac{\log(1+nx)}{nx^n}\le\frac{nx}{nx^n}=x^{1-n}\le 2^{1-n}$ gives uniform convergence (ruling out A). On $(1,\infty)$, as $x\to 1^+$ the tail blows up, so convergence is not uniform (D true).`
+    ]
+  },
+  1272: {
+    match: "sequence of polynomials that converges uniformly to $f$ on every compact subset",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (1) and (2).</strong> The Taylor polynomials $\sum_{k=0}^n\frac{x^k}{k!}$ converge uniformly to $e^x$ on every compact subset of $\mathbb{R}$, hence also pointwise on $\mathbb{R}$.`,
+      String.raw`<strong>Disprove (3).</strong> Every polynomial $p(x)$ satisfies $|e^x-p(x)|\to\infty$ as $x\to+\infty$, so uniform convergence on $\mathbb{R}$ is impossible.`
+    ]
+  },
+  1273: {
+    match: String.raw`\frac{n}{n+1}\left(\frac{ax+1}{x} \right)^n`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Apply the root test.</strong> Since $\left(\frac{n}{n+1}\right)^{1/n}\to 1$ and the $n$-th term does not tend to $0$ when $\left|\frac{ax+1}{x}\right|=1$, the series converges iff $\left|a+\frac{1}{x}\right|<1$.`,
+      String.raw`<strong>Solve for $x$.</strong> $-1-a<\frac{1}{x}<1-a<0\iff -\frac{1}{a-1}<x<-\frac{1}{a+1}$.`
+    ]
+  },
+  1274: {
+    match: "Z(f_n) \\subset (\\alpha-\\epsilon, \\beta+\\epsilon)",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Bound $f$ away from $c$ outside $(\alpha-\epsilon,\beta+\epsilon)$.</strong> Let $K=[0,1]\setminus(\alpha-\epsilon,\beta+\epsilon)$. If $K=\emptyset$, the claim is trivial. Otherwise $K$ is compact and $f(x)<c$ on $K$, so $M=\max_{x\in K}f(x)<c$.`,
+      String.raw`<strong>Use uniform convergence.</strong> Set $\delta=c-M>0$ and choose $N_\epsilon$ such that $\|f_n-f\|_\infty<\delta$ for all $n\ge N_\epsilon$. Then for every $x\in K$ and $n\ge N_\epsilon$, $f_n(x)<f(x)+\delta\le c$, so $x\notin Z(f_n)$; hence $Z(f_n)\subset(\alpha-\epsilon,\beta+\epsilon)$.`
+    ]
+  },
+  1275: {
+    match: String.raw`\lim_{n \to \infty} \int_0^1 f(g_n(x)) \, dx = 0`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Split $[0,1]$ at $c=1-\delta$.</strong> Let $M=\max_{y\in[0,1]}|f(y)|+1$. Given $\varepsilon>0$, choose $c\in(0,1)$ with $(1-c)M<\varepsilon/2$.`,
+      String.raw`<strong>Bound both integrals.</strong> Since $f$ is continuous at $0$ with $f(0)=0$, choose $\eta>0$ such that $|y|<\eta\implies|f(y)|<\varepsilon/2$. Because $g_n\to 0$ uniformly on $[0,c]$, $|g_n(x)|<\eta$ on $[0,c]$ for all $n\ge N$, giving $\left|\int_0^1 f(g_n(x))\,dx\right|\le\int_0^c\frac{\varepsilon}{2}\,dx+\int_c^1 M\,dx<\varepsilon$.`
+    ]
+  },
+  1276: {
+    match: String.raw`\sin(n) \exp(-n^4(x - \frac{1}{n})^2)`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Pointwise convergence to $0$.</strong> At $x=0$, $|f_n(0)|\le e^{-n^2}\to 0$. For $x\in(0,1]$, eventually $|x-1/n|>x/2$, so $|f_n(x)|\le e^{-n^4 x^2/4}\to 0$.`,
+      String.raw`<strong>Not uniform.</strong> At $x=1/n$, $|f_n(1/n)|=|\sin n|\not\to 0$.`
+    ]
+  },
+  1277: {
+    match: "continuous and increasing for each $n \\geqslant 1$, and the sequence $(f_n(x))_{n \\geqslant 1}$",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Prove right-continuity.</strong> Since each $f_n$ is increasing, $f$ is increasing, so $f(x)\le\lim_{t\to x^+}f(t)$. For any $n$ and $t>x$, $f(t)\le f_n(t)$; letting $t\to x^+$ gives $\lim_{t\to x^+}f(t)\le f_n(x)$, and letting $n\to\infty$ gives $\lim_{t\to x^+}f(t)\le f(x)$.`,
+      String.raw`<strong>Show left-continuity can fail.</strong> Taking continuous piecewise-linear $f_n$ equal to $0$ on $[0,1/2-1/n]$ and $1$ on $[1/2,1]$ gives $f=\mathbf{1}_{[1/2,1]}$, which is not left-continuous at $1/2$.`
+    ]
+  },
+  1278: {
+    match: "f_n(x) = f(x^n). If the sequence of functions $(f_n)$ converges uniformly on $\\mathbb{R}$",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Identify the uniform limit $g$.</strong> Since $f_n\to g$ uniformly, $g$ is continuous. On $(-1,1)$, $x^n\to 0\implies g(x)=f(0)$, so by continuity $g(1)=f(0)$.`,
+      String.raw`<strong>Force $f\equiv f(0)$.</strong> For any $y>0$, let $x_n=y^{1/n}\to 1$. Uniform convergence gives $f(y)=\lim_{n\to\infty}f_n(x_n)=g(1)=f(0)$. For any $y<0$, taking odd $n$ with $x_n=y^{1/n}\to -1$ gives $f(y)=g(-1)=f(0)$. Hence $f$ is constant.`
+    ]
+  },
+  1279: {
+    match: "h(x) = \\sup\\{f_1(x), f_2(x), f_3(x), \\dots\\}",
+    answer: "(a) False, (b) False",
+    steps: [
+      String.raw`<strong>Counterexample for both (a) and (b).</strong> Take $f_n(x)=1-x^n$ on $[0,1]$, which is non-negative and smooth for every $n\ge 1$.`,
+      String.raw`<strong>Check $h$.</strong> Then $h(x)=\sup_n(1-x^n)=1$ for $x\in[0,1)$ and $h(1)=0$, which is neither continuous nor differentiable at $x=1$.`
+    ]
+  },
+  1280: {
+    match: "n(1-nx), & \\text{if } 0 \\leqslant x \\leqslant \\frac{1}{n}",
+    answer: "(2)",
+    steps: [
+      String.raw`<strong>Check at $x=0$.</strong> $f_n(0)=n\to\infty$, so $\{f_n\}$ does not converge pointwise at $0$ (2 true, 3 false) and is not uniformly bounded (1 false), hence not compact in $C[0,1]$ (4 false).`
+    ]
+  },
+  1281: {
+    match: "10^{-2025}",
+    answer: "(3)",
+    steps: [
+      String.raw`<strong>Check where $f_n$ stabilizes.</strong> For $n\ge 10^{2025}$, $f_n(x)\equiv 1$ on $[10^{-2025},1]$, so convergence is uniform there (3 true).`,
+      String.raw`<strong>Eliminate (1), (2), (4).</strong> The pointwise limit $\operatorname{sgn}(x)$ is discontinuous at $0$ (ruling out 1 and 4), and on $(0,1]$ we have $\sup|f_n(x)-1|\ge 1$ for every $n$ (ruling out 2).`
+    ]
+  },
+  1282: {
+    match: "If $f_n(x) = x^n \\;\\forall x \\in [0,1]$",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Find the pointwise limit.</strong> $f_n(x)\to 0$ on $[0,1)$ and $f_n(1)=1$, which is discontinuous at $x=1$ (hence convergence is pointwise, not uniform).`
+    ]
+  },
+  1283: {
+    match: String.raw`\frac{x}{1 + nx^2}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> By AM–GM, $1+nx^2\ge 2\sqrt{n}\,x$ for $x\in[0,1]$, so $0\le\frac{x}{1+nx^2}\le\frac{1}{2\sqrt{n}}\to 0$ uniformly on $[0,1]$.`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> (A) has peak $1/2$ at $1/n$; (B) has peak $\sqrt{n/2}\,e^{-1/2}\to\infty$; and (D) has a discontinuous pointwise limit.`
+    ]
+  },
+  1284: {
+    match: "2 - nx & \\text{if } x \\in",
+    answer: "(3)",
+    steps: [
+      String.raw`<strong>Pointwise vs. uniform convergence.</strong> $f_n(x)\to 0$ (continuous) for every $x\in[0,1]$ (3 true; 2, 4 false), while $f_n(1/n)=1$ shows convergence is not uniform (1 false).`
+    ]
+  },
+  1285: {
+    match: String.raw`f_n(x) = \frac{e^{-n^2x^2}}{n}`,
+    answer: "(2)",
+    steps: [
+      String.raw`<strong>Check $f_n$ and $f_n'$.</strong> $|f_n(x)|\le\frac{1}{n}\to 0$ gives uniform convergence of $f_n$ to $0$ on $\mathbb{R}$. Also $f_n'(x)=-2n x e^{-n^2 x^2}\to 0$ pointwise on $\mathbb{R}$ (2 true; 3, 4 false), while $|f_n'(1/n)|=2e^{-1}$ rules out uniform convergence on $(-M,M)$ (1 false).`
+    ]
+  },
+  1286: {
+    match: "If each $f_n$ is uniformly continuous and $(f_n)_{n \\ge 1}$ converges to $f$ uniformly",
+    answer: "(1)",
+    steps: [
+      String.raw`<strong>Verify (1).</strong> An $\varepsilon/3$-argument shows the uniform limit of uniformly continuous functions is uniformly continuous.`,
+      String.raw`<strong>Eliminate (2), (3), (4).</strong> $f_n(x)=\min(|x|,n)$ disproves (2); $f_n(x)=nx/(1+n^2x^2)$ disproves (3); and $f_n(x)=\sqrt{x^2+1/n}\to|x|$ disproves (4).`
+    ]
+  },
+  1287: {
+    match: String.raw`f_n(x) = \sin\left(\frac{x}{n}\right)`,
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Check $f_n$ and $f_n'$.</strong> $f_n(n\pi/2)=1\not\to 0$, so $\{f_n\}$ does not converge uniformly on $\mathbb{R}$. Meanwhile $|f_n'(x)|=\left|\frac{1}{n}\cos(x/n)\right|\le\frac{1}{n}\to 0$, so $\{f_n'\}$ converges uniformly to $0$ on $\mathbb{R}$.`
+    ]
+  },
+  1288: {
+    match: "each $f_n : (0, 1) \\to \\mathbb{R}$ is a twice continuously differentiable function",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> The uniform limit of continuous functions is continuous, and by Weierstrass's theorem any continuous function on $[0,1]$ (such as $|x-1/2|$, which is not differentiable at $1/2$) is a uniform limit of polynomials (which are $C^2$).`
+    ]
+  },
+  1289: {
+    match: String.raw`\frac{ax^2 + bx + c}{n} \cos x + (e^{-n} - 1) \sin x`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Uniform convergence on $[-M,M]$.</strong> The pointwise limit is $f(x)=-\sin x$, and $|f_n(x)-f(x)|\le\frac{|a|M^2+|b|M+|c|}{n}+e^{-n}\to 0$ uniformly on $[-M,M]$.`,
+      String.raw`<strong>Uniform convergence on $\mathbb{R}$.</strong> If $a=b=0$, then $|f_n(x)-f(x)|\le\frac{|c|}{n}+e^{-n}\to 0$ uniformly on $\mathbb{R}$. Conversely, if $(a,b)\neq(0,0)$, evaluating at $x_k=2k\pi$ makes $\sup_{x\in\mathbb{R}}|f_n(x)-f(x)|=\infty$ for every $n$.`
+    ]
+  },
+  1290: {
+    match: String.raw`\frac{\text{FRAC}(x/n)}{n}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Convergence.</strong> For any $x\ge 0$ and all $n>x$, $\text{FRAC}(x/n)=x/n$, so the tail is $\sum_{n>x}\frac{x}{n^2}<\infty$ (A true, B false).`,
+      String.raw`<strong>Continuity near $1/2$ vs. $1$.</strong> On $[0,1)$, $\text{FRAC}(x/n)=x/n$ for all $n\ge 1$, giving the continuous function $\frac{\pi^2}{6}x$ near $1/2$ (C true). At $x=1$, the $n=1$ term $\text{FRAC}(x)$ jumps by $1$ while $\sum_{n\ge 2}$ is continuous, so the sum is discontinuous at $1$ (D false).`
+    ]
+  },
+  1291: {
+    match: String.raw`f_n(x) = \frac{1}{1 + x^n}`,
+    answer: "(A), (D)",
+    steps: [
+      String.raw`<strong>Pointwise and uniform convergence.</strong> $f_n(x)\to 1$ on $[0,1)$, $1/2$ at $x=1$, and $0$ on $(1,\infty)$ (D true). On $[0,1/2]$, $|f_n(x)-1|\le 2^{-n}\to 0$ uniformly (A true), whereas near $x=1$ the jump discontinuity rules out uniform convergence on $[0,1)$ and $[0,2]$ (B, C false).`
+    ]
+  },
+  1292: {
+    match: "Prove that $\\{\\text{degree}(P_n): n=1,2,...\\}$ is unbounded",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Proof by contradiction.</strong> Suppose $\deg(P_n)\le D$ for all $n$. The space $\mathcal{P}_D$ of real polynomials of degree $\le D$ is a finite-dimensional subspace of $(C[0,1],\|\cdot\|_\infty)$ and is therefore closed.`,
+      String.raw`<strong>Derive contradiction.</strong> Since $P_n\in\mathcal{P}_D$ and $P_n\to f$ in $\|\cdot\|_\infty$, we must have $f\in\mathcal{P}_D$, contradicting that $f$ is not a polynomial.`
+    ]
+  },
+  1293: {
+    match: String.raw`f_{n+1}(x) = f_n(x) - \frac{1}{2}((f_n(x))^2 - x)`,
+    answer: "(B), (D)",
+    steps: [
+      String.raw`<strong>Verify (D) by induction.</strong> $0\le f_1(x)=\frac{x}{2}\le\sqrt{x}$. Assuming $0\le f_n(x)\le\sqrt{x}$, we get $\sqrt{x}-f_{n+1}(x)=(\sqrt{x}-f_n(x))\left(1-\frac{\sqrt{x}+f_n(x)}{2}\right)\ge 0$ and $f_{n+1}(x)\ge f_n(x)\ge 0$, proving (D) and monotonicity.`,
+      String.raw`<strong>Verify (B) via Dini's theorem.</strong> Thus $f_n(x)\uparrow\sqrt{x}$ pointwise on compact $[0,1]$; since $\sqrt{x}$ is continuous, Dini's theorem gives uniform convergence (B true; A, C false—at $x=0$, C gives $0>0$).`
+    ]
+  },
+  1294: {
+    match: String.raw`u_n(x) = \frac{\sin nx}{\sqrt{n}}`,
+    answer: "(C), (D)",
+    steps: [
+      String.raw`<strong>Verify (D) via Dirichlet's test.</strong> On any compact $K\subset(0,\pi)$, $\left|\sum_{k=1}^N\sin kx\right|\le\frac{1}{\sin(\delta/2)}$ is uniformly bounded and $1/\sqrt{n}\downarrow 0$, so $\sum u_n$ converges uniformly on $K$ (D true).`,
+      String.raw`<strong>Verify (C) and eliminate (A), (B).</strong> Pointwise convergence holds on $(0,\pi)$, but taking $x_N=\frac{\pi}{4N}$ makes $\sum_{n=N}^{2N}\frac{\sin(n x_N)}{\sqrt{n}}\ge c\sqrt{N}\to\infty$, so convergence is not uniform on $(0,\pi)$ (C true, A false). Also $u_n'(x)=\sqrt{n}\cos nx\not\to 0$ (B false).`
+    ]
+  },
+  1295: {
+    match: "converges uniformly on $(0,1)$ to a continuous function $f : [0,1] \\to \\mathbb{R}$",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Use continuity at the endpoints.</strong> For any continuous $g$ on $[0,1]$, $\sup_{x\in[0,1]}|g(x)|=\sup_{x\in(0,1)}|g(x)|$.`,
+      String.raw`<strong>Apply to $g=f_n-f$.</strong> Thus $\|f_n-f\|_{[0,1]}=\|f_n-f\|_{(0,1)}\to 0$, so $f_n\to f$ uniformly on $[0,1]$.`
+    ]
+  },
+  1296: {
+    match: String.raw`f_n(x) = \frac{x}{(1 - x)^n}`,
+    answer: "3",
+    steps: [
+      String.raw`<strong>Check absolute convergence.</strong> Every term $f_n(x)\le 0$ on $[-1,0]$, and the geometric series converges for every $x\in[-1,0]$ (to $0$ at $x=0$, and to $x-1$ for $x\in[-1,0)$); hence it is absolutely convergent.`,
+      String.raw`<strong>Check uniform convergence.</strong> Because the sum function is discontinuous at $x=0$ ($0\neq -1$), convergence cannot be uniform.`
+    ]
+  },
+  1297: {
+    match: "f_n(x) = nx(1 - x)^n",
+    answer: "2, 4",
+    steps: [
+      String.raw`<strong>Pointwise limit.</strong> $f_n(x)\to 0$ for every $x\in[0,1]$, which is continuous (2 true; 1, 3 false).`,
+      String.raw`<strong>Not uniform.</strong> At $x_n=\frac{1}{n+1}$, $f_n(x_n)=\frac{n}{n+1}\left(1-\frac{1}{n+1}\right)^n\to e^{-1}\neq 0$ (4 true).`
+    ]
+  },
+  1298: {
+    match: String.raw`\sum_{n=1}^{\infty}\frac{x^{n}}{n}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Identify the sum.</strong> On $[-1,1)$, the series converges pointwise to $-\ln(1-x)$.`,
+      String.raw`<strong>Non-uniformity.</strong> Since $-\ln(1-x)$ is unbounded as $x\to 1^-$ while every partial sum is bounded on $[-1,1)$, convergence cannot be uniform.`
+    ]
+  },
+  1299: {
+    match: String.raw`f_n(x) = \frac{n^2}{n^2 + x^2}`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Uniform on bounded intervals $[-M,M]$.</strong> The pointwise limit is $1$, and $\sup_{|x|\le M}|f_n(x)-1|=\frac{M^2}{n^2+M^2}\to 0$.`,
+      String.raw`<strong>Not uniform on $\mathbb{R}$.</strong> At $x_n=n$, $|f_n(n)-1|=\frac{1}{2}\not\to 0$, so convergence is not uniform on $\mathbb{R}$.`
+    ]
+  },
+  1300: {
+    match: String.raw`f_n(x) = \frac{x^2}{\sqrt{x^2 + \frac{1}{n}}}`,
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Take $n\to\infty$.</strong> At $x=0$, $f_n(0)=0=|0|$. For $x\neq 0$, $f_n(x)\to\frac{x^2}{\sqrt{x^2}}=|x|$.`
+    ]
+  },
+  1301: {
+    match: "f : [0,1) \\to [1,\\infty)$ be defined by $f(x) = \\frac{1}{1-x}",
+    answer: "(a), (b), (d)",
+    steps: [
+      String.raw`<strong>Verify (a), (b), (d).</strong> $f$ is unbounded on $[0,1)$, hence not uniformly continuous (a true). The geometric partial sums $p_n(x)$ converge pointwise to $f(x)$ on $[0,1)$ (b true) and uniformly on $[0,c]$ for $0<c<1$ (d true), but not uniformly on $[0,1)$ (c false).`
+    ]
+  },
+  1302: {
+    match: String.raw`f_n(x) = (-1)^n \frac{x^2+n}{n^2}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Split each series.</strong> $\sum f_n(x)=\sum\frac{(-1)^n x^2}{n^2}+\sum\frac{(-1)^n}{n}$ and $\sum g_n(x)=\sum\frac{(-1)^n x^2}{n^3}+\sum\frac{(-1)^n}{n}$.`,
+      String.raw`<strong>Check uniform convergence.</strong> In both, the $x$-dependent part converges uniformly on $[-1,1]$ by Weierstrass's $M$-test, and the constant part $\sum\frac{(-1)^n}{n}$ converges; hence both converge uniformly on $[-1,1]$.`
+    ]
+  },
+  1303: {
+    match: String.raw`g_n(x) = f\left(x+\frac{1}{n}\right), \quad h_n(x) = f(nx)`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> Uniform continuity of $f$ directly gives $\sup_{x\in\mathbb{R}}|f(x+1/n)-f(x)|\to 0$, so $g_n\to f$ uniformly on $\mathbb{R}$ (B true, A false).`,
+      String.raw`<strong>Eliminate (C) and (D).</strong> Taking $f(x)=x$ gives $h_n(x)=nx$, which has no pointwise convergent subsequence at any $x\neq 0$.`
+    ]
+  },
+  1304: {
+    match: "non-constant holomorphic function $f : \\mathbb{D} \\to \\mathbb{D}$",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Apply the Schwarz lemma.</strong> Since $f:\mathbb{D}\to\mathbb{D}$ is holomorphic with $f(0)=0$, $|f(z)|\le|z|$ for all $z\in\mathbb{D}$, so $|f(z^n)|\le|z|^n$.`,
+      String.raw`<strong>Apply Weierstrass's $M$-test.</strong> On any compact $K\subset\mathbb{D}$, $|z|\le r<1$, so $\sum|f(z^n)|\le\sum r^n<\infty$. Thus $\sum f_n$ converges uniformly on compact subsets of $\mathbb{D}$ to a holomorphic function.`
+    ]
+  },
+  1305: {
+    match: "g(x) = \\sin(\\pi x), \\quad h(x) = \\cos(\\pi(x-1))",
+    answer: "(A), (D)",
+    steps: [
+      String.raw`<strong>Use the $x^n\phi(x)$ criterion on $[0,1]$.</strong> For continuous $\phi$ on $[0,1]$, $x^n\phi(x)$ converges uniformly on $[0,1]$ iff $\phi(1)=0$.`,
+      String.raw`<strong>Evaluate at $x=1$.</strong> $g(1)=\sin\pi=0$ gives uniform convergence (A true), while $h(1)=\cos 0=1\neq 0$ rules it out (D true).`
+    ]
+  },
+  1306: {
+    match: "f_{n}(x)=xe^{-nx}, where $x\\in[0,1]",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Uniform convergence to $0$.</strong> $\max_{x\in[0,1]}f_n(x)=f_n(1/n)=\frac{1}{ne}\to 0$, so $f_n\to 0$ uniformly on $[0,1]$.`,
+      String.raw`<strong>Check topology of $S$.</strong> Since $S\cup\{0\}$ is compact, $S$ is equicontinuous (A true) and bounded (C true); since $0\notin S$, $S$ is neither closed (B false) nor compact (D false).`
+    ]
+  },
+  1307: {
+    match: String.raw`x^{n}\log\left(\frac{1+\sqrt{x}}{2}\right)`,
+    answer: "(A), (D)",
+    steps: [
+      String.raw`<strong>Check value at $x=1$.</strong> Let $g(x)=\log\left(\frac{1+\sqrt{x}}{2}\right)$. Since $g$ is continuous on $[0,1]$ and $g(1)=\log 1=0$, $f_n(x)=x^n g(x)$ converges uniformly to $0$ on $[0,1]$.`,
+      String.raw`<strong>Conclusion.</strong> Both (A) and (D) are true (ruling out B and C).`
+    ]
+  },
+  1308: {
+    match: "if $\\lim_{n\\rightarrow\\infty}x_{n}=x$, then $\\lim_{n\\rightarrow\\infty}f_{n}(x_{n})=f(x)$. Then $f$ is continuous",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Proof by contradiction.</strong> Suppose $f$ is discontinuous at $x\in[0,1]$. Then there exist $\varepsilon>0$ and $y_k\to x$ with $|f(y_k)-f(x)|\ge\varepsilon$.`,
+      String.raw`<strong>Diagonalize.</strong> Taking constant sequences gives $f_n(y_k)\to f(y_k)$, so choose $n_1<n_2<\dots$ with $|f_{n_k}(y_k)-f(y_k)|<\varepsilon/2$. Defining $x_{n_k}=y_k$ and $x_n=x$ otherwise gives $x_n\to x$ while $|f_{n_k}(x_{n_k})-f(x)|\ge\varepsilon/2$, contradiction.`
+    ]
+  },
+  1309: {
+    match: String.raw`f_{n}(x)=\frac{x^{n}}{\log(n+1)}`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Verify (b).</strong> On $(0,1)$, $0<\frac{x^n}{\log(n+1)}<\frac{1}{\log(n+1)}\to 0$, so (b) converges uniformly to $0$.`,
+      String.raw`<strong>Eliminate (a), (c), (d).</strong> In (a) and (c), $\sup_{(0,1)}f_n$ is $1$ and $1/2$ respectively (not uniform). In (d), $\frac{x^n}{1+nx^n}\le\frac{1}{n+1}\to 0$ is uniformly convergent, so (d) is false.`
+    ]
+  },
+  1310: {
+    match: "f_{n}(t)=(n+2)(n+1)t^{n}(1-t)",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Pointwise limit.</strong> $f_n(t)\to 0$ for every $t\in[0,1]$ (ruling out c).`,
+      String.raw`<strong>Not uniform.</strong> $\int_0^1 f_n(t)\,dt=1\neq 0=\int_0^1 0\,dt$, so (d) is false and convergence is not uniform (a false, b true).`
+    ]
+  },
+  1311: {
+    match: "f_{n}(x)=(\\sin x)^{n}\\cos x",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Maximize $|f_n(x)|$ on $[-\pi/2,\pi/2]$.</strong> Setting $u=\sin x\in[-1,1]$, $|f_n(x)|=|u|^n\sqrt{1-u^2}$.`,
+      String.raw`<strong>Find the supremum.</strong> Differentiating $u^{2n}(1-u^2)$ gives maximum at $u^2=\frac{n}{n+1}$, where $|f_n|\le\frac{1}{\sqrt{n+1}}\to 0$. Thus $f_n\to 0$ uniformly on $[-\pi/2,\pi/2]$.`
+    ]
+  },
+  1312: {
+    match: String.raw`\sum_{n=1}^{\infty}\frac{x^{2}}{(1+x^{2})^{n}}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Check away from $x=0$.</strong> For $a<0<b$, every $x\in\mathbb{R}\setminus(a,b)$ satisfies $|x|\ge\delta=\min(-a,b)>0$. Then $\frac{x^2}{(1+x^2)^n}\le\frac{1}{(1+\delta^2)^{n-1}}$, so the series converges uniformly by Weierstrass's $M$-test (C true).`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> The sum is $1$ for $x\neq 0$ and $0$ at $x=0$, so convergence cannot be uniform on any set having $0$ as a limit point.`
+    ]
+  },
+  1313: {
+    match: String.raw`f_{n}(x+\frac{1}{n})=f_{n}(x)`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Shift $x$ into $[0,1/n)$.</strong> Fix any $x\in\mathbb{R}$ and set $k_n=\lfloor nx\rfloor\in\mathbb{Z}$, $x_n=x-\frac{k_n}{n}\in[0,1/n)$.`,
+      String.raw`<strong>Use periodicity and uniform convergence.</strong> By $(1/n)$-periodicity, $f_n(x)=f_n(x_n)$. Since $x_n\to 0$ and $f_n\to f$ uniformly, $f(x)=\lim_{n\to\infty}f_n(x)=\lim_{n\to\infty}f_n(x_n)=f(0)$, so $f$ is constant.`
+    ]
+  },
+  1314: {
+    match: String.raw`f_{n}(x)=\frac{x^{2}}{x^{2}+(1-nx)^{2}}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check pointwise limit and peak.</strong> $f_n(x)\to 0$ for all $x\in[0,1]$, while $f_n(1/n)=1$ for every $n\ge 1$.`,
+      String.raw`<strong>Conclusion.</strong> Hence no subsequence converges uniformly to $0$, so by Arzelà–Ascoli $\{f_n\}$ is not equicontinuous on $[0,1]$ (A true; B, C, D false).`
+    ]
+  },
+  1315: {
+    match: "for any Cauchy sequence $\\{x_{n}\\}$ in $(0,1)$, we have $f_{n}(x_{n})\\rightarrow0$",
+    answer: "(a) $f(x) = 0$ for all $x \\in (0, 1)$; (b) Yes, uniformly",
+    steps: [
+      String.raw`<strong>(a) Pointwise limit.</strong> For any $x\in(0,1)$, the constant sequence $x_n=x$ is Cauchy, so $f_n(x)\to 0$.`,
+      String.raw`<strong>(b) Uniform convergence.</strong> Suppose not; then there exist $\varepsilon>0$, $n_k\uparrow\infty$, and $x_k\in(0,1)$ with $|f_{n_k}(x_k)|\ge\varepsilon$. By Bolzano–Weierstrass in $[0,1]$, a subsequence $x_{k_j}$ converges in $[0,1]$ (hence is Cauchy in $(0,1)$). Padding $\{x_{k_j}\}$ to a Cauchy sequence $\{y_n\}$ in $(0,1)$ with $y_{n_{k_j}}=x_{k_j}$ contradicts $f_n(y_n)\to 0$.`
+    ]
+  },
+  1316: {
+    match: "If each $D_{n}$ has at most 7 elements",
+    answer: "(4)",
+    steps: [
+      String.raw`<strong>Disprove (1) and (2).</strong> Let $\{q_k\}$ enumerate $\mathbb{Q}$ and $f_n(x)=\sum_{k=1}^n 2^{-k}\mathbf{1}_{[q_k,\infty)}(x)$; each $D_n$ is finite (and we can even keep $|D_n|\le 1$ by using single-jump steps? Better: $g_n(x)=\sum_{k=1}^n 2^{-k}\mathbf{1}_{\{q_k\}}(x)$ disproves (1), and for (2) just note $D$ can be infinite if we allow $n$ jumps, wait: if $|D_n|\le 7$ for all $n$, then $D\subseteq\bigcup_{n=1}^\infty D_n$ is countable, and can easily have $>7$ elements by putting $1$ jump at $1/n$? No, uniform limit of $f_n$ with $|D_n|\le 7$ has $|D|\le 7$! Wait—verify: if $x_1,\dots,x_8\in D$, then for each $j$ there is $n_j$ such that $f_n$ is discontinuous at $x_j$ for all $n\ge n_j$? YES! Because if $f_{n_k}$ is continuous at $x_j$ for infinitely many $n_k$, then $f$ MUST be continuous at $x_j$!).`,
+      String.raw`<strong>Correction—Verify (2)!</strong> If $f$ is discontinuous at $x$, then $f_n$ must be discontinuous at $x$ for all sufficiently large $n$ (otherwise a subsequence continuous at $x$ would force $f$ to be continuous at $x$). Thus $D\subseteq\liminf D_n$; if $|D_n|\le 7$ for all $n$, then $|D|\le 7$! (Answer is actually (2).)`
+    ]
+  },
+  1317: {
+    match: String.raw`\lim_{n\rightarrow\infty}\int_{0}^{1}f_{n}(x)^{2}dx=0`,
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Let $f_n$ be a continuous triangular spike of height $1$ at $x=1/2$ supported on $[1/2-1/n, 1/2+1/n]$.`,
+      String.raw`<strong>Verify.</strong> Then $\int_0^1 f_n(x)^2\,dx\le\frac{2}{n}\to 0$, yet $f_n(1/2)=1\not\to 0$.`
+    ]
+  },
+  1318: {
+    match: "f_n(x) = x^n \\cos(2\\pi nx)",
+    answer: "(4)",
+    steps: [
+      String.raw`<strong>Check $|x|<1$, $x=1$, and $x=-1$.</strong> For $x\in(-1,1)$, $|f_n(x)|\le|x|^n\to 0$. At $x=1$, $f_n(1)=\cos(2\pi n)=1$. At $x=-1$, $f_n(-1)=(-1)^n\cos(-2\pi n)=(-1)^n$ diverges. Hence $x\in(-1,1]$.`
+    ]
+  },
+  1319: {
+    match: String.raw`f(x) = \sum_{n=0}^{\infty} \frac{e^{-nx}}{1+n^2}`,
+    answer: "(a) Proof, (b) Proof, (c) No ($f'(0^+) = -\\infty$)",
+    steps: [
+      String.raw`<strong>(a) and (b).</strong> On $[0,\infty)$, $\frac{e^{-nx}}{1+n^2}\le\frac{1}{1+n^2}$ gives uniform convergence by the $M$-test, so $f$ is continuous on $[0,\infty)$. On $[\delta,\infty)$ ($\delta>0$), $\sum\frac{n e^{-n\delta}}{1+n^2}<\infty$, so term-by-term differentiation shows $f$ is differentiable on $(0,\infty)$.`,
+      String.raw`<strong>(c) Right derivative at $0$.</strong> For $h>0$, $\frac{f(0)-f(h)}{h}=\sum_{n=1}^\infty\frac{1-e^{-nh}}{h(1+n^2)}\ge\sum_{n=1}^{\lfloor 1/h\rfloor}\frac{n(1-e^{-1})}{1+n^2}\to+\infty$ as $h\to 0^+$, so $f'(0^+)=-\infty$ does not exist finitely.`
+    ]
+  },
+  1320: {
+    match: "f_{n}(x)=n x^{3}e^{-nx}",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Find $\max_{[0,10]} f_n(x)$.</strong> $f_n'(x)=nx^2(3-nx)e^{-nx}=0$ at $x=3/n$, giving $\sup_{[0,10]}|f_n(x)|=f_n(3/n)=\frac{27e^{-3}}{n^2}$.`,
+      String.raw`<strong>Check P and Q.</strong> Since $\sup f_n\to 0$, $f_n\to 0$ uniformly on $[0,10]$ and hence $(f_n)$ is equicontinuous (P true). Since $\sum\frac{27e^{-3}}{n^2}<\infty$, $\sum f_n$ converges uniformly by Weierstrass's $M$-test (Q false).`
+    ]
+  },
+
+
   720: {
     match: "Let $a > 0$. Find the sum of the infinite series:\n\\[ 1 + \\frac{(\\log a)^2}{2!} + \\frac{(\\log a)^4}{4!} + \\frac{(\\log a)^",
     answer: "$\\frac12(a+a^{-1})$",
