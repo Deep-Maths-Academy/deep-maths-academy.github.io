@@ -420,7 +420,8 @@
             <div>
               <label for="practice-limit-select" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Number of Questions</label>
               <select id="practice-limit-select" onchange="renderPracticeQuestions()" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:border-gold-500">
-                <option value="20">First 20 Questions</option>
+                <option value="2">First 2 Questions</option>
+                <option value="20" selected>First 20 Questions</option>
                 <option value="50">First 50 Questions</option>
                 <option value="100">First 100 Questions</option>
                 <option value="All">All Matching Questions</option>
@@ -611,6 +612,7 @@
   <script src="updates.js"></script>
   <script src="notes.js"></script>
   <script src="questions.js"></script>
+  <script src="solutions.js"></script>
 
   <!-- UI RENDERING ENGINE -->
   <script>
@@ -776,6 +778,18 @@
         return;
       }
 
+      const solutions = shown.map(q => {
+        const entry = typeof PRACTICE_SOLUTIONS !== "undefined" && PRACTICE_SOLUTIONS[q.id];
+        return entry && q.html.includes(entry.match) ? entry : null;
+      });
+      const key = solutions.every(Boolean) ? `
+        <section class="print-only hidden practice-card">
+          <h2 class="font-bold mb-2">Answer key</h2>
+          <div class="flex flex-wrap gap-4">
+            ${solutions.map((s, i) => `<span>Q${i + 1}. ${s.answer}</span>`).join("")}
+          </div>
+        </section>` : "";
+
       container.innerHTML = shown.map((q, idx) => `
         <article class="practice-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -788,8 +802,18 @@
           <div class="text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 overflow-x-auto">
             ${q.html}
           </div>
+          ${solutions[idx] ? `
+            <details class="no-print mt-4">
+              <summary class="cursor-pointer w-fit rounded-lg bg-obsidian-900 text-white dark:bg-gold-500 dark:text-obsidian-950 px-4 py-2 text-sm font-semibold">Solution</summary>
+              <div class="mt-3 border-l-2 border-gold-500 pl-4 text-sm leading-relaxed space-y-3 overflow-x-auto">
+                <ol class="list-decimal pl-5 space-y-3">
+                  ${solutions[idx].steps.map(step => `<li>${step}</li>`).join("")}
+                </ol>
+                <p class="font-semibold">Answer: ${solutions[idx].answer}</p>
+              </div>
+            </details>` : ""}
         </article>
-      `).join("");
+      `).join("") + key;
 
       renderMathIn(container);
     }
