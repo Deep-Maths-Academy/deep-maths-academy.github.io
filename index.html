@@ -612,7 +612,7 @@
   <script src="updates.js"></script>
   <script src="notes.js"></script>
   <script src="questions.js"></script>
-  <script src="solutions.js"></script>
+  <script src="solutions.js?v=9ba906d82380"></script>
 
   <!-- UI RENDERING ENGINE -->
   <script>
@@ -791,6 +791,11 @@
           && typeof entry.answer === "string" && Array.isArray(entry.steps) && entry.steps.length
           ? entry : null;
       });
+      if (!solutionBank) {
+        summary.textContent += " | Solutions failed to load. Refresh the page to try again.";
+      } else {
+        summary.textContent += " | Solutions available: " + solutions.filter(Boolean).length + " of " + shown.length;
+      }
       const key = solutions.every(Boolean) ? `
         <section class="print-only hidden practice-card">
           <h2 class="font-bold mb-2">Answer key</h2>
