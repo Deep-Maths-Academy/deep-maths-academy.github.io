@@ -9329,6 +9329,1001 @@ const PRACTICE_SOLUTIONS = {
       String.raw`<strong>Necessity.</strong> If $|\varepsilon|\ge 1/M$ ($M>0$), taking $g(x)=-\frac{x}{\varepsilon}$ (which satisfies $|g'(x)|=1/|\varepsilon|\le M$) yields $f(x)\equiv 0$, which is not one-to-one.`
     ]
   },
+    1076: {
+    match: String.raw`\int_x^{x^2} e^{t^2} \, dt`,
+    answer: "$2x e^{x^4} - e^{x^2}$",
+    steps: [
+      String.raw`<strong>Apply Leibniz's rule.</strong> Differentiating $\int_x^{x^2} e^{t^2}\,dt$ with respect to $x$ gives $e^{(x^2)^2}\cdot(x^2)' - e^{x^2}\cdot(x)'$.`,
+      String.raw`<strong>Simplify.</strong> $f'(x)=2x e^{x^4}-e^{x^2}$.`
+    ]
+  },
+  1077: {
+    match: String.raw`f(x) = \cos x - 1 + \frac{x^2}{2!}`,
+    answer: "None",
+    steps: [
+      String.raw`<strong>Analyze $f(x)$ via $f'(x)=x-\sin x$.</strong> Since $f'(x)>0$ for $x>0$ and $f'(x)<0$ for $x<0$, $f$ decreases on $(-\infty,0]$ and increases on $[0,\infty)$ (disproving B).`,
+      String.raw`<strong>Check sign of $f$.</strong> Because $f(0)=0$ is the global minimum, $f(x)\ge 0$ for all $x\in\mathbb{R}$ (and $f(x)>0$ for $x<0$, disproving A).`
+    ]
+  },
+  1078: {
+    match: "f(x) = 2x^3 - x^4 - 10",
+    answer: "$x = -1$",
+    steps: [
+      String.raw`<strong>Find critical points.</strong> $f'(x)=6x^2-4x^3=2x^2(3-2x)=0$ gives $x=0$ and $x=\frac{3}{2}$.`,
+      String.raw`<strong>Compare values at critical points and endpoints.</strong> $f(-1)=-13$, $f(0)=-10$, $f(3/2)=-133/16\approx -8.31$, and $f(2)=-10$. Thus the minimum is attained at $x=-1$.`
+    ]
+  },
+  1079: {
+    match: String.raw`\sum_{k=1}^n \frac{1}{\sqrt{n^2 + k^2}}`,
+    answer: "$\\ln(1 + \\sqrt{2})$",
+    steps: [
+      String.raw`<strong>Rewrite as a Riemann sum.</strong> $\sum_{k=1}^n\frac{1}{\sqrt{n^2+k^2}}=\frac{1}{n}\sum_{k=1}^n\frac{1}{\sqrt{1+(k/n)^2}}$.`,
+      String.raw`<strong>Evaluate the integral.</strong> As $n\to\infty$, this converges to $\int_0^1\frac{dx}{\sqrt{1+x^2}}=\left[\ln(x+\sqrt{1+x^2})\right]_0^1=\ln(1+\sqrt{2})$.`
+    ]
+  },
+  1080: {
+    match: String.raw`\int_0^1 \log x \, dx`,
+    answer: "Yes; $-1$",
+    steps: [
+      String.raw`<strong>Evaluate the improper integral.</strong> $\int_\varepsilon^1 \log x\,dx = [x\log x-x]_\varepsilon^1 = -1 - (\varepsilon\log\varepsilon - \varepsilon)$.`,
+      String.raw`<strong>Take $\varepsilon\to 0^+$.</strong> Since $\varepsilon\log\varepsilon\to 0$, the integral converges and equals $-1$.`
+    ]
+  },
+  1081: {
+    match: String.raw`\frac{\pi}{2\sqrt{2}}`,
+    answer: "$\\frac{\\pi}{4}$",
+    steps: [
+      String.raw`<strong>Identify the region.</strong> The trajectory bounds a circular sector of radius $r=\sqrt{2}$ and arc length $s=\frac{\pi}{2\sqrt{2}}$.`,
+      String.raw`<strong>Compute the sector area.</strong> $\text{Area}=\frac{1}{2}rs=\frac{1}{2}(\sqrt{2})\left(\frac{\pi}{2\sqrt{2}}\right)=\frac{\pi}{4}$.`
+    ]
+  },
+  1082: {
+    match: String.raw`\sum_{k=1}^\infty \sqrt{\log k} x^k`,
+    answer: "$1$",
+    steps: [
+      String.raw`<strong>Apply the root test.</strong> Since $\lim_{k\to\infty}(\sqrt{\log k})^{1/k}=1$, we have $\limsup_{k\to\infty}|a_k|^{1/k}=1$.`,
+      String.raw`<strong>Radius of convergence.</strong> $R=1/1=1$.`
+    ]
+  },
+  1083: {
+    match: "coefficient of $x^8$ in the expansion of $x^2 \\cos(x^2)$",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Expand $x^2\cos(x^2)$.</strong> $x^2\cos(x^2)=x^2\left(1-\frac{x^4}{2!}+\frac{x^8}{4!}-\dots\right)=x^2-\frac{x^6}{2}+\frac{x^{10}}{24}-\dots$.`,
+      String.raw`<strong>Read off the coefficient.</strong> Only powers $x^{4k+2}$ appear, so the coefficient of $x^8$ is $0$.`
+    ]
+  },
+  1084: {
+    match: "If $f$ is bounded, then it is infinitely differentiable",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> Since $f''\ge 0$, $f$ is convex on $\mathbb{R}$. Any bounded convex function on $\mathbb{R}$ must be constant (if $f'(x_0)\neq 0$, the tangent line lies below $f$ and grows unboundedly), and every constant function is $C^\infty$.`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> $f(x)=x^2$ disproves (A) and (B), and $f(x)=x^2|x|$ is $C^2$ with $f''\ge 0$ while $\int_0^x f(t)\,dt$ is not $C^4$, disproving (D).`
+    ]
+  },
+  1085: {
+    match: "g(x) = \\max\\{f(y) \\mid 0 \\le y \\le x\\}",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Well-definedness and monotonicity.</strong> Since $f$ is continuous on each compact interval $[0,x]$, $\max_{y\in[0,x]}f(y)$ exists; enlarging $[0,x_1]$ to $[0,x_2]$ ($x_1<x_2$) yields $g(x_1)\le g(x_2)$.`,
+      String.raw`<strong>Continuity.</strong> Given $\varepsilon>0$, uniform continuity of $f$ on $[0,1]$ gives $\delta>0$ such that $|u-v|<\delta\implies|f(u)-f(v)|<\varepsilon$. For $0\le x_1<x_2\le 1$ with $x_2-x_1<\delta$, $0\le g(x_2)-g(x_1)\le \max_{y\in[x_1,x_2]}(f(y)-f(x_1))<\varepsilon$ (if the maximum on $[0,x_2]$ occurs in $[x_1,x_2]$, else $g(x_2)=g(x_1)$).`
+    ]
+  },
+  1086: {
+    match: String.raw`\left( \int_0^1 |f(x)|^n dx \right)^{\frac{1}{n}}`,
+    answer: "Proof (converges to $\\|f\\|_\\infty$)",
+    steps: [
+      String.raw`<strong>Upper bound.</strong> Let $M=\max_{x\in[0,1]}|f(x)|$. If $M=0$, every term is $0$. Otherwise $\left(\int_0^1|f(x)|^n\,dx\right)^{1/n}\le\left(\int_0^1 M^n\,dx\right)^{1/n}=M$.`,
+      String.raw`<strong>Lower bound.</strong> Given $0<\varepsilon<M$, continuity of $|f|$ yields a subinterval $[a,b]\subseteq[0,1]$ of length $L=b-a>0$ where $|f(x)|\ge M-\varepsilon$. Thus $\left(\int_0^1|f(x)|^n\,dx\right)^{1/n}\ge (M-\varepsilon)L^{1/n}\to M-\varepsilon$. Letting $\varepsilon\to 0$ proves convergence to $M$.`
+    ]
+  },
+  1087: {
+    match: String.raw`f\left(\frac{1}{n}\right) = 0`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> By continuity, $f(0)=\lim f(1/n)=0$, and $f'(0)=\lim\frac{f(1/n)-f(0)}{1/n}=0$.`,
+      String.raw`<strong>Verify (C) and eliminate (D).</strong> By Rolle's theorem on $[1/(n+1),1/n]$, there exists $c_n\in(1/(n+1),1/n)$ with $f'(c_n)=0$; since $c_n\to 0$, $f''(0)=\lim\frac{f'(c_n)-f'(0)}{c_n}=0$. A nonzero polynomial has finitely many roots (D false).`
+    ]
+  },
+  1088: {
+    match: "uniformly continuous homeomorphism $h : U \\longrightarrow \\mathbb{R}$",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Show $U$ is an open interval $(a,b)$.</strong> Since $\mathbb{R}$ is connected and $h^{-1}$ is continuous, $U$ is a nonempty open connected subset of $\mathbb{R}$, hence $U=(a,b)$ with $-\infty\le a<b\le\infty$.`,
+      String.raw`<strong>Rule out finite endpoints.</strong> If $a>-\infty$, pick $x_n\in U$ with $x_n\to a^+$. Uniform continuity of $h$ makes $\{h(x_n)\}$ Cauchy in $\mathbb{R}$, so $h(x_n)\to L\in\mathbb{R}$. Continuity of $h^{-1}$ then gives $x_n=h^{-1}(h(x_n))\to h^{-1}(L)\in U$, contradicting $a\notin U$. Similarly $b=\infty$, so $U=\mathbb{R}$.`
+    ]
+  },
+  1089: {
+    match: String.raw`\int_0^1 n x^n f(x) dx`,
+    answer: "$f(1)$",
+    steps: [
+      String.raw`<strong>Subtract $f(1)$.</strong> Write $\int_0^1 n x^n f(x)\,dx=\frac{n}{n+1}f(1)+\int_0^1 n x^n(f(x)-f(1))\,dx$.`,
+      String.raw`<strong>Bound the remainder.</strong> Given $\varepsilon>0$, choose $\delta\in(0,1)$ with $|f(x)-f(1)|<\varepsilon/2$ on $[1-\delta,1]$. Then $\left|\int_{1-\delta}^1 n x^n(f(x)-f(1))\,dx\right|\le\frac{\varepsilon}{2}$, while $\left|\int_0^{1-\delta} n x^n(f(x)-f(1))\,dx\right|\le 2\|f\|_\infty(1-\delta)^{n+1}\to 0$. Hence the limit is $f(1)$.`
+    ]
+  },
+  1090: {
+    match: String.raw`x^2 \sin\left(\frac{1}{x^2}\right)`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> $|f(x)|\le x^2\to 0$ gives continuity (A true, B false), and $\left|\frac{f(x)-f(0)}{x}\right|\le|x|\to 0$ gives $f'(0)=0$, so $f$ is differentiable everywhere (C true).`,
+      String.raw`<strong>Eliminate (D).</strong> For $x\neq 0$, $f'(x)=2x\sin(1/x^2)-\frac{2}{x}\cos(1/x^2)$, which is unbounded near $0$ and not continuous at $0$.`
+    ]
+  },
+  1091: {
+    match: String.raw`F(x) = \int_{-\infty}^{x} f(t)dt`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> By absolute continuity of the Lebesgue integral of an $L^1$ function, $F$ is continuous on $\mathbb{R}$ with finite limits $0$ at $-\infty$ and $\int_{\mathbb{R}}f$ at $+\infty$, hence uniformly continuous on $\mathbb{R}$ (B, C true).`,
+      String.raw`<strong>Eliminate (A) and (D).</strong> An integrable function on $\mathbb{R}$ need not be continuous or bounded (e.g., $x^{-1/2}\mathbf{1}_{(0,1)}(x)$).`
+    ]
+  },
+  1092: {
+    match: String.raw`\frac{\sin\left(\frac{x}{n}\right)}{n}`,
+    answer: "Continuous and differentiable on $\\mathbb{R}$ (Proof)",
+    steps: [
+      String.raw`<strong>Continuity.</strong> On any $[-M,M]$, $\left|\frac{\sin(x/n)}{n}\right|\le\frac{M}{n^2}$, so the series converges uniformly on $[-M,M]$ by Weierstrass's $M$-test; hence $f$ is continuous on $\mathbb{R}$.`,
+      String.raw`<strong>Differentiability.</strong> The series of derivatives $\sum_{n\ge 1}\frac{\cos(x/n)}{n^2}$ satisfies $\left|\frac{\cos(x/n)}{n^2}\right|\le\frac{1}{n^2}$, hence converges uniformly on $\mathbb{R}$. Therefore $f$ is differentiable everywhere on $\mathbb{R}$ with $f'(x)=\sum_{n\ge 1}\frac{\cos(x/n)}{n^2}$.`
+    ]
+  },
+  1093: {
+    match: "f(x + 1) = f(x)$ for all $x \\in \\mathbb{R}$",
+    answer: "(B), (D)",
+    steps: [
+      String.raw`<strong>Verify (B) and (D).</strong> If $f$ is continuous and $1$-periodic, it is bounded on $[0,1]$ (hence on $\mathbb{R}$, B true) and uniformly continuous on $[0,2]$ (hence on $\mathbb{R}$, D true).`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> A discontinuous $1$-periodic function can be unbounded (A false), and a continuous $1$-periodic triangle wave is not differentiable everywhere (C false).`
+    ]
+  },
+  1094: {
+    match: String.raw`\lim_{x\to 1} f'(x) = 2013`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Apply the Mean Value Theorem.</strong> For any $x\in[0,2]\setminus\{1\}$, continuity of $f$ on $[0,2]$ and differentiability away from $1$ yield a point $c_x$ strictly between $1$ and $x$ such that $\frac{f(x)-f(1)}{x-1}=f'(c_x)$.`,
+      String.raw`<strong>Take $x\to 1$.</strong> As $x\to 1$, we have $c_x\to 1$, so $\lim_{x\to 1}\frac{f(x)-f(1)}{x-1}=\lim_{c\to 1}f'(c)=2013$. Thus $f$ is differentiable at $x=1$ with $f'(1)=2013$.`
+    ]
+  },
+  1095: {
+    match: "g(x) := \\begin{cases} 1/q",
+    answer: "(A), (D)",
+    steps: [
+      String.raw`<strong>Check $f$ and $g$.</strong> $f$ is discontinuous at every point of $(0,1]$ (positive measure), so $f$ is not Riemann integrable (B, C false). Thomae's function $g$ is bounded and continuous at every irrational (discontinuities have measure $0$), so $g$ is Riemann integrable (A true).`,
+      String.raw`<strong>Evaluate $\int_0^1 g(x)\,dx$.</strong> Since every lower Darboux sum of $g$ is $0$, $\int_0^1 g(x)\,dx=0$ (D true).`
+    ]
+  },
+  1096: {
+    match: String.raw`f(x_1, \dots, x_n) = \max\{|x_i|\}`,
+    answer: "True",
+    steps: [
+      String.raw`<strong>Show $1$-Lipschitz continuity.</strong> For $x,y\in\mathbb{R}^n$, $|f(x)-f(y)|=\left|\|x\|_\infty-\|y\|_\infty\right|\le\|x-y\|_\infty\le\|x-y\|_2$.`,
+      String.raw`<strong>Conclusion.</strong> Every Lipschitz function is uniformly continuous.`
+    ]
+  },
+  1097: {
+    match: "Let $f : (0, \\infty) \\longrightarrow \\mathbb{R}$ be a continuous function. Then $f$ maps any Cauchy sequence",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Take $f(x)=1/x$ on $(0,\infty)$ and the Cauchy sequence $x_n=1/n$.`,
+      String.raw`<strong>Verify.</strong> Then $f(x_n)=n$ is not Cauchy.`
+    ]
+  },
+  1098: {
+    match: "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a differentiable function. Then $f'(x)$ is continuous",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Define $f(x)=x^2\sin(1/x)$ for $x\neq 0$ and $f(0)=0$.`,
+      String.raw`<strong>Verify.</strong> $f$ is differentiable everywhere on $\mathbb{R}$ ($f'(0)=0$), yet $f'(x)=2x\sin(1/x)-\cos(1/x)$ has no limit as $x\to 0$.`
+    ]
+  },
+  1099: {
+    match: "Suppose $f'(x) \\ge f(x)$ for all $x \\in (0, \\infty)$",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Multiply by the integrating factor $e^{-x}$.</strong> Define $g(x)=e^{-x}f(x)$ on $[0,\infty)$. Then $g$ is continuous on $[0,\infty)$ and $g'(x)=e^{-x}(f'(x)-f(x))\ge 0$ on $(0,\infty)$.`,
+      String.raw`<strong>Deduce non-negativity.</strong> Hence $g$ is non-decreasing, so $e^{-x}f(x)=g(x)\ge g(0)=f(0)\ge 0$ for all $x>0$, giving $f(x)\ge 0$.`
+    ]
+  },
+  1100: {
+    match: String.raw`x + x^2 \cos\left(\frac{\pi}{x}\right)`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Check (i) and (iii).</strong> $\frac{f(x)-f(0)}{x}=1+x\cos(\pi/x)\to 1$, so $f'(0)=1$ (i true, iii false).`,
+      String.raw`<strong>Check (ii) and (iv).</strong> For $x\neq 0$, $f'(x)=1+2x\cos(\pi/x)+\pi\sin(\pi/x)$. At $x_n=\frac{1}{2n+3/2}\to 0^+$, $f'(x_n)=1-\pi+o(1)<0$, so $f$ is not increasing in any neighbourhood of $0$ (ii true, iv false). Exactly $2$ statements are true.`
+    ]
+  },
+  1101: {
+    match: String.raw`f(b) - f(a) = (b - a) f'\left(\frac{a + b}{2}\right)`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Prove $f$ is $C^\infty$ and $f'''\equiv 0$.</strong> Setting $b=x+1, a=x-1$ gives $f'(x)=\frac{f(x+1)-f(x-1)}{2}$, so $f'$ is differentiable; bootstrapping shows $f\in C^\infty(\mathbb{R})$. Differentiating $f(x+h)-f(x-h)=2hf'(x)$ three times in $h$ at $h=0$ yields $f'''(x)=0$ for all $x\in\mathbb{R}$.`,
+      String.raw`<strong>Conclusion.</strong> Every such $f$ is a polynomial of degree $\le 2$ (A true; B, C false; and $f(x)=-x^2$ disproves D).`
+    ]
+  },
+  1102: {
+    match: String.raw`f(x) = \frac{\sin(x^3)}{x}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check limits at both endpoints.</strong> $\lim_{x\to 0^+}\frac{\sin(x^3)}{x}=\lim_{x\to 0^+}x^2\frac{\sin(x^3)}{x^3}=0$, and $\left|\frac{\sin(x^3)}{x}\right|\le\frac{1}{x}\to 0$ as $x\to\infty$.`,
+      String.raw`<strong>Conclusion.</strong> A continuous function on $(0,\infty)$ with finite limits at $0^+$ and $+\infty$ is both bounded and uniformly continuous.`
+    ]
+  },
+  1103: {
+    match: "4321 |x - y|",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> The function $f(x)=\sum_{k=1}^{2018}|x-k|$ is $2018$-Lipschitz (hence $4321$-Lipschitz), continuous, non-differentiable at exactly the $2018$ points $1,2,\dots,2018$, and satisfies $\lim_{x\to\pm\infty}\frac{f(x)}{|x|}=2018$.`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> $|x|$ disproves (A), and $|f(x)|\le|f(0)|+4321|x|$ implies $|f(x)/x|\le 4322$ for large $|x|$, disproving (B) and (D).`
+    ]
+  },
+  1104: {
+    match: String.raw`\frac{\sin x}{\log(1 + \tan x)} = 1`,
+    answer: "True",
+    steps: [
+      String.raw`<strong>Factor into standard limits.</strong> $\frac{\sin x}{\log(1+\tan x)}=\frac{\sin x}{\tan x}\cdot\frac{\tan x}{\log(1+\tan x)}=\cos x\cdot\frac{\tan x}{\log(1+\tan x)}$.`,
+      String.raw`<strong>Take $x\to 0$.</strong> Both factors tend to $1$, so the limit is $1$.`
+    ]
+  },
+  1105: {
+    match: "f(x) = \\cos(e^x)",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Exhibit two sequences with vanishing separation.</strong> Let $x_n=\ln(2n\pi)$ and $y_n=\ln(2n\pi+\pi)$.`,
+      String.raw`<strong>Compute the jump.</strong> $y_n-x_n=\ln\left(1+\frac{1}{2n}\right)\to 0$, while $|f(y_n)-f(x_n)|=|-1-1|=2$, so $f$ is not uniformly continuous.`
+    ]
+  },
+  1106: {
+    match: "both $f$ and $f''$ are strictly positive on $\\mathbb{R}$",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Take $f(x)=e^{-x}$ on $\mathbb{R}$.`,
+      String.raw`<strong>Verify.</strong> Both $f(x)=e^{-x}>0$ and $f''(x)=e^{-x}>0$ everywhere, yet $\lim_{x\to\infty}f(x)=0\neq\infty$.`
+    ]
+  },
+  1107: {
+    match: "pointwise product $f(x)g(x)$ is uniformly continuous",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Take $f(x)=x$ and $g(x)=x$, both uniformly continuous on $\mathbb{R}$.`,
+      String.raw`<strong>Verify.</strong> Their product $f(x)g(x)=x^2$ is not uniformly continuous on $\mathbb{R}$.`
+    ]
+  },
+  1108: {
+    match: "f(x) = e^x - 3x^2",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>At least $3$ roots via IVT.</strong> $f(-1)=e^{-1}-3<0$, $f(0)=1>0$, $f(1)=e-3<0$, and $f(4)=e^4-48>0$, giving roots in $(-1,0)$, $(0,1)$, and $(1,4)$.`,
+      String.raw`<strong>At most $3$ roots via Rolle's theorem.</strong> Since $f'''(x)=e^x>0$ never vanishes, $f$ can have at most $3$ real roots. Hence it has exactly $3$.`
+    ]
+  },
+  1109: {
+    match: "1, & \\text{if } x = 0",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Identify continuity points of Thomae's function.</strong> At every rational $x$ (including $0$), $f(x)>0$ while arbitrarily close irrationals have $f=0$, so $f$ is discontinuous at all rationals.`,
+      String.raw`<strong>Continuity at irrationals.</strong> At any irrational $x_0$, only finitely many rationals in $(x_0-1,x_0+1)$ have denominator $\le N$, so $f(x)<1/N$ near $x_0$, proving continuity at every irrational.`
+    ]
+  },
+  1110: {
+    match: "f(x + y) - f(y - x) = 2x f'(y)",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Differentiate three times in $x$.</strong> Differentiating with respect to $x$ three times gives $f'''(x+y)+f'''(y-x)=0$.`,
+      String.raw`<strong>Set $x=0$.</strong> Thus $2f'''(y)=0$ for all $y\in\mathbb{R}$, so $f$ must be a polynomial of degree $\le 2$.`
+    ]
+  },
+  1111: {
+    match: String.raw`\int_0^x f(t) dt \ge f(x)`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Iterate the bound.</strong> Let $M=\max_{x\in[0,1]}f(x)$. Inductively $0\le f(x)\le M\frac{x^n}{n!}$ for all $n\ge 0$ and $x\in[0,1]$.`,
+      String.raw`<strong>Conclude uniqueness.</strong> Letting $n\to\infty$ forces $f\equiv 0$, which satisfies the condition; hence $|\mathcal{A}|=1$.`
+    ]
+  },
+  1112: {
+    match: "f(-1) = -1$, $f(1) = 1$ and $|f(x) - f(y)| \\le |x - y|^{3/2}",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Differentiate.</strong> For $x\neq y$, $\left|\frac{f(x)-f(y)}{x-y}\right|\le|x-y|^{1/2}\to 0$ as $y\to x$, so $f'(x)=0$ for all $x\in\mathbb{R}$.`,
+      String.raw`<strong>Contradiction.</strong> Hence $f$ must be constant, contradicting $f(-1)=-1\neq 1=f(1)$.`
+    ]
+  },
+  1113: {
+    match: String.raw`\log\left(1 + \sqrt{4 + x} - \sqrt{1 + x}\right)`,
+    answer: "False",
+    steps: [
+      String.raw`<strong>Rationalize the difference.</strong> $\sqrt{4+x}-\sqrt{1+x}=\frac{3}{\sqrt{4+x}+\sqrt{1+x}}\to 0$ as $x\to\infty$.`,
+      String.raw`<strong>Evaluate the limit.</strong> The limit is $\log(1+0)=0\neq\log 2$.`
+    ]
+  },
+  1114: {
+    match: "f(x) \\to 1$ and $f'(x) \\to b$ as $x \\to \\infty$. Then $b = 1$",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Apply MVT on $[n,n+1]$.</strong> There exists $c_n\in(n,n+1)$ with $f'(c_n)=f(n+1)-f(n)$.`,
+      String.raw`<strong>Take $n\to\infty$.</strong> $b=\lim f'(c_n)=1-1=0\neq 1$.`
+    ]
+  },
+  1115: {
+    match: "differentiable and bijective, then $f^{-1}$ is also differentiable",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Take $f(x)=x^3$, which is differentiable and bijective on $\mathbb{R}$.`,
+      String.raw`<strong>Check $f^{-1}$.</strong> Its inverse $f^{-1}(y)=y^{1/3}$ is not differentiable at $y=0$.`
+    ]
+  },
+  1116: {
+    match: String.raw`\left(\frac{x + \log 9}{x - \log 9}\right)^x = 81`,
+    answer: "True",
+    steps: [
+      String.raw`<strong>Rewrite numerator and denominator.</strong> $\frac{(1+(\log 9)/x)^x}{(1-(\log 9)/x)^x}\to\frac{e^{\log 9}}{e^{-\log 9}}=e^{2\log 9}$.`,
+      String.raw`<strong>Simplify.</strong> $e^{2\log 9}=9^2=81$.`
+    ]
+  },
+  1117: {
+    match: "continuous function with $\\lim_{x \\to \\infty} f(x) = 0$. Then $f$ has a maximum",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Take $f(x)=-e^{-x}$ on $[0,\infty)$.`,
+      String.raw`<strong>Verify.</strong> $f$ is continuous with $\lim_{x\to\infty}f(x)=0$, yet $f(x)<0$ for all $x\ge 0$, so $\sup f=0$ is never attained.`
+    ]
+  },
+  1118: {
+    match: "P(x) - K e^x",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Check behaviour as $x\to+\infty$ and $x\to-\infty$.</strong> As $x\to+\infty$, $Ke^x$ dominates $P(x)$, so $P(x)-Ke^x\to-\infty$.`,
+      String.raw`<strong>Apply IVT.</strong> As $x\to-\infty$, $Ke^x\to 0$ while monic even-degree $P(x)$ either tends to $+\infty$ (degree $\ge 2$) or equals $1>0$ (degree $0$), so $P(x)-Ke^x>0$ for sufficiently negative $x$. By IVT, $P(x)-Ke^x$ has a real zero.`
+    ]
+  },
+  1119: {
+    match: "f(f(f(x))) = x",
+    answer: "True (Proof)",
+    steps: [
+      String.raw`<strong>Show $f$ is strictly increasing.</strong> Since $f^3=\operatorname{id}$, $f$ is bijective; being continuous, $f$ is strictly monotone. If $f$ were strictly decreasing, then $f^3$ would be strictly decreasing, contradicting $f^3(x)=x$. Hence $f$ is strictly increasing.`,
+      String.raw`<strong>Deduce $f(x)=x$.</strong> If $f(x)>x$ for some $x$, strict monotonicity gives $f(f(f(x)))>f(f(x))>f(x)>x$, contradicting $f^3(x)=x$; similarly $f(x)<x$ is impossible. Thus $f(x)=x$ for all $x\in\mathbb{R}$.`
+    ]
+  },
+  1120: {
+    match: "takes every value exactly twice",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Pick an extremum between two preimages.</strong> Suppose $f$ takes every value in $\mathbb{R}$ exactly twice. Let $f^{-1}(0)=\{a,b\}$ with $a<b$. On $[a,b]$, $f$ cannot be constant, so WLOG $M=\max_{[a,b]}f>0$, attained at some $x_0\in(a,b)$.`,
+      String.raw`<strong>Derive a third preimage.</strong> For every $y\in(0,M)$, IVT gives one root of $f(x)=y$ in $(a,x_0)$ and a second in $(x_0,b)$. Now let $x_1\neq x_0$ be the second point where $f(x_1)=M$. If $x_1\notin[a,b]$, say $x_1>b$, then since $f(b)=0<M=f(x_1)$, IVT on $[b,x_1]$ produces a third root of $f(x)=M/2$ outside $[a,b]$, contradiction. (If $x_1\in(a,b)$, say $x_0<x_1$, then $\min_{[x_0,x_1]}f<M$ yields a value near $M$ attained at least $3$ times in $(a,b)$, again a contradiction.)`
+    ]
+  },
+  1121: {
+    match: String.raw`f(x) = \frac{\sin x}{|x| + \cos x}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify denominator never vanishes.</strong> For $|x|<1$, $\cos x>\cos 1>0$; for $|x|\ge 1$, $|x|+\cos x\ge 1-1=0$ with strict inequality since $\cos(\pm 1)>0$. Thus $f$ is smooth on $\mathbb{R}\setminus\{0\}$.`,
+      String.raw`<strong>Check differentiability at $x=0$.</strong> $\lim_{x\to 0}\frac{f(x)-f(0)}{x}=\lim_{x\to 0}\frac{\sin x}{x}\cdot\frac{1}{|x|+\cos x}=1$, so $f'(0)=1$ (and $f'$ is continuous at $0$). Hence $f$ is differentiable everywhere.`
+    ]
+  },
+  1122: {
+    match: String.raw`f(x) = \frac{1 - \cos x}{x^2}`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Check $\lim_{x\to 0^+}f(x)$.</strong> $\lim_{x\to 0^+}\frac{1-\cos x}{x^2}=\frac{1}{2}$ exists finitely, so setting $f(0)=\frac{1}{2}$ gives a continuous extension to $[0,\infty)$.`,
+      String.raw`<strong>Eliminate (A), (C), (D).</strong> None of $\sin(1/x)$, $\cos(1/x)$, or $1/x$ has a finite limit as $x\to 0^+$.`
+    ]
+  },
+  1123: {
+    match: "p(1) = -1, p(2) = 1, p(3) = 11",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> The cubic polynomial $p(x)=x^3-2x^2+x-1$ satisfies $p(1)=-1$, $p(2)=1$, $p(3)=11$, and $p(4)=35$.`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> A real cubic has $1$ or $3$ real roots counting multiplicity (ruling out A and B), and complex roots occur in conjugate pairs so $i-1$ and $i+1$ would force at least $4$ roots (ruling out D).`
+    ]
+  },
+  1124: {
+    match: "equation $f'(x) = \\frac{1}{2}$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Lower bound $|f'(x)|$.</strong> Dividing $|f(x)-f(y)|\ge|x-y|$ by $|x-y|$ and letting $y\to x$ gives $|f'(x)|\ge 1$ for all $x\in\mathbb{R}$.`,
+      String.raw`<strong>Conclusion.</strong> Hence $f'(x)=\frac{1}{2}$ has no solution.`
+    ]
+  },
+  1125: {
+    match: "g(x) = (f(x))^2$ is uniformly continuous",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Express $f$ as a composition.</strong> Since $f\ge 0$, $f(x)=\sqrt{g(x)}$.`,
+      String.raw`<strong>Use uniform continuity of $\sqrt{\cdot}$.</strong> Because $|\sqrt{u}-\sqrt{v}|\le\sqrt{|u-v|}$ on $[0,\infty)$, $\sqrt{\cdot}$ is uniformly continuous on $[0,\infty)$, so $f=\sqrt{\cdot}\circ g$ is uniformly continuous on $\mathbb{R}$.`
+    ]
+  },
+  1126: {
+    match: "f(i) = 0$, for all $i \\in \\mathbb{Z}$",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> $f(x)=\arctan(x)\sin(\pi x)$ has image $(-\pi/2,\pi/2)$ (not closed, A false); $f\equiv 0$ has image $\{0\}$ (not open, B false); and $f(x)=x\sin(\pi x)$ is not uniformly continuous (C false).`,
+      String.raw`<strong>Conclusion.</strong> None of (A), (B), (C) holds in general.`
+    ]
+  },
+  1127: {
+    match: "has image containing a non-empty open subset of $\\mathbb{R}$",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Disprove (C).</strong> A constant function $f:S^1\to\mathbb{R}$ has a singleton image, which contains no nonempty open subset of $\mathbb{R}$.`,
+      String.raw`<strong>Confirm (A), (B), (D).</strong> Compactness of $S^1$ gives (A) and (B), and IVT on $f(z)-f(-z)$ gives (D).`
+    ]
+  },
+  1128: {
+    match: String.raw`\int_a^b f(x) \, dx = \int_a^b f'(x) \, dx`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Identify $f$.</strong> Differentiating $\int_a^b(f(x)-f'(x))\,dx=0$ with respect to $b$ gives $f'(x)=f(x)$ everywhere; with $f(0)=1$, this uniquely determines $f(x)=e^x$.`,
+      String.raw`<strong>Identify the false statement.</strong> $f(x)=e^x$ is injective, unbounded, and unique, while its image $(0,\infty)$ is not compact (B is false).`
+    ]
+  },
+  1129: {
+    match: "cannot be the image of $(0, 1]$ under $f$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Rule out $(0,1)$.</strong> Because $f$ is continuous on all of $\mathbb{R}$, $f([0,1])=f((0,1])\cup\{f(0)\}$ must be compact. Adding the single point $f(0)$ to $(0,1)$ cannot produce a compact set (both $0$ and $1$ are missing).`,
+      String.raw`<strong>Verify (A), (C), (D) are possible.</strong> $f\equiv 0$ gives $\{0\}$; $f(x)=1-x$ gives $[0,1)$; and $f(x)=\frac{1+\sin(2\pi x)}{2}$ gives $[0,1]$.`
+    ]
+  },
+  1130: {
+    match: String.raw`(1 - x^2)^{\frac{3}{2}}`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Compute $f'$ on $(-1,1)$ and outside $[-1,1]$.</strong> For $|x|<1$, $f'(x)=-3x\sqrt{1-x^2}$; for $|x|>1$, $f'(x)=0$.`,
+      String.raw`<strong>Check $x=\pm 1$.</strong> Both one-sided derivatives at $\pm 1$ equal $0$, matching $\lim_{x\to\pm 1}f'(x)=0$. Hence $f$ is differentiable and $f'$ is continuous.`
+    ]
+  },
+  1131: {
+    match: "If $f$ and $f \\circ g$ are continuous, then $g$ is continuous",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> Since $f:[0,1]\to f([0,1])$ is a continuous bijection (strictly increasing) from compact $[0,1]$ to Hausdorff $f([0,1])$, $f^{-1}$ is continuous on $f([0,1])$. Hence $g=f^{-1}\circ(f\circ g)$ is continuous.`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> Discontinuous $f$ with $g=\operatorname{id}$ disproves (A); $f=\operatorname{id}$ with discontinuous $g$ disproves (B); and $g\equiv 0$ with discontinuous $f$ disproves (D).`
+    ]
+  },
+  1132: {
+    match: String.raw`f(x) = \frac{e^{-\frac{1}{x}}}{x}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check limits at endpoints.</strong> Setting $t=1/x\to\infty$, $\lim_{x\to 0^+}f(x)=\lim_{t\to\infty}t e^{-t}=0$, and $\lim_{x\to 1^-}f(x)=e^{-1}$.`,
+      String.raw`<strong>Conclusion.</strong> $f$ extends continuously to compact $[0,1]$, hence is uniformly continuous on $(0,1)$.`
+    ]
+  },
+  1133: {
+    match: "vanishes at $10$ distinct points in $\\mathbb{R}$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Apply Rolle's theorem repeatedly.</strong> Each differentiation reduces the guaranteed number of distinct zeros by $1$, so $f^{(n)}$ has at least $10-n\ge 1$ zeros for every $1\le n\le 9$ (B true).`,
+      String.raw`<strong>Eliminate (A), (C), (D).</strong> A degree-$10$ polynomial with $10$ distinct real roots has $f^{(n)}$ of degree $10-n<10$ (ruling out A and C) and $f^{(10)}$ constant nonzero (ruling out D).`
+    ]
+  },
+  1134: {
+    match: "equation $f(x) = f'(x)$ admits",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Apply Rolle's theorem to $g(x)=e^{-x}f(x)$.</strong> We have $g(0)=g(1)=0$, so there exists at least one $c\in(0,1)$ with $g'(c)=e^{-c}(f'(c)-f(c))=0$, i.e., $f(c)=f'(c)$.`,
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> $f(x)=x(1-x)$ has exactly one solution while $f\equiv 0$ has infinitely many.`
+    ]
+  },
+  1135: {
+    match: String.raw`\sin\left(\frac{\pi}{3}\right) + \cos\left(\frac{\pi}{4}\right)`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Evaluate the number.</strong> $\sin(\pi/3)+\cos(\pi/4)=\frac{\sqrt{3}+\sqrt{2}}{2}$, which is a sum of algebraic numbers and hence algebraic (satisfies $(4x^2-5)^2=24$).`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> All rationals are algebraic (infinitely many), while $\pi$ and $e$ are transcendental.`
+    ]
+  },
+  1136: {
+    match: "for some sequence $x_n \\to +\\infty$",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Connectedness.</strong> If $y_1<c<y_2$ with $y_1,y_2\in A$, then for every $M>0$ there exist $u_M,v_M>M$ with $f(u_M)<c<f(v_M)$; by IVT there exists $w_M>M$ with $f(w_M)=c$, so $c\in A$. Thus $A$ is an interval (connected).`,
+      String.raw`<strong>Eliminate (B) and (C).</strong> $f(x)=x\sin x$ gives $A=\mathbb{R}$ (neither compact nor a singleton).`
+    ]
+  },
+  1137: {
+    match: "continuous bounded function, then:",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> Let $g(x)=f(x)-x$. Since $f$ is bounded, $g(x)\to+\infty$ as $x\to-\infty$ and $g(x)\to-\infty$ as $x\to+\infty$, so IVT guarantees $x\in\mathbb{R}$ with $f(x)=x$.`,
+      String.raw`<strong>Eliminate (A), (C), (D).</strong> $\sin(x^2)$ disproves (A) and (D), and $\arctan x$ disproves (C).`
+    ]
+  },
+  1138: {
+    match: String.raw`\lim_{x \to +\infty} f'(x) = 1`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Show $f$ is unbounded.</strong> For sufficiently large $x\ge M$, $f'(x)>1/2$, so $f(x)\ge f(M)+\frac{1}{2}(x-M)\to+\infty$ (C true, A false).`,
+      String.raw`<strong>Eliminate (B) and (D).</strong> $f(x)=x+e^{-x}$ is neither increasing everywhere nor has bounded derivative on $\mathbb{R}$.`
+    ]
+  },
+  1139: {
+    match: String.raw`x^{\frac{2}{3}} \log x`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Uniform continuity on $[0,1]$.</strong> Since $\lim_{x\to 0^+}x^{2/3}\log x=0=f(0)$, $f$ is continuous on compact $[0,1]$ and hence uniformly continuous on $[0,1]$.`,
+      String.raw`<strong>Uniform continuity on $[1,\infty)$.</strong> On $[1,\infty)$, $f'(x)=x^{-1/3}\left(\frac{2}{3}\log x+1\right)\to 0$ as $x\to\infty$, so $f'$ is bounded on $[1,\infty)$. Combining both pieces proves $f$ is uniformly continuous on $[0,\infty)$.`
+    ]
+  },
+  1140: {
+    match: String.raw`|f(x) - f(y)| \ge \frac{1}{2} |x - y|`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Injectivity and surjectivity.</strong> The inequality directly implies $f$ is injective (hence strictly monotone), and $|f(x)-f(0)|\ge\frac{1}{2}|x|\to\infty$ as $|x|\to\infty$ forces $f(\mathbb{R})=\mathbb{R}$ by IVT.`
+    ]
+  },
+  1141: {
+    match: String.raw`\lim_{x \to \infty} f(x) = 0 \text{ if } f \text{ is uniformly continuous}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C) (Barbalat's Lemma).</strong> If $f(x)\not\to 0$, there exist $\varepsilon>0$ and $x_n\to\infty$ with $|f(x_n)|\ge\varepsilon$. Uniform continuity gives $\delta>0$ such that $|f(x)|\ge\varepsilon/2$ on each $[x_n-\delta,x_n+\delta]$, contradicting Cauchy convergence of $\int_a^\infty f(x)\,dx$.`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> $f(x)=\sin(x^2)$ is differentiable and bounded with convergent improper integral yet $\lim_{x\to\infty}f(x)$ does not exist.`
+    ]
+  },
+  1142: {
+    match: String.raw`\frac{n^2 + (\sin e^x)^n}{7n^2 + x^8}`,
+    answer: "2",
+    steps: [
+      String.raw`<strong>Pass the limit inside the integral.</strong> Dividing numerator and denominator by $n^2$ gives $\frac{1+(\sin e^x)^n/n^2}{7+x^8/n^2}$, which converges uniformly on $[0,1]$ to $\frac{1}{7}$.`,
+      String.raw`<strong>Compute $14\alpha$.</strong> $\alpha=\int_0^1\frac{1}{7}\,dx=\frac{1}{7}$, so $14\alpha=2$.`
+    ]
+  },
+  1143: {
+    match: String.raw`\frac{|\cos(2x) - \cos(x)|}{x^a}`,
+    answer: "$(1, 3)$",
+    steps: [
+      String.raw`<strong>Check convergence near $0$.</strong> As $x\to 0^+$, $|\cos(2x)-\cos x|\sim\frac{3}{2}x^2$, so $\frac{|\cos(2x)-\cos x|}{x^a}\sim\frac{3}{2}x^{2-a}$, which is integrable at $0$ iff $a-2<1\iff a<3$.`,
+      String.raw`<strong>Check convergence near $\infty$.</strong> Since $|\cos(2x)-\cos x|$ is $2\pi$-periodic, nonnegative, and has positive average value, the tail integral over $[1,\infty)$ converges iff $a>1$. Hence $a\in(1,3)$.`
+    ]
+  },
+  1144: {
+    match: String.raw`S_f := \left\{ t \in (0, \infty) : \int_{0}^{\infty} \left(f(x)\right)^t \, dx < \infty \right\}`,
+    answer: "(a) True, (b) True",
+    steps: [
+      String.raw`<strong>(a) $S_f$ is an interval.</strong> If $t_1<t<t_2$ with $t_1,t_2\in S_f$, then $f(x)^t\le f(x)^{t_1}+f(x)^{t_2}$ everywhere (split by $f(x)\le 1$ vs. $f(x)>1$), so $t\in S_f$. Thus $S_f$ is connected.`,
+      String.raw`<strong>(b) Singleton example ($S_f=\{1\}$).</strong> Take $f(x)=\frac{1}{(x+2)(\log(x+2))^2}+\sum_{n=2}^\infty 2^n\max(0,\, 1 - n^2 2^n|x-n|)$. Then $\int_0^\infty f<\infty$, the logarithmic tail makes $\int f^{1-\varepsilon}=\infty$ for all $\varepsilon>0$, and the spikes make $\int f^{1+\varepsilon}=\infty$ for all $\varepsilon>0$.`
+    ]
+  },
+  1145: {
+    match: String.raw`I_1 = \int_{1}^{\infty} \frac{dx}{x\sqrt{x^2 + 1}}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Check $I_1$ and $I_2$.</strong> $\frac{1}{x\sqrt{x^2+1}}\le\frac{1}{x^2}$ on $[1,\infty)$ gives convergence of $I_1$, and $e^{-x^2}\le e^{-x}$ on $[1,\infty)$ gives convergence of $I_2$ ($=\sqrt{\pi}/2$).`
+    ]
+  },
+  1146: {
+    match: String.raw`\int_{1}^{\infty} f(x)dx$ converges and $\lim_{x \to \infty} f(x) = \text{L}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Contradiction if $L\neq 0$.</strong> If $L>0$ (or $L<0$), then $f(x)$ stays bounded away from $0$ by $|L|/2$ on $[M,\infty)$ for large $M$, forcing $\int_1^\infty f(x)\,dx$ to diverge. Hence $L=0$.`
+    ]
+  },
+  1147: {
+    match: "Every bounded monotonic function is a function of bounded variation",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> For any bounded monotonic function $f$ on $[a,b]$, every partition sum telescopes to $|f(b)-f(a)|<\infty$.`,
+      String.raw`<strong>Eliminate (A), (C), (D).</strong> $x\sin(\pi/x)$ disproves (A), a step function disproves (C), and every BV function on $[a,b]$ is bounded (D false).`
+    ]
+  },
+  1148: {
+    match: "not of bounded variation on any interval",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Unbounded variation on any interval $[a,b]$.</strong> Alternating $2N$ rational and irrational partition points in $[a,b]$ yields variation $\sum_{i=1}^{2N-1}|f(x_i)-f(x_{i-1})|=2N-1\to\infty$.`
+    ]
+  },
+  1149: {
+    match: String.raw`\sqrt{f^2 + g^2}`,
+    answer: "(3), (4)",
+    steps: [
+      String.raw`<strong>Verify (3) and (4).</strong> $f^2+g^2$ is Riemann integrable and nonnegative, and $t\mapsto\sqrt{t}$ is continuous on $[0,M]$, so $\sqrt{f^2+g^2}$ is Riemann integrable (3 true). Composing two continuous functions gives a continuous (hence Riemann integrable) function (4 true).`,
+      String.raw`<strong>Eliminate (1) and (2).</strong> Composing $\mathbf{1}_{(0,1]}$ with Thomae's function disproves (1), and $g(x)=x$ on $(0,1]$ with $g(0)=1$ makes $1/g$ unbounded, disproving (2).`
+    ]
+  },
+  1150: {
+    match: String.raw`\int_{0}^{1} \frac{n x^n}{1 + x} \, dx`,
+    answer: "$\\frac{1}{2}$",
+    steps: [
+      String.raw`<strong>Integrate by parts.</strong> $\int_0^1\frac{n x^n}{1+x}\,dx=\frac{n}{n+1}\left[\frac{x^{n+1}}{1+x}\right]_0^1+\frac{n}{n+1}\int_0^1\frac{x^{n+1}}{(1+x)^2}\,dx$.`,
+      String.raw`<strong>Take $n\to\infty$.</strong> The boundary term tends to $\frac{1}{2}$, and the remaining integral is bounded by $\int_0^1 x^{n+1}\,dx=\frac{1}{n+2}\to 0$, giving $\frac{1}{2}$.`
+    ]
+  },
+  1151: {
+    match: String.raw`\left| \int_a^b f(x)dx - \int_c^d f(x)dx \right|`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Choose intervals of equal length.</strong> Fix arbitrary $a,c\in\mathbb{R}$ and $h>0$, and set $b=a+h$, $d=c+h$. Then $|(b-a)-(d-c)|=0$, so $\int_a^{a+h}f(x)\,dx=\int_c^{c+h}f(x)\,dx$.`,
+      String.raw`<strong>Divide by $h$ and let $h\to 0^+$.</strong> By continuity of $f$, $f(a)=\lim_{h\to 0^+}\frac{1}{h}\int_a^{a+h}f(x)\,dx=\lim_{h\to 0^+}\frac{1}{h}\int_c^{c+h}f(x)\,dx=f(c)$, so $f$ is constant.`
+    ]
+  },
+  1152: {
+    match: String.raw`y(t) \leq \int_0^t y(s)ds`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Iterate the integral bound on $[0,T]$.</strong> Fix $T>0$ and let $M=\max_{t\in[0,T]}y(t)$. By induction on $n\ge 0$, $0\le y(t)\le M\frac{t^n}{n!}$ for all $t\in[0,T]$.`,
+      String.raw`<strong>Take $n\to\infty$.</strong> Since $\frac{T^n}{n!}\to 0$, we obtain $y(t)=0$ on $[0,T]$ for every $T>0$, so $y\equiv 0$.`
+    ]
+  },
+  1153: {
+    match: "intersect at the point $(4/5, 8/5)$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Area under $f(x)=x+1/x$ on $[1/2,2]$.</strong> $\int_{1/2}^2\left(x+\frac{1}{x}\right)dx=\left[\frac{x^2}{2}+\log x\right]_{1/2}^2=\frac{15}{8}+2\log 2$.`,
+      String.raw`<strong>Subtract the two trapezoids under the tangents.</strong> On $[1/2,4/5]$ and $[4/5,2]$, the trapezoid areas sum to $\frac{1}{2}\left(\frac{3}{10}+\frac{6}{5}\right)\left(\frac{5}{2}+\frac{8}{5}\right)=\frac{3}{4}\cdot\frac{41}{10}=\frac{123}{40}$. Hence the enclosed area is $\left(\frac{15}{8}-\frac{123}{40}\right)+2\log 2=2\log 2-\frac{6}{5}$.`
+    ]
+  },
+  1154: {
+    match: String.raw`\int_0^1 f(x)g(nx)dx`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Partition $[0,1]$ into $n$ equal subintervals.</strong> Write $\int_0^1 f(x)g(nx)\,dx=\sum_{k=0}^{n-1}\int_{k/n}^{(k+1)/n}f(k/n)g(nx)\,dx+\sum_{k=0}^{n-1}\int_{k/n}^{(k+1)/n}(f(x)-f(k/n))g(nx)\,dx$.`,
+      String.raw`<strong>Evaluate the main term and bound the error.</strong> By $1$-periodicity of $g$, the first sum equals $\left(\frac{1}{n}\sum_{k=0}^{n-1}f(k/n)\right)\int_0^1 g(u)\,du\to\left(\int_0^1 f\right)\left(\int_0^1 g\right)$. By uniform continuity of $f$, the error is bounded by $\omega_f(1/n)\|g\|_\infty\to 0$.`
+    ]
+  },
+  1155: {
+    match: String.raw`p(N)\int_{N}^{\infty}e^{-x^{2}}dx=0`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Bound the Gaussian tail.</strong> For $N\ge 1$ and $x\ge N$, $e^{-x^2}\le\frac{x}{N}e^{-x^2}$, so $0\le\int_N^\infty e^{-x^2}\,dx\le\frac{1}{N}\int_N^\infty x e^{-x^2}\,dx=\frac{e^{-N^2}}{2N}$.`,
+      String.raw`<strong>Take $N\to\infty$.</strong> Since $e^{-N^2}$ decays faster than any polynomial $|p(N)|$ grows, $|p(N)|\int_N^\infty e^{-x^2}\,dx\le\frac{|p(N)|e^{-N^2}}{2N}\to 0$.`
+    ]
+  },
+  1156: {
+    match: String.raw`\sum_{i=1}^n |f(t_i) - f(t_{i-1})|^2 < 1`,
+    answer: "False",
+    steps: [
+      String.raw`<strong>Bounded $2$-variation implies existence of one-sided limits.</strong> If $f$ failed to have a left or right limit at some $c\in[0,1]$, it would oscillate by $\ge\varepsilon$ infinitely often near $c$, making $\sum|f(t_i)-f(t_{i-1})|^2$ arbitrarily large.`,
+      String.raw`<strong>Deduce Riemann integrability.</strong> Thus $f$ is a regulated function (bounded, with finite one-sided limits everywhere), which has at most countably many discontinuities and is therefore Riemann integrable.`
+    ]
+  },
+  1157: {
+    match: String.raw`\sum_{k=1}^n f\left(\frac{k}{n}\right) - n \int_0^1 f(x) \,dx`,
+    answer: "3",
+    steps: [
+      String.raw`<strong>Compare right Riemann sum with the integral on each subinterval.</strong> For $f\in C^2[0,1]$, $\int_{(k-1)/n}^{k/n}\left(f(k/n)-f(x)\right)dx=\frac{1}{2n^2}f'(k/n)+O(1/n^3)$.`,
+      String.raw`<strong>Sum and take $n\to\infty$.</strong> Multiplying by $n$ and summing gives $\frac{1}{2n}\sum_{k=1}^n f'(k/n)+O(1/n)\to\frac{1}{2}\int_0^1 f'(x)\,dx=\frac{f(1)-f(0)}{2}=\frac{\sin(1)}{2}$.`
+    ]
+  },
+  1158: {
+    match: String.raw`\left( \int_0^1 (f(x))^{4n} \, dx \right)^{1/4n}`,
+    answer: "$\\max_{x \\in [0, 1]} |f(x)|$",
+    steps: [
+      String.raw`<strong>Note $(f(x))^{4n}=|f(x)|^{4n}$.</strong> As in Q1086, $a_n=\|f\|_{L^{4n}[0,1]}\le M=\max_{x\in[0,1]}|f(x)|$.`,
+      String.raw`<strong>Lower bound via continuity.</strong> For any $\varepsilon>0$, $|f(x)|\ge M-\varepsilon$ on a subinterval of positive length $L$, giving $\liminf a_n\ge M-\varepsilon$. Thus $\lim_{n\to\infty}a_n=\max_{x\in[0,1]}|f(x)|$.`
+    ]
+  },
+  1159: {
+    match: String.raw`F(x) := \int_x^{2x} e^{-2t} t^{-1} \, dt`,
+    answer: "$\\ln 2$",
+    steps: [
+      String.raw`<strong>Squeeze the exponential factor.</strong> For $t\in[x,2x]$, $e^{-4x}\le e^{-2t}\le e^{-2x}$.`,
+      String.raw`<strong>Integrate $t^{-1}$ and take $x\to 0^+$.</strong> $e^{-4x}\ln 2\le F(x)\le e^{-2x}\ln 2$, so $\lim_{x\to 0^+}F(x)=\ln 2$.`
+    ]
+  },
+  1160: {
+    match: String.raw`\int_0^\infty (f(x))^2 \, dx < \infty`,
+    answer: "(a) False, (b) False",
+    steps: [
+      String.raw`<strong>(a) Counterexample.</strong> Sum continuous triangular spikes centered at $n\ge 2$ of height $n$ and base width $2/n^3$: $\int_0^\infty f=\sum\frac{1}{n^2}<\infty$, while $\int_0^\infty f^2=\frac{2}{3}\sum\frac{1}{n}=\infty$.`,
+      String.raw`<strong>(b) Counterexample.</strong> $f(x)=\frac{1}{1+x}$ has $\int_0^\infty f^2=1<\infty$, while $\int_0^\infty f=\infty$.`
+    ]
+  },
+  1161: {
+    match: String.raw`\int_{-1}^{x}f(t)dt-\int_{x}^{1}f(t)dt=0`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Show $(-1,1)$ fails property P.</strong> Take $f(t)=1$ on $[-1,0]$ and $f(t)=-1$ on $(0,1]$. Then $G(x)=\int_{-1}^x f-\int_x^1 f$ satisfies $G(x)>0$ on $(-1,1)$ and vanishes only at $x=\pm 1$.`,
+      String.raw`<strong>Show $[-1,1)$ has property P.</strong> Let $I=\int_{-1}^1 f(t)\,dt$; then $G(-1)=-I$ and $G(1)=I$. If $I=0$, $x=-1\in[-1,1)$ works; if $I\neq 0$, IVT gives a root in $(-1,1)\subset[-1,1)$.`
+    ]
+  },
+  1162: {
+    match: String.raw`\frac{1}{N}\int_{\sqrt{N}}^{N}xf(x)dx=0`,
+    answer: "Proof (a), (b)",
+    steps: [
+      String.raw`<strong>(a)</strong> For $x\in[\sqrt{N},N]$, $\frac{x}{N}\le 1$, so $\left|\frac{1}{N}\int_{\sqrt{N}}^N x f(x)\,dx\right|\le\int_{\sqrt{N}}^N |f(x)|\,dx\to 0$ as $N\to\infty$ since $\int_0^\infty|f|<\infty$.`,
+      String.raw`<strong>(b)</strong> On $[0,\sqrt{N}]$, $\left|\frac{1}{N}\int_0^{\sqrt{N}} x f(x)\,dx\right|\le\frac{1}{\sqrt{N}}\int_0^\infty |f(x)|\,dx\to 0$. Adding (a) and this bound gives $\lim_{N\to\infty}\frac{1}{N}\int_0^N x f(x)\,dx=0$.`
+    ]
+  },
+  1163: {
+    match: String.raw`I_a = \int_a^\infty \frac{1}{x\sqrt{1+x^2}} dx`,
+    answer: "(a), (c)",
+    steps: [
+      String.raw`<strong>Check $I$.</strong> Substituting $u=\pi-x$ gives $\int_0^{\pi/2}\frac{du}{\sqrt{\sin u}}$; since $\sin u\sim u$ near $0$, $\frac{1}{\sqrt{\sin u}}\sim u^{-1/2}$ is integrable, so $I$ converges (a true).`,
+      String.raw`<strong>Check $I_a$.</strong> At $\infty$, $\frac{1}{x\sqrt{1+x^2}}\sim\frac{1}{x^2}$ (integrable); near $0^+$, it is $\sim\frac{1}{x}$ (non-integrable). Thus $I_a$ converges for $a=1/2$ and diverges for $a=0$ (c true).`
+    ]
+  },
+  1164: {
+    match: String.raw`F(x) = \int_0^x f(t)dt, \quad \forall x \in [0,1]`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> Since $f$ is Riemann integrable (hence bounded by $M$), $|F(x)-F(y)|\le M|x-y|$, so $F$ is Lipschitz, hence uniformly continuous (C true) and Riemann integrable (A true).`,
+      String.raw`<strong>Eliminate (B) and (D).</strong> $f=\mathbf{1}_{\{1/2\}}$ has $F\equiv 0$ (B false), and $f=\mathbf{1}_{[1/2,1]}$ has $F$ not differentiable at $1/2$ (D false).`
+    ]
+  },
+  1165: {
+    match: String.raw`\int_{0}^{1}f(x)dx=\int_{0}^{1}xf(x)dx=0`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> If $f\equiv 0$, both hold. If $f\not\equiv 0$, $\int_0^1 f=0$ forces at least one sign change in $(0,1)$ (A true). If $f$ had only one sign change at $c\in(0,1)$, then $(x-c)f(x)$ would keep a constant sign on $[0,1]$ without vanishing identically, contradicting $\int_0^1(x-c)f(x)\,dx=0$. Thus $f$ has at least two zeros (B true).`,
+      String.raw`<strong>Eliminate (C) and (D).</strong> $f$ can have $3$ or more zeros (e.g., orthogonal polynomials of higher degree).`
+    ]
+  },
+  1166: {
+    match: String.raw`e^{-x/\epsilon}(\cos(3x)+x^{2}+\sqrt{x+4})`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Substitute $u=x/\epsilon$.</strong> The integral becomes $\int_0^\infty e^{-u}\left(\cos(3\epsilon u)+\epsilon^2 u^2+\sqrt{\epsilon u+4}\right)du$.`,
+      String.raw`<strong>Take $\epsilon\to 0^+$ via DCT.</strong> The integrand converges to $e^{-u}(1+0+2)=3e^{-u}$, whose integral on $[0,\infty)$ is $3$.`
+    ]
+  },
+  1167: {
+    match: String.raw`\sup_{f\in\mathcal{F}}\int_{1}^{3}\frac{f(x)}{x}dx`,
+    answer: "$\\ln\\left(\\frac{4}{3}\\right)$",
+    steps: [
+      String.raw`<strong>Upper bound.</strong> For any $f\in\mathcal{F}$, since $\int_1^3 f=0$ and $|f|\le 1$, $\int_1^3\frac{f(x)}{x}\,dx=\int_1^3\left(\frac{1}{x}-\frac{1}{2}\right)f(x)\,dx\le\int_1^2\left(\frac{1}{x}-\frac{1}{2}\right)dx+\int_2^3\left(\frac{1}{2}-\frac{1}{x}\right)dx=\ln 2-\ln\frac{3}{2}=\ln\frac{4}{3}$.`,
+      String.raw`<strong>Attainment in the limit.</strong> Approximating the step function $\mathbf{1}_{[1,2]}-\mathbf{1}_{[2,3]}$ by continuous functions in $\mathcal{F}$ shows the supremum equals $\ln\left(\frac{4}{3}\right)$.`
+    ]
+  },
+  1168: {
+    match: "If $f$ is uniformly continuous, then $\\lim_{t\\rightarrow\\infty}f(t)$ exists",
+    answer: "(a) True, (b) False",
+    steps: [
+      String.raw`<strong>(a) True.</strong> By Barbalat's lemma, if $\int_0^\infty f(x)\,dx$ converges and $f$ is uniformly continuous, then $\lim_{t\to\infty}f(t)=0$.`,
+      String.raw`<strong>(b) False.</strong> $f(x)=\sin(x^2)$ has convergent improper integral on $[0,\infty)$ yet is not uniformly continuous.`
+    ]
+  },
+  1169: {
+    match: String.raw`I_{\lambda}=\int_{0}^{1}\frac{dx}{(1-x)^{\lambda}}`,
+    answer: "(A), (B), (D)",
+    steps: [
+      String.raw`<strong>Determine convergence intervals.</strong> $I_\lambda$ converges iff $\lambda<1$, and $K_\lambda$ converges iff $\lambda>1$.`,
+      String.raw`<strong>Check options.</strong> $\lambda=0$ satisfies (A); $\lambda=2$ satisfies (B); no $\lambda$ satisfies both $\lambda<1$ and $\lambda>1$ (C false); and $\lambda=1$ satisfies (D).`
+    ]
+  },
+  1170: {
+    match: String.raw`\int_{-1}^{1}f(x)x^{n}dx=0`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Conditions (A) and (B) are equivalent by linearity. By Weierstrass's theorem, choose polynomials $p_k\to f$ uniformly on $[-1,1]$; then $\int_{-1}^1 f(x)^2\,dx=\lim\int_{-1}^1 f(x)p_k(x)\,dx=0$, forcing $f\equiv 0$.`,
+      String.raw`<strong>Eliminate (C) and (D).</strong> $f(x)=1$ disproves (C), and $f(x)=x$ disproves (D).`
+    ]
+  },
+  1171: {
+    match: String.raw`\frac{\sin(n^{2}x)+\cos(e^{n}x)}{1+n^{2}x^{2}}`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Bound the integrand.</strong> $|f_n(x)|\le\frac{2}{1+n^2 x^2}$ for all $x\in[0,1]$.`,
+      String.raw`<strong>Integrate and take $n\to\infty$.</strong> $\left|\int_0^{1-\sin(1/n)}f_n(x)\,dx\right|\le\int_0^1\frac{2}{1+n^2 x^2}\,dx=\frac{2}{n}\tan^{-1}n\to 0$.`
+    ]
+  },
+  1172: {
+    match: "decreasing function on $[1,\\infty)$ taking non-negative values",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Check (a), (b), (c).</strong> Continuous narrow spikes of height $1$ and width $1/n^2$ at each integer $n\ge 1$ give $\int_1^\infty f<\infty$ while $\sum f(n)=\infty$ and $f(x)\not\to 0$, so both (a) and (b) are false (B true). Statement (c) is the standard integral test (C true).`
+    ]
+  },
+  1173: {
+    match: String.raw`\int_{0}^{1} f(x) \, dx = \sum_{n=1}^{\infty} n^{-n}`,
+    answer: "False",
+    steps: [
+      String.raw`<strong>Compare the two sides.</strong> On $(0,1)$, $0<x^x<1$, so $\int_0^1 f(x)\,dx<1$.`,
+      String.raw`<strong>Lower bound the series.</strong> On the other hand, $\sum_{n=1}^\infty n^{-n}>1+\frac{1}{4}=\frac{5}{4}>1$ (the true Sophomore's dream identity has alternating signs: $\int_0^1 x^x\,dx=\sum_{n=1}^\infty(-1)^{n-1}n^{-n}$).`
+    ]
+  },
+  1174: {
+    match: String.raw`\left(\int_0^1 f(x) \, dx\right) \left(\int_0^1 g(x) \, dx\right)`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Use the double integral of $(f(x)-f(y))(g(x)-g(y))$.</strong> Because both $f$ and $g$ are monotonically increasing, $(f(x)-f(y))(g(x)-g(y))\ge 0$ for all $x,y\in[0,1]$.`,
+      String.raw`<strong>Expand and separate variables.</strong> $0\le\int_0^1\int_0^1(f(x)-f(y))(g(x)-g(y))\,dx\,dy=2\int_0^1 f(x)g(x)\,dx-2\left(\int_0^1 f(x)\,dx\right)\left(\int_0^1 g(y)\,dy\right)$, yielding the inequality.`
+    ]
+  },
+  1175: {
+    match: String.raw`\int_{a}^{a+1}[x]dx`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Write $a=k+r$ with $k=[a]\in\mathbb{Z}$ and $r\in[0,1)$.</strong> Then $[x]=k$ on $[k+r,k+1)$ (length $1-r$) and $[x]=k+1$ on $[k+1,k+1+r)$ (length $r$).`,
+      String.raw`<strong>Sum both parts.</strong> $\int_a^{a+1}[x]\,dx=k(1-r)+(k+1)r=k+r=a$.`
+    ]
+  },
+  1176: {
+    match: "triangle in the real plane bounded by the $x$-axis, the $y$-axis, and the line $x+y=2$",
+    answer: "(B) (assuming $\\iint_T f(x)g(y)\\,dx\\,dy$)",
+    steps: [
+      String.raw`<strong>Note on truncated source prompt.</strong> The expression to evaluate is missing after "Then"; for the standard ISI problem $\iint_T f(x)g(y)\,dx\,dy$, since the support $[0,1]\times[0,1]$ lies completely inside $T=\{x\ge 0, y\ge 0, x+y\le 2\}$, the integral equals $\int_0^1\int_0^1 x\,dy\,dx=\frac{1}{2}$.`
+    ]
+  },
+  1177: {
+    match: String.raw`f(x)=\int_0^x|\frac{1}{2}-t|dt`,
+    answer: "(A), (B), (D)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (D).</strong> (A) and (B) are continuous on $[0,1]$, and (D) is bounded with only one discontinuity, so all three are Riemann integrable.`,
+      String.raw`<strong>Eliminate (C).</strong> (C) has upper integral $1$ and lower integral $-1$, so it is not Riemann integrable.`
+    ]
+  },
+  1178: {
+    match: String.raw`n\int_0^1\frac{x^n}{x+1}dx`,
+    answer: "0.50",
+    steps: [
+      String.raw`<strong>Integrate by parts.</strong> $n\int_0^1\frac{x^n}{x+1}\,dx=\frac{n}{n+1}\left(\frac{1}{2}+\int_0^1\frac{x^{n+1}}{(x+1)^2}\,dx\right)$.`,
+      String.raw`<strong>Take $n\to\infty$.</strong> Since $0\le\int_0^1\frac{x^{n+1}}{(x+1)^2}\,dx\le\frac{1}{n+2}\to 0$, the limit is $0.50$.`
+    ]
+  },
+  1179: {
+    match: String.raw`f(x):=\sin(\pi x/2)`,
+    answer: "1",
+    steps: [
+      String.raw`<strong>Find $g(y)$ on $[0,3]$.</strong> On $(0,1)$, $\sin(\pi x/2)>x$ increases iterates to $1$; on $(1,2)$, $x_1\in(0,1)$ so iterates also converge to $1$. At $y=0,2$, $g(y)=0$. On $(2,3]$, $x_1\in[-1,0)$, and by oddness of $f$ iterates decrease to $-1$.`,
+      String.raw`<strong>Integrate $g$.</strong> $\int_0^3 g(y)\,dy=\int_0^2 1\,dy+\int_2^3(-1)\,dy=2-1=1$.`
+    ]
+  },
+  1180: {
+    match: String.raw`\int_{0}^{1}sin^{2}(x)f(x)dx`,
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Form a nonnegative linear combination.</strong> $\int_0^1(\sin x-\cos x)^2 f(x)\,dx=1-2(1)+1=0$.`,
+      String.raw`<strong>Derive contradiction.</strong> Since $(\sin x-\cos x)^2 f(x)\ge 0$ is continuous on $[0,1]$, it must vanish identically, forcing $f\equiv 0$ and contradicting $\int_0^1\sin^2 x\,f(x)\,dx=1$. Thus $S=\emptyset$.`
+    ]
+  },
+  1181: {
+    match: String.raw`\frac{ne^{x}}{1+n^{2}x^{2}}`,
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Substitute $u=nx$.</strong> $\int_0^1\frac{n e^x}{1+n^2 x^2}\,dx=\int_0^n\frac{e^{u/n}}{1+u^2}\,du$.`,
+      String.raw`<strong>Apply Dominated Convergence.</strong> The integrand is dominated by $\frac{e}{1+u^2}\in L^1(0,\infty)$ and converges pointwise to $\frac{1}{1+u^2}$, yielding $\int_0^\infty\frac{du}{1+u^2}=\frac{\pi}{2}$ (note option (b) duplicates (a) in the source).`
+    ]
+  },
+  1182: {
+    match: String.raw`lim_{n\rightarrow\infty}\int_{0}^{1}f(x)^{n}dx=0`,
+    answer: "False",
+    steps: [
+      String.raw`<strong>Bound $|f|$ by $1$.</strong> If $|f(x_0)|>1$ for some $x_0\in[0,1]$, then $|f(x)|\ge 1+\delta$ on some subinterval of length $L>0$, so for even $n$, $\int_0^1 f(x)^n\,dx\ge L(1+\delta)^n\to\infty$, contradicting (ii).`,
+      String.raw`<strong>Derive contradiction.</strong> Thus $|f(x)|\le 1$ everywhere on $[0,1]$. Combined with $\int_0^1(1-f(x))\,dx=0$ and continuity, this forces $f\equiv 1$, for which $\int_0^1 f(x)^n\,dx=1\neq 0$.`
+    ]
+  },
+  1183: {
+    match: String.raw`\int_{0}^{t} f(x) \, dx = \int_{t}^{1} f(x) \, dx`,
+    answer: "(a), (b)",
+    steps: [
+      String.raw`<strong>Differentiate in $t$.</strong> By the Fundamental Theorem of Calculus, $f(t)=-f(t)$ for all $t\in[0,1]$, so $f\equiv 0$.`,
+      String.raw`<strong>Check options.</strong> The zero function is differentiable (a true) and monotonic (b true), while $\int_0^1 f=0$ (c false) and $f(x)=0$ (d false).`
+    ]
+  },
+  1184: {
+    match: String.raw`f_{k}(x) = \frac{x^{k}}{(1+x)^{2}}`,
+    answer: "(a), (c)",
+    steps: [
+      String.raw`<strong>Verify (a) and (c).</strong> Each $f_k$ is $C^1$ on $[0,\infty)$, hence of bounded variation on every compact interval (a true). On $[0,1]$, $0\le f_k(x)\le x^k$, so $\int_0^1 f_k(x)\,dx\to 0$ (c true).`,
+      String.raw`<strong>Eliminate (b) and (d).</strong> On $[0,\infty)$, $f_1(x)\sim 1/x$ is not integrable (b false); on $[0,1]$, $f_k(x)\to 0$ for $x<1$ and $f_k(1)=1/4$, so convergence is not uniform (d false).`
+    ]
+  },
+  1185: {
+    match: String.raw`\int_{1}^{\infty}\frac{|f(x)|}{|g(x)|}dx`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Asymptotic comparison at $\infty$.</strong> As $x\to\infty$, $\frac{|f(x)|}{|g(x)|}\sim c\,x^{m-n}$ for some $c>0$.`,
+      String.raw`<strong>Apply the $p$-test.</strong> The integral converges iff $n-m>1$, which for integers $m,n$ is equivalent to $n-m\ge 2$.`
+    ]
+  },
+  1186: {
+    match: String.raw`\int_{\epsilon}^{2\epsilon}\frac{e^{(x-1)^{2}}}{x}dx`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Apply the Mean Value Theorem for integrals.</strong> Since $1/x>0$, there exists $c_\epsilon\in[\epsilon,2\epsilon]$ such that $\int_\epsilon^{2\epsilon}\frac{e^{(x-1)^2}}{x}\,dx=e^{(c_\epsilon-1)^2}\int_\epsilon^{2\epsilon}\frac{dx}{x}=e^{(c_\epsilon-1)^2}\log 2$.`,
+      String.raw`<strong>Take $\epsilon\to 0^+$.</strong> Since $c_\epsilon\to 0$, $L=e^{(-1)^2}\log 2=e\log 2$.`
+    ]
+  },
+  1187: {
+    match: String.raw`\int_{0}^{a}(n+1)x^{n}f(x)dx=0`,
+    answer: "Proof (a), (b)",
+    steps: [
+      String.raw`<strong>(a)</strong> Since $f$ is continuous on $[0,1]$, $|f(x)|\le M$ for some $M$. Thus $\left|\int_0^a(n+1)x^n f(x)\,dx\right|\le M a^{n+1}\to 0$ as $n\to\infty$ because $0<a<1$.`,
+      String.raw`<strong>(b)</strong> Given $\varepsilon>0$, since $f(1)=0$, choose $a\in(0,1)$ such that $|f(x)|<\varepsilon/2$ for all $x\in[a,1]$. Then $\left|\int_a^1(n+1)x^n f(x)\,dx\right|\le\frac{\varepsilon}{2}(1-a^{n+1})<\frac{\varepsilon}{2}$, and by (a) the integral on $[0,a]$ has magnitude $<\varepsilon/2$ for large $n$.`
+    ]
+  },
+  1188: {
+    match: "P_{n,\\delta}(x)=(1+\\cos x-\\cos\\delta)^{n}",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Check $|1+\cos x-\cos\delta|$ outside $[-\delta,\delta]$.</strong> For $x\in[-\pi,\pi]\setminus[-\delta,\delta]$, we have $-1\le\cos x<\cos\delta<1$ and $\cos\delta>-1$, so $|1+\cos x-\cos\delta|<1$ (bounded by $1$).`,
+      String.raw`<strong>Apply Dominated Convergence.</strong> Thus $P_{n,\delta}(x)\to 0$ pointwise a.e. on $[-\pi,\pi]\setminus[-\delta,\delta]$ with $|f(x)P_{n,\delta}(x)|\le\|f\|_\infty$, giving limit $0$ (D true). Inside $(-\delta,\delta)$, $P_{n,\delta}(x)\to+\infty$, ruling out (A), (B), (C).`
+    ]
+  },
+  1189: {
+    match: String.raw`\frac{1}{t^{2}}(e^{-at^{2}}-e^{-bt^{2}})`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Rewrite as a double integral.</strong> Use $\frac{e^{-at^2}-e^{-bt^2}}{t^2}=\int_a^b e^{-ut^2}\,du$.`,
+      String.raw`<strong>Interchange order via Tonelli's theorem.</strong> $\int_a^b\left(\int_0^\infty e^{-ut^2}\,dt\right)du=\int_a^b\frac{\sqrt{\pi}}{2\sqrt{u}}\,du=\sqrt{\pi}(\sqrt{b}-\sqrt{a})$.`
+    ]
+  },
+  1190: {
+    match: String.raw`(x^{2}+(\cos\theta)\sqrt{x^{2}-1})^{n}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Expand by the binomial theorem.</strong> $f_n(x)=\sum_{k=0}^n\binom{n}{k}x^{2(n-k)}(x^2-1)^{k/2}\int_0^\pi\cos^k\theta\,d\theta$.`,
+      String.raw`<strong>Eliminate odd powers of $\cos\theta$.</strong> By symmetry $\cos(\pi-\theta)=-\cos\theta$, $\int_0^\pi\cos^k\theta\,d\theta=0$ for all odd $k$. For even $k=2m$, $(x^2-1)^{k/2}=(x^2-1)^m$ is a polynomial in $x$, so $f_n(x)$ is a polynomial for every $n\in\mathbb{N}$.`
+    ]
+  },
+  1191: {
+    match: "The composite function $g\\circ f$ is Riemann integrable",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> Thomae's function $f$ and the $1$-discontinuity function $g$ are both Riemann integrable (A, B true). Moreover, $(f\circ g)(0)=0$ and $(f\circ g)(x)=f(1)=1$ for $x\in(0,1]$, so $f\circ g=g$ is Riemann integrable (C true).`,
+      String.raw`<strong>Eliminate (D).</strong> $(g\circ f)(x)=1$ on $\mathbb{Q}\cap(0,1]$ and $0$ otherwise (Dirichlet-type), which is not Riemann integrable.`
+    ]
+  },
+  1192: {
+    match: String.raw`\frac{1^{4}+2^{4}+\cdots+n^{4}}{n^{5}}`,
+    answer: "2.20",
+    steps: [
+      String.raw`<strong>Evaluate both Riemann sums.</strong> $\frac{1}{n}\sum_{k=1}^n\left(\frac{k}{n}\right)^4\to\int_0^1 x^4\,dx=\frac{1}{5}=0.20$.`,
+      String.raw`<strong>Second term.</strong> $\frac{1}{n}\sum_{k=1}^{3n}\frac{1}{\sqrt{1+k/n}}\to\int_0^3\frac{dx}{\sqrt{1+x}}=\left[2\sqrt{1+x}\right]_0^3=2$. Adding both gives $2.20$.`
+    ]
+  },
+  1193: {
+    match: String.raw`(x-\pi)e^{\sin x}`,
+    answer: "2.00",
+    steps: [
+      String.raw`<strong>Substitute $u=\pi-x$ in the first half.</strong> $\int_0^{\pi/2}(x-\pi)e^{\sin x}\,dx=-\int_{\pi/2}^\pi u e^{\sin u}\,du$, which cancels $\int_{\pi/2}^\pi x e^{\sin x}\,dx$.`,
+      String.raw`<strong>Integrate the remaining constant.</strong> $\int_{\pi/2}^\pi\frac{4}{\pi}\,dx=\frac{4}{\pi}\cdot\frac{\pi}{2}=2.00$.`
+    ]
+  },
+  1194: {
+    match: String.raw`\int_{\log n}^{e^{n}}x^{2022}e^{-x^{9}}dx`,
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Show the improper integral converges.</strong> Since $x^{2022}e^{-x^9}=O(x^{-2})$ as $x\to\infty$, the integral $\int_1^\infty x^{2022}e^{-x^9}\,dx$ converges.`,
+      String.raw`<strong>Bound by the tail.</strong> For $n\ge 3$, $0\le\int_{\log n}^{e^n}x^{2022}e^{-x^9}\,dx\le\int_{\log n}^\infty x^{2022}e^{-x^9}\,dx\to 0$ as $\log n\to\infty$.`
+    ]
+  },
+  1195: {
+    match: String.raw`\lim_{n\rightarrow\infty}\frac{1}{n}\int_{0}^{n}xf(x)dx=0`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Split the integral at $\sqrt{n}$.</strong> $\frac{1}{n}\int_0^n x f(x)\,dx=\frac{1}{n}\int_0^{\sqrt{n}} x f(x)\,dx+\frac{1}{n}\int_{\sqrt{n}}^n x f(x)\,dx$.`,
+      String.raw`<strong>Bound both pieces.</strong> The first term is $\le\frac{1}{\sqrt{n}}\int_0^\infty f(x)\,dx\to 0$, and the second term is $\le\int_{\sqrt{n}}^\infty f(x)\,dx\to 0$ since $\int_0^\infty f<\infty$.`
+    ]
+  },
+  1196: {
+    match: String.raw`\frac{1}{\sqrt{4n^{2}-1^{2}}}+\frac{1}{\sqrt{4n^{2}-2^{2}}}`,
+    answer: "(2)",
+    steps: [
+      String.raw`<strong>Rewrite as a Riemann sum.</strong> $s_n=\frac{1}{n}\sum_{k=1}^n\frac{1}{\sqrt{4-(k/n)^2}}$.`,
+      String.raw`<strong>Evaluate the integral.</strong> $\lim_{n\to\infty}s_n=\int_0^1\frac{dx}{\sqrt{4-x^2}}=\left[\sin^{-1}\frac{x}{2}\right]_0^1=\frac{\pi}{6}$.`
+    ]
+  },
+  1197: {
+    match: String.raw`\int_{2}^{\infty}\frac{1}{x(\log x)^{2}}dx`,
+    answer: "(3)",
+    steps: [
+      String.raw`<strong>Evaluate the integral.</strong> $\int_2^\infty\frac{dx}{x(\log x)^2}=\left[-\frac{1}{\log x}\right]_2^\infty=\frac{1}{\log 2}<\infty$, so the integral converges.`,
+      String.raw`<strong>Apply the integral test.</strong> Since $\frac{1}{x(\log x)^2}$ is positive and decreasing on $[2,\infty)$, the series $\sum_{k=2}^\infty\frac{1}{k(\log k)^2}$ also converges.`
+    ]
+  },
+  1198: {
+    match: String.raw`\int_{0}^{\infty}\sqrt{x}e^{-x^{2}/100}dx < \infty`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Split at $x=1$.</strong> On $[0,1]$, $\sqrt{x}e^{-x^2/100}$ is continuous, so $\int_0^1\sqrt{x}e^{-x^2/100}\,dx<\infty$.`,
+      String.raw`<strong>Compare on $[1,\infty)$.</strong> For $x\ge 1$, $\sqrt{x}\le x$, so $\int_1^\infty\sqrt{x}e^{-x^2/100}\,dx\le\int_1^\infty x e^{-x^2/100}\,dx=50e^{-1/100}<\infty$.`
+    ]
+  },
+  1199: {
+    match: String.raw`x^{n}\sin\left(\frac{\pi}{2x}\right) - x^{k}`,
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Isolate the oscillating term.</strong> Since $x^k$ is of bounded variation on $[0,1]$ for every integer $k\ge 0$, $f_{n,k}$ is of bounded variation iff $g_n(x)=x^n\sin(\frac{\pi}{2x})$ ($g_n(0)=0$) is of bounded variation.`,
+      String.raw`<strong>Check $n\ge 2$ vs. $n\le 1$.</strong> For $n\ge 2$, $g_n'(x)$ is bounded on $(0,1]$, so $g_n$ is Lipschitz and hence of bounded variation. For $n\in\{0,1\}$, evaluating at $x_m=\frac{1}{2m+1}$ gives variation $\ge\sum\frac{1}{2m+1}=\infty$. Thus $n\ge 2$ and all $k\ge 0$.`
+    ]
+  },
+  1200: {
+    match: "A_{n} = U(f,P_{n}) - L(f,P_{n})",
+    answer: "(c), (d)",
+    steps: [
+      String.raw`<strong>Compute $A_n$.</strong> For $f(x)=x$ on $[0,1]$ with uniform mesh $1/n$, $A_n=\sum_{k=1}^n\frac{1}{n}\cdot\frac{1}{n}=\frac{1}{n}$.`,
+      String.raw`<strong>Check options.</strong> $nA_n=1\neq 0$ (a false), $\sum 1/n=\infty$ (b false), $A_n=1/n$ is strictly decreasing (c true), and $\sum_{n=1}^\infty\frac{1}{n(n+1)}=1$ (d true).`
+    ]
+  },
+
   720: {
     match: "Let $a > 0$. Find the sum of the infinite series:\n\\[ 1 + \\frac{(\\log a)^2}{2!} + \\frac{(\\log a)^4}{4!} + \\frac{(\\log a)^",
     answer: "$\\frac12(a+a^{-1})$",
