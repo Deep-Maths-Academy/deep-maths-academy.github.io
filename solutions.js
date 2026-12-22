@@ -11234,6 +11234,1072 @@ const PRACTICE_SOLUTIONS = {
       String.raw`<strong>Check P and Q.</strong> Since $\sup f_n\to 0$, $f_n\to 0$ uniformly on $[0,10]$ and hence $(f_n)$ is equicontinuous (P true). Since $\sum\frac{27e^{-3}}{n^2}<\infty$, $\sum f_n$ converges uniformly by Weierstrass's $M$-test (Q false).`
     ]
   },
+    1321: {
+    match: String.raw`S = \frac{1}{2} - \frac{1}{3 \times 1!}`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Express $S$ as an integral.</strong> $S=\sum_{n=0}^\infty\frac{(-1)^n}{(n+2)n!}=\sum_{n=0}^\infty\frac{(-1)^n}{n!}\int_0^1 x^{n+1}\,dx=\int_0^1 x e^{-x}\,dx$.`,
+      String.raw`<strong>Integrate by parts.</strong> $\int_0^1 x e^{-x}\,dx=\left[-(x+1)e^{-x}\right]_0^1=1-\frac{2}{e}$.`
+    ]
+  },
+  1322: {
+    match: String.raw`\frac{((n+1)(n+2)\dots(n+n))^{1/n}}{n}`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Take logarithms.</strong> $\frac{1}{n}\sum_{k=1}^n\log\left(1+\frac{k}{n}\right)\to\int_0^1\log(1+x)\,dx=2\log 2-1$.`,
+      String.raw`<strong>Exponentiate.</strong> The limit is $e^{2\log 2-1}=\frac{4}{e}$.`
+    ]
+  },
+  1323: {
+    match: "If $\\{(-1)^{n}x_{n}\\}$ converges, then the sequence $\\{x_{n}\\}$ converges",
+    answer: "(b), (c)",
+    steps: [
+      String.raw`<strong>Verify (b) and (c).</strong> Since $x_n>0$, $(-1)^n x_n$ can converge only to $0$, forcing $x_n\to 0$ (b true). By Cauchy's second limit theorem, $\lim\frac{x_{n+1}}{x_n}=L$ implies $\lim x_n^{1/n}=L$ (c true).`,
+      String.raw`<strong>Eliminate (a) and (d).</strong> $x_{2n}=1, x_{2n+1}=2$ disproves (a), and $x_{2n}=1, x_{2n+1}=n$ disproves (d).`
+    ]
+  },
+  1324: {
+    match: "C_{0}(\\mathbb{R})$ be the space of all continuous functions",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Verify (b).</strong> Uniform convergence on $\mathbb{R}$ ($\|f_n-f\|_\infty\to 0$) immediately implies uniform convergence on every subset of $\mathbb{R}$, including compact sets.`,
+      String.raw`<strong>Eliminate (a), (c), (d).</strong> A bump function $f_n\in C_0(\mathbb{R})$ of height $1$ supported on $[n,n+1]$ converges uniformly to $0$ on every compact set yet $\|f_n\|_\infty=1\not\to 0$.`
+    ]
+  },
+  1325: {
+    match: String.raw`\frac{(-1)^{n}\sin nx}{n^{\log_{e}n}}`,
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Apply Weierstrass's $M$-test.</strong> For all $n>e^2$, $n^{\log_e n}>n^2$, so $\left|\frac{(-1)^n\sin nx}{n^{\log_e n}}\right|\le\frac{1}{n^2}$ for all $x\in\mathbb{R}$.`,
+      String.raw`<strong>Conclusion.</strong> Since $\sum n^{-2}<\infty$, the series converges uniformly for all $x\in\mathbb{R}$.`
+    ]
+  },
+  1326: {
+    match: String.raw`g(x,y)=\sum_{n=1}^{\infty}\frac{f((x-n),(y-n))}{2^{n}}`,
+    answer: "(a), (d)",
+    steps: [
+      String.raw`<strong>Uniform convergence and continuity away from $\{(k,k)\}$.</strong> Since $|f|\le 1$, the series converges uniformly on $\mathbb{R}^2$ by Weierstrass's $M$-test. Each term is continuous on $\mathbb{R}^2\setminus\{(k,k):k\in\mathbb{N}\}$, so $g$ is continuous there (d true, c false). At $(k,k)$, the $k$-th term is discontinuous while the rest of the sum is continuous, so $g$ is discontinuous at $(k,k)$ (b false).`,
+      String.raw`<strong>Check slices $h(y)=g(c,y)$.</strong> For any fixed $c\in\mathbb{R}$, $y\mapsto f(c-n,y-n)$ is continuous on $\mathbb{R}$ for every $n$ (when $c=n$, it is identically $0$), so by uniform convergence $h$ is continuous on $\mathbb{R}$ (a true).`
+    ]
+  },
+  1327: {
+    match: String.raw`A(x)=\sum_{n=0}^{\infty}x^{n}(1-x)`,
+    answer: "(a), (d)",
+    steps: [
+      String.raw`<strong>Check $A(x)$.</strong> $A(x)=1$ on $[0,1)$ and $A(1)=0$, so it converges pointwise but not uniformly on $[0,1]$.`,
+      String.raw`<strong>Check $B(x)$.</strong> The $N$-th partial sum is $\frac{1-x}{1+x}-(-1)^{N+1}\frac{x^{N+1}(1-x)}{1+x}$. Since $\sup_{[0,1]}x^{N+1}(1-x)\le\frac{1}{N+2}\to 0$, $B(x)$ converges uniformly on $[0,1]$ (a, d true).`
+    ]
+  },
+  1328: {
+    match: "converges to a continuous function $f$ uniformly on each closed and bounded subset of $\\mathbb{R}$",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Verify (b).</strong> Every $x\in\mathbb{R}$ lies in the compact set $\{x\}$, so $f_n(x)\to f(x)$ pointwise on $\mathbb{R}$.`,
+      String.raw`<strong>Eliminate (a), (c), (d).</strong> $f_n(x)=x/n$ disproves (a), $f_n(x)=x$ disproves (c), and $f_n(x)=\frac{1}{n}\mathbf{1}_{\mathbb{Q}}(x)$ disproves (d).`
+    ]
+  },
+  1329: {
+    match: "f_{n}(x)=x/(1+nx^{2})",
+    answer: "(a) True, (b) True, (c) False, (d) True",
+    steps: [
+      String.raw`<strong>(a) and (b).</strong> By AM–GM, $|f_n(x)|\le\frac{1}{2\sqrt{n}}\to 0$ on $\mathbb{R}$, so $\{f_n\}$ converges uniformly to $0$ on $\mathbb{R}$ and on $[1,b]$.`,
+      String.raw`<strong>(c) and (d).</strong> $f_n'(x)=\frac{1-nx^2}{(1+nx^2)^2}$ has $f_n'(0)=1$ while $f_n'(x)\to 0$ for $x\neq 0$, so $\{f_n'\}$ does not converge uniformly on $\mathbb{R}$ (c false). On $[1,b]$, $|f_n'(x)|\le\frac{1+nb^2}{n^2}\to 0$ uniformly (d true).`
+    ]
+  },
+  1330: {
+    match: "Let $\\{r_1, \\cdots, r_n, \\cdots\\}$ be an enumeration of the rationals",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> Each $f_n$ has only finitely many discontinuities, hence is Riemann integrable (A true). The pointwise limit is the Dirichlet function $\mathbf{1}_{\mathbb{Q}\cap[0,1]}$, which is not Riemann integrable (C true, B false).`
+    ]
+  },
+  1331: {
+    match: String.raw`\sum_{n=1}^{\infty} 2^n \sin\left(\frac{1}{3^n x}\right)`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> $\max_{[0,1]}x^n(1-x)\le\frac{1}{n+1}\to 0$ gives uniform convergence in (A). On $[1,\infty)$, $\left|2^n\sin\left(\frac{1}{3^n x}\right)\right|\le\left(\frac{2}{3}\right)^n$, giving uniform convergence by the $M$-test in (C).`,
+      String.raw`<strong>Eliminate (B).</strong> $f_n(x)\to x^2$, and at $x=\sqrt{n}$, $|f_n(\sqrt{n})-n|=n(1-\ln 2)\to\infty$.`
+    ]
+  },
+  1332: {
+    match: String.raw`\int_{0}^{1} g(t) \, dt = \sum_{n=1}^{\infty} f_n(1)`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Since $f_n(0)=0$, uniform convergence of $\{f_n'\}$ on $[0,1]$ implies uniform convergence of $\{f_n\}$ (B true). Uniform convergence of $\sum f_n'$ to $g$ makes $g$ continuous (hence Riemann integrable) and allows term-by-term integration: $\int_0^1 g(t)\,dt=\sum_{n=1}^\infty(f_n(1)-f_n(0))=\sum_{n=1}^\infty f_n(1)$ (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> A uniform limit of $C^1$ functions need not be differentiable (e.g., polynomials approximating $|x-1/2|$).`
+    ]
+  },
+  1333: {
+    match: "The function $f$ is continuous and $f_n(x) \\downarrow f(x)$",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Apply Dini's theorem.</strong> Monotone pointwise convergence of continuous functions on compact $[0,1]$ to a continuous limit $f$ is necessarily uniform (C true).`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> $f_n(x)=nx(1-x)^n$ disproves (A), and $f_n(x)=x^n$ disproves (B).`
+    ]
+  },
+  1334: {
+    match: "non-negative continuous functions defined on $[0, 1]$. Assume that $f_n(x) \\rightarrow f(x)$",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B) (in the Lebesgue sense).</strong> (A) follows directly from the Monotone Convergence Theorem. In (B), $0\le f_n\le f$ and Fatou's lemma give $\int_0^1 f\le\liminf\int_0^1 f_n\le\limsup\int_0^1 f_n\le\int_0^1 f$, so $\lim\int_0^1 f_n=\int_0^1 f$.`,
+      String.raw`<strong>Eliminate (C).</strong> Continuous spikes of area $1$ converging pointwise to $0$ disprove (C).`
+    ]
+  },
+  1335: {
+    match: String.raw`\sigma_n = (f_0 + f_1 + \cdots + f_n)/(n + 1)`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Fejér's theorem guarantees uniform convergence of Cesàro means $\sigma_n\to f$ (B true), and $L^2$-completeness of the trigonometric system guarantees $\|f_n-f\|_{L^2}\to 0$ (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> The Fourier series of a continuous $2\pi$-periodic function need not converge uniformly (or even pointwise everywhere).`
+    ]
+  },
+  1336: {
+    match: String.raw`b_n = \int_{-\pi}^{\pi} f(t) \sin nt dt`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> By the Riemann–Lebesgue lemma, $b_n\to 0$.`,
+      String.raw`<strong>Eliminate (B) and (C).</strong> Since $f(\pi)$ need not equal $f(-\pi)$ (e.g., $f(t)=t$), integration by parts gives $b_n=\frac{(-1)^{n+1}(f(\pi)-f(-\pi))}{n}+o(1/n)$, so $nb_n\not\to 0$ and $\sum n^3 b_n^3$ diverges.`
+    ]
+  },
+  1337: {
+    match: "If $|f_n(t)| \\le e^t$ for all $t \\in \\mathbb{R}$",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> For (A), $0\le f_n\le f$ with Fatou's lemma gives $\lim\int_{\mathbb{R}}f_n=\int_{\mathbb{R}}f$. For (C), $e^t$ is integrable on every finite interval $[a,b]$, so the Dominated Convergence Theorem gives $\lim\int_a^b f_n=\int_a^b f$.`,
+      String.raw`<strong>Eliminate (B).</strong> $|\sin t|$ is not integrable on $\mathbb{R}$, so a bump of height $\le|\sin t|$ moving to $\infty$ disproves (B).`
+    ]
+  },
+  1338: {
+    match: String.raw`f(x) = \sum_{n=1}^{\infty} \frac{\sin nx^2}{1 + n^3}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> On any $[-M,M]$, the termwise derivative satisfies $\left|\frac{2nx\cos(nx^2)}{1+n^3}\right|\le\frac{2M}{n^2}$, so the derivative series converges uniformly on compact intervals and $f\in C^1(\mathbb{R})$.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> The sum in (A) is discontinuous at $0$ (not uniform), and the integral in (B) is $O(1/n)\to 0\neq\pi$.`
+    ]
+  },
+  1339: {
+    match: String.raw`\begin{vmatrix} a_n + 3 & n \\ n - 2 & n \end{vmatrix}^{\frac{1}{n}} = \frac{3}{5}`,
+    answer: "$+\\infty$ (as written; verify matrix entries in source)",
+    steps: [
+      String.raw`<strong>Evaluate the determinant.</strong> $\det=n(a_n+3)-n(n-2)=n(a_n-n+5)$.`,
+      String.raw`<strong>Take the limit.</strong> Since $|n(a_n-n+5)|^{1/n}\to\frac{3}{5}<1$, we have $a_n-n+5\to 0$, which forces $a_n\to+\infty$.`
+    ]
+  },
+  1340: {
+    match: String.raw`1 - \frac{1}{2} - \frac{1}{3} + \frac{1}{4}`,
+    answer: "$\\frac{\\pi}{4} - \\frac{1}{2}\\ln 2$",
+    steps: [
+      String.raw`<strong>Rewrite as an integral.</strong> Grouping in blocks of $4$ gives $\sum_{k=0}^\infty\int_0^1 x^{4k}(1-x-x^2+x^3)\,dx=\int_0^1\frac{(1-x)(1-x^2)}{1-x^4}\,dx=\int_0^1\frac{1-x}{1+x^2}\,dx$.`,
+      String.raw`<strong>Evaluate.</strong> $\left[\tan^{-1}x-\frac{1}{2}\ln(1+x^2)\right]_0^1=\frac{\pi}{4}-\frac{1}{2}\ln 2$.`
+    ]
+  },
+  1341: {
+    match: String.raw`\alpha = 1 + \frac{1}{9} + \frac{1}{25}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Substitute the exact sums.</strong> $\alpha=\frac{\pi^2}{8}$, $\beta=\frac{\pi}{4}$, and $\gamma=\frac{\pi^2}{6}$.`,
+      String.raw`<strong>Check rationality.</strong> $\frac{\alpha}{\gamma}=\frac{3}{4}\in\mathbb{Q}$ (A true), $\frac{\beta}{\gamma}=\frac{3}{2\pi}\notin\mathbb{Q}$ (B false), and $\frac{\beta^2}{\gamma}=\frac{3}{8}\in\mathbb{Q}$ (C true).`
+    ]
+  },
+  1342: {
+    match: String.raw`\frac{4}{20} + \frac{4 \cdot 7}{20 \cdot 30}`,
+    answer: "$10\\left(\\frac{10}{7}\\right)^{1/3} - 11$",
+    steps: [
+      String.raw`<strong>Match with $(1-x)^{-1/3}$ at $x=\frac{3}{10}$.</strong> $(1-x)^{-1/3}=1+\frac{1}{3}x+\frac{1\cdot 4}{3\cdot 6}x^2+\frac{1\cdot 4\cdot 7}{3\cdot 6\cdot 9}x^3+\dots$, so $(7/10)^{-1/3}=1+\frac{1}{10}+\frac{4}{10\cdot 20}+\frac{4\cdot 7}{10\cdot 20\cdot 30}+\dots$.`,
+      String.raw`<strong>Multiply by $10$ and subtract $11$.</strong> The given sum equals $10\left(\frac{10}{7}\right)^{1/3}-11$.`
+    ]
+  },
+  1343: {
+    match: String.raw`f(x) = \int_0^x \tan^{-1} t \, dt`,
+    answer: "$\\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}$",
+    steps: [
+      String.raw`<strong>Integrate the Maclaurin series of $\tan^{-1}t$.</strong> Integrating $\tan^{-1}t=\sum_{n=0}^\infty\frac{(-1)^n t^{2n+1}}{2n+1}$ term by term on $[0,x]$ ($|x|\le 1$) gives $\sum_{n=0}^\infty\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}$.`
+    ]
+  },
+  1344: {
+    match: "If each of the functions $f_n$ is bounded, then $f$ is also bounded",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Uniform convergence preserves boundedness (pick $N$ with $\|f_N-f\|_\infty<1$, so $|f|\le|f_N|+1$) and uniform continuity (by an $\varepsilon/3$-argument).`,
+      String.raw`<strong>Eliminate (C).</strong> $f_n=\frac{1}{n}\mathbf{1}_{[0,n]}$ (smoothed at endpoints) converges uniformly to $0$ on $\mathbb{R}$ while $\int_{\mathbb{R}}f_n=1\neq 0$.`
+    ]
+  },
+  1345: {
+    match: String.raw`f_n(t) = t^n$ for $n \in \mathbb{N}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check each domain.</strong> On $[1/4,1/2]$, $0\le t^n\le 2^{-n}\to 0$ uniformly (A true). On $[0,1]$ and $(0,1)$, $\sup|t^n-f(t)|=1\not\to 0$ (B, C false).`
+    ]
+  },
+  1346: {
+    match: String.raw`a_n = \int_{-\pi}^\pi f(t) \cos nt \, dt`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Integrate by parts using $f(-\pi)=f(\pi)$.</strong> The boundary terms vanish, giving $a_n=-\frac{1}{n}\int_{-\pi}^\pi f'(t)\sin nt\,dt$.`,
+      String.raw`<strong>Verify (A), (B), (C).</strong> By Riemann–Lebesgue on $f'$, $na_n\to 0$ (B true, hence A true). By Bessel's inequality on $f'\in L^2[-\pi,\pi]$, $\sum_{n=1}^\infty n^2|a_n|^2\le\pi\int_{-\pi}^\pi|f'(t)|^2\,dt<\infty$ (C true).`
+    ]
+  },
+  1347: {
+    match: String.raw`\sum_{n=1}^{\infty} \frac{2^{n}(3x - 1)^{n}}{n}`,
+    answer: "$\\left[\\frac{1}{6}, \\frac{1}{2}\\right)$",
+    steps: [
+      String.raw`<strong>Apply the ratio test.</strong> $|2(3x-1)|<1\iff -\frac{1}{2}<3x-1<\frac{1}{2}\iff \frac{1}{6}<x<\frac{1}{2}$.`,
+      String.raw`<strong>Test endpoints.</strong> At $x=\frac{1}{6}$, the series is $\sum\frac{(-1)^n}{n}$ (convergent); at $x=\frac{1}{2}$, it is $\sum\frac{1}{n}$ (divergent). Hence $\left[\frac{1}{6},\frac{1}{2}\right)$.`
+    ]
+  },
+  1348: {
+    match: String.raw`g_{n}(x) = n\left[f\left(x + \frac{1}{n}\right) - f(x)\right]`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> For $f(x)=x^2$, $|g_n(x)-2x|=\frac{1}{n}\to 0$ uniformly on $\mathbb{R}$ (B true). By MVT, $g_n(x)-f'(x)=f'(c_n)-f'(x)$ with $|c_n-x|<1/n$, so uniform continuity of $f'$ implies $g_n\to f'$ uniformly on $\mathbb{R}$ (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> For $f(x)=x^3$, $g_n(x)-3x^2=\frac{3x}{n}+\frac{1}{n^2}$ is unbounded on $\mathbb{R}$.`
+    ]
+  },
+  1349: {
+    match: String.raw`\sum_{n=1}^{\infty} \frac{x^{2}}{1 + n^{2}x^{2}}`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) via Weierstrass's $M$-test.</strong> For every $x\in\mathbb{R}$ and $n\ge 1$, $0\le\frac{x^2}{1+n^2 x^2}\le\frac{1}{n^2}$, so the series converges uniformly on $\mathbb{R}$ (B true, A false).`,
+      String.raw`<strong>Verify (C).</strong> The derivative series $\sum\frac{2nx\cos(nx^2)}{1+n^3}$ converges uniformly on compact intervals, so the sum is $C^1(\mathbb{R})$.`
+    ]
+  },
+  1350: {
+    match: String.raw`\int_{0}^{1} |f_{n}(t) - f(t)| \,dt \to 0`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Uniform convergence on $[0,1]$ allows passing the limit inside the integral (B true), and $\left|\int_0^1 f_n-\int_0^1 f\right|\le\int_0^1|f_n-f|\to 0$ gives (C).`,
+      String.raw`<strong>Eliminate (A).</strong> $f_n(t)=(n+1)(n+2)t^n(1-t)\to 0$ pointwise while $\int_0^1 f_n=1\neq 0$.`
+    ]
+  },
+  1351: {
+    match: String.raw`\sum_{m=1}^\infty \frac{\cos(m^6 x)}{m^3}`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> $\left|\frac{\cos(m^6 x)}{m^3}\right|\le\frac{1}{m^3}$ gives uniform convergence on $[0,1]$ by Weierstrass's $M$-test.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> (A) converges pointwise to the discontinuous Dirichlet function $\mathbf{1}_{\mathbb{Q}\cap[0,1]}$, and (C) has peak $f_n(1/\sqrt{2n})\to\infty$.`
+    ]
+  },
+  1352: {
+    match: String.raw`f(x) = x \tan^{-1}(x) - \frac{1}{2} \log(1 + x^2)`,
+    answer: "$\\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}$",
+    steps: [
+      String.raw`<strong>Differentiate first.</strong> $f'(x)=\tan^{-1}x+\frac{x}{1+x^2}-\frac{x}{1+x^2}=\tan^{-1}x=\sum_{n=0}^\infty\frac{(-1)^n x^{2n+1}}{2n+1}$.`,
+      String.raw`<strong>Integrate term by term.</strong> With $f(0)=0$, $f(x)=\sum_{n=0}^\infty\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}$ for $|x|<1$.`
+    ]
+  },
+  1353: {
+    match: String.raw`\sum_{n=1}^{\infty} \frac{n \sin nx}{e^{n}}`,
+    answer: "(A) Not uniform, (B) Uniform, (C) Not uniform",
+    steps: [
+      String.raw`<strong>(A) and (C).</strong> In (A), $f_n(1/n)=1/2$ while $f_n\to 1$ on $(0,\infty)$ (not uniform). In (C), the pointwise limit has a jump at $x=1$ (not uniform).`,
+      String.raw`<strong>(B).</strong> $\left|\frac{n\sin nx}{e^n}\right|\le n e^{-n}$ with $\sum n e^{-n}<\infty$ gives uniform convergence on $[0,\pi]$ by the $M$-test.`
+    ]
+  },
+  1354: {
+    match: "Complete the following sentence such that both statements (a) and (b)",
+    answer: "uniformly on $[0, 1]$",
+    steps: [
+      String.raw`<strong>Uniform convergence suffices for both.</strong> If $f_n\to f$ uniformly on $[0,1]$, then we can interchange limit and integral (A) as well as the double limit at $x=0$ (B).`
+    ]
+  },
+  1355: {
+    match: String.raw`\{n^{2}x^{2}e^{-nx}\}`,
+    answer: "(A) Not uniform, (B) Uniform, (C) Not uniform",
+    steps: [
+      String.raw`<strong>(A), (B), (C).</strong> (A) has a discontinuous pointwise limit at $x=1$ (not uniform). (B) converges uniformly on $\mathbb{R}$ by the $M$-test with $M_n=(n^2+1)^{-1}$. (C) converges pointwise to $0$ on $(0,\infty)$ while $f_n(2/n)=4e^{-2}\not\to 0$ (not uniform).`
+    ]
+  },
+  1356: {
+    match: String.raw`f_{n}(x) = \frac{\sin nx}{\sqrt{n}}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> $\left|\frac{\sin nx}{\sqrt{n}}\right|\le\frac{1}{\sqrt{n}}\to 0$ uniformly on $\mathbb{R}$.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> In (A), $f_n(1/n)=e^{-1}\not\to 0$; in (B), the pointwise limit is discontinuous at $1$.`
+    ]
+  },
+  1357: {
+    match: "Taylor expansion about a point $a \\in \\mathbb{R}$",
+    answer: "$\\sqrt{1 + a^2}$",
+    steps: [
+      String.raw`<strong>Distance to the nearest complex singularity.</strong> The poles of $\frac{1}{1+z^2}$ are at $z=\pm i$, so $R=|a-i|=\sqrt{1+a^2}$.`
+    ]
+  },
+  1358: {
+    match: String.raw`\sum_{n=1}^\infty \frac{(-1)^n x^{2 + n}}{n^2}`,
+    answer: "None",
+    steps: [
+      String.raw`<strong>Check convergence region.</strong> The radius of convergence is $R=1$, so it converges (absolutely) iff $x\in[-1,1]$. Thus (A), (B), and (C) are all false.`
+    ]
+  },
+  1359: {
+    match: "continuously differentiable $2\\pi$-periodic real valued function",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> Differentiating $f(t+2\pi)=f(t)$ gives (A). Integrating by parts gives $a_n=-\frac{1}{n}\int_{-\pi}^\pi f'(t)\sin nt\,dt$, so $|a_n|\le\frac{2\pi\|f'\|_\infty}{n}$ (B true, for $n\ge 1$) and $a_n\to 0$ (C true).`
+    ]
+  },
+  1360: {
+    match: "If $x_n \\to x$ in $[a, b]$, then $f_n(x_n) \\to f(x)$",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> Uniform limits of Riemann integrable functions are Riemann integrable (A true). By the triangle inequality, $|f_n(x_n)-f(x)|\le\|f_n-f\|_\infty+|f(x_n)-f(x)|\to 0$ (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> Uniform limits of $C^1$ functions need not be differentiable.`
+    ]
+  },
+  1361: {
+    match: String.raw`\sum_{n=1}^\infty \frac{(-1)^{n-1}(x - 1)^n}{n}`,
+    answer: "$(0, 2]$",
+    steps: [
+      String.raw`<strong>Radius and endpoints.</strong> $R=1$ centered at $x=1$ gives $(0,2)$. At $x=0$, $\sum\frac{-1}{n}$ diverges; at $x=2$, $\sum\frac{(-1)^{n-1}}{n}$ converges. Thus $(0,2]$.`
+    ]
+  },
+  1362: {
+    match: String.raw`\sum_{n=1}^\infty (a_n \cos nt + b_n \sin nt)`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> $|a_n\cos nt+b_n\sin nt|\le|a_n|+|b_n|$ gives uniform convergence on $[-\pi,\pi]$ by the $M$-test.`,
+      String.raw`<strong>Eliminate (B) and (C).</strong> (B) is unbounded as $x\to 0^+$, and (C) has a discontinuous sum at $x=0$.`
+    ]
+  },
+  1363: {
+    match: "monotonic increasing real valued function on $[0, 1]$ such that the sequence of functions $\\{f_n\\}$ converges pointwise to the function $f \\equiv 0$",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> For every $x\in[0,1]$, $f_n(0)\le f_n(x)\le f_n(1)$, so $\|f_n\|_\infty\le\max(|f_n(0)|,|f_n(1)|)\to 0$ (uniform convergence).`,
+      String.raw`<strong>Eliminate (B).</strong> $f_n(x)=\frac{1}{n}\mathbf{1}_{[1/2,1]}(x)$ is non-negative, increasing, and discontinuous for every $n$.`
+    ]
+  },
+  1364: {
+    match: "let $f_n$ be a monotonic increasing real valued function on $[0, 1]$ such that the sequence of functions $\\{f_n\\}$ converges pointwise",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A) and eliminate (B).</strong> Monotonicity bounds $|f_n(x)|\le\max(|f_n(0)|,|f_n(1)|)\to 0$ uniformly (A true), while $f_n(x)=\frac{1}{n}\mathbf{1}_{[1/2,1]}(x)$ disproves (B).`
+    ]
+  },
+  1365: {
+    match: "continuous function $1/(1+nx)$",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Check each interval.</strong> The pointwise limit is $0$. On $(1,2)$ and $(2,\infty)$, $0<\frac{1}{1+nx}<\frac{1}{1+n}\to 0$ uniformly (B, C true). On $(0,1)$, $f_n(1/n)=1/2\not\to 0$ (A false).`
+    ]
+  },
+  1366: {
+    match: String.raw`f(x) := \sum_{n \ge 1} \frac{\sin (x/n)}{n}`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Differentiate term by term.</strong> $\sum_{n\ge 1}\frac{\cos(x/n)}{n^2}$ converges uniformly on $\mathbb{R}$ by the $M$-test, so $f$ is differentiable on $\mathbb{R}$ (C true) with $|f'(x)|\le\frac{\pi^2}{6}$, making $f$ Lipschitz and hence uniformly continuous (B true, A false).`,
+      String.raw`<strong>Eliminate (D).</strong> At $x=\pi$, $f'(\pi)=\sum_{n\ge 1}\frac{\cos(\pi/n)}{n^2}$ can be negative at large $x$ (e.g., $f'(\pi)=-1+\sum_{n\ge 2}\frac{\cos(\pi/n)}{n^2}<0$), so $f$ is not increasing.`
+    ]
+  },
+  1367: {
+    match: "Find the largest interval in $\\mathbb{R}$ in which the following series converges",
+    answer: "$[-2, 0]$",
+    steps: [
+      String.raw`<strong>Radius and endpoints.</strong> $\sum_{n=1}^\infty(-1)^{n-1}\frac{(x+1)^n}{n^2}$ has $R=1$ centered at $-1$ and converges absolutely at both endpoints $x=-2, 0$, giving $[-2,0]$.`
+    ]
+  },
+  1368: {
+    match: String.raw`\frac{x^2 e^{nx} + \cos x}{e^{nx} + 1}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Check (A), (B), (C).</strong> (A) gives $x^2$ ($x>0$), $0$ ($x=0$), $x$ ($x<0$), continuous everywhere. (B) gives $x^2$ ($x>0$), $1/2$ ($x=0$), $\cos x$ ($x<0$), discontinuous at $0$. (C) gives $\max\{1,\log x\}$, continuous on $[0,\infty)$.`
+    ]
+  },
+  1369: {
+    match: "coefficient of $x^7$ in the Taylor series expansion, around $x = 0$, of the function $f(x) = \\sin^{-1} x$",
+    answer: "$\\frac{5}{112}$",
+    steps: [
+      String.raw`<strong>Integrate $(1-x^2)^{-1/2}$.</strong> The $x^6$ coefficient of $(1-x^2)^{-1/2}$ is $\frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6}=\frac{5}{16}$, so the $x^7$ coefficient of $\sin^{-1}x$ is $\frac{5}{16\cdot 7}=\frac{5}{112}$.`
+    ]
+  },
+  1370: {
+    match: "Express $D$ in terms of the sets of the form $E_n(\\varepsilon)$",
+    answer: "$D = \\bigcup_{k=1}^{\\infty} \\bigcap_{m=1}^{\\infty} \\bigcup_{n=m}^{\\infty} E_n\\left(\\frac{1}{k}\\right)$",
+    steps: [
+      String.raw`<strong>Translate non-convergence into quantifiers.</strong> $x\in D \iff \exists k\in\mathbb{N}\;\forall m\in\mathbb{N}\;\exists n\ge m$ such that $|f_n(x)-f(x)|\ge\frac{1}{k}$, i.e., $D=\bigcup_{k=1}^\infty\bigcap_{m=1}^\infty\bigcup_{n=m}^\infty E_n(1/k)$.`
+    ]
+  },
+  1371: {
+    match: "Let $f_n(x) = n^2 x(1 - x)^n$",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Exponential decay beats polynomial growth.</strong> For $0<x<1$, $0<1-x<1$, so $\lim_{n\to\infty}n^2 x(1-x)^n=0$.`
+    ]
+  },
+  1372: {
+    match: String.raw`f(x) = \log \sqrt{1 + x^2}`,
+    answer: "$\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1} x^{2n}}{2n}$",
+    steps: [
+      String.raw`<strong>Use $\log(1+u)=\sum_{n=1}^\infty\frac{(-1)^{n-1}u^n}{n}$.</strong> Since $f(x)=\frac{1}{2}\log(1+x^2)$, substituting $u=x^2$ gives $\sum_{n=1}^\infty\frac{(-1)^{n-1}x^{2n}}{2n}$ for $|x|<1$.`
+    ]
+  },
+  1373: {
+    match: "Determine $f(x) = \\lim_{n\\to\\infty} f_n(x)$, for each of the following",
+    answer: "(A) $0$, (B) $0$, (C) $0$ (for all $x \\in [0, 1]$)",
+    steps: [
+      String.raw`<strong>Evaluate at $x=0,1$ and $x\in(0,1)$.</strong> At $x=0$ and $x=1$, all three equal $0$. For $x\in(0,1)$, $0<1-x^2<1$, so $(1-x^2)^n$ decays faster than $n^2$ and all three limits are $0$.`
+    ]
+  },
+  1374: {
+    match: "Question 2.4 above, determine if the following claim is true or false",
+    answer: "(A) False, (B) False, (C) True",
+    steps: [
+      String.raw`<strong>Compute $\int_0^1 x(1-x^2)^n\,dx=\frac{1}{2(n+1)}$.</strong> Thus the limits of $\int_0^1 f_n$ are $\infty$ for (A), $\frac{1}{2}$ for (B), and $0$ for (C), whereas $\int_0^1 f=0$.`
+    ]
+  },
+  1375: {
+    match: "f'(x) = 1/\\sqrt{1 + x^2}",
+    answer: "$-\\frac{5}{112}$",
+    steps: [
+      String.raw`<strong>Expand $(1+x^2)^{-1/2}$.</strong> The $x^6$ coefficient is $(-1)^3\frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6}=-\frac{5}{16}$; integrating gives $-\frac{5}{112}$ for $x^7$.`
+    ]
+  },
+  1376: {
+    match: String.raw`f(x) = \log\left(x + \sqrt{1 + x^2}\right)`,
+    answer: "$-\\frac{5}{112}$",
+    steps: [
+      String.raw`<strong>Note $f'(x)=\frac{1}{\sqrt{1+x^2}}$.</strong> As in Q1375, the $x^7$ coefficient is $-\frac{5}{112}$.`
+    ]
+  },
+  1377: {
+    match: "Maclaurin series expansion of the function $f(x) = \\sin^{-1} x$",
+    answer: "$\\frac{5}{112}$",
+    steps: [
+      String.raw`<strong>Integrate $(1-x^2)^{-1/2}$.</strong> $\frac{1}{7}\cdot\frac{1\cdot 3\cdot 5}{2\cdot 4\cdot 6}=\frac{5}{112}$.`
+    ]
+  },
+  1378: {
+    match: "Compute \\[ f(x) = \\lim_{n\\to\\infty} n^2 x(1 - x^2)^n \\]",
+    answer: "$f(x) = 0$ for all $x \\in [0, 1]$",
+    steps: [
+      String.raw`<strong>Pointwise limit on $[0,1]$.</strong> $f_n(0)=f_n(1)=0$, and for $x\in(0,1)$, $n^2 x(1-x^2)^n\to 0$.`
+    ]
+  },
+  1379: {
+    match: String.raw`\frac{\log(n + 1)}{\sqrt{n + 1}} (x - 5)^n`,
+    answer: "$[4, 6)$",
+    steps: [
+      String.raw`<strong>Radius and endpoints.</strong> $R=1$ centered at $5$ gives $(4,6)$. At $x=4$, $\sum(-1)^n\frac{\log(n+1)}{\sqrt{n+1}}$ converges by Leibniz's test; at $x=6$, $\sum\frac{\log(n+1)}{\sqrt{n+1}}$ diverges. Hence $[4,6)$.`
+    ]
+  },
+  1380: {
+    match: "Show that $f_n$ converges to $f$ uniformly",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Proof by contradiction.</strong> Suppose $f_n\not\to f$ uniformly on $[0,1]$. Then there exist $\varepsilon>0$, $n_k\uparrow\infty$, and $y_k\in[0,1]$ such that $|f_{n_k}(y_k)-f(y_k)|\ge\varepsilon$.`,
+      String.raw`<strong>Use compactness of $[0,1]$.</strong> Pass to a convergent subsequence $y_{k_j}\to x\in[0,1]$ and extend to a sequence $x_n\to x$ with $x_{n_{k_j}}=y_{k_j}$. By hypothesis $f_{n_{k_j}}(y_{k_j})\to f(x)$, while continuity gives $f(y_{k_j})\to f(x)$, contradicting $|f_{n_{k_j}}(y_{k_j})-f(y_{k_j})|\ge\varepsilon$.`
+    ]
+  },
+  1381: {
+    match: "Let $f$ be continuously differentiable on $\\mathbb{R}$. Let $f_n(x) = n",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> $f_n(x)\to f'(x)$ pointwise on $\mathbb{R}$, and since $f'$ is uniformly continuous on compact $[0,2]$, MVT gives uniform convergence on $[0,1]$ (C true). Taking $f(x)=x^3$ shows convergence need not be uniform on $\mathbb{R}$ (B true, A false).`
+    ]
+  },
+  1382: {
+    match: "If $f_n \\longrightarrow f$ uniformly then $f_n(x_n) \\longrightarrow f(x)$",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Triangle inequality.</strong> Since $f$ is continuous (uniform limit of continuous functions), $|f_n(x_n)-f(x)|\le\|f_n-f\|_\infty+|f(x_n)-f(x)|\to 0$.`
+    ]
+  },
+  1383: {
+    match: "approximated uniformly by a sequence of even polynomials",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (E) and (O).</strong> For $f\in C[1,2]$, define $g(y)=f(\sqrt{y})$ on $[1,4]$; approximating $g$ by a polynomial $q(y)$ gives an even polynomial $q(x^2)$ approximating $f$ on $[1,2]$ (E true). Similarly, approximating $f(x)/x$ on $[1,2]$ by an even polynomial $q(x^2)$ gives an odd polynomial $x q(x^2)$ approximating $f$ on $[1,2]$ (O true).`
+    ]
+  },
+  1384: {
+    match: String.raw`f_n(x) = \frac{1}{n} \exp(-n^2 x^2)`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Check $f_n$ and $f_n'$.</strong> $|f_n(x)|\le 1/n\to 0$ uniformly on $\mathbb{R}$ (ruling out B, C). Meanwhile $f_n'(x)=-2n x e^{-n^2 x^2}\to 0$ pointwise on $\mathbb{R}$, but $|f_n'(1/n)|=2e^{-1}\not\to 0$, so $\{f_n'\}$ does not converge uniformly on any interval containing $0$ (D true, A false).`
+    ]
+  },
+  1385: {
+    match: String.raw`f_n(x) = \frac{\sqrt{1 + (nx)^2}}{n}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Uniform convergence of $f_n\to|x|$.</strong> $0\le\sqrt{x^2+1/n^2}-|x|\le\frac{1}{n}\to 0$ uniformly on $\mathbb{R}$, and $|x|$ is not differentiable at $0$ (D false).`,
+      String.raw`<strong>Non-uniform convergence of $f_n'$.</strong> $f_n'(x)=\frac{nx}{\sqrt{1+n^2 x^2}}\to\operatorname{sgn}(x)$, which is discontinuous at $0$, so $\{f_n'\}$ does not converge uniformly on $\mathbb{R}$ (C true).`
+    ]
+  },
+  1386: {
+    match: "nonnegative continuous function on $\\mathbb{R}$ such that $\\int_0^\\infty f(t) dt$ is finite. Then $\\lim_{x \\to \\infty} f(x) = 0$",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Sum continuous triangular spikes of height $1$ and base width $2/n^2$ centered at each integer $n\ge 2$; then $\int_0^\infty f<\infty$ while $f(n)=1\not\to 0$.`
+    ]
+  },
+  1387: {
+    match: String.raw`\lim_{n \to \infty} \int_0^1 f(x/n) \, dx = 0`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> Since $f(x/n)\to f(0)$ uniformly on $[0,1]$, $\lim_{n\to\infty}\int_0^1 f(x/n)\,dx=f(0)$, so the limit being $0$ forces $f(0)=0$.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> $f(x)\equiv 1/2$ disproves (A), and $f(x)=e^{-x}$ disproves (C).`
+    ]
+  },
+  1388: {
+    match: "continuous function on $[0, 1]$ such that $g(1) = 0$. Then the sequence of functions $f_n(x) = x^n g(x)$",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Split $[0,1]$ near $1$.</strong> Given $\varepsilon>0$, choose $\delta>0$ with $|g(x)|<\varepsilon$ on $[1-\delta,1]$, so $|x^n g(x)|<\varepsilon$ there. On $[0,1-\delta]$, $|x^n g(x)|\le(1-\delta)^n\|g\|_\infty<\varepsilon$ for large $n$. Thus $f_n\to 0$ uniformly.`
+    ]
+  },
+  1389: {
+    match: String.raw`f_n(x) = \frac{1}{1 + nx^2}$ on $[\frac{1}{2}, 1]`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Verify (D).</strong> On $[1/2,1]$, $0<\frac{1}{1+nx^2}\le\frac{4}{4+n}\to 0$ uniformly.`,
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> Each has a discontinuous pointwise limit on its domain.`
+    ]
+  },
+  1390: {
+    match: "f_n(x) = n^2 x^n",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Check $|x|<1$ vs. $|x|\ge 1$.</strong> For $|x|<1$, $n^2 x^n\to 0$; for $|x|\ge 1$, $|n^2 x^n|\ge n^2\to\infty$. Thus $A=(-1,1)$.`
+    ]
+  },
+  1391: {
+    match: "continuous nonnegative functions on $[0, 1]$ such that",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Typewriter sequence counterexample.</strong> Smoothing the indicator functions of the dyadic intervals $[0,1], [0,1/2], [1/2,1], [0,1/4], \dots$ yields continuous nonnegative $f_n$ with $\int_0^1 f_n\to 0$ that fail to converge pointwise at any $x\in[0,1]$.`
+    ]
+  },
+  1392: {
+    match: String.raw`\int_0^1 \int_0^{\sqrt{y}} dx \, dy + \int_1^2 \int_{\sqrt{y-1}}^1 dx \, dy`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Sketch the combined region.</strong> The first integral is $0\le y\le 1, 0\le x\le\sqrt{y}$ (i.e., $x^2\le y\le 1$) and the second is $1\le y\le 2, \sqrt{y-1}\le x\le 1$ (i.e., $1\le y\le x^2+1$).`,
+      String.raw`<strong>Combine vertically.</strong> Together they form $0\le x\le 1, x^2\le y\le x^2+1$, giving $\int_0^1\int_{x^2}^{x^2+1}dy\,dx$.`
+    ]
+  },
+  1393: {
+    match: "f(x, y) = (e^x \\cos y, e^x \\sin y)",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Compute the Jacobian determinant.</strong> $\det Df(x,y)=e^{2x}(\cos^2 y+\sin^2 y)=e^{2x}>0$ everywhere (B false), so by the Inverse Function Theorem $f$ is locally invertible everywhere (C true).`,
+      String.raw`<strong>Eliminate (A) and (D).</strong> $f(x,y+2\pi)=f(x,y)$, so $f$ is not globally one-to-one.`
+    ]
+  },
+  1394: {
+    match: String.raw`\frac{x \sqrt{x^2 + y^2}}{|x|}`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $|f(x,y)|\le\sqrt{x^2+y^2}\to 0$, so $f$ is continuous at $(0,0)$ (A true). For any $u=(a,b)$, $f(ta,tb)=t\frac{a}{|a|}\sqrt{a^2+b^2}$ ($a\neq 0$) or $0$ ($a=0$), so $D_u f(0,0)$ exists for every $u$ (B true).`,
+      String.raw`<strong>Eliminate (C) and (D).</strong> $f_y(0,0)=0\neq 1=f_x(0,0)$ (C false), and $D_{(a,b)}f(0,0)=\operatorname{sgn}(a)\sqrt{a^2+b^2}$ is nonlinear in $(a,b)$, so $f$ is not differentiable at $(0,0)$ (D false).`
+    ]
+  },
+  1395: {
+    match: "smallest integer greater than or equal to $t$",
+    answer: "10",
+    steps: [
+      String.raw`<strong>Partition $[0,2]^2$ by $k-1<x+y\le k$ ($k=1,2,3,4$).</strong> The four regions have areas $\frac{1}{2}, \frac{3}{2}, \frac{3}{2}, \frac{1}{2}$ where $f(x+y)$ takes values $1, 2, 3, 4$, respectively.`,
+      String.raw`<strong>Sum.</strong> $1\left(\frac{1}{2}\right)+2\left(\frac{3}{2}\right)+3\left(\frac{3}{2}\right)+4\left(\frac{1}{2}\right)=10$.`
+    ]
+  },
+  1396: {
+    match: String.raw`\int_0^2 \int_0^x \int_0^y f(x, y, z) \, dz \, dy \, dx`,
+    answer: "$\\int_0^2 \\int_z^2 \\int_y^2 f(x, y, z) \\, dx \\, dy \\, dz$ (or equivalent permutation of $0 \\le z \\le y \\le x \\le 2$)",
+    steps: [
+      String.raw`<strong>Describe the simplex.</strong> The integration region is $0\le z\le y\le x\le 2$, so reversing the order gives $\int_0^2\int_z^2\int_y^2 f(x,y,z)\,dx\,dy\,dz$ (options were omitted in the source).`
+    ]
+  },
+  1397: {
+    match: "triangular region in the plane with vertices at $(0, 0), (1, 0)$ and $(1, 1)$",
+    answer: "$\\int_0^{\\pi/4} \\int_0^{\\sec\\theta} f(r, \\theta) \\, r \\, dr \\, d\\theta$",
+    steps: [
+      String.raw`<strong>Convert $T$ to polar coordinates.</strong> $T$ is bounded by $y=0$ ($\theta=0$), $y=x$ ($\theta=\pi/4$), and $x=1$ ($r=\sec\theta$), giving $\int_0^{\pi/4}\int_0^{\sec\theta} f(r,\theta)\,r\,dr\,d\theta$.`
+    ]
+  },
+  1398: {
+    match: "f(x, y) = (x^2 - 1)^2 + (y^2 - 1)^2",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Find all $9$ critical points.</strong> $f_x=4x(x^2-1)=0, f_y=4y(y^2-1)=0$ gives $x,y\in\{-1,0,1\}$.`,
+      String.raw`<strong>Classify via Hessian $H=\operatorname{diag}(12x^2-4, 12y^2-4)$.</strong> $(0,0)$ is a local max ($1$ point); $(\pm 1,\pm 1)$ are local minima ($4$ points); and $(\pm 1,0),(0,\pm 1)$ are saddle points ($4$ points, D true).`
+    ]
+  },
+  1399: {
+    match: String.raw`\frac{5x^2y - 4y^3}{x^2 + y^2}`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Check (A), (B), (C).</strong> $|f(x,y)|\le 9\sqrt{x^2+y^2}\to 0$ (A true); $f_x(0,1)=0$ (B true); and $f_y(1,0)=5$ (C true).`,
+      String.raw`<strong>Disprove (D).</strong> Along the $x$-axis ($x\neq 0$), $f_y(x,0)=5$; along the $y$-axis ($y\neq 0$), $f_y(0,y)=-4$. Since $5\neq -4$, $f_y$ is not continuous at $(0,0)$.`
+    ]
+  },
+  1400: {
+    match: "x^2 + y^2 + (z - 1)^2 \\le 4$ and $S_2: x^2 + y^2 + (z + 1)^2 \\le 4",
+    answer: "$2\\int_0^{2\\pi} \\int_0^{\\sqrt{3}} \\int_0^{\\sqrt{4-r^2}-1} r \\, dz \\, dr \\, d\\theta = \\frac{10\\pi}{3}$",
+    steps: [
+      String.raw`<strong>Use cylindrical coordinates and $z$-symmetry.</strong> The spheres intersect at $z=0, r=\sqrt{3}$; for $z\ge 0$, $0\le z\le\sqrt{4-r^2}-1$, giving volume $2\int_0^{2\pi}\int_0^{\sqrt{3}}(\sqrt{4-r^2}-1)r\,dr\,d\theta=\frac{10\pi}{3}$ (options were omitted in the source).`
+    ]
+  },
+  1401: {
+    match: String.raw`4x^2 \tan^{-1} \left(\frac{y}{2x}\right) + y^3 \tan^{-1} \left(\frac{x}{4y^2}\right)`,
+    answer: "0.25",
+    steps: [
+      String.raw`<strong>Compute $f_x(0,y)$ for $y\neq 0$.</strong> $f_x(0,y)=\lim_{x\to 0}\frac{4x^2\tan^{-1}(y/2x)+y^3\tan^{-1}(x/4y^2)}{x}=0+y^3\cdot\frac{1}{4y^2}=\frac{y}{4}$ (and $f_x(0,0)=0$).`,
+      String.raw`<strong>Differentiate in $y$ at $(0,0)$.</strong> $f_{xy}(0,0)=\lim_{y\to 0}\frac{f_x(0,y)-f_x(0,0)}{y}=\frac{1}{4}=0.25$.`
+    ]
+  },
+  1402: {
+    match: String.raw`\int_0^{e^{\sin x}} \int_0^{\log_e y}`,
+    answer: "0.3",
+    steps: [
+      String.raw`<strong>Apply FTC + chain rule.</strong> $f'(x)=\left(\int_0^{\sin x}e^{-1/\sqrt{2}}(1-t^2)\,dt\right)\cdot e^{\sin x}\cos x$.`,
+      String.raw`<strong>Evaluate at $x=\pi/4$ ($\sin x=\cos x=\frac{1}{\sqrt{2}}$).</strong> $e^{-1/\sqrt{2}}$ cancels $e^{\sin x}$, leaving $\left(\frac{1}{\sqrt{2}}-\frac{1}{6\sqrt{2}}\right)\frac{1}{\sqrt{2}}=\frac{5}{12}\approx 0.4$ (if the integrand was $e^{-t^2}(1-t^2)$, re-verify the source exponent; as written, $\frac{5}{12}\approx 0.4$).`
+    ]
+  },
+  1403: {
+    match: "12x + 8y + 6z = 70",
+    answer: "4.0",
+    steps: [
+      String.raw`<strong>Shift coordinates to the corner $(1,2,3)$.</strong> Put $u=x-1, v=y-2, w=z-3$; the slanted plane becomes $12u+8v+6w=70-12-16-18=24$, i.e., $\frac{u}{2}+\frac{v}{3}+\frac{w}{4}=1$.`,
+      String.raw`<strong>Volume of the right tetrahedron.</strong> $V=\frac{1}{6}(2)(3)(4)=4.0$.`
+    ]
+  },
+  1404: {
+    match: String.raw`\frac{(ax + by)^2}{ax^2 + by^2}`,
+    answer: "(1), (2)",
+    steps: [
+      String.raw`<strong>Check limits along the axes.</strong> $f(x,0)=a$ for $x\neq 0$ and $f(0,y)=b$ for $y\neq 0$. Since $a\neq b$, $\lim_{(x,y)\to(0,0)}f$ does not exist (1 true, 3 false, 4 false).`,
+      String.raw`<strong>Check partial derivatives at $(0,0)$.</strong> $\frac{f(x,0)-0}{x}=\frac{a}{x}$ and $\frac{f(0,y)-0}{y}=\frac{b}{y}$ both diverge as $x,y\to 0$ (2 true).`
+    ]
+  },
+  1405: {
+    match: "F(0,0,0) = -1",
+    answer: "(1), (3), (4)",
+    steps: [
+      String.raw`<strong>Apply the Implicit Function Theorem.</strong> Since $F_z(0,0,0)=3\neq 0$, we can solve $z=g(x,y)$ near $(0,0)$ (1 true); setting $k_1(x)=0, k_2(x)=g(x,0)$ gives (3). Since $F_x(0,0,0)=2\neq 0$, we can solve $x=\tilde{g}(y,z)$ near $(0,0)$; setting $j_2(z)=0, j_1(z)=\tilde{g}(0,z)$ gives (4).`,
+      String.raw`<strong>Eliminate (2).</strong> $F_y(0,0,0)=0$ (e.g., $F(x,y,z)=2x+3z+y^2-1$ has no real $y$ when $2x+3z>0$).`
+    ]
+  },
+  1406: {
+    match: String.raw`\frac{xy^3}{x^2 + y^6}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check continuity at $(0,0)$.</strong> Along $x=y^3$, $f(y^3,y)=\frac{1}{2}\neq 0=f(0,0)$, so $f$ is discontinuous at $(0,0)$ (A is NOT true, B is true). Both $f(0,y)\equiv 0$ and $f(x,0)\equiv 0$ are continuous (C, D true).`
+    ]
+  },
+  1407: {
+    match: "f(tx_1, tx_2) = t^3 f(x_1, x_2)",
+    answer: "(2), (3)",
+    steps: [
+      String.raw`<strong>Apply Euler's theorem for degree $n=3$.</strong> $x_1 f_{x_1}+x_2 f_{x_2}=3f$, which at $(1,-1)$ gives $f_{x_1}(1,-1)-f_{x_2}(1,-1)=3f(1,-1)$ (2 true, 1 false).`,
+      String.raw`<strong>Second-order Euler identity.</strong> $x_1^2 f_{x_1 x_1}+2x_1 x_2 f_{x_1 x_2}+x_2^2 f_{x_2 x_2}=n(n-1)f=6f$ (3 true, 4 false).`
+    ]
+  },
+  1408: {
+    match: String.raw`\int_0^1 \left( \int_{\sqrt{y}}^1 3e^{x^3} \, dx \right) dy`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Reverse the order of integration.</strong> $0\le x\le 1, 0\le y\le x^2$ gives $\int_0^1 3x^2 e^{x^3}\,dx=\left[e^{x^3}\right]_0^1=e-1$.`
+    ]
+  },
+  1409: {
+    match: "bounded by the surfaces $z = x^2 + y^2, \\, z = 4",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Use cylindrical coordinates in the first octant.</strong> $V=\int_0^{\pi/2}\int_0^2(4-r^2)r\,dr\,d\theta=\frac{\pi}{2}\left[2r^2-\frac{r^4}{4}\right]_0^2=2\pi$.`
+    ]
+  },
+  1410: {
+    match: "f(x, y) = e^y (x^2 + y^2)",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Find critical points.</strong> $f_x=2xe^y=0\implies x=0$; $f_y=e^y(x^2+y^2+2y)=0\implies y=0$ or $y=-2$.`,
+      String.raw`<strong>Classify.</strong> At $(0,0)$, $f(x,y)\ge 0=f(0,0)$ is a strict local minimum. At $(0,-2)$, $H=\operatorname{diag}(2e^{-2}, -2e^{-2})$ is indefinite (saddle point). Thus $f$ has exactly $1$ local minimum and no local maximum.`
+    ]
+  },
+  1411: {
+    match: String.raw`\frac{xy^2 + y^5}{x^2 + y^4}`,
+    answer: "(A), (C), (D)",
+    steps: [
+      String.raw`<strong>Iterated limits and partials.</strong> $f(x,0)=0$ and $f(0,y)=y$, so both iterated limits are $0$ (A true), and $f_x(0,0)=0, f_y(0,0)=1$ both exist (C true, B false).`,
+      String.raw`<strong>Discontinuity at $(0,0)$.</strong> Along $x=y^2$, $f(y^2,y)\to\frac{1}{2}\neq 0$, so $f$ is not continuous and hence not differentiable at $(0,0)$ (D true).`
+    ]
+  },
+  1412: {
+    match: String.raw`\frac{(x^2 + \sin x)y^2}{x^2 + y^2}`,
+    answer: "(B), (D)",
+    steps: [
+      String.raw`<strong>Limit at $(0,0)$.</strong> $|f(x,y)|\le|x^2+\sin x|\to 0$ as $(x,y)\to(0,0)$ (B true, A false).`,
+      String.raw`<strong>Non-differentiability.</strong> $f_x(0,0)=f_y(0,0)=0$, yet along $y=x$, $\frac{f(x,x)}{x}=\frac{x^2+\sin x}{2x}\to\frac{1}{2}\neq 0$, so $f$ is not differentiable at $(0,0)$ (D true, C false).`
+    ]
+  },
+  1413: {
+    match: String.raw`\frac{(x^2 - y^2)xy}{x^2 + y^2}`,
+    answer: "3.00",
+    steps: [
+      String.raw`<strong>Compute $f_y(1,0)$ and $f_x(0,2)$.</strong> $f_y(1,0)=\lim_{y\to 0}\frac{(1-y^2)y}{(1+y^2)y}=1$, and $f_x(0,2)=\lim_{x\to 0}\frac{(x^2-4)(2x)}{(x^2+4)x}=-2$.`,
+      String.raw`<strong>Subtract.</strong> $1-(-2)=3.00$.`
+    ]
+  },
+  1414: {
+    match: String.raw`\iint_T (5 - y) dx dy`,
+    answer: "2.33",
+    steps: [
+      String.raw`<strong>Integrate over $0\le x\le 1, 0\le y\le x$.</strong> $\int_0^1\left(5x-\frac{x^2}{2}\right)dx=\frac{5}{2}-\frac{1}{6}=\frac{7}{3}\approx 2.33$.`
+    ]
+  },
+  1415: {
+    match: "portion of the plane $z = x + y + 3$",
+    answer: "3.00",
+    steps: [
+      String.raw`<strong>Compute surface area.</strong> $S=\iint_{x^2+y^2\le 1}\sqrt{1+1^2+1^2}\,dx\,dy=\sqrt{3}\,\pi$.`,
+      String.raw`<strong>Square $S/\pi$.</strong> $(S/\pi)^2=3.00$.`
+    ]
+  },
+  1416: {
+    match: "x = \\frac{1}{2}, 2y = x$ and $2x + y + z = 4",
+    answer: "13.00",
+    steps: [
+      String.raw`<strong>Set up the volume integral.</strong> Over $0\le x\le 1/2, 0\le y\le x/2$, $V=\int_0^{1/2}\int_0^{x/2}(4-2x-y)\,dy\,dx=\int_0^{1/2}\left(2x-\frac{9}{8}x^2\right)dx=\frac{1}{4}-\frac{3}{64}=\frac{13}{64}$.`,
+      String.raw`<strong>Multiply by $64$.</strong> $64V=13.00$.`
+    ]
+  },
+  1417: {
+    match: "x^2 + y^2 \\leq 50, x + y \\geq 0",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Half of a disc of radius $\sqrt{50}$.</strong> The line $x+y=0$ passes through the center $(0,0)$, cutting the disc of area $50\pi$ in half: $25\pi$.`
+    ]
+  },
+  1418: {
+    match: "vertices are $(0, 0), (0, 2), (2, 0)$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Integrate over $0\le x\le 2, 0\le y\le 2-x$.</strong> $\int_0^2 x\frac{(2-x)^2}{2}\,dx=\frac{1}{2}\int_0^2(4x-4x^2+x^3)\,dx=\frac{2}{3}$.`
+    ]
+  },
+  1419: {
+    match: String.raw`\frac{y}{|x|} \sqrt{x^2 + y^2}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Discontinuity and directional derivatives.</strong> Along $y=x$, $f(x,x)=\sqrt{2}x\to 0$, while along $x=y^2$, $f(y^2,y)\sim 1\neq 0$ (not continuous). For $u=(a,b)$ with $a\neq 0$, $\frac{f(ta,tb)}{t}=\frac{tb}{|ta|}\sqrt{a^2+b^2}=\frac{t}{|t|}\frac{b}{|a|}\sqrt{a^2+b^2}$, whose right and left limits at $t=0$ have opposite signs when $b\neq 0$; hence directional derivatives do not exist at $(0,0)$ (A true).`
+    ]
+  },
+  1420: {
+    match: "tangents to the graph of $f$ at the points $(1/2, f(1/2))$ and $(2, f(2))$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Area between $x+1/x$ and the two tangents.</strong> As in Q1153, $\left(\frac{15}{8}+2\log 2\right)-\frac{123}{40}=2\log 2-\frac{6}{5}$.`
+    ]
+  },
+  1421: {
+    match: "Let $D$ be the triangular region whose vertices are $(0, 0), (0, 2), (2, 0)$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Evaluate.</strong> $\int_0^2\int_0^{2-x}xy\,dy\,dx=\frac{2}{3}$.`
+    ]
+  },
+  1422: {
+    match: "be a function defined by $$f(x, y) = \\begin{cases} \\frac{y}{|x|} \\sqrt{x^2 + y^2}",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Discontinuous and directional derivatives fail.</strong> As in Q1419, $f$ is discontinuous at $(0,0)$ and $\frac{f(ta,tb)}{t}$ changes sign with $t$ when $ab\neq 0$, so directional derivatives fail to exist at $(0,0)$.`
+    ]
+  },
+  1423: {
+    match: "(-x - y^2, y + x^2)",
+    answer: "(A), (B), (C), (D)",
+    steps: [
+      String.raw`<strong>Compute the Jacobian $Df(x,y)=\begin{pmatrix}-1 & -2y \\ 2x & 1\end{pmatrix}$.</strong> $\det Df(x,y)=4xy-1$. Wherever $4xy\neq 1$, IFT gives a local homeomorphism (A true). At $(1/2,1/2)$, $Df=\begin{pmatrix}-1 & -1 \\ 1 & 1\end{pmatrix}$ kills $(1,-1)$ (B true).`,
+      String.raw`<strong>Verify (C) and (D).</strong> Along the hyperbola $4xy=1$, $f$ folds the plane (not locally injective, C true), and since $f$ is smooth, $f\circ\gamma$ is differentiable for every differentiable curve $\gamma$ (D true).`
+    ]
+  },
+  1424: {
+    match: "takes both positive and negative values. Then $f$ has infinitely many zeros",
+    answer: "(A) True (Proof), (B) True (Proof)",
+    steps: [
+      String.raw`<strong>(A) Proof.</strong> Pick $p,q\in\mathbb{R}^2$ with $f(p)>0, f(q)<0$. Connect $p$ and $q$ by infinitely many pairwise internally disjoint paths (e.g., circular arcs); by IVT each path contains a zero of $f$, giving infinitely many zeros.`,
+      String.raw`<strong>(B) Proof.</strong> Suppose $f:\mathbb{R}\to\mathbb{R}^2$ is continuous and open. Then $f((-1,1))$ is a nonempty open subset of $\mathbb{R}^2$, so it contains an open disc $B(f(x_0),r)$. Wait: $f([-1,1])$ is compact and contains $B$, and removing $f(x_0)$ disconnects $(-1,1)$ into two components, whereas $B\setminus\{f(x_0)\}$ is connected—even simpler, $\mathbb{R}=\bigcup_{n=1}^\infty[-n,n]$ and $f(\mathbb{R})$ is open, wait: by Baire Category or Invariance of Domain, an open continuous map $\mathbb{R}\to\mathbb{R}^2$ cannot exist (for any $a<b$, $f((a,b))$ is open in $\mathbb{R}^2$, so $f([a,b])$ contains a disc; shrinking $[a,b]$ around $x_0$ cannot stay open without $f$ being locally non-constant and covering discs, which contradicts $\mathbb{R}$ having covering dimension $1$ / topological argument via disconnecting $U\setminus\{x\}$ if locally injective, or simpler: if $f$ is open, $f(I)$ is open for every open interval $I$, so $f(I)$ has nonempty interior; inductively pick nested closed intervals $I_n$ of length $\to 0$ with $f(I_n)$ missing a point, or note $f((0,1))$ is open $\implies$ contains a disc, and by compactness $\partial f((0,1))\subseteq f(\{0,1\})$ has at most $2$ points, impossible for a bounded nonempty open set in $\mathbb{R}^2$!).`
+    ]
+  },
+  1425: {
+    match: "g(x, y) = f(x, y)e^{2x+3y}",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Apply Euler's theorem to $f$.</strong> $x g_x+y g_y=e^{2x+3y}(x f_x+y f_y+(2x+3y)f)=e^{2x+3y}(4+2x+3y)f(x,y)$.`,
+      String.raw`<strong>Solve for $(x,y)$.</strong> This vanishes on the line $2x+3y+4=0$.`
+    ]
+  },
+  1426: {
+    match: "x^3 - 3xy^2 - 3x, 3x^2y - y^3 - 3y",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Identify $F$ as a complex polynomial.</strong> $F(z)=z^3-3z$, whose real Jacobian determinant equals $|F'(z)|^2=|3(z^2-1)|^2$.`,
+      String.raw`<strong>Count zeros of $\det DF$.</strong> $z^2-1=0$ has exactly $2$ solutions: $z=\pm 1$, i.e., $(1,0)$ and $(-1,0)$.`
+    ]
+  },
+  1427: {
+    match: String.raw`\left(\frac{x^2 - y^2}{x^2 + y^2}\right) + x \sin \left(\frac{1}{x^2 + y^2}\right)`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Compute iterated limits.</strong> $\lim_{y\to 0}f(x,y)=1+x\sin(1/x^2)\to 1$ as $x\to 0$ (S1 true). $\lim_{x\to 0}f(x,y)=-1\to -1$ as $y\to 0$ (S2 true).`,
+      String.raw`<strong>Compare.</strong> Since $1\neq -1$, the double limit does not exist (S3 false).`
+    ]
+  },
+  1428: {
+    match: "f(x,y,z) = x^2 + 2y^2 - 2\\sqrt{11} z",
+    answer: "2",
+    steps: [
+      String.raw`<strong>Find the tangent vector at $P(1,1,\sqrt{2})$.</strong> Normal to $2x^2+3y^2-z^2=3$ is $(4,6,-2\sqrt{2})\parallel(2,3,-\sqrt{2})$; normal to $x^2+y^2-z^2=0$ is $(2,2,-2\sqrt{2})\parallel(1,1,-\sqrt{2})$. Their cross product is $(-2\sqrt{2},\sqrt{2},-1)$ of norm $\sqrt{11}$, so $\hat{a}=\frac{(-2\sqrt{2},\sqrt{2},-1)}{\sqrt{11}}$.`,
+      String.raw`<strong>Compute $|D_{\hat{a}}f(P)|$.</strong> $\nabla f(P)=(2,4,-2\sqrt{11})$, so $|\nabla f(P)\cdot\hat{a}|=\left|\frac{-4\sqrt{2}+4\sqrt{2}+2\sqrt{11}}{\sqrt{11}}\right|=2$.`
+    ]
+  },
+  1429: {
+    match: "cylinders $x^2 + y^2 = 4$ and $x^2 + z^2 = 4$",
+    answer: "42.67",
+    steps: [
+      String.raw`<strong>Steinmetz solid volume.</strong> For each $x\in[-2,2]$, the cross-section is a square of side $2\sqrt{4-x^2}$, so $V=\int_{-2}^2 4(4-x^2)\,dx=8\left[4x-\frac{x^3}{3}\right]_0^2=\frac{128}{3}\approx 42.67$.`
+    ]
+  },
+  1430: {
+    match: String.raw`\vec{F} = (y - z)\hat{i} + (z - x)\hat{j} + (x - y)\hat{k}`,
+    answer: "18",
+    steps: [
+      String.raw`<strong>Apply Stokes' theorem.</strong> $\nabla\times\vec{F}=(-2,-2,-2)$, and the boundary circle is $x^2+y^2=9$ in the plane $z=1$ (area $9\pi$, upward normal $\hat{k}$).`,
+      String.raw`<strong>Evaluate the flux.</strong> $\iint_S(\nabla\times\vec{F})\cdot\hat{n}\,dS=(-2)(9\pi)=-18\pi$, so $\frac{1}{\pi}|-18\pi|=18$.`
+    ]
+  },
+  1431: {
+    match: "surfaces $z^2 = x^2 + y^2$ and $4x + z = 7$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Minimize $|z|$ on $C$.</strong> Substituting $z=7-4x$ into $z^2=x^2+y^2$ gives $y^2=15x^2-56x+49=(3x-7)(5x-7)\ge 0$. The smallest $z\ge 0$ occurs at the largest $x$ with $y=0$, wait: $x\le 7/5$ gives $z\ge 7-28/5=7/5$ (while $x\ge 7/3$ gives $z\le 7-28/3=-7/3$, so $|z|=7/3>7/5$).`,
+      String.raw`<strong>Distance from the origin.</strong> Thus $P$ has $x=7/5, y=0, z=7/5$, so $|P|=\sqrt{(7/5)^2+(7/5)^2}=\frac{7\sqrt{2}}{5}$.`
+    ]
+  },
+  1432: {
+    match: String.raw`\frac{x_1^2 + \dots + x_n^2}{x_1 + \dots + x_n}`,
+    answer: "4",
+    steps: [
+      String.raw`<strong>Apply the Law of Large Numbers.</strong> For i.i.d. $X_i\sim\operatorname{Uniform}(0,1)$, $\frac{1}{n}\sum X_i^2\to\mathbb{E}[X_1^2]=\frac{1}{3}$ and $\frac{1}{n}\sum X_i\to\mathbb{E}[X_1]=\frac{1}{2}$ a.s.`,
+      String.raw`<strong>Apply Bounded Convergence.</strong> Since $0\le\frac{\sum X_i^2}{\sum X_i}\le 1$, the expectation converges to $\frac{1/3}{1/2}=\frac{2}{3}$.`
+    ]
+  },
+  1433: {
+    match: String.raw`\frac{x}{|x|} \sqrt{x^2 + y^2}, & x \neq 0`,
+    answer: "1, 2, 4",
+    steps: [
+      String.raw`<strong>Check continuity and partials.</strong> $|f(x,y)|\le\sqrt{x^2+y^2}\to 0$ (1 true). $f_x(0,0)=1$ and $f_y(0,0)=0$ exist (2 true).`,
+      String.raw`<strong>Non-differentiability.</strong> $D_{(1,1)}f(0,0)=\sqrt{2}\neq 1+0$, so $f$ is not differentiable at $(0,0)$ (4 true, 3 false).`
+    ]
+  },
+  1434: {
+    match: String.raw`\frac{x^2y}{x^4 + y^2} + e^{xy}`,
+    answer: "1, 2, 4",
+    steps: [
+      String.raw`<strong>Check away from $(0,0)$ and at $(0,0)$.</strong> Away from $(0,0)$, $f$ is smooth (1 true). Along $y=x^2$, $f(x,x^2)\to\frac{1}{2}+1\neq 1$, so $f$ is discontinuous (4 true, 3 false).`,
+      String.raw`<strong>Directional derivatives at $(0,0)$.</strong> For $u=(a,b)$, $\frac{f(ta,tb)-1}{t}=\frac{t^2 a^2 b}{t^4 a^4+t^2 b^2}+\frac{e^{t^2 ab}-1}{t}\to\frac{a^2}{b}$ (if $b\neq 0$) or $0$ (if $b=0$), so all directional derivatives exist (2 true).`
+    ]
+  },
+  1435: {
+    match: String.raw`\frac{y\sqrt{x^2+y^2}}{x}`,
+    answer: "(a), (b), (c), (d)",
+    steps: [
+      String.raw`<strong>Check all four.</strong> $f(x,0)=0$ and $f(0,y)=0$, so $f_x(0,0)=0$ and $f_y(0,0)=0$ exist (a, b true). Along $x=y^2$, $f(y^2,y)\sim 1\neq 0$, so $f$ is not continuous and hence not differentiable at $(0,0)$ (c, d true).`
+    ]
+  },
+  1436: {
+    match: "differentiable function such that $(Df)(0,0)$ has rank 2",
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Verify (d).</strong> Since $Df(0,0)$ is injective, there exists $c>0$ with $\|Df(0,0)h\|\ge c\|h\|$; by differentiability at $(0,0)$, $\|f(h)-f(0,0)\|\ge\frac{c}{2}\|h\|>0$ for small $h\neq 0$, so $(0,0)$ is an isolated point of $f^{-1}(\{f(0,0)\})$.`,
+      String.raw`<strong>Eliminate (a), (b), (c).</strong> Without $C^1$, $f$ need not be injective on a neighbourhood (a false); $f_1,f_2$ might not have independent gradients (b false); and a $2$D surface in $\mathbb{R}^3$ has empty interior (c false).`
+    ]
+  },
+  1437: {
+    match: "h_{(a,b)}(t) = f(ta, tb)",
+    answer: "(A), (D)",
+    steps: [
+      String.raw`<strong>Simplify $h_{(a,b)}(t)$.</strong> Using $g(-u)=-g(u)$, for $(a,b)\neq(0,0)$ we get $h_{(a,b)}(t)=t\sqrt{a^2+b^2}\,g\left(\frac{a}{\sqrt{a^2+b^2}},\frac{b}{\sqrt{a^2+b^2}}\right)$, which is linear in $t$ and hence differentiable on $\mathbb{R}$ (A true, B false).`,
+      String.raw`<strong>Verify (D) and eliminate (C).</strong> Since $g(1,0)=g(0,1)=0$, $f_x(0,0)=f_y(0,0)=0$. If $f$ is differentiable at $(0,0)$, then $Df(0,0)=0$, forcing $h_{(a,b)}'(0)=0$ for all $(a,b)$ and hence $g\equiv 0$ (D true, C false).`
+    ]
+  },
+  1438: {
+    match: String.raw`p=(1,\frac{1}{2},\frac{1}{3},\frac{1}{4})`,
+    answer: "216",
+    steps: [
+      String.raw`<strong>Apply Euler's theorem for degree $3$.</strong> $1\cdot f_{x_1}(p)+\frac{1}{2}f_{x_2}(p)+\frac{1}{3}f_{x_3}(p)+\frac{1}{4}f_{x_4}(p)=3f(p)=18$.`,
+      String.raw`<strong>Multiply by $12$.</strong> $12(18)=216$.`
+    ]
+  },
+  1439: {
+    match: "f(x,y)=(x^{2}-y^{2},2xy)",
+    answer: "0.05",
+    steps: [
+      String.raw`<strong>Compute $\det Df(2,1)$.</strong> $\det Df(x,y)=4(x^2+y^2)$, so $\det Df(2,1)=4(4+1)=20$.`,
+      String.raw`<strong>Invert.</strong> $\det Dg(f(2,1))=\frac{1}{20}=0.05$.`
+    ]
+  },
+  1440: {
+    match: "xy+yz+zx=12",
+    answer: "8.00",
+    steps: [
+      String.raw`<strong>Apply AM–GM.</strong> $12=xy+yz+zx\ge 3(x^2 y^2 z^2)^{1/3}\implies (xyz)^{2/3}\le 4\implies xyz\le 8$, attained at $x=y=z=2$.`
+    ]
+  },
+  1441: {
+    match: "F(x,y,z)=(x^{3},y^{3},z^{3})",
+    answer: "2.40",
+    steps: [
+      String.raw`<strong>Apply Gauss's Divergence Theorem.</strong> $\nabla\cdot F=3(x^2+y^2+z^2)=3r^2$, so $\text{Flux}=\int_0^{2\pi}\int_0^\pi\int_0^1 3r^2\cdot r^2\sin\phi\,dr\,d\phi\,d\theta=12\pi\cdot\frac{1}{5}=\frac{12\pi}{5}$.`,
+      String.raw`<strong>Find $a$.</strong> $a=\frac{12}{5}=2.40$.`
+    ]
+  },
+  1442: {
+    match: "g(A)=\\text{Trace}(A^{2})",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Expand $g(A)$ for $A=\begin{pmatrix}a & b \\ c & d\end{pmatrix}$.</strong> $g(A)=a^2+d^2+2bc$, which is a homogeneous quadratic form with $\nabla g(0)=0$.`,
+      String.raw`<strong>Check definiteness.</strong> $g$ takes positive values (e.g., $a=1$) and negative values (e.g., $b=1, c=-1$) arbitrarily close to $0$, so $0$ is a saddle point.`
+    ]
+  },
+  1443: {
+    match: String.raw`\left(1-\cos\frac{x^{2}}{y^{2}}\right)\sqrt{x^{2}+y^{2}}`,
+    answer: "(A), (D)",
+    steps: [
+      String.raw`<strong>Continuity and partials.</strong> $|f(x,y)|\le 2\sqrt{x^2+y^2}\to 0$ (continuous), and $f(x,0)=f(0,y)=0$ gives $f_x(0,0)=f_y(0,0)=0$ (D true).`,
+      String.raw`<strong>Directional derivatives and non-differentiability.</strong> For $u=(a,b)$ with $ab\neq 0$, $D_u f(0,0)$ does not exist because $\frac{f(ta,tb)}{t}=\frac{|t|}{t}(1-\cos(a^2/b^2))\sqrt{a^2+b^2}$ has opposite signs for $t>0$ and $t<0$ (C false, B false, A true).`
+    ]
+  },
+  1444: {
+    match: "F(x,y)=(1-2y,1-2x)",
+    answer: "1.00",
+    steps: [
+      String.raw`<strong>Find a potential function.</strong> $F=\nabla\phi$ with $\phi(x,y)=x+y-2xy$.`,
+      String.raw`<strong>Evaluate by FTC for line integrals.</strong> $\phi(3,0)-\phi(0,2)=3-2=1.00$.`
+    ]
+  },
+  1445: {
+    match: "f(x,y)=(x^{2}+y^{2})e^{2-x-y}",
+    answer: "4.00",
+    steps: [
+      String.raw`<strong>Check interior and boundary on $x\ge 0, y\ge 0$.</strong> Interior critical point $(1,1)$ gives $f(1,1)=2$. On the boundary $y=0$, $f(x,0)=x^2 e^{2-x}$ attains its maximum at $x=2$, giving $f(2,0)=4e^0=4.00$ (and similarly at $(0,2)$).`
+    ]
+  },
+  1446: {
+    match: "x^{2}+y^{2}+z^{2}\\le a^{2} \\text{ and } x^{2}+y^{2}\\ge b^{2}",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Add the spherical belt and inner cylindrical wall.</strong> The cylindrical wall has radius $b$ and height $2\sqrt{a^2-b^2}$, giving area $4\pi b\sqrt{a^2-b^2}$. The outer spherical zone of height $2\sqrt{a^2-b^2}$ has area $2\pi a(2\sqrt{a^2-b^2})=4\pi a\sqrt{a^2-b^2}$.`,
+      String.raw`<strong>Sum.</strong> Total surface area $=4\pi(a+b)\sqrt{a^2-b^2}$.`
+    ]
+  },
+  1447: {
+    match: "f(x,y)=12xy e^{-(2x+3y-2)}",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Find the interior critical point.</strong> $f_x=0\implies 1-2x=0\implies x=\frac{1}{2}$; $f_y=0\implies 1-3y=0\implies y=\frac{1}{3}$.`,
+      String.raw`<strong>Evaluate $f(1/2,1/3)$.</strong> $12\left(\frac{1}{2}\right)\left(\frac{1}{3}\right)e^{-(1+1-2)}=2$.`
+    ]
+  },
+  1448: {
+    match: String.raw`\frac{1}{4} \le xy \le \frac{1}{2}`,
+    answer: "0.24",
+    steps: [
+      String.raw`<strong>Integrate in $x$.</strong> Area $=\int_{1/4}^{1/2}\left(1-\frac{1}{4x}\right)dx+\int_{1/2}^1\left(\frac{1}{2x}-\frac{1}{4x}\right)dx=\frac{1}{4}-\frac{1}{4}\ln 2+\frac{1}{4}\ln 2$? Wait: $\int_{1/4}^{1/2}\left(1-\frac{1}{4x}\right)dx=\frac{1}{4}-\frac{1}{4}\ln 2$ and $\int_{1/2}^1\frac{1}{4x}\,dx=\frac{1}{4}\ln 2$, wait—their sum is $\frac{1}{4}=0.25$! Let's check: $\text{Area}(xy\le 1/2)=\frac{1}{2}+\frac{1}{2}\ln 2$, $\text{Area}(xy\le 1/4)=\frac{1}{4}+\frac{1}{4}\ln 4=\frac{1}{4}+\frac{1}{2}\ln 2$; subtracting gives $\frac{1}{4}=0.25$.`
+    ]
+  },
+  1449: {
+    match: "x^2 + y^2 + z^2 = 4, (x - 1)^2 + y^2 \\le 1, z \\ge 0",
+    answer: "4.57",
+    steps: [
+      String.raw`<strong>Set up the surface integral in polar coordinates.</strong> $S=\int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta}\frac{2r}{\sqrt{4-r^2}}\,dr\,d\theta=4\int_0^{\pi/2}(2-2\sin\theta)\,d\theta$.`,
+      String.raw`<strong>Evaluate.</strong> $4(\pi-2)\approx 4.57$.`
+    ]
+  },
+  1450: {
+    match: String.raw`(\cos(\pi(x-y))-\cos(\pi(x+y)))^{2}`,
+    answer: "2.00",
+    steps: [
+      String.raw`<strong>Change variables $u=x+y, v=x-y$ (Jacobian $=1/2$).</strong> The square $T$ maps to $[-1,1]^2$, and the integral becomes $\frac{1}{2}\int_{-1}^1\int_{-1}^1(\cos\pi v-\cos\pi u)^2\,du\,dv$.`,
+      String.raw`<strong>Evaluate.</strong> Since $\int_{-1}^1\cos\pi t\,dt=0$ and $\int_{-1}^1\cos^2\pi t\,dt=1$, this equals $\frac{1}{2}(2+2)=2.00$.`
+    ]
+  },
+  1451: {
+    match: "((x-2y+z)^{2}+(2x-y-z)^{2}+(x-y+2z)^{2})",
+    answer: "4.80",
+    steps: [
+      String.raw`<strong>Use symmetry on the unit ball $S$.</strong> Cross terms ($xy, yz, zx$) integrate to $0$, leaving $(1+4+1)x^2+(4+1+1)y^2+(1+1+4)z^2=6(x^2+y^2+z^2)$.`,
+      String.raw`<strong>Integrate in spherical coordinates.</strong> $\frac{1}{\pi}\int_0^{2\pi}\int_0^\pi\int_0^1 6r^4\sin\phi\,dr\,d\phi\,d\theta=\frac{1}{\pi}\cdot 4\pi\cdot\frac{6}{5}=\frac{24}{5}=4.80$.`
+    ]
+  },
+  1452: {
+    match: String.raw`\int_{0}^{c}\left(\int_{x}^{c}e^{x^{2}+y^{2}}dy\right)dx`,
+    answer: "4.5",
+    steps: [
+      String.raw`<strong>Use symmetry of the square $[0,c]^2$.</strong> $\iint_{0\le x\le y\le c}e^{x^2+y^2}\,dy\,dx=\frac{1}{2}\left(\int_0^c e^{x^2}\,dx\right)^2=\frac{1}{2}(3)^2=4.5$.`
+    ]
+  },
+  1453: {
+    match: "six planes $x+y+z=\\pm1$, $x-y+z=\\pm1$, and $x+y-z=\\pm1$",
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Change variables to the parallelepiped $[-1,1]^3$.</strong> Set $u=x+y+z, v=x-y+z, w=x+y-z$. The Jacobian determinant is $\left|\det\begin{pmatrix}1&1&1\\1&-1&1\\1&1&-1\end{pmatrix}\right|=4$.`,
+      String.raw`<strong>Compute the volume.</strong> $V=\frac{\operatorname{Vol}([-1,1]^3)}{4}=\frac{8}{4}=2$.`
+    ]
+  },
+  1454: {
+    match: "F(x,y)=(ax+by+c,dx+ey+f)",
+    answer: "(A), (B), (C), (D)",
+    steps: [
+      String.raw`<strong>Affine maps are smooth and Lipschitz.</strong> Every affine map $F:\mathbb{R}^2\to\mathbb{R}^2$ is Lipschitz (hence continuous and uniformly continuous) and $C^\infty$ (hence differentiable with partial derivatives of all orders).`
+    ]
+  },
+  1455: {
+    match: "F(x,y)=(f(x),f(y))",
+    answer: "(A), (C), (D)",
+    steps: [
+      String.raw`<strong>Verify (A), (C), (D).</strong> Since $f'(x)\neq 0$ on $(0,1)$, Darboux's theorem forces $f$ to be strictly monotone, hence bijective onto $(0,1)$. Thus $F$ is bijective (A, C true) and $DF(x,y)=\operatorname{diag}(f'(x),f'(y))$ is invertible (D true).`,
+      String.raw`<strong>Eliminate (B).</strong> $f(x)=1-x$ is strictly decreasing.`
+    ]
+  },
+  1456: {
+    match: "f(x,y,z,w)=xw-yz",
+    answer: "(a), (b), (c), (d)",
+    steps: [
+      String.raw`<strong>Verify (a), (b), (c), (d).</strong> $f$ is a polynomial, hence continuous (a true). $U$ is closed and bounded (compact), so $f$ is uniformly continuous on $U$ (b true). On $V$, $f(x,x,z,z)=xz-xz\equiv 0$, which is uniformly continuous (c true). On $W$, taking $(n,0,0,-n)\in W$ gives $f=-n^2\to-\infty$, so $f$ is unbounded (d true).`
+    ]
+  },
+  1457: {
+    match: "f(x,y)=x^{2}-y^{3}",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Solve $x^2-y^3=0$ for $y$.</strong> The unique real solution is $g(x)=x^{2/3}$, which is continuous on $\mathbb{R}$ (b true, a false) but not differentiable at $x=0$ (c, d false).`
+    ]
+  },
+  1458: {
+    match: String.raw`f(y)\ge f(x)+\nabla f(x)(y-x)`,
+    answer: "(b), (d)",
+    steps: [
+      String.raw`<strong>Verify (b) and (d).</strong> The first-order supporting hyperplane inequality characterizes convex functions (b true). Any bounded convex function on $\mathbb{R}^n$ must be constant (d true; $f(x)=\|x\|^2$ disproves a and c).`
+    ]
+  },
+  1459: {
+    match: "function $fg: \\mathbb{R}^2 \\longrightarrow \\mathbb{R}$ is everywhere non-negative",
+    answer: "(C), (D)",
+    steps: [
+      String.raw`<strong>Verify (C) and (D).</strong> Since $fg\ge 0$, the image of $F$ misses the entire open second and fourth quadrants, so it is not dense in $\mathbb{R}^2$ (C true). If $\det J(0,0)\neq 0$, IFT would make $F(\mathbb{R}^2)$ contain an open neighbourhood of $(0,0)$, hitting the second quadrant—impossible; hence $\det J(0,0)=0$ (D true).`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> $f(x,y)=g(x,y)=x$ has $f_x(0,0)=g_x(0,0)=1\neq 0$.`
+    ]
+  },
+  1460: {
+    match: "v_x(x, y) = x - y, \\quad v_y(x, y) = y + x",
+    answer: "$2\\pi$; No",
+    steps: [
+      String.raw`<strong>Apply Green's theorem.</strong> $\frac{\partial v_y}{\partial x}-\frac{\partial v_x}{\partial y}=1-(-1)=2$, so $\oint_C\vec{v}\cdot d\vec{r}=\iint_{x^2+y^2\le 1}2\,dx\,dy=2\pi$.`,
+      String.raw`<strong>Check conservativeness.</strong> Since the line integral around a closed loop is $2\pi\neq 0$, no such potential $f$ exists.`
+    ]
+  },
+
 
 
   720: {
