@@ -6340,5 +6340,175 @@ const PRACTICE_SOLUTIONS = {
       String.raw`<strong>Check I and III (co-countable $T_1$).</strong> In $T_1$, $\mathbb{R}\setminus\{1/n:n\ge 1\}$ is an open neighbourhood of $0$ avoiding all $1/n$ (I false), and $\mathbb{R}\setminus\mathbb{Q}$ is an open neighbourhood of $\sqrt{3}$ avoiding all rationals (III true).`,
       String.raw`<strong>Check II and IV (co-finite $T_2$).</strong> In $T_2$, every open set misses only finitely many points, so any sequence of distinct terms (such as $\{1/n\}$) converges to every real number—including $0$ and $\sqrt{3}$ (II true, IV false). Thus II and III only.`
     ]
+  },
+  701: {
+    match: "Let $a > 0$ be a real number and let $k \\in \\mathbb{N}$. Evaluate:\n$\\lim_{n\\to\\infty} \\frac{\\left(a + \\frac{1}{n}\\right)",
+    answer: "$e^{k(k+1)/(2a)}$",
+    steps: [
+      String.raw`<strong>Normalize each factor.</strong> Divide each of the $k$ powers by $a^n$. The expression becomes $\prod_{j=1}^k(1+j/(an))^n$.`,
+      String.raw`<strong>Take the limit.</strong> For fixed $j$ the factor tends to $e^{j/a}$. Since $k$ is fixed we can multiply these limits, obtaining $\exp((1+2+\cdots+k)/a)=e^{k(k+1)/(2a)}$.`
+    ]
+  },
+  702: {
+    match: "Which of the following series $\\sum_{n=1}^\\infty a_n$ are convergent?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"fle",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Use the difference of cubes.</strong> Put $u=(n^3+1)^{1/3}$. Then $u-n=1/(u^2+un+n^2)\le1/(3n^2)$, proving convergence in (A).`,
+      String.raw`<strong>Compare growth rates.</strong> In (B), $a_{n+1}/a_n\to1/2$ because the polynomial ratio tends to one and the exponential denominator nearly doubles. The ratio test gives convergence.`,
+      String.raw`<strong>Check the terms.</strong> In (C), $a_n=\prod_{j=1}^n(1+j/n)\ge2$ since the last factor is two. The terms fail to approach zero.`
+    ]
+  },
+  703: {
+    match: "Determine if each of the following series is absolutely convergent, conditionally convergent or divergent.\n<ul class=\"mt",
+    answer: "(A) Conditional, (B) Absolute, (C) Divergent",
+    steps: [
+      String.raw`<strong>Test (A).</strong> The magnitudes $1/(n+8)$ decrease to zero, so the alternating series converges. Removing the signs leaves a divergent harmonic tail.`,
+      String.raw`<strong>Test (B).</strong> The absolute terms satisfy $1/[n(n+8)]\le1/n^2$. Comparison gives absolute convergence.`,
+      String.raw`<strong>Test (C).</strong> The magnitudes $n/(n+8)$ tend to one, so the original terms cannot tend to zero.`
+    ]
+  },
+  704: {
+    match: "Let $n \\in \\mathbb{N}, n \\geq 2$, be a fixed positive integer. Let $C_k = \\binom{n}{k}$ for $0 \\leq k \\leq n$. Evaluate:",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Generate the weights.</strong> Differentiate $(1-x)^n=\sum_{k=0}^n(-1)^k C_k x^k$ and multiply by $-1$. This gives $n(1-x)^{n-1}=\sum_{k=1}^n(-1)^{k-1}kC_k x^{k-1}$.`,
+      String.raw`<strong>Set $x=1$.</strong> The right side is the requested alternating sum. The left side vanishes because $n\ge2$.`
+    ]
+  },
+  705: {
+    match: "Sum the infinite series:$\\frac{5}{3 \\cdot 6} \\frac{1}{4^2} + \\frac{5 \\cdot 8}{3 \\cdot 6 \\cdot 9} \\frac{1}{4^3} + \\frac{5",
+    answer: "$\\frac12(4/3)^{2/3}-\\frac7{12}$",
+    steps: [
+      String.raw`<strong>Recognize the coefficients.</strong> The binomial expansion of $(1-x)^{-2/3}$ starts with $1+\frac23x+\frac{2\cdot5}{3\cdot6}x^2+\frac{2\cdot5\cdot8}{3\cdot6\cdot9}x^3+\cdots$. The coefficient of $x^m$ is $\prod_{j=1}^m(3j-1)/(3j)$.`,
+      String.raw`<strong>Remove the extra terms.</strong> Starting at degree two, the given coefficients are half of these. Thus the sum is $\frac12[(1-x)^{-2/3}-1-\frac23x]$ at $x=1/4$.`,
+      String.raw`<strong>Substitute.</strong> This gives $\frac12[(4/3)^{2/3}-1-1/6]=\frac12(4/3)^{2/3}-7/12$.`
+    ]
+  },
+  706: {
+    match: "Let $x_0$ be an arbitrary positive real number. Define\n\\[x_{n+1} = \\frac{1}{2} \\left(x_n + \\frac{5}{x_n} \\right), \\quad ",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Find a lower bound.</strong> Positivity is preserved. By AM–GM, $x_{n+1}\ge\sqrt{x_n(5/x_n)}=\sqrt5$, so the bound holds from $x_1$ onward.`,
+      String.raw`<strong>Check monotonicity.</strong> For $n\ge1$, $x_{n+1}-x_n=(5-x_n^2)/(2x_n)\le0$. The sequence from $x_1$ is nonincreasing and bounded below.`,
+      String.raw`<strong>Identify the limit.</strong> Passing to the limit gives $2L=L+5/L$. Since $L>0$, $L=\sqrt5$.`
+    ]
+  },
+  707: {
+    match: "Let $n \\in \\mathbb{N}$ be a fixed positive integer. Let $C_r = \\binom{n}{r}$, $0 \\le r \\le n$. Evaluate:\n\\[C_0 - \\frac{C",
+    answer: "$\\frac1{n+1}$",
+    steps: [
+      String.raw`<strong>Create the denominators.</strong> Expand $(1-x)^n=\sum_{r=0}^n(-1)^r C_rx^r$. Integrate each term from zero to one to obtain the stated sum because $\int_0^1x^r\,dx=1/(r+1)$.`,
+      String.raw`<strong>Evaluate directly.</strong> Substitution $u=1-x$ gives $\int_0^1(1-x)^n\,dx=\int_0^1u^n\,du=1/(n+1)$.`
+    ]
+  },
+  708: {
+    match: "In each of the following cases, state whether the given series is absolutely convergent, conditionally convergent or div",
+    answer: "(A) Conditional, (B) Divergent, (C) Absolute",
+    steps: [
+      String.raw`<strong>Test (A).</strong> The terms alternate with magnitudes $1/(4k+1)$ decreasing to zero. Their absolute sum diverges by limit comparison with $1/k$, since $k/(4k+1)\to1/4$.`,
+      String.raw`<strong>Test (B).</strong> The magnitudes $n/(n+1)$ tend to one, violating the necessary condition for convergence.`,
+      String.raw`<strong>Test (C).</strong> The absolute sum through $N$ is $\sum_{n=2}^N(1/(n-1)-1/n)=1-1/N$. It tends to one, proving absolute convergence.`
+    ]
+  },
+  709: {
+    match: "Let $k$ be a positive integer. Let $a > 0$. Evaluate:\n\\[ \\lim_{n\\to\\infty} \\frac{\\left(a + \\frac{1}{n}\\right)^n \\left(a ",
+    answer: "$e^{k(k+1)/(2a)}$",
+    steps: [
+      String.raw`<strong>Take logarithms.</strong> The logarithm of the positive quotient is $\sum_{j=1}^k n\log(1+j/(an))$.`,
+      String.raw`<strong>Use the small-argument limit.</strong> Since $\log(1+t)/t\to1$ as $t\to0$, each summand tends to $j/a$. The finite sum tends to $k(k+1)/(2a)$. Exponentiating gives the result.`
+    ]
+  },
+  710: {
+    match: "Find the sum of the following series up to $n$ terms:\n\\[ \\frac{1}{2 \\cdot 3} 2 + \\frac{2}{3 \\cdot 4} 2^2 + \\frac{3}{4 \\c",
+    answer: "$\\frac{2^{n+1}}{n+2}-1$",
+    steps: [
+      String.raw`<strong>Split the general term.</strong> The identity $k=2(k+1)-(k+2)$ gives $\frac{k2^k}{(k+1)(k+2)}=\frac{2^{k+1}}{k+2}-\frac{2^k}{k+1}$.`,
+      String.raw`<strong>Cancel consecutive terms.</strong> Summing from $k=1$ through $n$ leaves the last positive term and the first negative term. Thus $S_n=2^{n+1}/(n+2)-2/2$.`
+    ]
+  },
+  711: {
+    match: "Let $P_n$ be the polygon in the complex plane with vertices situated at the $n$-th roots of unity. Let $A_n$ be its area",
+    answer: "$4\\pi$",
+    steps: [
+      String.raw`<strong>Divide into triangles.</strong> Consecutive roots subtend $2\pi/n$ at the origin. The chord length is $2\sin(\pi/n)$, and each central triangle has area $\sin(2\pi/n)/2$.`,
+      String.raw`<strong>Simplify the ratio.</strong> With $L_n=2n\sin(\pi/n)$ and $A_n=n\sin(\pi/n)\cos(\pi/n)$, the ratio becomes $4n\tan(\pi/n)$.`,
+      String.raw`<strong>Pass to the limit.</strong> Since $\tan t/t\to1$ as $t\to0$, the limit is $4\pi$.`
+    ]
+  },
+  712: {
+    match: "Let $n \\in \\mathbb{N}$. Which of the following statements are true?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex ",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Apply AM–GM.</strong> For $x\ge1$, the sum $1+x+\cdots+x^{n-1}$ is at least $nx^{(n-1)/2}$, since the mean exponent is $(n-1)/2$.`,
+      String.raw`<strong>Multiply by $x-1$.</strong> This factor is nonnegative, so the inequality keeps its direction and gives (B). The range $x\ge n$ is contained in $x\ge1$, proving (C).`,
+      String.raw`<strong>Check the larger range.</strong> At $x=0$ and $n\ge2$, (A) would give $-1\ge0$. Thus (A) fails in general. For $n=1$ the formula reduces to equality, taking the zeroth power as the constant one.`
+    ]
+  },
+  713: {
+    match: "Which of the following series are convergent?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"fo",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Compare (A).</strong> Multiplying the term by $\sqrt n$ gives a limit of $\sqrt{2/5}$. Thus the series behaves like the divergent series $\sum n^{-1/2}$.`,
+      String.raw`<strong>Rewrite (B).</strong> Its term is $(1+1/n)^n/n^{3/2}$. The numerator tends to $e$, so limit comparison with $\sum n^{-3/2}$ gives convergence.`,
+      String.raw`<strong>Fix $0&lt;x&lt;1$ in (C).</strong> The successive-term ratio is $(1+1/n)^2(1-x^2)\to1-x^2<1$. The ratio test gives convergence.`
+    ]
+  },
+  714: {
+    match: "Evaluate:\n\\[ \\lim_{n\\to\\infty} \\left[ \\left(1 + \\frac{1}{n}\\right) \\left(1 + \\frac{2}{n}\\right) \\cdots \\left(1 + \\frac{n",
+    answer: "$4/e$",
+    steps: [
+      String.raw`<strong>Convert the product to a sum.</strong> The logarithm of the expression is $\frac1n\sum_{j=1}^n\log(1+j/n)$. This is a right-endpoint Riemann sum on $[0,1]$.`,
+      String.raw`<strong>Evaluate the integral.</strong> Substituting $u=1+x$ gives $\int_1^2\log u\,du=[u\log u-u]_1^2=2\log2-1$. Exponentiating yields $4/e$.`
+    ]
+  },
+  715: {
+    match: "Let $n$ be a fixed positive integer. For $0 \\le r \\le n$, let $C_r$ denote the usual binomial coefficient $\\binom{n}{r}$",
+    answer: "$\\frac1{n+1}$",
+    steps: [
+      String.raw`<strong>Shift the binomial index.</strong> Use $\binom nr/(r+1)=\binom{n+1}{r+1}/(n+1)$. With $j=r+1$, the sum becomes $\frac1{n+1}\sum_{j=1}^{n+1}(-1)^{j-1}\binom{n+1}j$.`,
+      String.raw`<strong>Restore the missing term.</strong> The full alternating binomial sum from $j=0$ equals $(1-1)^{n+1}=0$. Removing the initial one and reversing signs leaves one, giving $1/(n+1)$.`
+    ]
+  },
+  716: {
+    match: "Find the sum of the following infinite series:\n\\[ 1 + \\frac{2}{6} + \\frac{2 \\cdot 5}{6 \\cdot 12} + \\frac{2 \\cdot 5 \\cdot",
+    answer: "$2^{2/3}$",
+    steps: [
+      String.raw`<strong>Identify the general term.</strong> The term with $m$ factors is $\prod_{j=1}^m\frac{3j-1}{6j}=\frac{(2/3)(5/3)\cdots(2/3+m-1)}{m!}(1/2)^m$. The initial one corresponds to $m=0$.`,
+      String.raw`<strong>Use the generalized binomial theorem.</strong> These are the terms of $(1-x)^{-2/3}$ at $x=1/2$, within the radius of convergence. Hence the sum is $(1-1/2)^{-2/3}=2^{2/3}$.`
+    ]
+  },
+  717: {
+    match: "Find the sum of the following infinite series:\n\\[ \\frac{1}{1 \\cdot 2} - \\frac{1}{2 \\cdot 3} + \\frac{1}{3 \\cdot 4} - \\cdo",
+    answer: "$2\\log 2-1$",
+    steps: [
+      String.raw`<strong>Use partial fractions.</strong> Write $1/[n(n+1)]=1/n-1/(n+1)$. The first alternating sum $\sum_{n\ge1}(-1)^{n-1}/n$ equals $\log2$.`,
+      String.raw`<strong>Shift the second sum.</strong> It is $1/2-1/3+1/4-\cdots=1-\log2$. Subtracting gives $\log2-(1-\log2)=2\log2-1$.`
+    ]
+  },
+  718: {
+    match: "Find the sum of the following infinite series:\n\\[ \\frac{1}{3!} + \\frac{4}{4!} + \\frac{9}{5!} + \\cdots \\]",
+    answer: "$2e-5$",
+    steps: [
+      String.raw`<strong>Shift the index.</strong> With $m=n+2$, the sum is $\sum_{m=3}^\infty(m-2)^2/m!$. Use $(m-2)^2=m(m-1)-3m+4$.`,
+      String.raw`<strong>Separate the factorials.</strong> The three sums are $\sum_{m=3}^\infty1/(m-2)!=e-1$, $\sum_{m=3}^\infty1/(m-1)!=e-2$ and $\sum_{m=3}^\infty1/m!=e-5/2$.`,
+      String.raw`<strong>Combine.</strong> The result is $(e-1)-3(e-2)+4(e-5/2)=2e-5$.`
+    ]
+  },
+  719: {
+    match: "Which of the following series are convergent?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"fo",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Rationalize (A).</strong> The term equals $2/(\sqrt{n^4+1}+\sqrt{n^4-1})\le2/n^2$, giving convergence.`,
+      String.raw`<strong>Factor the cubes in (B).</strong> For $u=\sqrt[3]{n^3+1}$, $u-n=1/(u^2+un+n^2)\le1/(3n^2)$. This series also converges.`,
+      String.raw`<strong>Compare (C) with the harmonic series.</strong> Its term is $a_n=n(n+1)/[(n+2)(n+3)(n+4)]$. Since $na_n\to1$, the series diverges.`
+    ]
+  },
+  720: {
+    match: "Let $a > 0$. Find the sum of the infinite series:\n\\[ 1 + \\frac{(\\log a)^2}{2!} + \\frac{(\\log a)^4}{4!} + \\frac{(\\log a)^",
+    answer: "$\\frac12(a+a^{-1})$",
+    steps: [
+      String.raw`<strong>Isolate even powers.</strong> Let $t=\log a$. Adding the power series for $e^t$ and $e^{-t}$ cancels every odd power and doubles every even power.`,
+      String.raw`<strong>Substitute back.</strong> The requested sum is $(e^t+e^{-t})/2$. Since $a>0$, $e^t=a$ and $e^{-t}=1/a$, giving $(a+1/a)/2$.`
+    ]
   }
 };
