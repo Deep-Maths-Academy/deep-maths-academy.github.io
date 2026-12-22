@@ -13324,6 +13324,993 @@ const PRACTICE_SOLUTIONS = {
       String.raw`<strong>Write the intercept form.</strong> $\frac{x}{3}+\frac{2y}{3}-z=1$, i.e., $x+2y-3z=3$.`
     ]
   },
+  1601: {
+    match: "A line moves in the plane so that it passes through the point $(1, 1)$ and such that it intersects the",
+    answer: "$2xy=x+y$, with $xy\\ne0$",
+    steps: [
+      String.raw`<strong>Find the centre.</strong> Write the intercepts as $(a,0)$ and $(0,b)$. The angle at the origin is right, so the segment joining the intercepts is a diameter. Its midpoint is $(x,y)=(a/2,b/2)$.`,
+      String.raw`<strong>Use the fixed point.</strong> The intercept equation gives $1/a+1/b=1$. Substituting $a=2x$ and $b=2y$ gives $2xy=x+y$. Exclude the origin because the circle would degenerate.`
+    ]
+  },
+  1602: {
+    match: "Let $2s$ be the perimeter of a triangle, where $s > 0$ is a fixed constant. What is the maximum possible",
+    answer: "$\\frac{s^2}{3\\sqrt3}$",
+    steps: [
+      String.raw`<strong>Apply Heron's formula.</strong> $\Delta^2=s(s-a)(s-b)(s-c)$. The last three factors sum to $s$, so AM–GM bounds their product by $(s/3)^3$. Equality holds for an equilateral triangle.`
+    ]
+  },
+  1603: {
+    match: "For $(x, y) \\in \\mathbb{R}^2$, let\n\\[T(x, y) = \\left( \\frac{x + y}{\\sqrt{2}}, \\frac{y - x}{\\sqrt{2}}",
+    answer: "$\\pi$",
+    steps: [
+      String.raw`<strong>Compute the area scale.</strong> $\det T=(1+1)/2=1$. The transformation preserves the area of the unit disc.`
+    ]
+  },
+  1604: {
+    match: "A line segment moves in the plane with its end-points on the coordinate axes so that the sum of the",
+    answer: "$|x|^3+|y|^3=c/8$",
+    steps: [
+      String.raw`<strong>Use the midpoint.</strong> The intercept lengths are $2|x|$ and $2|y|$. Divide $(2|x|)^3+(2|y|)^3=c$ by eight.`
+    ]
+  },
+  1605: {
+    match: "Let $a, b \\in \\mathbb{R}$. For $P = (x, y) \\in \\mathbb{R}^2$, define $f(P) = ax + by$. The line $ax + by",
+    answer: "$6$",
+    steps: [
+      String.raw`<strong>Apply linearity.</strong> $R=(2P_1+P_2)/3$, so $12=3f(R)=2f(P_1)+f(P_2)=6+f(P_2)$.`
+    ]
+  },
+  1606: {
+    match: "What is the radius of the sphere with centre at the origin and which has the plane $x + y + z = 1$ as a",
+    answer: "$1/\\sqrt3$",
+    steps: [
+      String.raw`<strong>Use tangency.</strong> The radius equals the distance from the origin to the plane, $1/\sqrt{1^2+1^2+1^2}$.`
+    ]
+  },
+  1607: {
+    match: "Let $a_1, \\dots, a_n$ be positive real numbers. What is the minimum value of\n\\[ \\frac{a_1}{a_2} +",
+    answer: "$n$",
+    steps: [
+      String.raw`<strong>Apply AM–GM.</strong> The positive ratios multiply to $1$, so their sum is at least $n$. Equal values of all $a_i$ attain this bound.`
+    ]
+  },
+  1608: {
+    match: "In the collection of all right circular cylinders of fixed volume $c$, what is the relationship between",
+    answer: "$h=2r$",
+    steps: [
+      String.raw`<strong>Minimize surface area.</strong> With $h=c/(\pi r^2)$, $S=2\pi r^2+2c/r$. Its derivative changes from negative to positive at $2\pi r^3=c=\pi r^2h$.`
+    ]
+  },
+  1609: {
+    match: "Find the area of the circle in the $xy$-plane which has its centre at the point $(1,2)$ and which has",
+    answer: "$\\pi/2$",
+    steps: [
+      String.raw`<strong>Find the radius.</strong> The distance to $x-y=0$ is $|1-2|/\sqrt2$. Hence $\pi r^2=\pi/2$.`
+    ]
+  },
+  1610: {
+    match: "Find the incentre of the triangle in the $xy$-plane whose sides are given by the lines $x = 0$, $y = 0$",
+    answer: "$(1,1)$",
+    steps: [
+      String.raw`<strong>Find the inradius.</strong> The triangle has sides $3,4,5$, so $r=(3+4-5)/2=1$. Tangency to both axes gives centre $(r,r)$.`
+    ]
+  },
+  1611: {
+    match: "Let $A$ and $B$ be fixed points in a plane such that the length of the line segment $AB$ is $d$. Let the",
+    answer: "$a=l/2,\\ b=\\sqrt{l^2-d^2}/2$",
+    steps: [
+      String.raw`<strong>Use the focal distances.</strong> The major axis is $2a=l$ and the foci are $2c=d$ apart. Now $b^2=a^2-c^2$.`
+    ]
+  },
+  1612: {
+    match: "Let $a, b$ and $c$ be positive real numbers. Find the equation of the sphere which passes through the",
+    answer: "$x^2+y^2+z^2-ax-by-cz=0$",
+    steps: [
+      String.raw`<strong>Fit the sphere.</strong> Passing through the origin removes the constant term. Substituting $(a,0,0),(0,b,0),(0,0,c)$ gives linear coefficients $-a,-b,-c$.`
+    ]
+  },
+  1613: {
+    match: "Consider the sphere $x^2 + y^2 + z^2 = r^2$. Let $(a, b, c) \\neq (0, 0, 0)$ be a point in the interior",
+    answer: "$ax+by+cz=a^2+b^2+c^2$",
+    steps: [
+      String.raw`<strong>Find the normal.</strong> The perpendicular from the sphere centre meets the section at its centre. Thus $(a,b,c)\cdot(x-a,y-b,z-c)=0$. If the centres coincide, any plane through the origin works.`
+    ]
+  },
+  1614: {
+    match: "Let $a, b \\in \\mathbb{R}$. If $P$ is the point in the plane whose coordinates are $(x, y)$, define $f(P)",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Evaluate at the midpoint.</strong> On $AB$, $f$ is constant at $5$. At the midpoint of $CD$, this gives $5=(10+f(D))/2$.`
+    ]
+  },
+  1615: {
+    match: "Which of the following sets are bounded in the plane",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check boundedness.</strong> In (A), $x^2+y^2+(x+y)^2=1$ bounds both coordinates. The hyperbola and parabola extend indefinitely.`
+    ]
+  },
+  1616: {
+    match: "Which of the sets described in Question 3.3 above are made up of two (or more) disjoint connected",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Count components.</strong> The hyperbola $xy=1$ has separate branches in quadrants I and III. The ellipse and parabola are connected.`
+    ]
+  },
+  1617: {
+    match: "Let $x_1 > 0$ and $y_1 > 0$. If the portion of a line intercepted between the coordinate axes is",
+    answer: "$\\frac{x}{2x_1}+\\frac{y}{2y_1}=1$",
+    steps: [
+      String.raw`<strong>Recover the intercepts.</strong> The midpoint condition gives endpoints $(2x_1,0)$ and $(0,2y_1)$. Substitute into the intercept form.`
+    ]
+  },
+  1618: {
+    match: "Find $\\lambda$ such that the equation\n\\[ x^2 + 5xy + 4y^2 + 3x + 2y + \\lambda = 0 \\]\nrepresents a pair",
+    answer: "$-\\frac{10}{9}$",
+    steps: [
+      String.raw`<strong>Factor the quadratic part.</strong> Since $x^2+5xy+4y^2=(x+y)(x+4y)$, write the equation as $(x+y+a)(x+4y+b)=0$.`,
+      String.raw`<strong>Compare coefficients.</strong> We need $a+b=3$ and $4a+b=2$. Subtracting gives $a=-1/3$, hence $b=10/3$ and $\lambda=ab=-10/9$.`
+    ]
+  },
+  1619: {
+    match: "Write down the condition that the plane $lx + my + nz = p$ is tangent to the sphere $x^2 + y^2 + z^2 =",
+    answer: "$p^2=r^2(l^2+m^2+n^2)$",
+    steps: [
+      String.raw`<strong>Use tangency.</strong> Equate the distance $|p|/\sqrt{l^2+m^2+n^2}$ to $r$ and square.`
+    ]
+  },
+  1620: {
+    match: "Write down the equation of the plane parallel to $4x + 2y - 7z + 6 = 0$ which passes through the point",
+    answer: "$4x+2y-7z+35=0$",
+    steps: [
+      String.raw`<strong>Keep the same normal.</strong> At $(2,-4,5)$, $4x+2y-7z=8-8-35=-35$.`
+    ]
+  },
+  1621: {
+    match: "Write down the equation of the normal to the parabola $y^2 = 4ax$ at the point $(at^2,",
+    answer: "$y+tx=2at+at^3$",
+    steps: [
+      String.raw`<strong>Find the normal.</strong> The tangent vector is $2a(t,1)$. Orthogonality gives $t(x-at^2)+(y-2at)=0$.`
+    ]
+  },
+  1622: {
+    match: "A plane moves so that its distance from the origin is a constant $p$. Write down the equation of the",
+    answer: "$\\frac1{x^2}+\\frac1{y^2}+\\frac1{z^2}=\\frac9{p^2}$",
+    steps: [
+      String.raw`<strong>Use the centroid.</strong> The intercepts are $3x,3y,3z$. The plane distance formula gives $p^{-2}=(3x)^{-2}+(3y)^{-2}+(3z)^{-2}$.`
+    ]
+  },
+  1623: {
+    match: "Let $BC$ be a fixed line segment of length $d$ in the plane. Let $A$ be a point which moves such that",
+    answer: "$\\frac{d\\sqrt{k^2-d^2}}4$",
+    steps: [
+      String.raw`<strong>Maximize the altitude.</strong> The vertex traces an ellipse with $a=k/2$ and $c=d/2$. The maximum altitude is $b=\sqrt{a^2-c^2}$, giving area $db/2$.`
+    ]
+  },
+  1624: {
+    match: "Let $A = (0, 1)$ and $B = (2, 0)$ in the plane. Let $O$ be the origin and $C = (2, 1)$. Let $P$ move on",
+    answer: "$P=(2/3,0),\\ Q=(4/3,1)$",
+    steps: [
+      String.raw`<strong>Unfold the path.</strong> Reflect $A$ across $y=0$ to $(0,-1)$ and $B$ across $y=1$ to $(2,2)$. The shortest path follows $y=3x/2-1$. Intersect with the two horizontal lines.`
+    ]
+  },
+  1625: {
+    match: "A regular $2N$-sided polygon of perimeter $L$ has its vertices lying on a circle. Find the radius of the",
+    answer: "$R=\\frac{L}{4N\\sin(\\pi/(2N))},\\ A=\\frac{L^2}{8N}\\cot\\frac{\\pi}{2N}$",
+    steps: [
+      String.raw`<strong>Split into central triangles.</strong> Set $\alpha=\pi/(2N)$. Each side is $s=L/(2N)=2R\sin\alpha$. The apothem is $s\cot\alpha/2$, so the area is $Ls\cot\alpha/4$.`
+    ]
+  },
+  1626: {
+    match: "Let $BC$ be a fixed line segment of length $d$ and let $S$ be a fixed point whose distance from the line",
+    answer: "$ad/2$",
+    steps: [
+      String.raw`<strong>Locate the vertex.</strong> The points equidistant from $S$ and $BC$ trace a parabola. Its vertex lies halfway across the gap $2a$, so the least altitude is $a$ and the base is $d$.`
+    ]
+  },
+  1627: {
+    match: "Pick out the bounded",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Bound each curve.</strong> The hyperbola is unbounded. In (B), $3x^2+(y-x)^2=1$ bounds both coordinates. The astroid lies in $[-1,1]^2$.`
+    ]
+  },
+  1628: {
+    match: "A circle in the plane $\\mathbb{R}^2$ centred at $C$ and of unit radius moves without slipping on the",
+    answer: "$x=\\theta-\\sin\\theta,\\ y=1-\\cos\\theta$",
+    steps: [
+      String.raw`<strong>Track the rolling point.</strong> No slipping puts the centre at $(\theta,1)$. Add the rotated radius $(-\sin\theta,-\cos\theta)$.`
+    ]
+  },
+  1629: {
+    match: "What are the direction cosines of the line joining the point $(1, -8, -2)$ to the point $(3, -5, 4)$ in",
+    answer: "$(2/7,3/7,6/7)$",
+    steps: [
+      String.raw`<strong>Normalize the displacement.</strong> Subtracting the coordinates gives $(2,3,6)$ of length $\sqrt{4+9+36}=7$.`
+    ]
+  },
+  1630: {
+    match: "Find the equation of the plane passing through the point $(1, -2, 1)$ and which is perpendicular to the",
+    answer: "$3x-2y-7z=0$",
+    steps: [
+      String.raw`<strong>Cross the normals.</strong> $(3,1,1)\times(1,-2,1)=(3,-2,-7)$. Passing through $(1,-2,1)$ gives $3(x-1)-2(y+2)-7(z-1)=0$.`
+    ]
+  },
+  1631: {
+    match: "Find the equation of the plane containing the line\n\\[ \\frac{x - 1}{2} = \\frac{y + 1}{-1} = \\frac{z -",
+    answer: "$9x-2y-5z+4=0$",
+    steps: [
+      String.raw`<strong>Find a perpendicular vector.</strong> $(2,-1,4)\times(1,2,1)=(-9,2,5)$. Use the opposite normal through $(1,-1,3)$ to get $9(x-1)-2(y+1)-5(z-3)=0$.`
+    ]
+  },
+  1632: {
+    match: "A moving plane passes through a fixed point $(a, b, c)$ (which is not the origin) and meets the",
+    answer: "$\\frac{a}{2x}+\\frac{b}{2y}+\\frac{c}{2z}=1$",
+    steps: [
+      String.raw`<strong>Recover the intercepts.</strong> Equidistance from the origin and each axis intercept gives intercepts $2x,2y,2z$. Substitute $(a,b,c)$ in the intercept form.`
+    ]
+  },
+  1633: {
+    match: "Let $f(x, y) = ax + by + c$ where $a, b, c \\in \\mathbb{R}$ and $c > 0$. Find the largest value of $r$",
+    answer: "$c/\\sqrt{a^2+b^2}$ for $(a,b)\\ne(0,0)$",
+    steps: [
+      String.raw`<strong>Measure the distance.</strong> The largest open disc stops at the line $ax+by+c=0$. If $a=b=0$, the function is positive everywhere and any radius works.`
+    ]
+  },
+  1634: {
+    match: "Find the value of $a$ such that the lines $3x + y + 2 = 0$, $2x - y + 3 = 0$ and $x + ay - 3 = 0$ are",
+    answer: "$a=4$",
+    steps: [
+      String.raw`<strong>Intersect the first two lines.</strong> Adding gives $5x+5=0$, hence $(x,y)=(-1,1)$. The third equation gives $-1+a-3=0$.`
+    ]
+  },
+  1635: {
+    match: "Find the condition that amongst the pair of lines represented by the equation $ax^2 + 2hxy + by^2 = 0$,",
+    answer: "$8h^2=9ab$",
+    steps: [
+      String.raw`<strong>Apply Vieta's formulas.</strong> For slopes $m,2m$ solving $bm^2+2hm+a=0$, we have $3m=-2h/b$ and $2m^2=a/b$. Eliminate $m$.`
+    ]
+  },
+  1636: {
+    match: "Find the condition that the straight line $y = mx + c$ is a tangent to the circle $x^2 + y^2 =",
+    answer: "$c^2=a^2(1+m^2)$",
+    steps: [
+      String.raw`<strong>Use the radius.</strong> Tangency requires $|c|/\sqrt{1+m^2}=|a|$. Square both sides.`
+    ]
+  },
+  1637: {
+    match: "Let $(x_1, y_1)$ lie on the ellipse\n\\[ \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1. \\]\nFind the slope of the",
+    answer: "$\\frac{a^2y_1}{b^2x_1}$",
+    steps: [
+      String.raw`<strong>Use the gradient.</strong> The normal is parallel to $(x_1/a^2,y_1/b^2)$. Divide its second component by the first. For $x_1=0$ the normal is vertical.`
+    ]
+  },
+  1638: {
+    match: "Find the lengths of the semi-axes of the ellipse\n\\[ 5x^2 - 6xy + 5y^2 = 8.",
+    answer: "$2$ and $1$",
+    steps: [
+      String.raw`<strong>Diagonalize.</strong> The matrix with diagonal $5$ and off-diagonal $-3$ has eigenvalues $8,2$. Thus $8u^2+2v^2=8$, giving semi-axes $1,2$.`
+    ]
+  },
+  1639: {
+    match: "Let $L_n$ denote the perimeter and $A_n$ the area of a regular polygon of $n$ sides, each of whose",
+    answer: "$4\\pi$",
+    steps: [
+      String.raw`<strong>Take the circle limit.</strong> The perimeter tends to $2\pi$ and the area to $\pi$, so $L_n^2/A_n\to4\pi$.`
+    ]
+  },
+  1640: {
+    match: "Find the coordinates of the reflection of the point $(1, -2, 3)$ with respect to the plane $2x - 3y + 2z",
+    answer: "$(-3,4,-1)$",
+    steps: [
+      String.raw`<strong>Reflect along the normal.</strong> With $n=(2,-3,2)$, $P'=P-2(n\cdot P+3)n/|n|^2=P-2(17/17)n$.`
+    ]
+  },
+  1641: {
+    match: "Find the area of the circle formed by the intersection of the plane $x + 2y + 2z - 20 = 0$ with the",
+    answer: "$7\\pi$",
+    steps: [
+      String.raw`<strong>Find the section radius.</strong> The sphere has centre $(1,2,3)$ and radius $4$. The plane is $|1+4+6-20|/3=3$ units away. Thus the area is $\pi(16-9)$.`
+    ]
+  },
+  1642: {
+    match: "A sphere of radius $r$ passes through the origin and the other points where it meets the coordinate axes",
+    answer: "$2r/3$",
+    steps: [
+      String.raw`<strong>Compare the two distances.</strong> For intercepts $a,b,c$, the sphere centre is $(a,b,c)/2$ and the centroid is $(a,b,c)/3$. The first has norm $r$, so the second has norm $2r/3$.`
+    ]
+  },
+  1643: {
+    match: "Let\n\\[ f(x, y) = x^4 - 2x^2y^2 + y^4 + x^2 - 6xy + 9y^2. \\]\nExamine whether $f$ admits a local maximum",
+    answer: "Strict minimum at $(0,0)$",
+    steps: [
+      String.raw`<strong>Complete squares.</strong> $f=(x^2-y^2)^2+(x-3y)^2\ge0$. Equality requires $x=3y$ and $x^2=y^2$, forcing $x=y=0$.`
+    ]
+  },
+  1644: {
+    match: "Let $M_1$ and $M_2$ be two points in the plane whose polar coordinates are given as $(12, 4\\pi/9)$ and",
+    answer: "$(6,\\pi/9)$",
+    steps: [
+      String.raw`<strong>Bisect the angle.</strong> The two radii make an angle $2\pi/3$. The midpoint has angle $(4\pi/9-2\pi/9)/2=\pi/9$ and radius $12\cos(\pi/3)=6$.`
+    ]
+  },
+  1645: {
+    match: "The length of the sides of a rhombus is given as $5\\sqrt{2}$. If two of its opposite vertices have",
+    answer: "$4\\sqrt{2}$",
+    steps: [
+      String.raw`<strong>Find the diagonals.</strong> The given diagonal has length $\sqrt{2^2+6^2}=2\sqrt{10}$. The diagonals bisect each other at right angles, so half the other diagonal is $\sqrt{50-10}=2\sqrt{10}$.`,
+      String.raw`<strong>Divide area by base.</strong> The area is $\frac12(2\sqrt{10})(4\sqrt{10})=40$. The altitude is $40/(5\sqrt2)=4\sqrt2$.`
+    ]
+  },
+  1646: {
+    match: "What figure does the equation\n\\[ \\sum_{i,j=1}^2 a_{ij} x_i x_j = 1 \\]\nrepresent when $A = (a_{ij})$ is",
+    answer: "(A) Ellipse, (B) Hyperbola",
+    steps: [
+      String.raw`<strong>Classify the quadratic forms.</strong> In (A), $10-9=1>0$ and the leading diagonal entry is positive, so the form is positive definite. In (B), $4-9=-5<0$ gives an indefinite form.`
+    ]
+  },
+  1647: {
+    match: "Find the locus of a point which moves such that the ratio of its distance from the point $(-5, 0)$ to",
+    answer: "$\\frac{x^2}{16}-\\frac{y^2}{9}=1$",
+    steps: [
+      String.raw`<strong>Square the distance ratio.</strong> $(x+5)^2+y^2=\frac{25}{16}(x+16/5)^2$. Cancel $10x$ to obtain $9x^2/16-y^2=9$.`
+    ]
+  },
+  1648: {
+    match: "Express the equations of the curves given below in parametric form in the form $f(x, y) =",
+    answer: "(A) $x^2/a^2-y^2/b^2=1$, (B) $(x-R)^2+y^2=R^2$",
+    steps: [
+      String.raw`<strong>Eliminate the parameter.</strong> In (A), $((t+t^{-1})^2-(t-t^{-1})^2)/4=1$. In (B), $x-R=R\cos 2t$ and $y=R\sin 2t$. Square and add.`
+    ]
+  },
+  1649: {
+    match: "Write down the equation of the diameter of the sphere\n\\[ x^2 + y^2 + z^2 + 2x - 6y + z - 11 = 0 \\]\nwhich",
+    answer: "$\\frac{x+1}5=\\frac{y-3}{-1}=\\frac{z+1/2}2$",
+    steps: [
+      String.raw`<strong>Find the axis.</strong> Completing squares gives centre $(-1,3,-1/2)$. The required line passes through it in the direction of the plane normal $(5,-1,2)$.`
+    ]
+  },
+  1650: {
+    match: "Find the values of $a$ for which the plane $x + y + z = a$ is tangent to the sphere $x^2 + y^2 + z^2 =",
+    answer: "$a=\\pm6$",
+    steps: [
+      String.raw`<strong>Use tangency.</strong> The distance to the origin is $|a|/\sqrt3$. Equating this to $\sqrt{12}$ gives $|a|=6$.`
+    ]
+  },
+  1651: {
+    match: "Let $d(P, Q)$ denote the distance between two points $P$ and $Q$ in the plane. Let\n\\[ A = \\{(x, y) \\in",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Construct close pairs.</strong> $(n,0)\in A$ and $(n,1/n)\in B$ have distance $1/n\to0$. No distance is negative.`
+    ]
+  },
+  1652: {
+    match: "A ray, having the origin as its end-point, initially coincides with the $x$-axis and rotates about the",
+    answer: "$x=vt\\cos(\\omega t),\\ y=vt\\sin(\\omega t)$",
+    steps: [
+      String.raw`<strong>Convert polar coordinates.</strong> At time $t$ the radius is $vt$ and the angle is $\omega t$. Substitute into $(r\cos\theta,r\sin\theta)$.`
+    ]
+  },
+  1653: {
+    match: "Let $z = x + iy \\in \\mathbb{C}$ and let $f$ be defined by\n\\[ f(z) = y - x - 3x^2i. \\]\nIf $C$ is the",
+    answer: "$1-i$",
+    steps: [
+      String.raw`<strong>Parametrize the segment.</strong> For $z=(1+i)t$ with $0\le t\le1$, $f(z)=-3it^2$. The integral is $-3i(1+i)\int_0^1t^2\,dt=1-i$.`
+    ]
+  },
+  1654: {
+    match: "Let $C$ be the contour consisting of the lines $x = \\pm 2$ and $y = \\pm 2$, described counterclockwise",
+    answer: "$-\\pi i/2$",
+    steps: [
+      String.raw`<strong>Apply the residue theorem.</strong> The only enclosed pole is $-1/2$. Its residue is $(-1/2)/2=-1/4$. Multiply by $2\pi i$.`
+    ]
+  },
+  1655: {
+    match: "Let\n\\[ f(z) = \\frac{5z - 2}{z(z - 1)}. \\]\nWrite down the residues of $f$ at each of its",
+    answer: "$\\operatorname{Res}(f,0)=2,\\ \\operatorname{Res}(f,1)=3$",
+    steps: [
+      String.raw`<strong>Cancel each simple pole.</strong> Evaluate $zf(z)$ at zero to get $-2/(-1)=2$, and $(z-1)f(z)$ at one to get $5-2=3$.`
+    ]
+  },
+  1656: {
+    match: "Let $A_n$ be the area of the polygon whose vertices are given by the $n$-th roots of unity in the",
+    answer: "$\\pi$",
+    steps: [
+      String.raw`<strong>Sum the triangle areas.</strong> Each central triangle has area $\sin(2\pi/n)/2$. Thus $A_n=(n/2)\sin(2\pi/n)\to\pi$.`
+    ]
+  },
+  1657: {
+    match: "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be a mapping such that $f(0, 0) = 0$. Determine which of the",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Test continuity.</strong> In (A), $|f|\le(x^2+y^2)/2$. In (C), $|f|\le|x|+|y|$. Both bounds tend to zero. In (B), along $y=x$ the value is $1/2$ away from the origin.`
+    ]
+  },
+  1658: {
+    match: "What is the locus of a point which moves in the plane such that the product of the squares of its",
+    answer: "$xy=\\pm\\sqrt c$",
+    steps: [
+      String.raw`<strong>Measure distances.</strong> The distances are $|y|$ and $|x|$. Their squared product gives $x^2y^2=c$, describing two rectangular hyperbolas.`
+    ]
+  },
+  1659: {
+    match: "Let\n\\[ x(t) = \\frac{1 - t^2}{1 + t^2} \\quad \\text{and} \\quad y(t) = \\frac{2t}{1 + t^2}. \\]\nWhat curve",
+    answer: "Right semicircle $x^2+y^2=1,\\ x\\ge0$",
+    steps: [
+      String.raw`<strong>Eliminate the parameter.</strong> $(1-t^2)^2+4t^2=(1+t^2)^2$. For $-1\le t\le1$, $x\ge0$ and $y$ varies continuously from $-1$ to $1$.`
+    ]
+  },
+  1660: {
+    match: "Consider the line $2x - 3y + 1 = 0$ and the point $P = (1, 2)$. Pick out the points that lie on the same",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Compare signs.</strong> For $L=2x-3y+1$, $L(P)=-3$. The three candidates give $-1,-6,1$, so only the first two have the same sign.`
+    ]
+  },
+  1661: {
+    match: "Consider the points $A = (0, 1)$ and $B = (2, 2)$ in the plane. Find the coordinates of the point $P$ on",
+    answer: "$(2/3,0)$",
+    steps: [
+      String.raw`<strong>Reflect the endpoint.</strong> Reflect $B$ to $(2,-2)$. The line from $(0,1)$ to this image has equation $y=1-3x/2$. Set $y=0$.`
+    ]
+  },
+  1662: {
+    match: "Let $K = \\{(x, y) \\mid |x| + |y| \\le 1\\}$. Let $P = (-2, 2)$. Find the point in $K$ which is closest to",
+    answer: "$(-1/2,1/2)$",
+    steps: [
+      String.raw`<strong>Project onto the nearest edge.</strong> The perpendicular through $(-2,2)$ is $y=-x$. It meets $y-x=1$ at $(-1/2,1/2)$ on the edge.`
+    ]
+  },
+  1663: {
+    match: "Let $S$ be the sphere in $\\mathbb{R}^3$ with centre at the origin and of radius $R$. Write down the unit",
+    answer: "$(x_1,x_2,x_3)/R$",
+    steps: [
+      String.raw`<strong>Normalize the radius.</strong> The outward direction is the position vector. Its norm is $R$, so divide by $R$.`
+    ]
+  },
+  1664: {
+    match: "Pick out the sets which are",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Bound the coordinates.</strong> The astroid lies inside $[-1,1]^2$. The hyperbola extends indefinitely. In (C), nonnegativity and $2x+5y\le10$ give $x\le5$ and $y\le2$.`
+    ]
+  },
+  1665: {
+    match: "Find the length of the radius of the circle obtained by the intersection of the sphere\n\\[ x^2 + y^2 +",
+    answer: "$\\sqrt7$",
+    steps: [
+      String.raw`<strong>Use the right triangle.</strong> The sphere has radius $4$ and centre $(1,2,3)$. Its distance to the plane is $|1+4+6-20|/3=3$, so the section radius is $\sqrt{16-9}$.`
+    ]
+  },
+  1666: {
+    match: "Let $V$ be the number of vertices, $E$, the number of edges and $F$, the number of faces of a polyhedron",
+    answer: "(A) $(4,6,4,2)$, (B) $(5,8,5,2)$, (C) $(6,9,5,2)$",
+    steps: [
+      String.raw`<strong>Count vertices, edges and faces.</strong> The tetrahedron has four triangular faces. The square pyramid adds an apex and four edges to a square. The prism joins two triangles by three edges. In each case $V-E+F=2$.`
+    ]
+  },
+  1667: {
+    match: "Examine for maxima and minima:\n\\[ f(x, y) = x^2 + 5y^2 - 6x + 10y + 6",
+    answer: "Minimum $-8$ at $(3,-1)$, no maximum",
+    steps: [
+      String.raw`<strong>Complete the square.</strong> $f=(x-3)^2+5(y+1)^2-8$. Both squares vanish at $(3,-1)$ and $f$ grows without bound as $x\to\infty$.`
+    ]
+  },
+  1668: {
+    match: "Find the point(s) on the parabola $2x^2 + 2y = 3$ nearest to the origin. What is the shortest",
+    answer: "$(\\pm1,1/2)$ at distance $\\sqrt5/2$",
+    steps: [
+      String.raw`<strong>Minimize squared distance.</strong> Substitute $x^2=3/2-y$ to get $d^2=(y-1/2)^2+5/4$. Equality requires $y=1/2$ and $x^2=1$.`
+    ]
+  },
+  1669: {
+    match: "Let $S$ be the triangular region in the plane with vertices at $(0, 0), (1, 0)$ and $(1, 1)$. Let $f(x,",
+    answer: "$\\int_0^1\\int_0^x f(x,y)\\,dy\\,dx=\\int_0^1\\int_y^1 f(x,y)\\,dx\\,dy$",
+    steps: [
+      String.raw`<strong>Slice the triangle.</strong> The region is $0\le y\le x\le1$. At fixed $x$, integrate from $0$ to $x$. At fixed $y$, integrate from $y$ to $1$.`
+    ]
+  },
+  1670: {
+    match: "Let $A$ be the point $(0, 4)$ in the $xy$-plane and let $B$ be the point $(2t, 0)$. Let $L$ be the mid",
+    answer: "$y=2-x^2$",
+    steps: [
+      String.raw`<strong>Find both midpoints.</strong> $L=(t,2)$. Equating distances from $M=(0,m)$ gives $(m-4)^2=4t^2+m^2$, so $m=2-t^2/2$. Thus $N=(t/2,2-t^2/4)$.`
+    ]
+  },
+  1671: {
+    match: "Consider the equation $2x + 4y - x^2 - y^2 = 5$. Which of the following does it",
+    answer: "Point circle at $(1,2)$",
+    steps: [
+      String.raw`<strong>Complete squares.</strong> $(x-1)^2+(y-2)^2=0$ forces both squares to vanish. This is a degenerate circle of radius zero.`
+    ]
+  },
+  1672: {
+    match: "Write down the equations of the circles of radius $5$ passing through the origin and having the line $y",
+    answer: "$(x\\mp2\\sqrt5)^2+(y\\pm\\sqrt5)^2=25$",
+    steps: [
+      String.raw`<strong>Locate the centres.</strong> The origin is the point of tangency. Move five units along either unit normal $\pm(2,-1)/\sqrt5$ to obtain the centres.`
+    ]
+  },
+  1673: {
+    match: "Two equal sides of an isoceles triangle are given by the equations $y = 7x$ and $y = -x$. If the third",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Find the bisectors.</strong> Equating distances gives $7x-y=\pm5(x+y)$. The base must be parallel to a bisector, of slope $1/3$ or $-3$. Option (C) has slope $-1/3$.`
+    ]
+  },
+  1674: {
+    match: "Let $m \\neq 0$. Consider the line $y = mx + \\frac{a}{m}$ and the parabola $y^2 = 4ax$. Pick out the true",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Substitute into the parabola.</strong> $(mx+a/m)^2=4ax$ reduces to $(mx-a/m)^2=0$. The repeated root $x=a/m^2$ gives one point of tangency.`
+    ]
+  },
+  1675: {
+    match: "Consider the circle $x^2 + (y + 1)^2 = 1$. Let a line through the origin $O$ meet the circle again at a",
+    answer: "$x^2+(y+p)^2=p^2$, excluding $(0,0)$",
+    steps: [
+      String.raw`<strong>Scale about the origin.</strong> Since $B=pA$, scaling $x^2+y^2+2y=0$ gives $x^2+y^2+2py=0$. Complete the square.`
+    ]
+  },
+  1676: {
+    match: "Let $a > 0$ and $b > 0$. Let a straight line make an intercept $a$ on the $x$-axis and $b$ on the line",
+    answer: "$bx\\sin\\theta+(a-b\\cos\\theta)y=ab\\sin\\theta$",
+    steps: [
+      String.raw`<strong>Join the intercepts.</strong> The endpoints are $(a,0)$ and $(b\cos\theta,b\sin\theta)$. Collinearity gives $(x-a)b\sin\theta=y(b\cos\theta-a)$.`
+    ]
+  },
+  1677: {
+    match: "What does the following equation represent?\n\\[ 12x^2 + 7xy - 10y^2 + 13x + 45y - 35 = 0",
+    answer: "$(3x-2y+7)(4x+5y-5)=0$",
+    steps: [
+      String.raw`<strong>Factor the quadratic.</strong> The leading terms give $(3x-2y)(4x+5y)$. Adding constants $7,-5$ produces $13x+45y-35$, so the curve consists of two lines.`
+    ]
+  },
+  1678: {
+    match: "Find the coordinates of the centre of the circumcircle of the triangle whose vertices are the points",
+    answer: "$(-1, 1)$",
+    steps: [
+      String.raw`<strong>Locate a candidate.</strong> The first two vertices form a segment of slope $-1$ with midpoint $(3/2,7/2)$. Its perpendicular bisector is $y=x+2$. Setting $x=-1$ gives $(-1,1)$.`,
+      String.raw`<strong>Verify equal distances.</strong> From this point the squared distances are $5^2$, $5^2$ and $3^2+4^2$. All equal $25$, so this is the circumcentre.`
+    ]
+  },
+  1679: {
+    match: "Let $A$ and $B$ be the points of intersection of the circles $x^2 + y^2 - 4x - 5 = 0$ and $x^2 + y^2 +",
+    answer: "Centre: $(1, -2)$, Radius: $2$",
+    steps: [
+      String.raw`<strong>Complete the squares.</strong> The circles are $(x-2)^2+y^2=9$ and $x^2+(y+4)^2=9$. Since their radii agree, the midpoint of the common chord is the midpoint of the centres, $M=(1,-2)$.`,
+      String.raw`<strong>Find the half-chord.</strong> The distance from $(2,0)$ to $M$ is $\sqrt5$. The perpendicular to the chord gives $AM=\sqrt{3^2-5}=2$, the required radius.`
+    ]
+  },
+  1680: {
+    match: "Let $K$ be a subset of the plane. It is said to be convex if given any two points in $K$, the line",
+    answer: "(A) Strictly convex, (B) Convex only, (C) Nonconvex",
+    steps: [
+      String.raw`<strong>Test midpoints.</strong> The Euclidean disc is strictly convex. The diamond has straight boundary edges. In (C), the midpoint of $(1,0),(0,1)$ gives $2(1/2)^{2/3}=2^{1/3}>1$.`
+    ]
+  },
+  1681: {
+    match: "Consider the set $K = \\{(x, y) \\mid |x| + |y| \\le 1\\}$ in the plane. Given a point $A$ in the plane, let",
+    answer: "$x\\ge1+|y|$",
+    steps: [
+      String.raw`<strong>Find the normal cone.</strong> The projection is $(1,0)$ exactly when $(x-1,y)$ is a nonnegative combination of $(1,1)$ and $(1,-1)$. The coefficients are $(x-1\pm y)/2$.`
+    ]
+  },
+  1682: {
+    match: "Let $A, B, C, D$ and $E$ be five points on a circle and let $a, b, c, d$ and $e$ be the angles as shown",
+    answer: "$\\sin(\\angle ABD)/\\sin(\\angle BAE)$",
+    steps: [
+      String.raw`<strong>Use the extended sine rule.</strong> For circumradius $R$, $AD=2R\sin(\angle ABD)$ and $BE=2R\sin(\angle BAE)$. Cancel $2R$. The diagram identifying the angles $a,b,c,d,e$ is missing, so the option cannot be verified.`
+    ]
+  },
+  1683: {
+    match: "What is the relation between the height $h$ and the radius $r$ of a right circular cylinder of fixed",
+    answer: "$h=2r$",
+    steps: [
+      String.raw`<strong>Minimize surface area.</strong> $S=2\pi r^2+2V/r$ has $S''>0$. Setting $S'=4\pi r-2V/r^2=0$ gives $2\pi r^3=V=\pi r^2h$.`
+    ]
+  },
+  1684: {
+    match: "Find the minimum value of the function:\n\\[ f(x, y) = x^2 + 5y^2 - 6x + 10y + 6",
+    answer: "$-8$",
+    steps: [
+      String.raw`<strong>Complete squares.</strong> $f=(x-3)^2+5(y+1)^2-8\ge-8$, with equality at $(3,-1)$.`
+    ]
+  },
+  1685: {
+    match: "Write down the equation of the locus of a point which moves in the $xy$-plane so that it is equidistant",
+    answer: "$xy=0$",
+    steps: [
+      String.raw`<strong>Equate distances.</strong> $|x-y|/\sqrt2=|x+y|/\sqrt2$. Squaring gives $4xy=0$, the union of the coordinate axes.`
+    ]
+  },
+  1686: {
+    match: "What is the shape of the locus of a point which moves in the plane so that it is equidistant from a",
+    answer: "A parabola",
+    steps: [
+      String.raw`<strong>Identify the focus and directrix.</strong> The defining condition of a parabola is equal distance to a fixed focus $A$ and a fixed directrix $\ell$ with $A\notin\ell$.`
+    ]
+  },
+  1687: {
+    match: "What is the area of a quadrilateral in the $xy$-plane whose vertices are $(0, 0), (1, 0), (2, 3)$ and",
+    answer: "$5/2$",
+    steps: [
+      String.raw`<strong>Apply the shoelace formula.</strong> In the given order the forward products sum to $0+3+2+0=5$ and the reverse products vanish. Halve the absolute difference.`
+    ]
+  },
+  1688: {
+    match: "What is the surface area of the sphere whose equation is given by $x^2 + y^2 + z^2 - 4x + 6y - 2z + 13 =",
+    answer: "$4\\pi$",
+    steps: [
+      String.raw`<strong>Find the radius.</strong> Completing squares gives $(x-2)^2+(y+3)^2+(z-1)^2=1$. The area is $4\pi R^2=4\pi$.`
+    ]
+  },
+  1689: {
+    match: "What is the number of points of intersection of the curves $(x^2 + y^2 + 1)(x^2 + y^2 - 2x - 4y + 1) =",
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Compare the circles.</strong> The factor $x^2+y^2+1$ never vanishes. The circles have centres $(1,2),(1,1)$ and radii $2,2$. Their centre distance $1$ lies strictly between $0$ and $4$, so they meet twice.`
+    ]
+  },
+  1690: {
+    match: "The plane $m_1(x - 1) + m_2(y - 2) + m_3(z - 3) = 0$ is tangent to the surface $x^3 + y^3 - z^3 + 3xyz =",
+    answer: "$\\pm(\\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, -\\frac{1}{\\sqrt{3}})$",
+    steps: [
+      String.raw`<strong>Compute a normal.</strong> For $F=x^3+y^3-z^3+3xyz$, the gradient is $3(x^2+yz,y^2+xz,xy-z^2)$. At $(1,2,3)$ it equals $21(1,1,-1)$.`,
+      String.raw`<strong>Normalize.</strong> The normal has length $21\sqrt3$. Both orientations give the same plane, so $(m_1,m_2,m_3)=\pm(1,1,-1)/\sqrt3$.`
+    ]
+  },
+  1691: {
+    match: "Find the area enclosed by the circle formed by the intersection of the sphere $x^2 + y^2 + z^2 - 2x - 2y",
+    answer: "$8\\pi/3$",
+    steps: [
+      String.raw`<strong>Find the section area.</strong> The sphere has centre $(1,1,1)$ and radius $2$. Its distance to the plane is $2/\sqrt3$, so the area is $\pi(4-4/3)$.`
+    ]
+  },
+  1692: {
+    match: "Find the lengths of the semi-axes of the ellipse $2x^2 + 2xy + 2y^2 =",
+    answer: "$1$ and $1/\\sqrt3$",
+    steps: [
+      String.raw`<strong>Diagonalize.</strong> The quadratic form has eigenvalues $2+1=3$ and $2-1=1$. The semi-axes are their reciprocal square roots.`
+    ]
+  },
+  1693: {
+    match: "Let $A, B, C$ and $D$ be the vertices (in clockwise order) of a rectangle in the $xy$-plane. Let $f(x,",
+    answer: "$15$",
+    steps: [
+      String.raw`<strong>Use the diagonals.</strong> The common midpoint gives $A+C=B+D$. By linearity $5+f(C)=10+10$.`
+    ]
+  },
+  1694: {
+    match: "Let $A_i = (x_i, y_i), 1 \\le i \\le 3$ be the vertices of a triangle in the $xy$-plane. Then, given any",
+    answer: "$(1-x-y,x,y)$",
+    steps: [
+      String.raw`<strong>Compare coordinates.</strong> The last two weights give $\lambda_2=x$ and $\lambda_3=y$. The three weights sum to one.`
+    ]
+  },
+  1695: {
+    match: "Consider the points $A = (0, 2)$ and $B = (1, 1)$ in the $xy$-plane. Consider all possible paths $APB$",
+    answer: "$(2/3,0)$",
+    steps: [
+      String.raw`<strong>Reflect in the axis.</strong> Reflect $B$ to $(1,-1)$. The shortest path follows $y=2-3x$, meeting the axis at $x=2/3$.`
+    ]
+  },
+  1696: {
+    match: "What curve does the following equation represent in polar coordinates: $\\frac{2}{r} = 1 + \\frac{1}{2}",
+    answer: "An ellipse",
+    steps: [
+      String.raw`<strong>Read the eccentricity.</strong> Compare with $\ell/r=1+e\cos\theta$. Here $e=1/2$ lies between zero and one.`
+    ]
+  },
+  1697: {
+    match: "Find the angle between the planes $2x - y + z = 6$ and $x + y + 2z =",
+    answer: "$\\pi/3$",
+    steps: [
+      String.raw`<strong>Compare the normals.</strong> $\cos\theta=|(2,-1,1)\cdot(1,1,2)|/6=3/6=1/2$.`
+    ]
+  },
+  1698: {
+    match: "Which of the following equations represent bounded sets in the",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Classify the curves.</strong> The astroid is bounded and the hyperbola is unbounded. In (C), the quadratic part is positive definite since $17>0$ and $17\cdot8-36=100>0$, so the level set is bounded.`
+    ]
+  },
+  1699: {
+    match: "Let $P_n$ be a regular polygon of $n$ sides inscribed in a circle of radius $a$, where $a > 0$. Let",
+    answer: "$4\\pi$",
+    steps: [
+      String.raw`<strong>Take limits.</strong> The perimeter and area approach $2\pi a$ and $\pi a^2$. Their requested ratio tends to $(2\pi a)^2/(\pi a^2)=4\pi$.`
+    ]
+  },
+  1700: {
+    match: "Let $D_n$ be the open disc of radius $n$ with centre at the point $(n, 0) \\in \\mathbb{R}^2$. Does there",
+    answer: "Yes, $a=1,\\ b=0$",
+    steps: [
+      String.raw`<strong>Expand the disc inequality.</strong> $x^2+y^2<2nx$ forces $x>0$. Conversely, for $x>0$ choose an integer $n>(x^2+y^2)/(2x)$. The union is the right half-plane.`
+    ]
+  },
+  1701: {
+    match: "Let\n\\[ f(x, y) = \\begin{cases} 1 & \\text{if } |y| \\ge x^2 \\\\ 0 & \\text{otherwise} \\end{cases} \\]\nDoes",
+    answer: "Yes, $0$",
+    steps: [
+      String.raw`<strong>Restrict to the given line.</strong> When $0<|t|<10^{-6}$, $|10^{-6}t|>t^2$. Thus $f(t,10^{-6}t)=1=f(0,0)$ and the difference quotient vanishes.`
+    ]
+  },
+  1702: {
+    match: "What are the equations of the circles of radius $\\sqrt{17}$, with centres on the $x$-axis and passing",
+    answer: "$(x\\pm4)^2+y^2=17$",
+    steps: [
+      String.raw`<strong>Find the centres.</strong> The distance from $(h,0)$ to $(0,1)$ satisfies $h^2+1=17$, giving $h=\pm4$.`
+    ]
+  },
+  1703: {
+    match: "A point moves so that the sum of its distances from two fixed points is a constant. What is the path",
+    answer: "An ellipse",
+    steps: [
+      String.raw`<strong>Use the focal definition.</strong> For a sum greater than the focal separation the locus is an ellipse. Equality gives the segment between the foci, and a smaller sum gives the empty set.`
+    ]
+  },
+  1704: {
+    match: "A point moves so that the line segments joining it to the points $(2, 0)$ and $(0, 2)$ are always",
+    answer: "$x^2+y^2-2x-2y=0$, excluding the endpoints",
+    steps: [
+      String.raw`<strong>Set the dot product to zero.</strong> $(x-2)x+y(y-2)=0$ describes the circle with diameter from $(2,0)$ to $(0,2)$. Neither endpoint defines two lines.`
+    ]
+  },
+  1705: {
+    match: "How many points are there on the curve $x^2 - 4y^2 = 1$ at which the tangents are parallel to the line",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Compare slopes.</strong> A parallel tangent requires $x/(4y)=1/2$, hence $x=2y$. This contradicts $x^2-4y^2=1$. At $y=0$ the tangents are vertical.`
+    ]
+  },
+  1706: {
+    match: "A non-empty set in the Euclidean plane is said to be convex if the line segments joining any two points",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Intersect convex sets.</strong> Discs and half-planes contain the segment between any two of their points. The same segment therefore lies in each intersection.`
+    ]
+  },
+  1707: {
+    match: "Let $ABCD$ be a parallelogram in the plane with area 1 and such that $B$ and $C$ lie on the $x$-axis and",
+    answer: "$y=\\pm h/2$",
+    steps: [
+      String.raw`<strong>Compare areas.</strong> $BC\cdot|h|=1$ and $BC\cdot|y|/2=1/4$. Divide to get $|y|=|h|/2$.`
+    ]
+  },
+  1708: {
+    match: "Do the lines $x - 1 = y - 2 = z - 3$ and $2(x + 1) = 3(y - 1) = 6(z - 4)$ intersect? If yes, give the",
+    answer: "Yes, $(4,5,6)$",
+    steps: [
+      String.raw`<strong>Equate the coordinates.</strong> Write the lines as $(1+t,2+t,3+t)$ and $(-1+3s,1+2s,4+s)$. The last two coordinates give $t=2s-1=s+1$, so $s=2,t=3$. Both first coordinates then equal $4$.`
+    ]
+  },
+  1709: {
+    match: "The normal to the sphere with centre at $(1, 1, 0)$ and radius 5 at the point $(1, 4, 4)$ is",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Compare normals.</strong> The radius at the given point is $(0,3,4)$. It is not parallel to the plane normal $(1,3,-4)$, so the plane cannot be tangent there.`
+    ]
+  },
+  1710: {
+    match: "What are the points of intersection of the line $y - x = 1$ and the set represented by the equation",
+    answer: "$(0,1),(-1,0),(1/2,3/2),(-3/2,-1/2)$",
+    steps: [
+      String.raw`<strong>Set each factor to zero.</strong> With $y=x+1$, the first factors give $x=0,-1$. The remaining equation becomes $(2x-1)(2x+3)=0$, giving $x=1/2,-3/2$.`
+    ]
+  },
+  1711: {
+    match: "Pick out the bounded sets from amongst those represented by the following",
+    answer: "Neither",
+    steps: [
+      String.raw`<strong>Factor the second equation.</strong> The hyperbola $xy=1$ is unbounded. The second set consists of the two lines $(2x-y)(x+y)=0$, also unbounded.`
+    ]
+  },
+  1712: {
+    match: "What do the following equations represent in three-dimensional Euclidean",
+    answer: "(A) Two intersecting planes, (B) Double circular cone",
+    steps: [
+      String.raw`<strong>Identify the sections.</strong> $(x-z)(x+z)=0$ gives $x=\pm z$. In (B), the section at height $z$ is a circle of radius $|z|$ about the vertical axis.`
+    ]
+  },
+  1713: {
+    match: "Find the centre and the eccentricity of the hyperbola:\n\\[ 2(y - 1)^2 - 2(x - 3)^2 = 9",
+    answer: "Centre $(3,1)$, eccentricity $\\sqrt2$",
+    steps: [
+      String.raw`<strong>Read the standard form.</strong> $(y-1)^2/(9/2)-(x-3)^2/(9/2)=1$ gives $a=b$, so $e=\sqrt{1+b^2/a^2}=\sqrt2$.`
+    ]
+  },
+  1714: {
+    match: "Assume that the parabola $y^2 = 8x$ is the cross section of a parabolic reflector. A ray of light from a",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Locate the focus.</strong> For $y^2=8x$ the focus is $(2,0)$. A ray from it reflects parallel to the positive horizontal axis from $(2,4)$ and passes through $(5,4)$.`
+    ]
+  },
+  1715: {
+    match: "What figure does the equation $r^2 \\cos^2(\\theta - \\pi/3) = 2$ (in polar coordinates)",
+    answer: "Two parallel lines",
+    steps: [
+      String.raw`<strong>Take square roots.</strong> $r\cos(\theta-\pi/3)=\pm\sqrt2$ becomes $x+\sqrt3y=\pm2\sqrt2$. These lines have the same normal and different intercepts.`
+    ]
+  },
+  1716: {
+    match: "What is the shape of the region whose boundary is given by $(2x^2 + xy - y^2 + 6y - 8)(x - y) =",
+    answer: "A triangle",
+    steps: [
+      String.raw`<strong>Factor the boundary.</strong> The equation becomes $(2x-y+4)(x+y-2)(x-y)=0$. The first two lines intersect at $(-2/3,8/3)$ off the third line. The three slopes are distinct.`
+    ]
+  },
+  1717: {
+    match: "Find the area of the region enclosed by the intersection of the surfaces: $x^2 + y^2 + z^2 - 2x - 2y -",
+    answer: "$8\\pi/3$",
+    steps: [
+      String.raw`<strong>Find the section radius.</strong> Completing squares gives centre $(1,1,1)$ and radius $2$. The plane lies $2/\sqrt3$ units from the centre, so the section area is $\pi(4-4/3)$.`
+    ]
+  },
+  1718: {
+    match: "How many common tangents can be drawn to the curves $2x^2 + 4y^2 = 1$ and $x^2 + y^2 - 4x - 4y + 7 =",
+    answer: "$4$",
+    steps: [
+      String.raw`<strong>Separate the curves.</strong> The ellipse lies in the disc of radius $1/\sqrt2$ about the origin. The unit circle about $(2,2)$ is outside that disc since $2\sqrt2>1+1/\sqrt2$. There are two external and two internal common tangents.`
+    ]
+  },
+  1719: {
+    match: "Let$$f(x, y) = \\begin{cases} \\frac{x^3 y^3}{x^2+y^2}, & (x, y) \\neq (0, 0) \\\\ 0, & (x, y) = (0, 0)",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Estimate near zero.</strong> Set $r=\sqrt{x^2+y^2}$. Then $|f|\le r^4$, so $|f|/r\to0$ and the derivative at zero is zero. Elsewhere the rational function is smooth.`
+    ]
+  },
+  1720: {
+    match: "Let $f(w, x, y, z) = wz - xy$. Choose the correct statement(s) from",
+    answer: "(A), (B), (D)",
+    steps: [
+      String.raw`<strong>Compute the gradient.</strong> $\nabla f=(z,-y,-x,w)$ vanishes only at the origin. At the given point it is $(1,0,0,1)$, so the directional derivative vanishes exactly when $a+d=0$. The vector in (C) is not normal.`
+    ]
+  },
+  1721: {
+    match: "Let $f, g : \\mathbb{R}^2 \\longrightarrow \\mathbb{R}$ be two differentiable functions such that $f(x + 1,",
+    answer: "(A), (B), (C), (D)",
+    steps: [
+      String.raw`<strong>Use periodicity.</strong> Translate nearby pairs together into $[-1,2]^2$, where compactness gives boundedness and uniform continuity. Differentiability holds componentwise. Under the Cauchy–Riemann equations, $f+ig$ is bounded and entire, hence constant by Liouville's theorem.`
+    ]
+  },
+  1722: {
+    match: "Let $n \\in \\mathbb{N}$. Show that the determinant map $\\det : M_{n \\times n}(\\mathbb{R}) \\to \\mathbb{R}$",
+    answer: "$d(\\det)_A(H)=\\operatorname{tr}(\\operatorname{adj}(A)H)$, zero for $\\operatorname{rank}A\\le n-2$",
+    steps: [
+      String.raw`<strong>Expand in the entries.</strong> The determinant is polynomial, hence smooth. The coefficient of $t$ in $\det(A+tH)$ is $\sum C_{ij}(A)H_{ij}$. It vanishes for every $H$ exactly when every cofactor vanishes, equivalently when the rank is at most $n-2$.`
+    ]
+  },
+  1723: {
+    match: "Let $C$ be the ellipse $24x^2 + xy + 5y^2 + 3x + 2y + 1 = 0$. Then, the line integral $\\oint_C (x^2 y dy",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Recognize an exact differential.</strong> $xy^2\,dx+x^2y\,dy=d(x^2y^2/2)$. The potential has equal values at the endpoints of a closed path, so the integral is zero.`
+    ]
+  },
+  1724: {
+    match: "no bijective map",
+    answer: "(a) Impossible, (b) No",
+    steps: [
+      String.raw`<strong>Use the chain rule.</strong> In (a), $Df(f^{-1}(y))D(f^{-1})(y)=I_3$ is impossible since the product has rank at most two. In (b), $f(x)=e^x$ has surjective derivative everywhere but its image is only $(0,\infty)$.`
+    ]
+  },
+  1725: {
+    match: "Suppose $f : \\mathbb{R} \\longrightarrow \\mathbb{R}^n$ be a differentiable mapping satisfying",
+    answer: "$\\langle f'(t),f(t)\\rangle=0$",
+    steps: [
+      String.raw`<strong>Differentiate the squared norm.</strong> The product rule applied to $\langle f(t),f(t)\rangle=1$ gives $2\langle f'(t),f(t)\rangle=0$.`
+    ]
+  },
+  1726: {
+    match: "Suppose $\\phi = (\\phi_2, \\dots, \\phi_n) : \\mathbb{R}^n \\to \\mathbb{R}^{n-1}$ is a $C^2$ function, i.e.",
+    answer: "The determinant vanishes",
+    steps: [
+      String.raw`<strong>Pair terms in the expansion.</strong> Expand as $\sum_i\partial_i C_{i1}$ and apply the product rule. Each term differentiating $\partial_j\phi_k$ pairs with the permutation swapping rows $i,j$ in columns $1,k$. The signs reverse and $\partial_i\partial_j\phi_k=\partial_j\partial_i\phi_k$ by $C^2$ regularity. All terms cancel.`
+    ]
+  },
+  1727: {
+    match: "Let $v : \\mathbb{R} \\to \\mathbb{R}^2$ be $C^\\infty$ (i.e., has derivatives of all orders). Then there",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Test a stationary point.</strong> Let $u=t-1/2$ and $v(t)=(u^3,u^2)$. The displacement is $(1/4,0)$ and $v'(t)=(3u^2,2u)$. Its second component vanishes only at $u=0$, where the entire derivative is zero. No scalar multiple gives the displacement.`
+    ]
+  },
+  1728: {
+    match: "Consider the following maps from $\\mathbb{R}^2$ to",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Compare area factors.</strong> Map (i) has determinant $6-5=1$. Map (ii) has determinant $1-4xy$, with varying magnitude. Map (iii) rotates each circle by $r^3$ and preserves $r\,dr\,d\theta$. Exactly two preserve area.`
+    ]
+  },
+  1729: {
+    match: "Let $\\Gamma = \\{(x, y, z) \\in \\mathbb{R}^3 \\mid -1 < x < 1, -1 < y < 1, -1 < z < 1\\}$ and $\\phi : \\Gamma",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Compute divergence and curl.</strong> $\nabla\cdot\nabla\phi=\Delta\phi=0$ and $\nabla\times\nabla\phi=0$. The field is both solenoidal and irrotational.`
+    ]
+  },
+  1730: {
+    match: "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by $f(x, y) = x^4 - 2x^2 y - x^4 y +",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Complete the square.</strong> Regroup the terms to obtain $f(x,y)=2(y-x^2/2)^2+x^4(1/2-y)$.`,
+      String.raw`<strong>Check a neighbourhood.</strong> For $|y|<1/2$ both terms are nonnegative. Equality requires $x=0$ and then $y=0$. The origin is a strict local minimum.`
+    ]
+  },
+  1731: {
+    match: "The radius as well as the height of a circular cone increases by $10\\%$. The percentage increase in its",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Scale the volume.</strong> Since $V=\pi r^2h/3$, multiplying both lengths by $1.1$ multiplies volume by $1.1^3=1.331$, an increase of $33.1\%$.`
+    ]
+  },
+  1732: {
+    match: "Let $\\Gamma = \\{(x, y, z) \\in \\mathbb{R}^3 : -1 < x < 1, -1 < y < 1, -1 < z < 1\\}$ and $\\phi : \\Gamma",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Apply the vector identities.</strong> The divergence of $\nabla\phi$ is $\Delta\phi=0$ by hypothesis. Its curl vanishes by equality of mixed partials. Both properties hold.`
+    ]
+  },
+  1733: {
+    match: "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be defined by\n\\[ f(x, y) = x^6 - 2x^2y - x^4y + 2y^2",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Compare two paths.</strong> At $x=0$, $f=2y^2>0$ for $y\ne0$. At $y=x^2/2$, $f=x^4(x^2-1)/2<0$ for $0<|x|<1$. Both signs occur arbitrarily near the origin.`
+    ]
+  },
+  1734: {
+    match: "Let $C$ denote the Cantor set and $f : [0,1] \\to \\mathbb{R}$ be defined as follows:\n$$ f(x) =",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Remove the null set.</strong> The Cantor set and the shared endpoint have measure zero. The integral is $\int_0^{1/2}\cos(\pi x)\,dx+\int_{1/2}^1\sin(\pi x)\,dx=2/\pi$.`
+    ]
+  },
+  1735: {
+    match: "Let $\\mathcal{F}$ be the set of all functions $f : [0,\\infty) \\to [0,\\infty)$ that are Riemann",
+    answer: "(2), (3)",
+    steps: [
+      String.raw`<strong>Test convergence.</strong> For (2), uniform continuity would turn infinitely many values above $\epsilon$ into disjoint intervals of fixed width above $\epsilon/2$, contradicting integrability. For (3), triangular peaks of height one and width $1/(2n^2)$ centred at integers have finite total area but no limit, even after deleting a null set. This also rules out (4). For (1), $\sin^2(\pi x)$ has divergent integral.`
+    ]
+  },
+  1736: {
+    match: "The function $f(x) = \\left(\\frac{\\sin x}{x}\\right)^2$ on $[1,\\infty)$",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Compare with an integrable function.</strong> On $[1,\infty)$, $0\le(\sin x/x)^2\le x^{-2}\le1$ and $\int_1^\infty x^{-2}\,dx=1$. This proves boundedness and integrability.`
+    ]
+  },
+  1737: {
+    match: "A non-negative measurable function $f$ is integrable over the measurable set $E$",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Apply the definition.</strong> Since $f\ge0$, $\int_E|f|=\int_E f$. Integrability is exactly finiteness of this integral.`
+    ]
+  },
+  1738: {
+    match: "Let $\\mu$ denote the Lebesgue measure on $\\mathbb{R}$. Suppose that $f$ is a non-negative Lebesgue",
+    answer: "(1), (3)",
+    steps: [
+      String.raw`<strong>Bound the level sums.</strong> $\sum a_k\mu(A_k)\le\int f$ proves (1). If $f\ge a_1$, then $A_0$ is empty and $\int f\le c\sum_{k\ge1}a_k\mu(A_k)$ proves (3). The bounded constant $f=a_1/2$ has zero lower sum but infinite integral, disproving (2) and (4).`
+    ]
+  },
+  1739: {
+    match: "Let $\\{A_{n}\\}_{n\\in\\mathbb{N}}$ be a sequence of Borel measurable subsets of $[0, 1]$ satisfying",
+    answer: "Dense in $[0,1]$",
+    steps: [
+      String.raw`<strong>Measure the complement.</strong> The complement of the intersection is a countable union of null sets, hence null. Every nonempty relatively open interval has positive measure and must meet the intersection.`
+    ]
+  },
+  1740: {
+    match: "Let $\\{f_{n}\\}_{n\\in\\mathbb{N}}$ be a sequence of continuous functions from $\\mathbb{R}^{d}$ to",
+    answer: "$c=0$",
+    steps: [
+      String.raw`<strong>Apply Fatou's lemma.</strong> $\int_{\mathbb R^d}|c|\,dx\le\liminf_n\int_{\mathbb R^d}|f_n|\,dx\le M_1$. A nonzero constant has infinite integral on this space, so $c=0$.`
+    ]
+  },
 
 
 
