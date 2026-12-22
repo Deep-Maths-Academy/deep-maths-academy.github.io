@@ -12528,10 +12528,10 @@ const PRACTICE_SOLUTIONS = {
   },
   1491: {
     match: String.raw`u(x,y)=x-\frac{x}{x^{2}+y^{2}}`,
-    answer: "(C)",
+    answer: "(D)",
     steps: [
-      String.raw`<strong>Recognize $u+iv=z-\frac{1}{z}$? Check signs.</strong> $u=x-\frac{x}{r^2}$ and $v=y+\frac{y}{r^2}$, so $u+iv=z-\frac{1}{\bar{z}}$? Wait: $\frac{1}{z}=\frac{x-iy}{r^2}$, so $z-\frac{1}{z}=\left(x-\frac{x}{r^2}\right)+i\left(y+\frac{y}{r^2}\right)=u+iv$!`,
-      String.raw`<strong>Use $|f'(z)|^2$ for holomorphic $f(z)=z-z^{-1}$.</strong> $\det J=|1+z^{-2}|^2=|1+e^{-2i\theta}|^2=4\cos^2\theta$? Check: $|1+\cos 2\theta-i\sin 2\theta|^2=2+2\cos 2\theta=4\cos^2\theta$! So the answer is `(D)` ($4\cos^2\theta$).`
+      String.raw`<strong>Write the functions in complex form.</strong> For $z=x+iy$, we have $f(z)=u+iv=z-1/z$ since $1/z=(x-iy)/(x^2+y^2)$.`,
+      String.raw`<strong>Evaluate the Jacobian.</strong> By the Cauchy–Riemann equations, $\det J=|f'(z)|^2$. At $z=e^{i\theta}$ this gives $|1+e^{-2i\theta}|^2=|2e^{-i\theta}\cos\theta|^2=4\cos^2\theta$, option (D).`
     ]
   },
   1492: {
@@ -12689,10 +12689,10 @@ const PRACTICE_SOLUTIONS = {
   },
   1512: {
     match: "S = \\{(x,y,xy) \\in \\mathbb{R}^3 : x^2 + y^2 \\le 1\\}",
-    answer: "(C)",
+    answer: "(B)",
     steps: [
       String.raw`<strong>Compute $\vec{F}\cdot(-z_x,-z_y,1)$.</strong> With $z=xy$, $\vec{F}\cdot(-y,-x,1)=1-x^2-y^2$.`,
-      String.raw`<strong>Integrate over the unit disc.</strong> $\int_0^{2\pi}\int_0^1(1-r^2)r\,dr\,d\theta=\frac{\pi}{2}$? Wait: $\vec{F}\cdot(-y,-x,1)=-y^2-x^2+1$, and $\int_0^{2\pi}\int_0^1(1-r^2)r\,dr\,d\theta=2\pi\left(\frac{1}{2}-\frac{1}{4}\right)=\frac{\pi}{2}$! So the answer is `(B)` ($\pi/2$).`
+      String.raw`<strong>Integrate over the unit disc.</strong> In polar coordinates the flux is $\int_0^{2\pi}\int_0^1(1-r^2)r\,dr\,d\theta=2\pi(1/2-1/4)=\pi/2$, option (B).`
     ]
   },
   1513: {
