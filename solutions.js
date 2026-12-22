@@ -14311,6 +14311,1137 @@ const PRACTICE_SOLUTIONS = {
       String.raw`<strong>Apply Fatou's lemma.</strong> $\int_{\mathbb R^d}|c|\,dx\le\liminf_n\int_{\mathbb R^d}|f_n|\,dx\le M_1$. A nonzero constant has infinite integral on this space, so $c=0$.`
     ]
   },
+  1741: {
+    match: "$\\bigcap_{n\\in\\mathbb{N}}A_{n}$ is dense in $[0, 1]$.",
+    answer: "Dense in $[0,1]$",
+    steps: [
+      String.raw`<strong>Take complements.</strong> Each $B_n=[0,1]\setminus A_n$ has measure zero. By countable subadditivity, $\lambda(\bigcup_n B_n)\le\sum_n\lambda(B_n)=0$.`,
+      String.raw`<strong>Test an open interval.</strong> Every nonempty relatively open interval in $[0,1]$ has positive measure, so it cannot lie inside $\bigcup_n B_n$. It therefore meets $\bigcap_n A_n$, proving density.`
+    ]
+  },
+  1742: {
+    match: "Let $f : [0, 1] \\to \\mathbb{R}$ be a monotonic function. Which of the following statements are true?\n<ul",
+    answer: "1, 2, 3, 4",
+    steps: [
+      String.raw`<strong>Count the jumps.</strong> A monotone function on a closed interval is bounded with at most countably many discontinuities. It is Riemann integrable and its discontinuities contain no interval of positive length.`,
+      String.raw`<strong>Check measurability.</strong> Preimages of open rays are intervals or empty, hence Borel. Borel measurability implies Lebesgue measurability.`
+    ]
+  },
+  1743: {
+    match: "Let $f : (0, 1) \\to [0, \\infty)$ be a continuous function and let\n\\begin{align*}\n\\Sigma_f(y) := &\\text{ the sum of",
+    answer: "$p\\int_0^\\infty y^{p-1}\\Sigma_f(y)\\,dy$",
+    steps: [
+      String.raw`<strong>Write the power as an integral.</strong> $f(x)^p=\int_0^\infty py^{p-1}\mathbf1_{\{f(x)>y\}}\,dy$.`,
+      String.raw`<strong>Apply Tonelli's theorem.</strong> The integrand is nonnegative. Integrating first over $x$ replaces the indicator by the length of the open superlevel set, exactly $\Sigma_f(y)$.`
+    ]
+  },
+  1744: {
+    match: "Does there exist a function $f$ such that $f^2 \\in L^1[0,1]$ but $f \\notin L^2[0,1]$? Here the associated measure",
+    answer: "Yes, unless measurability is required",
+    steps: [
+      String.raw`<strong>Choose a Vitali set.</strong> Set $f=1$ on a nonmeasurable set $V\subset[0,1]$ and $f=-1$ elsewhere.`,
+      String.raw`<strong>Check the square.</strong> Then $f^2=1$ is integrable while $f$ is not measurable. For measurable $f$, integrability of $|f|^2$ would imply $f\in L^2$.`
+    ]
+  },
+  1745: {
+    match: "Denote by $m$ the Lebesgue measure on $\\mathbb{R}$. Let $S \\subseteq \\mathbb{R}$ be a Lebesgue measurable subset.",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Vary the interval.</strong> Set $g(x)=m(S\cap[-x,x])$ for $x\ge0$. Since $|g(x)-g(y)|\le2|x-y|$, this is continuous.`,
+      String.raw`<strong>Apply the intermediate value theorem.</strong> We have $g(0)=0$ and $g(x)\to2024$ by continuity from below. Choose $x_0$ with $g(x_0)=1/2024$ and take $T=S\cap[-x_0,x_0]$.`
+    ]
+  },
+  1746: {
+    match: "Let $\\mu$ denote the Lebesgue measure on $\\mathbb{R}$ and $f : \\mathbb{R} \\to [0, \\infty)$ be a Lebesgue",
+    answer: "No such function on $\\mathbb R$",
+    steps: [
+      String.raw`<strong>Check the domain.</strong> The sets $E_n$ partition $\mathbb R$, including points where $f=0$. Thus $\sum n^2\mu(E_n)\ge\sum\mu(E_n)=\infty$, contradicting the hypothesis.`,
+      String.raw`<strong>Compare the finite-measure version.</strong> On a finite interval, (A) and (B) follow by bounding both $f$ and $f^2$ by $n^2$ on $E_n$. For (C) and (D), put $f=n-1$ on disjoint intervals of lengths $n^{-4}$ for $n\ge2$ in $[0,1]$ and zero elsewhere. This is unbounded and $\sum(n-1)^4/n^4$ diverges.`
+    ]
+  },
+  1747: {
+    match: "Let $f:[0,1]\\rightarrow\\mathbb{R}$ be a function. Which one of the following is a sufficient condition for $f$ to",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Use completeness.</strong> For each open set, its preimage differs from its relative interior only at discontinuities. These form a null set, so the preimage is Lebesgue measurable.`,
+      String.raw`<strong>Test the alternatives.</strong> For a Vitali set $V$, taking values $1,-1$ on $V,V^c$ defeats (A) and (B). Taking $x,x+2$ respectively gives singleton or empty level sets but a nonmeasurable preimage of $[0,1]$.`
+    ]
+  },
+  1748: {
+    match: "Let $\\mu$ denote the Lebesgue measure on $\\mathbb{R}$ and $\\mu^{*}$ be the associated Lebesgue outer measure. Let",
+    answer: "(a), (b), (c), (d)",
+    steps: [
+      String.raw`<strong>Compare interior and closure.</strong> Equal measures imply a null boundary, hence measurability. Every nonempty relatively open set contains an interval of positive length, proving (b) and (d).`,
+      String.raw`<strong>Remove the rationals.</strong> Removing countably many points preserves nonmeasurability, so the remainder cannot have zero outer measure.`
+    ]
+  },
+  1749: {
+    match: "Let $\\mathcal{N}\\subseteq\\mathbb{R}$ be a non-measurable set with respect to the Lebesgue measure on $\\mathbb{R}$.",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Test P.</strong> If $M$ were measurable, adding the countable set $\mathcal N\cap\mathbb Q$ would make $\mathcal N$ measurable.`,
+      String.raw`<strong>Test Q.</strong> A null boundary would make $\mathcal N$ the union of its interior and a null set. Thus the boundary has positive outer measure.`
+    ]
+  },
+  1750: {
+    match: "For $k\\in\\mathbb{N}$ let $E_k$ be a measurable subset of [0,1] with Lebesgue measure $\\frac{1}{k^2}$ Define",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Bound the tail.</strong> For every $n$, $\mu(E)\le\sum_{k\ge n}k^{-2}\to0$. Thus P holds.`,
+      String.raw`<strong>Use inclusion.</strong> $F=\liminf E_k\subseteq\limsup E_k=E$, so $\mu(F)=0$ as well.`
+    ]
+  },
+  1751: {
+    match: "Consider the sequence of Lebesgue measurable functions $f_n:\\mathbb{R}\\rightarrow\\mathbb{R}$ given by",
+    answer: "(B), (C), (D)",
+    steps: [
+      String.raw`<strong>Measure the ramp.</strong> Its height is $1$ and base is $1/n^2$. The supremum stays at one but its integral is $1/(2n^2)\to0$.`,
+      String.raw`<strong>Check level sets.</strong> The positive set has length $1/n^2$ and the portion above $1/2$ has length $1/(2n^2)$. Both tend to zero.`
+    ]
+  },
+  1752: {
+    match: "Let $[x]$ denote the integer part of x for any real number x. Which of the following sets have non-zero Lebesgue",
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Check the first three limits.</strong> On $[1,\infty)$, $\lfloor x\rfloor^n$ has a finite limit exactly on $[1,2)$, of measure one. The second limit exists only at $1$, and the third diverges everywhere.`,
+      String.raw`<strong>Check (d).</strong> For $1<x\le2$, $\lfloor1-x\rfloor=-1$, so the powers oscillate. For $x>2$ their magnitudes grow without bound. Multiplying by $e$ changes neither conclusion. Only $x=1$ remains.`
+    ]
+  },
+  1753: {
+    match: "Let $E \\subset \\mathbb{R}^n$ be a compact subset of positive Lebesgue measure.\n<ul class=\"mt-2.5 space-y-1.5",
+    answer: "(a) Continuous, (b) Yes",
+    steps: [
+      String.raw`<strong>Use uniform continuity.</strong> Near $y_0$, all translates lie in $K=E+\overline{B(y_0,1)}$. Continuity on this compact set gives uniform convergence of $f(x+y)$ to $f(x+y_0)$ for $x\in E$, so the integrals converge.`,
+      String.raw`<strong>Approximate locally.</strong> For locally integrable $f$, choose continuous $h$ with $\|f-h\|_{L^1(K)}<\varepsilon/3$. Each translated integral changes by at most this error. The difference for $h$ is below $\varepsilon/3$ near $y_0$ by part (a).`
+    ]
+  },
+  1754: {
+    match: "Let $f:\\mathbb{R}^n \\rightarrow [0,\\infty)$ be a nonzero bounded Lebesgue integrable function satisfying the",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Identify the ball.</strong> Radial monotonicity puts every point of smaller radius in $B_t$ whenever a point belongs. This open set contains zero and has finite measure since $t\,m(B_t)\le\int f$. It therefore has finite positive radius $g(t)=\sup_{x\in B_t}\|x\|$.`,
+      String.raw`<strong>Check measurability.</strong> Openness excludes the boundary, giving $B_t=B(0,g(t))$. Increasing $t$ shrinks the balls, so $g$ is nonincreasing and measurable.`
+    ]
+  },
+  1755: {
+    match: "For each $x\\in(0,1]$, consider the decimal representation $x=0.d_{1}d_{2}d_{3}\\dots d_{n}\\dots$\\\\\nDefine",
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Group the decimals.</strong> Ignoring rationals, exactly $n$ leading zeros gives an interval of length $9\cdot10^{-n-1}$.`,
+      String.raw`<strong>Sum the series.</strong> The integral is $\frac{162}{10}\sum_{n\ge1}n(1/10)^n=\frac{162}{10}\frac{1/10}{(1-1/10)^2}=2$.`
+    ]
+  },
+  1756: {
+    match: "Let $B$ be a square of side 3 units in length. Ten points are marked in it at random. What is the probability that",
+    answer: "$1$",
+    steps: [
+      String.raw`<strong>Apply the pigeonhole principle.</strong> Partition the square into nine unit squares, assigning each boundary point to one cell. Two of the ten points share a cell, so their distance is at most its diagonal $\sqrt2$.`
+    ]
+  },
+  1757: {
+    match: "Let $f$ and $g$ be defined on $\\mathbb{R}$ by$$f(x) = \\begin{cases} 1, & \\text{if } x \\text{ is rational}, \\\\ 0, &",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Compare continuity properties.</strong> The rational indicator is nowhere continuous but equals zero almost everywhere. The step function cannot agree almost everywhere with a continuous function, since that function would equal zero on the negative half-line and one on the positive half-line.`
+    ]
+  },
+  1758: {
+    match: "Let $\\{f_n\\}_{n=1}^{\\infty}$ and $f$ be integrable functions on $[0, 1]$ such that$$\\lim_{n\\rightarrow\\infty}",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Control the integrals.</strong> $|\int(f_n-f)|\le\|f_n-f\|_1\to0$. For $|g_n|\le M$, the product error is bounded by $M\|f_n-f\|_1+\int|f||g_n-g|$. Dominated convergence applies to the latter with bound $2M|f|$.`,
+      String.raw`<strong>Rule out (A).</strong> List indicators of each successive dyadic partition, one level at a time. Their integrals tend to zero, yet almost every point sees both zero and one infinitely often.`
+    ]
+  },
+  1759: {
+    match: "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a given function. Consider the following statements:\nA: The function $f$ is",
+    answer: "Neither implication",
+    steps: [
+      String.raw`<strong>Test both directions.</strong> The step function $\mathbf1_{[0,\infty)}$ is continuous almost everywhere but no continuous representative can bridge its jump. Conversely $\mathbf1_{\mathbb Q}$ equals zero almost everywhere and is nowhere continuous.`
+    ]
+  },
+  1760: {
+    match: "Two fair dice are rolled. What is the probability that the sum of the numbers on the top faces is",
+    answer: "$\\frac5{36}$",
+    steps: [
+      String.raw`<strong>Count ordered pairs.</strong> The sum is eight for $(2,6),(3,5),(4,4),(5,3),(6,2)$ among $36$ equally likely outcomes.`
+    ]
+  },
+  1761: {
+    match: "A fair coin is tossed 10 times, the tosses being independent of each other. Find the probability that the results",
+    answer: "$\\frac14$",
+    steps: [
+      String.raw`<strong>Use independence.</strong> Among the eight equally likely triples at positions three through five, only HHH and TTT qualify.`
+    ]
+  },
+  1762: {
+    match: "Let $V$ be a real vector space of real-valued functions on a given set. Assume that constant functions are in $V$",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Build products and maxima.</strong> $fg=((f+g)^2-f^2-g^2)/2$ and $\max(f,g)=(f+g+|f-g|)/2$ belong to $V$.`,
+      String.raw`<strong>Build polynomials.</strong> Products give all positive powers. Constants and linear combinations then give every $p(f)$.`
+    ]
+  },
+  1763: {
+    match: "Let a point $(x, y)$ be chosen at random in the square $[0, 1] \\times [0, 1]$. Find the probability that $y \\ge",
+    answer: "$\\frac23$",
+    steps: [
+      String.raw`<strong>Integrate the vertical length.</strong> The unit square has area one, so the probability is $\int_0^1(1-x^2)\,dx=1-1/3$.`
+    ]
+  },
+  1764: {
+    match: "Seven tickets are numbered consecutively from 1 to 7. Two of them are selected in order without replacement. Let",
+    answer: "$\\frac13$",
+    steps: [
+      String.raw`<strong>Condition on the sum.</strong> The six ordered pairs are $(2,7),(3,6),(4,5)$ and their reversals. Only $(3,6),(6,3)$ satisfy $B$, giving $P(B\mid A)=2/6$.`
+    ]
+  },
+  1765: {
+    match: "It is known that a family has two children.\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(A) $1/3$, (B) $1/2$",
+    steps: [
+      String.raw`<strong>List the possibilities by age.</strong> At least one girl leaves $GG,GB,BG$. An elder girl leaves $GG,GB$. In each list only $GG$ qualifies.`
+    ]
+  },
+  1766: {
+    match: "A real number is called algebraic if it occurs as the root of a polynomial with integer coefficients. Otherwise it",
+    answer: "$1$",
+    steps: [
+      String.raw`<strong>Count algebraic numbers.</strong> There are countably many nonzero integer polynomials, each with finitely many roots. Their union is null, so its complement has full measure.`
+    ]
+  },
+  1767: {
+    match: "What is the probability that a point $(x, y)$, chosen at random in the rectangle $[-1, 1] \\times [0, 1]$ is such",
+    answer: "$\\frac23$",
+    steps: [
+      String.raw`<strong>Divide by the rectangle area.</strong> The required probability is $\frac12\int_{-1}^1(1-x^2)\,dx=\frac12(2-2/3)$.`
+    ]
+  },
+  1768: {
+    match: "An urn contains four white balls and two red balls. A ball is drawn at random and is replaced in the urn each",
+    answer: "$\\frac49$",
+    steps: [
+      String.raw`<strong>Use replacement.</strong> Each independent draw gives white with probability $4/6$. Multiply to obtain $(4/6)^2$.`
+    ]
+  },
+  1769: {
+    match: "Let $\\mathbb{Q}$ denote the set of all rational numbers in $]0, 1[$. Let $\\lambda(U)$ denote the Lebesgue measure",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Construct an open cover.</strong> Enumerate the rationals as $q_n$ for $n\ge1$. Take intervals about $q_n$ of radius $\varepsilon/2^{n+2}$ and intersect their union with $(0,1)$. The total length is at most $\varepsilon/2$.`
+    ]
+  },
+  1770: {
+    match: "A fair coin is tossed ten times. What is the probability that we can observe a string of eight heads, in",
+    answer: "$\\frac1{128}$",
+    steps: [
+      String.raw`<strong>Count by earliest start.</strong> Eight heads starting first leave four endings. Starting second requires an initial tail and leaves two endings. Starting third requires a tail in position two and leaves two choices for the first toss. Thus $(4+2+2)/2^{10}=1/128$.`
+    ]
+  },
+  1771: {
+    match: "Let $\\mathbb{Q}$ denote the set of all rational numbers in $]0, 1[$. Let $\\lambda(U)$ denote the Lebesgue measure",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Cover the rationals.</strong> Around the $n$th rational choose an open interval inside $(0,1)$ shorter than $\varepsilon/2^{n+1}$. Their union has measure at most $\varepsilon/2$.`
+    ]
+  },
+  1772: {
+    match: "A fair coin is tossed ten times. What is the probability that we can observe a string of eight heads, in",
+    answer: "$\\frac1{128}$",
+    steps: [
+      String.raw`<strong>Avoid double counting.</strong> Classify by the first run of eight heads. A start at position one leaves two free tosses. Starts at two or three force a preceding tail and leave one free toss each. This gives $8/2^{10}$.`
+    ]
+  },
+  1773: {
+    match: "A real number is called algebraic if it is a root of a polynomial with integer coefficients. Define a set $S",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Use countability.</strong> Algebraic numbers form a countable set, so $\int_S1\,dx=\lambda(S)=0$.`
+    ]
+  },
+  1774: {
+    match: "Let $S$ be the set of all (unordered) pairs of distinct two digit integers (in the usual decimal notation). If a",
+    answer: "$\\frac{44}{89}$",
+    steps: [
+      String.raw`<strong>Match parity.</strong> Among ninety two-digit integers, forty-five have each parity. After choosing the first number, exactly $44$ of the remaining $89$ give an even sum.`
+    ]
+  },
+  1775: {
+    match: "Let $a_i, i \\in \\mathbb{R}$ be non-negative real numbers such that $\\sup \\left\\{ \\sum_{i \\in F} a_i \\mid F",
+    answer: "At most countable",
+    steps: [
+      String.raw`<strong>Bound each level.</strong> Let $M$ bound all finite sums. Every finite subset of $F_n$ has size at most $nM$, so $F_n$ is finite. The positive support is $\bigcup_{n\ge1}F_n$.`,
+      String.raw`<strong>Give an infinite example.</strong> Choose distinct indices $i_n$, set $a_{i_n}=2^{-n}$ and set all other terms to zero. The supremum of finite sums is one.`
+    ]
+  },
+  1776: {
+    match: "Let $X$ be the space of all continuously differentiable real-valued functions on $[0,1]$. Define the following",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Test the first two functions.</strong> Smooth functions $\sqrt{(x-1/2)^2+1/n}$ converge uniformly to a function with a corner, so $p_1$ is incomplete. Also $p_2(1)=0$.`,
+      String.raw`<strong>Check the sum.</strong> A $p_3$-Cauchy sequence and its derivatives converge uniformly. Passing to the limit in the fundamental theorem of calculus identifies the derivative of the limit, proving completeness.`
+    ]
+  },
+  1777: {
+    match: "Let $X$ be a set with at least two elements. Let $d_1$, $d_2$ and $d_3$ be metrics on $X$. Which one of the",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Test the diagonal.</strong> In (B), $d(x,x)=\max(0,3)=3$, violating the requirement that every point have distance zero from itself.`
+    ]
+  },
+  1778: {
+    match: "Let $X = (\\mathbb{R}^3, \\|\\cdot\\|_1)$ where $\\left\\| \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} \\right\\|_1 = |x| +",
+    answer: "$8$",
+    steps: [
+      String.raw`<strong>Sum absolute column entries.</strong> The induced $\ell^1$ norm is the largest column sum by the triangle inequality, attained at the corresponding coordinate vector. The sums are $4,6,8$.`
+    ]
+  },
+  1779: {
+    match: "Let $\\ell^\\infty = \\{x = (x_n)_{n \\ge 1} \\mid x_n \\in \\mathbb{R}, \\sup \\{|x_n| : n = 1, 2, \\dots\\} < \\infty \\}$",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Check the map.</strong> $\|Tx\|_\infty\le\|x\|_\infty$ and $Tx=0$ forces every coordinate to vanish.`,
+      String.raw`<strong>Test the inverse.</strong> $T^{-1}(e_n/n)=e_n$ although $e_n/n\to0$. Thus the inverse on the range is unbounded.`
+    ]
+  },
+  1780: {
+    match: "Let $E_1$ and $E_2$ be subsets of a normed linear space $X$, and\n\\begin{align*}\n    E_1 + E_2 &= \\{x + y : x \\in",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Construct a missing limit.</strong> In $\mathbb R$ take the closed sets $\mathbb N$ and $\{-n+1/n:n\ge2\}$. Their sum contains $1/n$ for every $n\ge2$ but excludes zero.`
+    ]
+  },
+  1781: {
+    match: "Let $X$ be any normed linear space and $X'$ be the dual space of $X$. Which of the following statements is/are",
+    answer: "(B), (C), (D)",
+    steps: [
+      String.raw`<strong>Use duality.</strong> A separable dual implies a separable space. Reflexivity passes to the dual. If $X$ is reflexive and separable, then $X''\cong X$ is separable, so $X'$ is separable too. The example $\ell^1$ with dual $\ell^\infty$ rules out (A).`
+    ]
+  },
+  1782: {
+    match: "Let $L^2[0, \\pi]$ denote the space of all real valued Lebesgue square integrable functions on $[0, \\pi]$. Let $T:",
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Normalize the basis.</strong> Set $u=\sqrt{2/\pi}\cos x$ and $v=\sqrt{2/\pi}\sin x$. These are orthonormal. The operator exchanges them with factor $\pi/2$ and vanishes on their orthogonal complement.`,
+      String.raw`<strong>Scale the norm.</strong> Thus $\|T\|=\pi/2$ and $4\|T\|/\pi=2$.`
+    ]
+  },
+  1783: {
+    match: "Let $n$ be an integer $\\geqslant 2$, let $P, Q \\in \\text{M}_n(\\mathbb{R})$ be two linear projection maps from",
+    answer: "$2\\operatorname{tr}(P)$",
+    steps: [
+      String.raw`<strong>Expand the projection identity.</strong> $(Q-P)^2=Q-P$ and idempotence give $Q-QP-PQ+P=Q-P$. Thus $QP+PQ=2P$. Take traces.`
+    ]
+  },
+  1784: {
+    match: "Let $d$ denote the Euclidean distance on $\\mathbb{R}^3$. Assume $f : \\mathbb{R}^3 \\to \\mathbb{R}^3$ is any",
+    answer: "(a) True, (b) True",
+    steps: [
+      String.raw`<strong>Identify the rotation.</strong> A nonidentity orientation-preserving orthogonal map in three dimensions fixes exactly its rotation axis.`,
+      String.raw`<strong>Reduce to an orthogonal map.</strong> If necessary reflect $f(0)$ to zero in the perpendicular bisector plane. The remaining map fixes zero and requires at most three linear reflections by Cartan–Dieudonné.`
+    ]
+  },
+  1785: {
+    match: "A Banach space $(X, \\|\\cdot\\|)$ is said to be strictly convex if $\\|x\\| = 1 = \\|y\\|$, $x \\neq y$, implies $\\|(x +",
+    answer: "(a) True, (b) True",
+    steps: [
+      String.raw`<strong>Test the midpoint.</strong> In $\ell^1_n$, the midpoint of $e_1,e_2$ still has norm one.`,
+      String.raw`<strong>Use strict convexity.</strong> If two distinct unit vectors attained $f(x)=f(y)=\|f\|>0$, their midpoint would give the same value with norm below one, contradicting the norm bound.`
+    ]
+  },
+  1786: {
+    match: "Let $(X,d)$ be a metric space. For a non-empty subset $A$ of $X$, and $x \\in X$, define\n$$ d(x,A) = \\inf_{a\\in A}",
+    answer: "(1), (2), (3)",
+    steps: [
+      String.raw`<strong>Use the triangle inequality.</strong> Taking infima gives $|d(x,A)-d(y,A)|\le d(x,y)$. The distance vanishes exactly on $\overline A$.`,
+      String.raw`<strong>Apply compactness.</strong> With empty common intersection the sum of distances to the closed sets is continuous and strictly positive. Its attained minimum is positive.`
+    ]
+  },
+  1787: {
+    match: "Let $\\ell^2$ denote the vector space of all square summable sequences $\\{a_n\\}_{n\\geqslant 1}$ of real numbers",
+    answer: "(3), (4)",
+    steps: [
+      String.raw`<strong>Bound the coordinates.</strong> The constraints are convex and give $\|x\|_2^2\le\sum n^{-2}=\pi^2/6$. Doubling $e_1$ violates the first bound.`,
+      String.raw`<strong>Exclude an orthonormal basis.</strong> The squared tail is uniformly bounded by $\sum_{n>N}n^{-2}\to0$. Finite coordinate boxes are compact, so the closed set is compact. It cannot contain infinitely many points separated by $\sqrt2$.`
+    ]
+  },
+  1788: {
+    match: "Let $d(x, y)$ be the usual Euclidean metric on $\\mathbb{R}^2$. Then, which of the following metric space is",
+    answer: "(D) as printed",
+    steps: [
+      String.raw`<strong>Compare small distances.</strong> Truncating at one preserves Cauchy sequences and convergence, so the closed square is complete. Neither the rational plane nor the open quadrant is closed.`,
+      String.raw`<strong>Read the endpoint carefully.</strong> Option (B) includes infinity, which is not a real coordinate. If the intended interval is $[0,\infty)$, (B) is also complete since $d/(1+d)$ preserves Cauchy sequences and convergence.`
+    ]
+  },
+  1789: {
+    match: "Let $X, Y$ be two normed linear spaces and $T : X \\to Y$ be a linear map. Let $T$ be continuous at $x = 0 \\in X$.",
+    answer: "(A), (C), (D)",
+    steps: [
+      String.raw`<strong>Scale the continuity estimate.</strong> Choose $\delta>0$ so $\|x\|<\delta$ implies $\|Tx\|<1$. Apply this to $\delta x/(2\|x\|)$ for nonzero $x$. Then $\|Tx\|\le2\|x\|/\delta$, implying finite operator norm and uniform continuity.`
+    ]
+  },
+  1790: {
+    match: "Let $L_1$ and $L_2$ be two subspaces of the Hilbert space $H$. Then which of the following is true?\n<ul",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Test the summands.</strong> Orthogonality to every $u+v$ implies orthogonality to each subspace by setting one summand to zero. Conversely, orthogonality to both implies orthogonality to every sum by linearity.`
+    ]
+  },
+  1791: {
+    match: "Let $\\{u_n : n \\in \\mathbb{N}\\}$ be an orthonormal basis of $l^2$. Which of the following series is convergent in",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Use orthonormality.</strong> The squared norm of a tail is the sum of squared coefficients. Only (C) gives a convergent series of squares, $\sum n^{-2}$.`
+    ]
+  },
+  1792: {
+    match: "Let $n \\in \\mathbb{N}$ be fixed and $T : \\mathbb{C}^n \\to l^2$ be a linear map. Then,\n<ul class=\"mt-2.5",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Use a finite basis.</strong> $\|Tx\|\le\sum_{j=1}^n|x_j|\|Te_j\|\le\|x\|_2(\sum\|Te_j\|^2)^{1/2}$. Thus every such map is continuous. Zero maps and arbitrary scaling exclude the other bounds.`
+    ]
+  },
+  1793: {
+    match: "Which of the following is <strong>not</strong> a metric on $\\mathbb{R}$\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li",
+    answer: "(B), (C), (D)",
+    steps: [
+      String.raw`<strong>Check separation.</strong> Both (B) and (C) give positive distance from $1$ to itself. In (D), $d(1,-1)=0$ despite distinct inputs.`,
+      String.raw`<strong>Verify (A).</strong> This is the $\ell^1$ distance between $(x^2,x)$ and $(y^2,y)$. The embedding is injective, so only (A) is a metric.`
+    ]
+  },
+  1794: {
+    match: "Let $C[0,1]$ be the $\\mathbb{R}$-vector space of real valued continuous functions equipped with the norm $\\|f\\| =",
+    answer: "(2), (3)",
+    steps: [
+      String.raw`<strong>Iterate the integral.</strong> Induction gives $|T^nf(x)|\le x^n\|f\|_\infty/n!$, with equality for $f=1$. Thus $\|T\|=1$, $\|T^2\|=1/2$ and $\|T^n\|\to0$.`,
+      String.raw`<strong>Find the fixed point.</strong> Every fixed point of $T$ is fixed by the contraction $T^2$, whose unique fixed point is zero.`
+    ]
+  },
+  1795: {
+    match: "Given a metric $d$ on $\\mathbb{R}^2$, the closed unit ball around $(0, 0)$ with respect to $d$ is the set $\\{(x,",
+    answer: "(a), (b), (d)",
+    steps: [
+      String.raw`<strong>Use central symmetry.</strong> A closed norm ball is convex and symmetric about zero. Centred rectangles, ellipses and parallelograms give norms by their gauges. No triangle has central symmetry.`
+    ]
+  },
+  1796: {
+    match: "On $C[-1, 1]$, the set of all continuous real-valued functions on the interval $I = [-1, 1]$, consider the",
+    answer: "(a), (c), (d)",
+    steps: [
+      String.raw`<strong>Compare diameters.</strong> $d_2\le d_1\le2$, with equality for the constants $1,-1$.`,
+      String.raw`<strong>Check closure.</strong> A continuous limit exceeding the allowed range at a point would exceed it by a fixed amount on an interval. This prevents convergence in either metric.`
+    ]
+  },
+  1797: {
+    match: "Consider the real space $L^2[-1, 1]$ with the standard inner product and the subspace $M = \\text{span}\\{t^{2k} : k",
+    answer: "Odd functions almost everywhere",
+    steps: [
+      String.raw`<strong>Split by parity.</strong> Odd functions are orthogonal to all even powers. Polynomials are dense in $L^2[-1,1]$. Symmetrizing polynomial approximations shows even polynomials are dense in the even subspace, so its orthogonal complement consists precisely of odd functions.`
+    ]
+  },
+  1798: {
+    match: "Let $(X, d)$ be a nonempty complete metric space, and let $T : X \\to X$ be a continuous map such that $T^2$ is a",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Apply the contraction theorem.</strong> Let $x_0$ be the unique fixed point of $T^2$. Then $T^2(Tx_0)=Tx_0$, forcing $Tx_0=x_0$. Any other fixed point would also be fixed by $T^2$.`
+    ]
+  },
+  1799: {
+    match: "Let $S^2 = \\{(x, y, z) \\in \\mathbb{R}^3 \\mid x^2 + y^2 + z^2 = 1\\}$, and let $d : S^2 \\times S^2 \\to \\mathbb{R}$",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Assume a point is missed.</strong> For $y$ outside the compact image, $\delta=d(y,f(S^2))>0$. Whenever $m<n$, $d(f^my,f^ny)=d(y,f^{n-m}y)\ge\delta$. This contradicts sequential compactness.`
+    ]
+  },
+  1800: {
+    match: "Let $C([0, 1], \\mathbb{R})$ be the set of continuous functions from $[0, 1]$ to $\\mathbb{R}$, equipped with the",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Separate by sign.</strong> The integral is continuous in the uniform norm. Positive and negative integrals define disjoint relatively open sets covering $X$, containing the constants $1$ and $-1$ respectively.`
+    ]
+  },
+  1801: {
+    match: "Let $M_n(\\mathbb{R})$ be the space of $n \\times n$ real matrices. View $M_n(\\mathbb{R})$ as a metric space with",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check closedness.</strong> The defining equation is the zero set of a continuous polynomial map. Matrices $(1+\varepsilon)I$ show it is not open. For $n\ge2$, $I+tE_{12}$ belongs for every real $t$, excluding compactness.`
+    ]
+  },
+  1802: {
+    match: "Let $\\mathcal{H}$ and $\\mathcal{K}$ be complex Hilbert spaces. Suppose $\\{T_{n}\\}_{n\\in\\mathbb{N}}$ is a sequence",
+    answer: "Both assertions hold",
+    steps: [
+      String.raw`<strong>Apply uniform boundedness twice.</strong> Each scalar Cauchy sequence is bounded. For fixed $\xi$, apply uniform boundedness to the functionals represented by $T_n\xi$ to obtain $\sup_n\|T_n\xi\|<\infty$. Apply it again to obtain $M=\sup_n\|T_n\|<\infty$.`,
+      String.raw`<strong>Represent the limit.</strong> The limiting sesquilinear form $B(\xi,\eta)$ is bounded by $M\|\xi\|\|\eta\|$. Riesz representation gives a unique bounded linear $T$ satisfying $\langle T\xi,\eta\rangle=B(\xi,\eta)$.`
+    ]
+  },
+  1803: {
+    match: "Let $p\\in[1,\\infty)$. Consider the vector space",
+    answer: "Equivalent norms",
+    steps: [
+      String.raw`<strong>Close the identity graph.</strong> Convergence in the given norm implies coordinate convergence by hypothesis. The usual $\ell^p$ norm has the same property, so the two limits of any sequence must coincide.`,
+      String.raw`<strong>Apply the inverse theorem.</strong> The closed graph theorem makes the identity bounded. Its inverse is bounded since both spaces are Banach.`
+    ]
+  },
+  1804: {
+    match: "Let $X = \\{ f \\in C[0, 1] : f(0) = 0 = f(1) \\}$ with the norm $\\|f\\|_\\infty = \\sup_{0 \\le t \\le 1} |f(t)|$, where",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Test the endpoint constraints.</strong> In $X$ continuity and vanishing endpoints force $|Tf|<1$. The functions $\min(1,nt,n(1-t))$ have integrals tending to one, so the supremum is unattained.`,
+      String.raw`<strong>Test the second ball.</strong> Cauchy–Schwarz gives $|Sf|\le\|f\|_2\le1$, attained by $f=1$.`
+    ]
+  },
+  1805: {
+    match: "Consider the following two spaces:<br><br>$X = (C[-1, 1], \\|\\cdot\\|_\\infty)$, the space of all real-valued",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Use polynomial approximation.</strong> Legendre polynomials span all polynomials by degree. Weierstrass gives uniform density, and $\|f\|_2\le\sqrt2\|f\|_\infty$ gives density in the second norm too.`
+    ]
+  },
+  1806: {
+    match: "Consider the metric spaces $X = (\\mathbb{R}, d_1)$ and $Y = ([0, 1], d_2)$ with the metrics defined by $d_1(x, y)",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Use the relative topology.</strong> $[0,1/4)=(-1/4,1/4)\cap[0,1]$ is open in $Y$. No real open interval around zero stays in this set.`
+    ]
+  },
+  1807: {
+    match: "Let $0 < \\alpha < 1$. Define\n$$ C^\\alpha[0, 1] = \\left\\{ f: [0, 1] \\to \\mathbb{R} : \\sup_{\\substack{s \\ne t \\\\ s,",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Apply Arzelà–Ascoli.</strong> The Hölder unit ball is uniformly bounded and equicontinuous. The inclusion is bounded and compact.`,
+      String.raw`<strong>Check the range.</strong> It contains all polynomials and is therefore dense. The continuous function $x^{\alpha/2}$ fails the Hölder bound at zero, so the range is proper and not closed.`
+    ]
+  },
+  1808: {
+    match: "Consider the function $f: \\mathbb{R}^2 \\to \\mathbb{R}^2$ given by\n$$ f(x, y) = (e^{2\\pi x} \\cos 2\\pi y, \\ e^{2\\pi",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Use the complex exponential.</strong> The map $z\mapsto e^{2\pi z}$ is open and misses only zero. Continuity sends any dense set to a set dense in this dense image.`,
+      String.raw`<strong>Test closedness.</strong> The closed negative real ray including zero maps to $(0,1]$, which omits its limit zero.`
+    ]
+  },
+  1809: {
+    match: "Let $(\\mathbb{R}^2, d_1)$ and $(\\mathbb{R}^2, d_2)$ be two metric spaces with\n$$ d_1((x_1, x_2), (y_1, y_2)) =",
+    answer: "$8$",
+    steps: [
+      String.raw`<strong>Transform the radius.</strong> The function $t/(1+t)$ is strictly increasing. It sends $1/7$ to $1/8$, giving $\alpha=8$.`
+    ]
+  },
+  1810: {
+    match: "There exists a metric space $X$ such that the number of open subsets of $X$ is exactly $2024$.",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Count the open sets.</strong> In an infinite metric space the complements of singletons already give infinitely many open sets. A finite metric space is discrete and has $2^n$ open sets. This cannot equal $2024$.`
+    ]
+  },
+  1811: {
+    match: "The function $d: \\mathbb{R} \\times \\mathbb{R} \\to \\mathbb{R}$ given by $d(x,y) = |e^x - e^y|$ defines a metric on",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Test completeness.</strong> The exponential identifies this metric space isometrically with $(0,\infty)$. The sequence $-n$ is Cauchy but its exponential tends to zero, outside that image.`
+    ]
+  },
+  1812: {
+    match: "Consider\n\\[ X = \\{u \\mid u : [0, 1] \\to \\mathbb{R} \\text{ is continuous and } u(0) = 0\\} \\]\nwith the sup norm\n\\[",
+    answer: "(2)",
+    steps: [
+      String.raw`<strong>Determine the range.</strong> Continuity and $u(0)=0$ imply $|T(u)|<1$ on the unit ball. The functions $\min(nt,1)$ have integral $1-1/(2n)$. Scaling them realizes every value in $[0,1)$.`
+    ]
+  },
+  1813: {
+    match: "For $a \\ge 0$, consider the normed space $(X_a, \\|\\cdot\\|_a)$, where $X_a$ is the space of all continuous",
+    answer: "$\\frac1{b-a}$",
+    steps: [
+      String.raw`<strong>Estimate the integral.</strong> $e^{ax}|Sf(x)|\le\|f\|_a\int_0^xe^{-(b-a)(x-y)}dy=\|f\|_a(1-e^{-(b-a)x})/(b-a)$.`,
+      String.raw`<strong>Attain the bound in the limit.</strong> Take $f(x)=e^{-ax}$ of norm one. Equality holds for each $x$, and the weighted value tends to $1/(b-a)$.`
+    ]
+  },
+  1814: {
+    match: "Let $X$ be a Banach space and $T_n : X \\to X$ be a sequence of bounded linear operators. Consider the set\n\\[ A =",
+    answer: "$\\overline A=X$",
+    steps: [
+      String.raw`<strong>Perturb any point.</strong> Choose $x_0\in A$. If $T_nx\to0$, then $T_n(x+tx_0)$ cannot tend to zero for any nonzero $t$, by linearity. Letting $t\to0$ proves density.`
+    ]
+  },
+  1815: {
+    match: "Let $A$ be a non-empty subset of $\\mathbb{N}$. For $1 \\le p < \\infty$, let $l^p(A)$ denote the Banach space\n\\[",
+    answer: "$A$ is finite",
+    steps: [
+      String.raw`<strong>Use the Schur property.</strong> An infinite index set provides orthonormal vectors in $\ell^2(A)$ converging weakly to zero. Their images would be weakly null but bounded away from zero in norm. This contradicts the Schur property of $\ell^1$, applicable since the countable sequence uses only countably many coordinates.`
+    ]
+  },
+  1816: {
+    match: "Let $X, Y$ be metric spaces and $f:X\\rightarrow Y$ be a continuous function. Which of the following statements is",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Give a counterexample.</strong> The continuous map $f(x)=1/x$ on $(0,1)$ sends the Cauchy sequence $1/n$ for $n\ge2$ to the unbounded sequence $n$.`
+    ]
+  },
+  1817: {
+    match: "Consider $\\mathbb{R}^{2}$ equipped with the metric defined by\n\\[",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Project radially.</strong> For $v$ on the circle, $v/\|v\|_\infty$ lies on the square boundary. The continuous inverse is $w/\|w\|_2$, proving a homeomorphism.`
+    ]
+  },
+  1818: {
+    match: "Let $H_1 \\subseteq H_2$ be complex Hilbert spaces and $\\phi : H_1 \\to \\mathbb{C}$ be a bounded linear functional.",
+    answer: "Unique extension",
+    steps: [
+      String.raw`<strong>Represent the functional.</strong> By Riesz representation, $\phi$ corresponds to $v\in H_1$. Any extension corresponds to $w=v+u$ with $u\perp H_1$.`,
+      String.raw`<strong>Preserve the norm.</strong> $\|v\|^2=\|w\|^2=\|v\|^2+\|u\|^2$ forces $u=0$. Thus only $v$ represents a norm-preserving extension.`
+    ]
+  },
+  1819: {
+    match: "Consider the real vector space $X = \\{f : [0,1] \\to \\mathbb{R} \\mid f \\text{ is continuous}\\}$, along with the",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Integrate both powers.</strong> $\|f_n\|_1=n/(n+1)\to1$, whereas $\|f_n\|_2=n/\sqrt{2n+1}\to\infty$.`
+    ]
+  },
+  1820: {
+    match: "Fix $0<\\lambda<1$. Choose $\\epsilon>0$ such that $\\epsilon+\\frac{\\lambda^{2}}{4}\\le\\frac{\\lambda}{2}$. Consider",
+    answer: "$\\psi(y)=(\\sqrt{1+4y}-1)/2-y$",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> The image is continuously differentiable and $|y+A\psi(y)|\le\epsilon+\lambda^2/4\le\lambda/2$. At a fixed point $x=y+\psi(y)$ satisfies $x+x^2=y$.`,
+      String.raw`<strong>Prove (C).</strong> Factoring the difference of squares bounds the first factor by $\lambda/2+\lambda/2$, giving $d(Au,Av)\le\lambda d(u,v)$.`,
+      String.raw`<strong>Establish (D) and (E) directly.</strong> For $0<\lambda<1$, $x+x^2$ is strictly increasing on $[-\lambda/2,\lambda/2]$ and its image contains $[-\epsilon,\epsilon]$. The smooth inverse $x=(\sqrt{1+4y}-1)/2$ gives $\psi=x-y\in X$ with $A\psi=\psi$. Thus $d(A^n\phi,\psi)\le\lambda^n d(\phi,\psi)\to0$, proving convergence and the Cauchy property without assuming completeness.`
+    ]
+  },
+  1821: {
+    match: "Let $l^{p}=\\{x=(x_{n})_{n\\ge1}:x_{n}\\in\\mathbb{R},",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Compare the norms.</strong> $|f(x)|\le\sum|x_n|$ gives a continuous extension to $\ell^1$. In $\ell^2$, take the first $N$ terms of $(1/\sqrt n)$ and set the rest to zero. The ratio $|f(x)|/\|x\|_2=\sqrt{\sum_{n=1}^N1/n}$ diverges.`
+    ]
+  },
+  1822: {
+    match: "Let $l_{\\mathbb{Z}}^{2}=\\{x=(x_{j})_{j\\in\\mathbb{Z}}:x_{j}\\in\\mathbb{R},",
+    answer: "(B), (C), (D)",
+    steps: [
+      String.raw`<strong>Identify the projection.</strong> Averaging a sequence with its reflection gives the orthogonal projection onto even sequences. It is self-adjoint, has closed range and norm one.`,
+      String.raw`<strong>Test compactness.</strong> The orthonormal vectors $(e_n+e_{-n})/\sqrt2$ are fixed, so their images have no convergent subsequence.`
+    ]
+  },
+  1823: {
+    match: "Let $X$ be the normed space $(\\mathbb{R}^{2},\\|\\cdot\\|)$, where\n\\[ \\|(x,y)\\|=|x|+|y|, \\quad",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Parametrize the extensions.</strong> Every extension has form $F(x,y)=2x+cy$. Its norm on $\ell^1_2$ is $\max(2,|c|)$. Thus all $c\in[-2,2]$ preserve the norm, including one but excluding three.`
+    ]
+  },
+  1824: {
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    questionHtml: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with the usual norm $\\|\\cdot\\|$. Let $\\mathcal{P}_{1}$ be the subspace of $L^{2}([-1,1])$ consisting of all the polynomials of degree at most 1. Let $f\\in L^{2}([-1,1])$ be such that\n\\[ \\|f\\|^{2}=\\frac{18}{5}, \\quad \\int_{-1}^{1}f(x)dx=2, \\quad \\text{and} \\quad \\int_{-1}^{1}xf(x)dx=0. \\]\nThen\n\\[ \\inf_{g\\in\\mathcal{P}_{1}}\\|f-g\\|^{2} = \\underline{\\qquad}. \\]\n(round off to TWO decimal places)",
+    match: "Let $L^{2}([-1,1])$ denote the space of all real-valued Lebesgue square-integrable functions on $[-1, 1]$, with",
+    answer: "$1.60$",
+    steps: [
+      String.raw`<strong>Project onto linear polynomials.</strong> The functions $1,x$ are orthogonal. The given moments yield constant coefficient $2/2=1$ and linear coefficient zero.`,
+      String.raw`<strong>Apply Pythagoras.</strong> The squared distance is $\|f\|^2-\|1\|^2=18/5-2=8/5$.`
+    ]
+  },
+  1825: {
+    match: "For $x=(x_{1},x_{2},x_{3})\\in\\mathbb{R}^{3}$ let $\\|x\\|_{\\infty}:=\\max\\{|x_{1}|,|x_{2}|,|x_{3}|\\}$ and $\\|x\\|_1 :=",
+    answer: "$\\frac13$",
+    steps: [
+      String.raw`<strong>Compare coordinates.</strong> Each absolute coordinate is at most $\|x\|_\infty$, so $\|x\|_1\le3\|x\|_\infty$. Equality at $(1,1,1)$ proves optimality.`
+    ]
+  },
+  1826: {
+    match: "Let $x_{1}\\in\\mathbb{R}^{2}\\backslash\\{0\\}$ be fixed, and inductively define $x_{n+1}=Ax_{n}$ for $n\\ge1$, where",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Identify the rotation.</strong> The angle is $-\pi/6$, so $x_{n+12}=x_n$. A nonzero starting vector visits twelve distinct points. The sequence diverges but $x_{12k+1}$ is constant.`
+    ]
+  },
+  1827: {
+    match: "Consider pairs $(X, d)$, where $X$ is a set with 100 elements, and $d:X\\times X\\rightarrow\\mathbb{R}$ is a",
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Check pairs.</strong> On two points the triangle inequality holds automatically.`,
+      String.raw`<strong>Defeat every triple.</strong> Assign distinct powers of ten to all unordered pairs. In every triple the largest distance exceeds the sum of the other two.`
+    ]
+  },
+  1828: {
+    match: "Let $\\{x_{n}\\}_{n}$ be a sequence in a metric space $(X, d)$. Let $f:X\\rightarrow\\mathbb{R}$ be defined by\n\\[",
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Take infima.</strong> From $d(x,x_n)\le d(x,y)+d(y,x_n)$ obtain $f(x)\le d(x,y)+f(y)$. Interchanging the points gives $|f(x)-f(y)|\le d(x,y)$ and uniform continuity.`
+    ]
+  },
+  1829: {
+    match: "Which of the following statements are true for an arbitrary normed linear space $U$?\n<ul class=\"mt-2.5 space-y-1.5",
+    answer: "(a), (c)",
+    steps: [
+      String.raw`<strong>Use Hahn–Banach.</strong> Bounded linear functionals are continuous, and a norming functional yields $\|x\|=\sup_{\|f\|\le1}|f(x)|$.`,
+      String.raw`<strong>Check the exceptions.</strong> The separable space $c_0$ has nonseparable bidual $\ell^\infty$ and its unit vectors have no convergent subsequence.`
+    ]
+  },
+  1830: {
+    match: "Let $C[0,1]$ denote the set of all real valued continuous functions defined on [0,1] and",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Test attainment.</strong> The integral functional on $C[0,1]$ has norm one by the constant function one. In $S_X$ continuity and vanishing endpoints force $|f|<1$ near zero, so $|F(f)|<1$.`
+    ]
+  },
+  1831: {
+    match: "Let \n$L^2[-1,1]=\\{f:[-1,1]\\rightarrow\\mathbb{R}:f \\text{ is Lebesgue measurable and }",
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Identify the representing vector.</strong> The functional is the inner product with $x^2$. Thus $\|F\|^2=\int_{-1}^1x^4\,dx=2/5$, giving $5\|F\|^2=2$.`
+    ]
+  },
+  1832: {
+    match: "Let $l^2=\\{(x_1,x_2,x_3,...):x_n\\in\\mathbb{R} \\text{ for all } n\\in\\mathbb{N} \\text{ and } \\Sigma_{n=1}^\\infty",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Test coordinate vectors.</strong> $Se_n=e_{n+1}$ and $Te_{2n}=e_{2n}$. Each image sequence is orthonormal, so neither operator is compact.`
+    ]
+  },
+  1833: {
+    match: "Let \n$c_{00} = \\{(x_1, x_2, x_3,...): x_i \\in \\mathbb{R}, i\\in\\mathbb{N}, x_i\\ne0 \\text{ only for finitely many",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Test the multipliers.</strong> $\|Fe_n\|_\infty=n+1/n$ is unbounded. The reciprocal factors satisfy $1/(n+1/n)\le1/2$, so $G$ is bounded.`
+    ]
+  },
+  1834: {
+    match: "Define the characteristic function $\\chi_E$ of a subset E in $\\mathbb{R}$ by \n$\\chi_E(x)=\\begin{cases}1,& \\text{if",
+    answer: "(B), (D)",
+    steps: [
+      String.raw`<strong>Integrate on each interval.</strong> Endpoints are null, giving $\int_0^1|f|^p=\frac12\sum_{n\ge1}2^{n(p-1)}/n^{3p}$. For $p=1$ this converges. For $p>1$ the terms do not tend to zero.`
+    ]
+  },
+  1835: {
+    match: "Let $l^2=\\{(x_1,x_2,x_3,...):x_n\\in\\mathbb{R} \\text{ for all } n\\in\\mathbb{N} \\text{ and } \\Sigma_{n=1}^\\infty",
+    answer: "$15$",
+    steps: [
+      String.raw`<strong>Project onto the normal.</strong> With $u_n=4^{-n}$, $M^\perp$ is spanned by $u$ and $\|u\|^2=\sum16^{-n}=1/15$. The projection coefficient is $\langle v,u\rangle/\|u\|^2=15\sum1/(n4^n)$.`
+    ]
+  },
+  1836: {
+    match: "Let $\\Gamma:=C[-1,1]$ be the normed linear space of continuous real valued functions on the interval $[-1,1]$ with",
+    answer: "$\\frac13$",
+    steps: [
+      String.raw`<strong>Bound the distance.</strong> For $g$ in the kernel, $2/3=|I(x^2-g)|\le2\|x^2-g\|_\infty$. Equality holds for $g(x)=x^2-1/3$.`
+    ]
+  },
+  1837: {
+    match: "Let $\\mathcal{C}$ be the subset of real valued continuous functions $f(x)$ on $[-1,1]$ such that $f(x)\\ge0$ (for",
+    answer: "$[0,2]$",
+    steps: [
+      String.raw`<strong>Bound the function.</strong> If $f>1$ anywhere, continuity gives a positive-length interval where $f\ge1+\delta$ for some $\delta>0$. The power integrals would diverge. Conversely $0\le f\le1$ bounds them by two.`,
+      String.raw`<strong>Realize the range.</strong> Constants $c\in[0,1]$ give every integral $2c\in[0,2]$.`
+    ]
+  },
+  1838: {
+    match: "Let $T: X \\to Y$ be a bounded linear operator from a Banach space $X$ to another Banach space $Y$. Which of the",
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Show the range is closed.</strong> A lower bound $\|Tx\|\ge c\|x\|$ with $c>0$ gives injectivity. If $Tx_n$ converges, $x_n$ is Cauchy and converges by completeness. Its image is the required limit. Dense closed range gives surjectivity and $\|T^{-1}\|\le1/c$.`
+    ]
+  },
+  1839: {
+    match: "Let $(X, d)$ be a metric space and let $f: X \\to X$ be a function such that $d(f(x), f(y)) \\le d(x, y)$ for every",
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Use the distance bound.</strong> Every such map is Lipschitz and continuous. A constant map on two points is neither injective nor onto. The shift $n\mapsto n+1$ on $\mathbb N$ is injective but misses the first point.`
+    ]
+  },
+  1840: {
+    match: "Let $(X, d)$ be a compact metric space. Let $x\\in X$ be such that $X\\backslash\\{x\\}=\\{y\\in X:y\\ne x\\}$ is",
+    answer: "(B) for a nonempty complement",
+    steps: [
+      String.raw`<strong>Use compactness.</strong> A complete subspace is closed, so $X\setminus\{x\}$ is compact. If $X$ is a singleton, (B) fails. Otherwise on the complement the continuous function $q\mapsto d(q,x)$ attains a strictly positive minimum.`
+    ]
+  },
+  1841: {
+    match: "Let $(X, d)$ be a metric space and $x_{0}\\in X$. Let $\\gamma:[0,\\infty)\\rightarrow X$ be such that",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Bound the difference.</strong> The reverse triangle inequality gives $|f(t)|\le d(x_0,\gamma(0))$.`,
+      String.raw`<strong>Compare times.</strong> For $s<t$, $d(x_0,\gamma(t))\le d(x_0,\gamma(s))+t-s$. Subtract $t$ to get $f(t)\le f(s)$.`
+    ]
+  },
+  1842: {
+    match: "Let $(X, d)$ be a metric space. Let $B(X)$ denote the real vector space of bounded real-valued functions on $X$,",
+    answer: "Isometric embedding",
+    steps: [
+      String.raw`<strong>Prove boundedness.</strong> The reverse triangle inequality yields $|\phi_x(z)|\le d(x,x_0)$ for all $z$.`,
+      String.raw`<strong>Compute the distance.</strong> $|\phi_x(z)-\phi_y(z)|=|d(x,z)-d(y,z)|\le d(x,y)$. Equality at $z=y$ gives the required supremum.`
+    ]
+  },
+  1843: {
+    match: "Let $X$ be a real normed linear space. Let $X_{0}=\\{x\\in X:||x||=1\\}$. If $X_{0}$ contains two distinct points $x$",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Use the midpoint.</strong> Its norm is one, so $\|x+y\|=2=\|x\|+\|y\|$. Distinct collinear real unit vectors would be opposites with midpoint zero. Hence the vectors are independent.`
+    ]
+  },
+  1844: {
+    match: "Let $\\{e_{k}:k\\in\\mathbb{N}\\}$ be an orthonormal basis for a Hilbert space $H$.\nDefine $f_{k}=e_{k}+e_{k+1}$,",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Cancel adjacent coefficients.</strong> For $k<j$ the alternating signs cancel. For $k>j$ both coefficients vanish. Only $k=j$ contributes $(-1)^{j+1}$, whose squared magnitude is one.`
+    ]
+  },
+  1845: {
+    match: "Let $T:L^{2}[-1,1]\\rightarrow L^{2}[-1,1]$ be defined by $Tf=\\tilde{f}$, where $\\tilde{f}(x)=f(-x)$ almost",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Split into even and odd parts.</strong> The kernel consists of even functions. Since $e^t=\cosh t+\sinh t$, the orthogonal error is $\sinh t$.`,
+      String.raw`<strong>Integrate the square.</strong> The distance is $\frac12(\int_{-1}^1(e^{2t}+e^{-2t}-2)\,dt)^{1/2}=\frac12\sqrt{e^2-e^{-2}-4}$.`
+    ]
+  },
+  1846: {
+    match: "Let $X, Y$ and $Z$ be Banach spaces. Suppose that $T:X\\rightarrow Y$ is linear and $S:Y\\rightarrow Z$ is linear,",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Close the graph.</strong> If $x_n\to x$ and $Tx_n\to y$, continuity of $S$ and $ST$ gives $Sy=\lim STx_n=STx$. Injectivity gives $y=Tx$. The closed graph theorem now implies boundedness.`
+    ]
+  },
+  1847: {
+    match: "Let $a>0$. Define $D_{a}:L^{2}(\\mathbb{R})\\rightarrow L^{2}(\\mathbb{R})$ by",
+    answer: "(A), (B), (D)",
+    steps: [
+      String.raw`<strong>Substitute in the norm.</strong> Setting $u=x/a$ cancels the factor $1/a$ in the squared norm. Hence $D_a$ is a linear isometry and bounded below. Composition gives $D_{ab}$, so the inverse is $D_{1/a}$.`
+    ]
+  },
+  1848: {
+    match: "Let $\\{\\phi_{0},\\phi_{1},\\phi_{2},\\dots\\}$ be an orthonormal set in $L^{2}[-1,1]$ such that $\\phi_{n}=C_{n}P_{n}$,",
+    answer: "(C), (D) with positive normalization",
+    steps: [
+      String.raw`<strong>Normalize the polynomials.</strong> $\int_{-1}^1P_n^2=2/(2n+1)$ determines $|C_n|=\sqrt{(2n+1)/2}$. With $C_n>0$, $P_n(1)=1$ and $P_n(-1)=(-1)^n$ give $\phi_7(1)=\sqrt{15/2}$ and $\phi_6(-1)=\sqrt{13/2}$. Orthonormality alone does not fix the signs.`
+    ]
+  },
+  1849: {
+    match: "Let $X, Y, Z$ be Banach spaces, $T:X\\rightarrow Y$ be a linear map, $S:Y\\rightarrow Z$ be a bounded injective",
+    answer: "Bounded",
+    steps: [
+      String.raw`<strong>Apply the closed graph theorem.</strong> If $x_n\to x$ and $Tx_n\to y$, boundedness gives $S(y)=\lim S(Tx_n)=S(Tx)$. Thus $y=Tx$ by injectivity. Since the domain and codomain are Banach, closedness of the graph proves boundedness.`
+    ]
+  },
+  1850: {
+    match: "Let $\\mathcal{H}$ be a separable Hilbert space with an orthonormal basis $\\{v_{n}\\}_{n\\ge1}$. Let",
+    answer: "Unique bounded extension, noncompact",
+    steps: [
+      String.raw`<strong>Extend from the dense span.</strong> Orthogonality gives $\|\sum a_kq_kv_k\|^2=\sum|a_kq_k|^2\le\sum|a_k|^2$. This contraction extends uniquely by continuity.`,
+      String.raw`<strong>Test compactness.</strong> Choose distinct indices with $q_{k_j}>1/2$. Their basis images have pairwise squared distances $q_{k_j}^2+q_{k_m}^2>1/2$, excluding any convergent subsequence.`
+    ]
+  },
+  1851: {
+    match: "A function $f:[a,b] \\rightarrow \\mathbb{R}$ is said to be a Lipschitz function if there exists a constant $K>0$",
+    answer: "Complete",
+    steps: [
+      String.raw`<strong>Take the uniform limit.</strong> A Cauchy sequence for $d$ is uniformly Cauchy, hence converges uniformly to a continuous $f$.`,
+      String.raw`<strong>Control the Lipschitz constant.</strong> For large $n,m$, $|(f_n-f_m)(x)-(f_n-f_m)(y)|\le\varepsilon|x-y|$. Let $m\to\infty$. Then $f_n-f$ is Lipschitz with constant at most $\varepsilon$, proving both that $f$ is Lipschitz and that $d(f_n,f)\to0$.`
+    ]
+  },
+  1852: {
+    match: "Let $(E, ||\\cdot||)$ be a normed linear space and $\\phi$ a linear functional on $E$ which is not continuous. Let",
+    answer: "Involution and isometry, inequivalent norms",
+    steps: [
+      String.raw`<strong>Compute the square.</strong> Since $\phi(y_0)=1$, $\phi(Sx)=-\phi(x)$ and $S^2x=x$. Taking $T=S$ gives $\|Tx\|_\phi=\|S^2x\|=\|x\|$.`,
+      String.raw`<strong>Rule out equivalence.</strong> An upper bound $\|Sx\|\le C\|x\|$ would make $\phi(x)y_0=(x-Sx)/2$ continuous. Since $y_0\ne0$, this contradicts discontinuity of $\phi$.`
+    ]
+  },
+  1853: {
+    match: "Let $\\{e_{n}:n=1,2,3,\\dots\\}$ be an orthonormal basis of a complex Hilbert space $H$. Consider the following",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Apply Riesz representation.</strong> Prescribed coordinates of a bounded functional must be square summable by Bessel's inequality, and any square-summable sequence defines a representing vector. The squares sum to $\sum n^{-2}$ for P and $\sum n^{-1}$ for Q.`
+    ]
+  },
+  1854: {
+    match: "Let $H$ be a complex Hilbert space. Let $u, v\\in H$ be such that $\\langle u,v\\rangle=2$.",
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Extract the constant term.</strong> Expanding the squared norm gives $\|u\|^2+\|v\|^2+e^{-it}\langle u,v\rangle+e^{it}\langle v,u\rangle$ with the first slot linear. Multiplication by $e^{it}$ and averaging kills every nonconstant mode, leaving $\langle u,v\rangle=2$.`
+    ]
+  },
+  1855: {
+    match: "Let $L^{2}[-1,1]$ be the Hilbert space of real valued square integrable functions on $[-1,1]$ equipped with the",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Project onto constants.</strong> The orthogonal complement of the zero-integral space is spanned by one. The projection of $x^2$ is its mean $1/3$, of $L^2$ norm $\sqrt2/3$.`
+    ]
+  },
+  1856: {
+    match: "Let $C[0,1]$ be the Banach space of real valued continuous functions on $[0, 1]$ equipped with the supremum norm.",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Bound the operator.</strong> $|Tf(x)|\le x^2\|f\|_\infty$ proves boundedness.`,
+      String.raw`<strong>Test the inverse.</strong> For $f_n(x)=x^n$ the norm is one, but $Tf_n=x^{n+2}/(n+1)$ tends uniformly to zero. The inverse on the range is unbounded.`
+    ]
+  },
+  1857: {
+    match: "Let $l^{1}=\\{x=(x(1),x(2),\\dots,x(n),\\dots) \\mid \\sum_{n=1}^{\\infty}|x(n)|<\\infty\\}$ be the sequence space",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Test boundedness.</strong> $\|Te_n\|_1=n$ excludes boundedness.`,
+      String.raw`<strong>Check the graph.</strong> If $x_k\to x$ and $Tx_k\to y$ in $\ell^1$, coordinate convergence gives $y(n)=nx(n)$. Since $y\in\ell^1$, $x$ belongs to the domain and $Tx=y$.`
+    ]
+  },
+  1858: {
+    match: "Let $C([0,1])$ denote the metric space of continuous real valued functions on $[0, 1]$ under the supremum metric,",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Approximate the missing power.</strong> The polynomial $x^2[1-(1-x)^n]$ has no quadratic term and converges uniformly to $x^2$, since the error $x^2(1-x)^n$ is maximal at $2/(n+2)$. Therefore every polynomial lies in the closure, and Weierstrass gives density.`
+    ]
+  },
+  1859: {
+    match: "Let $X$ be a metric space, and let $C(X)$ denote the $\\mathbb{R}$-vector space of continuous real valued functions",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Count dimensions.</strong> A finite metric space of size $n$ gives $C(X)\cong\mathbb R^n$. For infinite $X$, choose arbitrarily many distinct points with disjoint balls. The functions $\max(0,1-d(x,x_i)/r_i)$ evaluate to the coordinate vectors at these points, so they are independent.`
+    ]
+  },
+  1860: {
+    match: "Let $X$ be a set and let $V$ be a (real) vector space of real-valued functions defined on $X$, with pointwise",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Use closure.</strong> Polarization gives $fg=((f+g)^2-f^2-g^2)/2$. Also $\max(f,g)=(f+g+|f-g|)/2$, and multiplying $f$ by $f^2$ gives $f^3$.`
+    ]
+  },
+  1861: {
+    match: "For $x = (x_n) \\in \\ell^2$, define$$T(x) = (0, x_1, x_2, \\cdots) \\text{ and } S(x) = (x_2, x_3, \\cdots).$$Which of",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Compare shifts.</strong> Both shifts have norm one and $ST=I$. Hence $\|I-SA\|=\|S(T-A)\|<1$, so $SA$ is invertible by the Neumann series.`,
+      String.raw`<strong>Rule out invertibility of A.</strong> Otherwise $S=(SA)A^{-1}$ would be invertible despite $Se_1=0$.`
+    ]
+  },
+  1862: {
+    match: "Let $V$ and $W$ be normed linear spaces and let $T : V \\rightarrow W$ be a continuous linear operator. Let $B$ be",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Test the images.</strong> The coordinate projection maps the ball onto the compact closed Euclidean ball in ten dimensions. The shift sends the unit vectors to an orthonormal sequence.`,
+      String.raw`<strong>Check the inclusion.</strong> For $n\ge2$, $\frac12\sqrt{(x-1/2)^2+n^{-2}}$ has supremum plus derivative supremum below one. Its uniform limit $|x-1/2|/2$ has a corner, so the image is not closed.`
+    ]
+  },
+  1863: {
+    match: "Which of the following statements are true?<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Identify closed kernels.</strong> Each set is the kernel of $f\mapsto\int fg$. On a compact interval or the compact support of $g$, the bound $|\int fg|\le\|f\|_\infty\int|g|$ gives continuity in the uniform norm. In (C), Cauchy–Schwarz gives $|\int fg|\le\|f\|_2\|g\|_2$.`
+    ]
+  },
+  1864: {
+    match: "Which of the following normed linear spaces, all equipped with the sup-norm, are complete?\n<ul class=\"mt-2.5",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check uniform limits.</strong> Bounded uniform continuity survives uniform limits. Compact support can be lost by approximating $e^{-x^2}$ with compact cutoffs, and smooth approximations to $|x-1/2|$ can lose differentiability.`
+    ]
+  },
+  1865: {
+    match: "Let $X$ be the space of all polynomials in one variable, with real coefficients. If $p = a_0 + a_1x + \\cdots +",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Use coefficients.</strong> The space is $c_{00}$ with the $\ell^1$ norm. Truncations of an infinite geometric sequence show incompleteness. The multipliers of $T$ are bounded by one, whereas $T^{-1}x^n=nx^n$ shows the inverse is unbounded.`
+    ]
+  },
+  1866: {
+    match: "Let $X$ be the set of all real sequences. Consider the subset\n\\[S = \\left\\{ x = (x_n) \\in X : \\begin{array}{l} x_n",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Truncate the sequences.</strong> Tails tend to zero in $\ell^1$ and $\ell^2$, and finite coordinates can be approximated by rationals. In the supremum norm the constant sequence one stays at least one unit from every finitely supported sequence.`
+    ]
+  },
+  1867: {
+    match: "Which of the following metric spaces are separable?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Find countable dense subsets.</strong> Rational polynomials work in $C[0,1]$ and finite rational sequences work in $\ell^1$. In $\ell^\infty$, uncountably many binary sequences are pairwise distance one, preventing separability.`
+    ]
+  },
+  1868: {
+    match: "Which of the following sets are compact?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Test compactness.</strong> The unitary condition $A^*A=I$ is closed and bounds all entries, giving compactness in finite dimensions. The $\ell^1$ unit vectors have no convergent subsequence, and $\operatorname{diag}(n,1/n)$ is unbounded with determinant one.`
+    ]
+  },
+  1869: {
+    match: "Which of the following metric spaces are complete?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex",
+    answer: "None",
+    steps: [
+      String.raw`<strong>Find missing limits.</strong> Compact cutoffs can converge uniformly to $e^{-x^2}$. Continuous ramps can converge in $L^1$ to a jump with no continuous representative. Smooth functions can converge uniformly to $|x-1/2|$. Each sequence is Cauchy in the stated metric.`
+    ]
+  },
+  1870: {
+    match: "Let $X_{j} = C[0, 1]$ with the metric $d_{1}$ (see Question 3.7(b) above) when $j = 1$, the metric\n\\[d_{2}(f, g) =",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Compare norms.</strong> On the unit interval, $\|f\|_1\le\|f\|_2\le\|f\|_\infty$. The reverse map from the integral to the uniform norm fails because $x^n$ has integral tending to zero but supremum one.`
+    ]
+  },
+  1871: {
+    match: "Let $x = (x_{1}, \\dots, x_{n}) \\in \\mathbb{R}^{n}$ and let $v(x) = x$. Apply Gauss' divergence theorem to $v$ over",
+    answer: "$\\sigma_n=n\\omega_n$",
+    steps: [
+      String.raw`<strong>Apply the divergence theorem.</strong> For $v(x)=x$ we have $\nabla\cdot v=n$ and $v\cdot\hat n=1$ on the unit sphere. Equating the two integrals gives the result.`
+    ]
+  },
+  1872: {
+    match: "Let $P = (0, 1)$ and $Q = (4, 1)$ be points on the plane. Let $A$ be a point which moves on the $x$-axis between",
+    answer: "$4\\sqrt2$",
+    steps: [
+      String.raw`<strong>Reflect the endpoints.</strong> Reflect $P$ across $y=0$ to $(0,-1)$ and $Q$ across $y=2$ to $(4,3)$. Their segment crosses the two lines in order, realizing the lower bound $\sqrt{4^2+4^2}$.`
+    ]
+  },
+  1873: {
+    match: "Let $a, b$ and $c$ be the lengths of the sides of an arbitrary triangle. Define\n\\[x = \\frac{ab + bc + ca}{a^{2} +",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Bound the ratio.</strong> Multiply $a<b+c$ by $a$ and sum cyclically to obtain $\sum a^2<2(ab+bc+ca)$. Adding squared pairwise differences gives $ab+bc+ca\le\sum a^2$. Thus $1/2<x\le1$.`
+    ]
+  },
+  1874: {
+    match: "Let $x, y$ and $z$ be real numbers such that $x^{2} + y^{2} + z^{2} = 1$. Find the maximum and minimum values of",
+    answer: "Maximum $\\sqrt{14}$, minimum $-\\sqrt{14}$",
+    steps: [
+      String.raw`<strong>Apply Cauchy–Schwarz.</strong> The coefficient vector $(2,3,1)$ has norm $\sqrt{14}$. On the unit sphere the extreme values occur at $\pm(2,3,1)/\sqrt{14}$.`
+    ]
+  },
+  1875: {
+    match: "Let $V$ be a complete normed linear space and let $B$ be a basis for $V$ as a vector space. Pick out the true",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Apply Baire category.</strong> Finite-dimensional Banach spaces give finite bases. A countably infinite Hamel basis would cover the space by its increasing finite-dimensional spans, all closed with empty interior. Completeness forbids this.`
+    ]
+  },
+  1876: {
+    match: "Let $V_1 = C[0, 1]$ with the metric\n\\[d_1(f, g) = \\max_{t\\in[0,1]} |f(t) - g(t)|.\\]\nLet $V_2 = C[0, 1]$ with the",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Compare metrics.</strong> $d_2\le d_1$ gives continuity in one direction. The functions $x^n$ tend to zero in the integral metric but retain supremum one, so the inverse is discontinuous.`
+    ]
+  },
+  1877: {
+    match: "Let $(X_i, d_i)$, $i = 1, 2, 3$, be the metric spaces where $X_1 = X_2 = X_3 = C[0, 1]$ and\n\\begin{align*}\nd_1(f,",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Order the distances.</strong> Cauchy–Schwarz gives $d_2\le d_3\le d_1$. The sequence $x^n$ tends to zero for $d_2$ but not for $d_1$, ruling out (B).`
+    ]
+  },
+  1878: {
+    match: "Pick out the compact sets.\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-semibold",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Apply Arzelà–Ascoli.</strong> A uniform derivative bound gives equicontinuity, so the uniformly bounded family has compact closure. In (A), $(n,i\sqrt{n^2-1})$ is unbounded. In (B), the unit vectors have no convergent subsequence.`
+    ]
+  },
+  1879: {
+    match: "Let $V$ be a real vector space of real-valued functions on a fixed set $X$ such that (i) all constant functions",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Generate the functions.</strong> Products follow from $2fg=(f+g)^2-f^2-g^2$, and $2\max(f,g)=f+g+|f-g|$. Iterated multiplication and constants give every polynomial in $f$.`
+    ]
+  },
+  1880: {
+    match: "Let$$C_0(\\mathbb{R}) = \\{f : \\mathbb{R} \\to \\mathbb{R} \\mid f \\text{ is continuous}, \\lim_{x\\to\\infty}",
+    answer: "(A) False as stated, (B) True",
+    steps: [
+      String.raw`<strong>Check the limit.</strong> Since $\varphi(x)\to0$ at both ends, $f(\varphi(x))\to f(0)$. For $f(t)=e^{-t^2}$ this limit is one. Part (A) holds exactly when $f(0)=0$.`,
+      String.raw`<strong>Recover the inner function.</strong> Let $M=\|\varphi\|_\infty$ and choose a smooth compactly supported cutoff $\chi$ equal to one on $[-M,M]$. For $h(t)=t\chi(t)$ the hypothesis gives $h\circ\varphi=\varphi$ smooth. In fact, the example in (A) shows the full inclusion cannot hold.`
+    ]
+  },
+  1881: {
+    match: "Let $X$ and $Y$ be normed linear spaces, and $T : X \\to Y$ be a linear transformation with closed graph. Then",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Swap the factors.</strong> The homeomorphism $(x,y)\mapsto(y,x)$ carries the closed graph to the inverse graph for injective $T$. Completeness is not assumed, so closedness need not imply boundedness. Differentiation on $C^1[0,1]$ with the uniform norm into $C[0,1]$ is a closed unbounded example.`
+    ]
+  },
+  1882: {
+    match: "Let $f: \\mathbb{C} \\to \\mathbb{C}$ be defined by\n$$ f(z) = |z|^2 - 5\\bar{z} + 2. $$\nWhich one of the following is",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Use the complex derivative test.</strong> Writing $|z|^2=z\bar z$ gives $\partial f/\partial\bar z=z-5$. Real smoothness makes its vanishing necessary and sufficient, so only $z=5$ qualifies.`
+    ]
+  },
+  1883: {
+    match: "Let $D = \\{z \\in \\mathbb{C} \\mid |z| < 1\\}$ denote the unit disc in the complex plane $\\mathbb{C}$. Let $f:D \\to",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Apply Schwarz's lemma.</strong> The derivative must satisfy $|f'(0)|\le1$. Only $i/10$ qualifies, and $f(z)=iz/10$ realizes it.`
+    ]
+  },
+  1884: {
+    match: "For $a_n \\in \\mathbb{C}$, $n = 0,1,2, \\dots$, the power series\n$$ \\sum_{n=0}^{\\infty} a_n (z - 2)^n $$\nconverges",
+    answer: "$3$",
+    steps: [
+      String.raw`<strong>Compare radii.</strong> Convergence at $5$ forces $R\ge|5-2|=3$. Divergence at $-1$ forces $R\le|-1-2|=3$. Thus $R=3$.`
+    ]
+  },
+  1885: {
+    match: "The value of the contour integral\n$$ \\int_{\\Gamma} \\frac{(1 - z)(3\\cos z + 5\\sin z)}{1 - z^{101}} \\, dz, $$\nwhere",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Apply Cauchy's theorem.</strong> Every zero of $1-z^{101}$ has modulus one. The integrand is holomorphic on and inside the circle of radius $7/9$, so the integral vanishes.`
+    ]
+  },
 
 
 
