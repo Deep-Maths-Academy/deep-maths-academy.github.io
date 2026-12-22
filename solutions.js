@@ -3197,6 +3197,684 @@ const PRACTICE_SOLUTIONS = {
       String.raw`A continuous image of $[0,1]$ must be compact. Yet $SL_2(\mathbb R)$ contains the unbounded family $\operatorname{diag}(t,1/t)$ for $t>0$, so (C) is impossible.`
     ]
   },
+  216: {
+    match: "there exists an open neighbourhood $U(x)$ of $x$ and a function $f",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> For (A), cover compact $X$ by finitely many $U(x_1),\dots,U(x_m)$ with corresponding $f_1,\dots,f_m\in\mathcal{F}$; then $f_1\cdots f_m\in\mathcal{F}$ is identically $0$. For (B), $X$ is closed, uniformly bounded, and equicontinuous ($1$-Lipschitz) in $C[0,1]$, hence compact by Arzelà–Ascoli.`,
+      String.raw`<strong>Verify (C).</strong> The zero sets $Z_i=f_i^{-1}(\{0\})$ are closed subsets of compact $[0,1]$ with the finite intersection property, so $\bigcap_{i\in I}Z_i\neq\emptyset$.`
+    ]
+  },
+  217: {
+    match: String.raw`f_n(x) = \frac{x+n}{n}`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> In $C[0,1]$ with the sup-norm, $\left\|\frac{x+n}{n}-1\right\|_\infty=\frac{1}{n}\to 0$, so $\{f_n\}$ converges uniformly to $1$ and is therefore Cauchy.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> In (A), for $m\ge n+2$ the supports are disjoint and $\int_{\mathbb{R}}f_n=1$, so $d_1(f_n,f_m)=2$. In (C), $f_n(x)\to 0$ at $x=0$ and $1$ on $(0,1]$; since this pointwise limit is discontinuous, $\{f_n\}$ cannot converge uniformly in the complete space $C[0,1]$, hence is not Cauchy.`
+    ]
+  },
+  218: {
+    match: String.raw`1 - nx & \text{if } 0 \le x \le \frac{1}{n}`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Check convergence in $d_1$.</strong> For the zero function $0\in C[0,1]$, $d_1(f_n,0)=\int_0^{1/n}(1-nx)\,dx=\frac{1}{2n}\to 0$.`,
+      String.raw`<strong>Conclusion.</strong> Hence $\{f_n\}$ converges to $0$ in $(C[0,1],d_1)$, and every convergent sequence is Cauchy.`
+    ]
+  },
+  219: {
+    match: "straight line passing through the origin and the point $(m, n)$",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> The lines $T_{m,n}$ cover all lines through the origin with rational slopes (plus the axes), which is dense in $\mathbb{R}^2$ (A true). Since $\det$ is a nonzero polynomial, $GL_n(\mathbb{R})=\{\det\neq 0\}$ is dense in $M_n(\mathbb{R})$ (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> The nonempty open set $\{A\in M_2(\mathbb{R}):(\operatorname{tr}A)^2-4\det A<0\}$ consists of matrices with non-real eigenvalues and is disjoint from $S$.`
+    ]
+  },
+  220: {
+    match: String.raw`\mathbb{R}^2 \setminus \mathbb{Q} \times \mathbb{Q}`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Removing a countable set from $\mathbb{R}^2$ leaves a path-connected (hence connected) set (A true). Since $(0,0)$ lies in the closure of the connected graph $\{(x,\sin(1/x)):x>0\}$, their union is connected (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> The continuous map $(x,y)\mapsto xy$ maps $\{xy=1\}\cup\{y=0\}$ onto $\{0,1\}$, so it is disconnected.`
+    ]
+  },
+  221: {
+    match: String.raw`\cup_{n=1}^{\infty} \{(x, y) \in \mathbb{R}^2 \mid x = ny\}`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> In (A), every point of the open unit disc joins by a straight segment (inside the disc) to $(0,1)$ on the line $y=1$, so the union is path-connected. In (B), every line passes through $(0,0)$, so the union is star-shaped and path-connected.`,
+      String.raw`<strong>Verify (C).</strong> The set of symmetric positive semidefinite matrices is convex in $M_n(\mathbb{R})$, hence path-connected.`
+    ]
+  },
+  222: {
+    match: String.raw`A = A^T, \text{tr}(A) = 1`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> If $K\subset M_n(\mathbb{R})$ is compact, then $\sup_{A\in K}\|A\|<\infty$, and every eigenvalue satisfies $|\lambda|\le\|A\|$ (A true). In (B), $K$ is closed, and every $A\in K$ has eigenvalues $\lambda_i\ge 0$ with $\sum\lambda_i=1$, so $\|A\|_F^2=\sum\lambda_i^2\le 1$; hence $K$ is closed and bounded, thus compact (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> Continuous nonnegative spikes on $[0,1]$ of area $1$ can have arbitrarily large maximum height, so $K$ is unbounded in sup-norm and not compact.`
+    ]
+  },
+  223: {
+    match: "lower semicontinuous (lsc)",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Characterize $\chi_E$.</strong> A function $f$ is lsc iff $f^{-1}((\alpha,\infty))$ is open for every $\alpha\in\mathbb{R}$. For $f=\chi_E$, $f^{-1}((0,\infty))=E$, so $\chi_E$ is lsc iff $E$ is open. Thus (B) is true and (A) is false.`,
+      String.raw`<strong>Eliminate (C).</strong> Take $f(x)=1/x$ for $x\neq 0$ and $f(0)=0$. Its graph is closed in $\mathbb{R}^2$, yet $f^{-1}((-\infty,-1])=[-1,0)$ is not closed.`
+    ]
+  },
+  224: {
+    match: "dimension of $C(X)$, the space of continuous real valued functions",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Use normality of compact Hausdorff spaces.</strong> Every compact Hausdorff space $X$ is normal. Given $n$ distinct points $x_1,\dots,x_n\in X$, Urysohn's lemma gives $f_i\in C(X)$ with $f_i(x_j)=\delta_{ij}$, which are linearly independent, proving (A).`,
+      String.raw`<strong>Verify (B) and (C).</strong> Urysohn's lemma gives $g\in C(X)$ with $g|_A=0, g|_B=1$, so $f=7g-3$ proves (B). Tietze's extension theorem directly gives (C).`
+    ]
+  },
+  225: {
+    match: "xy - 2x - y + 2 = 0",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> The set $\{xy=1\}$ is the disjoint union of two branches each homeomorphic to $\mathbb{R}$. Since $x^2-3x+2=(x-1)(x-2)=0$ is the union of two parallel lines $x=1$ and $x=2$, it is also a disjoint union of two copies of $\mathbb{R}$ and hence homeomorphic to $\{xy=1\}$.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> In (A), $(x-1)(y-2)=0$ is two intersecting lines (connected). In (C), $2x^2-2xy+2y^2=1$ is an ellipse (compact and connected).`
+    ]
+  },
+  226: {
+    match: String.raw`d(x_n, x_{n+1}) < \frac{1}{2^n}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> By the triangle inequality, $|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$, so $\{d(x_n,y_n)\}$ is Cauchy (A true). For (C), $d(x_n,x_m)\le\sum_{k=n}^{m-1}2^{-k}<2^{1-n}\to 0$, so $\{x_n\}$ is Cauchy (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> The harmonic partial sums $x_n=\sum_{k=1}^n\frac{1}{k+1}$ satisfy $|x_{n+1}-x_n|=\frac{1}{n+2}<\frac{1}{n+1}$ yet diverge.`
+    ]
+  },
+  227: {
+    match: "ax^2 + 2hxy + by^2 = 1",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Classify the conic.</strong> $S$ is homeomorphic to $S^1$ iff $ax^2+2hxy+by^2$ is positive definite ($a>0$ and $ab-h^2>0$), yielding an ellipse.`,
+      String.raw`<strong>Test each case.</strong> (A) $ab-h^2=4-1=3>0$ (ellipse $\cong S^1$). (B) $ab-h^2=-3<0$ (hyperbola). (C) $x^2+4xy+4y^2=(x+2y)^2=1$ (two parallel lines).`
+    ]
+  },
+  228: {
+    match: "Let $(X, d)$ be a compact metric space. Which of the following statements are true?",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> In a compact metric space, every Cauchy sequence has a convergent subsequence and hence converges (complete, A true), and total boundedness provides a countable dense set (separable, B true).`,
+      String.raw`<strong>Verify (C).</strong> Every continuous $f:X\to\mathbb{R}$ on compact $X$ is uniformly continuous (and also $X$ is complete), so $f$ maps Cauchy sequences to Cauchy sequences.`
+    ]
+  },
+  229: {
+    match: "coordinate projection $p_j$, $j \\in J$",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> By definition, the product topology is the coarsest topology making every projection $p_j$ continuous (A true), which gives the universal property that $f:X'\to X$ is continuous iff each $p_j\circ f$ is continuous (C true).`,
+      String.raw`<strong>Verify (B).</strong> Every basic open set $\prod U_i$ maps under $p_j$ to the open set $U_j$ (or $\emptyset$ if some factor is empty), so $p_j$ is an open map.`
+    ]
+  },
+  230: {
+    match: "neither eigenvalue is real",
+    answer: "(A) Open, (B) Closed",
+    steps: [
+      String.raw`<strong>Use the discriminant.</strong> For $A\in M_2(\mathbb{R})$, the discriminant $\Delta(A)=(\operatorname{tr}A)^2-4\det A$ is a continuous function on $M_2(\mathbb{R})$.`,
+      String.raw`<strong>Classify (A) and (B).</strong> Neither eigenvalue is real iff $\Delta(A)<0$, which is open (and not closed). Both eigenvalues are real iff $\Delta(A)\ge 0$, which is closed (and not open).`
+    ]
+  },
+  231: {
+    match: "3x + 5y + 1 = 0",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Evaluate the sign at the origin.</strong> Let $L(x,y)=3x+5y+1$. Since $L(0,0)=1>0$, a point lies in the same half-plane component as $(0,0)$ iff $L(x,y)>0$.`,
+      String.raw`<strong>Check each point.</strong> $L(-1,2)=8>0$, $L(2,-1)=2>0$, and $L(1,-2)=-6<0$. Hence (A) and (B) lie in the same component as the origin.`
+    ]
+  },
+  232: {
+    match: "A^T A = A A^T = I",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Both $\{\operatorname{tr}(A)=1\}$ (an affine hyperplane) and $\{x^TAx\ge 0\;\forall x\}$ (a convex cone) are convex subsets of $M_n(\mathbb{R})$, hence connected.`,
+      String.raw`<strong>Eliminate (A).</strong> The orthogonal group $O(n)$ splits into two disjoint nonempty clopen components $\{\det=1\}$ and $\{\det=-1\}$.`
+    ]
+  },
+  233: {
+    match: "must contain a uniformly convergent subsequence",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> By the Mean Value Theorem, $|f_n'(t)|\le 5$ gives $|f_n(x)-f_n(y)|\le 5|x-y|$ (equicontinuity), and $|f_n(t)|\le 3$ gives uniform boundedness. By Arzelà–Ascoli, $\{f_n\}$ has a uniformly convergent subsequence.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> In (A), $f_n(x)=x^n$ has no uniformly convergent subsequence. In (C), spikes of area $1$ and unbounded height fail even uniform boundedness.`
+    ]
+  },
+  234: {
+    match: "X = \\{f \\in C[-5, 5] : f(-5) = f(5) = 0\\}",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> Piecewise linear interpolation on $[-5,5]$ easily constructs $f\in X$ with $f\equiv 2$ on $[-1,0]$ and $f\equiv 3$ on $[1,2]\cup[3,4]$ (A true). For (C), $g(x)=f(x)-x$ satisfies $g(-5)=5>0$ and $g(5)=-5<0$, so IVT gives a root in $(-5,5)$.`,
+      String.raw`<strong>Verify (B).</strong> If $f\equiv 0$, the claim is trivial. Otherwise $f$ attains a nonzero extremum at some $c\in(-5,5)$; by IVT, $f$ attains $f(c)/2$ at some $x_1\in(-5,c)$ and some $x_2\in(c,5)$.`
+    ]
+  },
+  235: {
+    match: "denote its spectral radius",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> For Hermitian matrices, the operator $2$-norm equals $\rho(A)$, so $\{A=A^*:\rho(A)\le 1\}$ is closed and bounded, hence compact (B true). The unitary group $U(n)$ is closed and satisfies $\|A\|_F^2=n$, hence compact (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> For $n\ge 2$, the nilpotent matrices $\begin{pmatrix}0&k\\0&0\end{pmatrix}\oplus 0$ have $\rho(A)=0\le 1$ yet are unbounded.`
+    ]
+  },
+  236: {
+    match: "The set $W + X$ is open",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> Since $W$ is open, $W+X=\bigcup_{x\in X}(W+x)$ is a union of open sets, hence open (A true). Since $Y$ is closed and $Z$ is compact, $Y+Z$ is closed (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> $X+Y=\{(x,y)\in\mathbb{R}^2:y\neq 0\}$, whose closure is $\mathbb{R}^2$, so $X+Y$ is not closed.`
+    ]
+  },
+  237: {
+    match: "If $A$ is dense in $X$, then $A^{\\circ}$",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> If $A$ is nowhere dense, then $(\overline{A})^\circ=\emptyset$, so $\overline{X\setminus\overline{A}}=X\setminus(\overline{A})^\circ=X$. Since $X\setminus\overline{A}\subseteq X\setminus A$, $X\setminus A$ is dense.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> Taking $A=\mathbb{Q}$ in $\mathbb{R}$ gives $A^\circ=\emptyset$ (not dense) and $\mathbb{R}\setminus\mathbb{Q}$ dense (not nowhere dense).`
+    ]
+  },
+  238: {
+    match: String.raw`\int_{0}^{1} f(t) \,dt \ne 0`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> The functional $I(f)=\int_0^1 f(t)\,dt$ is continuous on $C[0,1]$, so $S=I^{-1}(\mathbb{R}\setminus\{0\})$ is open (A true). For any $f\notin S$, $f+\varepsilon\in S$ approaches $f$ as $\varepsilon\to 0$, so $S$ is dense (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> $I(S)=\mathbb{R}\setminus\{0\}$ is disconnected, so $S$ is not connected.`
+    ]
+  },
+  239: {
+    match: String.raw`\int_{0}^{1} f(t) \,dt = 0`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $S=I^{-1}(\{0\})$ is the kernel of a continuous linear functional, so it is a closed linear subspace (hence closed and convex/connected).`,
+      String.raw`<strong>Eliminate (C).</strong> Since $S$ is a nonzero vector subspace, it is unbounded and hence not compact.`
+    ]
+  },
+  240: {
+    match: "y_{2k-1} = x_{k}$ and $y_{2k} = x",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $\{y_n\}$ is Cauchy iff $d(x_k,x)=d(y_{2k-1},y_{2k})\to 0$, i.e., $x_k\to x$ (A true). If $f$ preserves Cauchy sequences and $x_k\to x$, then $\{y_n\}$ is Cauchy, so $\{f(y_n)\}$ is Cauchy, which by (A) forces $f(x_k)\to f(x)$; hence $f$ is continuous (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> $f(x)=1/x$ on $(0,1)$ is continuous yet maps $\{1/n\}$ to $\{n\}$.`
+    ]
+  },
+  241: {
+    match: String.raw`d(f, g) = \int_{0}^{1} |f(t) - g(t)| \,dt`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> By Weierstrass's theorem, polynomials with rational coefficients form a countable dense subset of $C[a,b]$ in sup-norm (A true), and since $d_1\le d_\infty$, they are also dense in $(C[0,1],d_1)$ (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> $\ell^\infty$ contains the uncountable set $\{0,1\}^{\mathbb{N}}$ of pairwise distance $1$, so it is not separable.`
+    ]
+  },
+  242: {
+    match: "Consider the space $M_{2}(\\mathbb{R})$ with its usual topology. Which of the following sets are dense?",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> $GL_2(\mathbb{R})=\{\det\neq 0\}$ is dense in $M_2(\mathbb{R})$.`,
+      String.raw`<strong>Eliminate (B) and (C).</strong> The open set $\{(\operatorname{tr}A)^2-4\det A<0\}$ is disjoint from (B), and $\{\operatorname{tr}(A)=0\}$ is a proper closed subspace (nowhere dense).`
+    ]
+  },
+  243: {
+    match: "f_{n}(x) = f(x - n)",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Continuous $\phi,\psi$ on $[0,1]$ are bounded, so $\{f_n\}$ is uniformly bounded and equicontinuous; Arzelà–Ascoli gives a convergent subsequence in $C[0,1]$ (B true). $O(2)$ is compact in $M_2(\mathbb{R})$, so every sequence has a convergent subsequence (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> For $f\not\equiv 0$ supported in $[0,1]$ and $m\neq n$, $d(f_n,f_m)=\sqrt{2}\|f\|_2>0$, so $\{f_n\}$ has no Cauchy subsequence.`
+    ]
+  },
+  244: {
+    match: "Which of the following pairs of sets are homeomorphic?",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> The map $x\mapsto\frac{x}{1-x}$ is a homeomorphism from $(0,1)$ onto $(0,\infty)$ with inverse $y\mapsto\frac{y}{1+y}$.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> $\mathbb{Z}$ is discrete while $\mathbb{Q}$ has no isolated points (A false); removing two points disconnects $S^1$ but not the annulus $A$ (C false).`
+    ]
+  },
+  245: {
+    match: "d(A, B) = \\inf\\{d(a, b) : a \\in A, b \\in B\\}",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> If $r=d(A,B)>0$, then $U=\bigcup_{a\in A}B(a,r/2)$ and $V=\bigcup_{b\in B}B(b,r/2)$ are disjoint open sets containing $A$ and $B$.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> $A=(0,1), B=(1,2)$ disproves (A), and $A=\mathbb{N}, B=\{n+\frac{1}{2n}:n\in\mathbb{N}\}$ have $d(A,B)=0$ with no sequence in $A$ converging to a point in $B$, disproving (C).`
+    ]
+  },
+  246: {
+    match: String.raw`\tau' = \{U \subset X : U = g^{-1}(V)`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and eliminate (B).</strong> Inverse images commute with arbitrary unions and finite intersections and preserve $\emptyset,X$, so $\tau'$ is always a topology on $X$ regardless of whether $g$ is onto.`,
+      String.raw`<strong>Verify (C).</strong> When $g$ is onto, the induced bijection $\bar{g}:X/{\sim}\to Y$ is continuous and open because $\bar{g}^{-1}(V)$ is open in the quotient iff $g^{-1}(V)\in\tau'$, which (by surjectivity of $g$) holds iff $V\in\tau$.`
+    ]
+  },
+  247: {
+    match: "Find pairs of homeomorphic sets from the following",
+    answer: "$B$ and $D$",
+    steps: [
+      String.raw`<strong>Identify each space.</strong> $A=\{xy=0\}$ is two intersecting lines (a cross); $B=\{x+y\ge 0, xy=0\}$ is the union of the two nonnegative axes, which is homeomorphic to $\mathbb{R}$; $C=\{xy=1\}$ has two components ($\cong\mathbb{R}\sqcup\mathbb{R}$); and $D=\{x+y\ge 0, xy=1\}=\{(x,1/x):x>0\}\cong\mathbb{R}$.`,
+      String.raw`<strong>Conclusion.</strong> The only homeomorphic pair is $B$ and $D$.`
+    ]
+  },
+  248: {
+    match: "f = \\sup_n f_n",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> For every $\alpha\in\mathbb{R}$, $\{f\le\alpha\}=\bigcap_n\{f_n\le\alpha\}$ is an intersection of closed sets, hence closed (A true). Continuous functions pull back closed rays $(-\infty,\alpha]$ to closed sets (B true).`,
+      String.raw`<strong>Verify (C).</strong> If $f$ is both usc and lsc, then for all $a&lt;b$, $f^{-1}((a,b))=f^{-1}((a,\infty))\cap f^{-1}((-\infty,b))$ is open, so $f$ is continuous.`
+    ]
+  },
+  249: {
+    match: String.raw`S = \{A \in M_n(\mathbb{R}) : \operatorname{tr}(A) = 0\}`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $S$ is a proper closed linear subspace of $M_n(\mathbb{R})$, so it has empty interior (nowhere dense, A true) and is convex (connected, B true).`,
+      String.raw`<strong>Eliminate (C).</strong> For $n\ge 2$, $S$ is a nonzero vector subspace and therefore unbounded, hence not compact.`
+    ]
+  },
+  250: {
+    match: "symmetric non-negative definite matrices",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $S=\{A=A^T\}\cap\bigcap_{x\in\mathbb{R}^n}\{x^TAx\ge 0\}$ is an intersection of closed sets (A true) and is convex (hence connected, B true).`,
+      String.raw`<strong>Eliminate (C).</strong> Since $kI\in S$ for all $k\ge 0$, $S$ is unbounded and not compact.`
+    ]
+  },
+  251: {
+    match: "all of whose eigenvalues satisfy $|\\lambda| \\le 2$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> Real symmetric matrices with $|\lambda|\le 2$ form a closed set with $\|A\|_F^2=\sum\lambda_i^2\le 4n$, hence bounded and compact.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> For $n\ge 2$, $\begin{pmatrix}1&k\\0&2\end{pmatrix}\oplus 0$ is both upper triangular and diagonalizable with eigenvalues in $[-2,2]$ yet unbounded as $k\to\infty$.`
+    ]
+  },
+  252: {
+    match: "y^2 = 4x",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> On the parabola $y^2=4x$, the projection $(x,y)\mapsto y$ is continuous and injective (since $x=y^2/4$ is uniquely determined by $y$).`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> The ellipse in (A) is homeomorphic to $S^1$, which admits no continuous injection into $\mathbb{R}$. Any continuous bijection $(-1,1)\to(-1,1]$ would be strictly monotonic and could not attain the maximum value $1$ at an interior point.`
+    ]
+  },
+  253: {
+    match: String.raw`f(x_0) = f\left(x_0 + \frac{T}{2}\right)`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> For (B), $g(x)=f(x)-x$ has $g(-1)\ge 0$ and $g(1)\le 0$, so IVT gives a fixed point. For (C), $h(x)=f(x+T/2)-f(x)$ satisfies $h(T/2)=-h(0)$ by periodicity, so IVT gives $x_0\in[0,T/2]$ with $h(x_0)=0$.`,
+      String.raw`<strong>Eliminate (A).</strong> $f(x)=x/2$ on $(0,\infty)$ satisfies $|f(x)-f(y)|=\frac{1}{2}|x-y|$ but has no fixed point in $(0,\infty)$.`
+    ]
+  },
+  254: {
+    match: "if $A$ is an open set and if $B$ is a closed set",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> $A+B=\bigcup_{b\in B}(A+b)$ is a union of open translates of $A$, hence open (B true). The continuous image of compact $A\times B$ under $(x,y)\mapsto x+y$ is compact (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> In $\mathbb{R}$, $\mathbb{Z}$ and $\sqrt{2}\mathbb{Z}$ are closed, but $\mathbb{Z}+\sqrt{2}\mathbb{Z}$ is dense and proper, hence not closed.`
+    ]
+  },
+  255: {
+    match: "if $X$ is complete and if $f$ is continuous",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Uniformly continuous maps always preserve Cauchy sequences (A true). If $X$ is complete, every Cauchy sequence converges in $X$, so continuous $f$ maps it to a convergent (hence Cauchy) sequence in $Y$ (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> $f:(0,1)\to\mathbb{R}$, $f(x)=1/x$, has complete codomain $\mathbb{R}$ yet maps $\{1/n\}$ to $\{n\}$.`
+    ]
+  },
+  256: {
+    match: "identified with the $x$-axis in $\\mathbb{R}^{2}$",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> If $A$ is nowhere dense, $(\overline{A})^\circ=\emptyset$, so $X\setminus\overline{A}\subseteq X\setminus A$ is dense (B true). The $x$-axis is closed with empty interior in $\mathbb{R}^2$, hence nowhere dense (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> $\mathbb{Q}$ is dense in $\mathbb{R}$, yet $\mathbb{R}\setminus\mathbb{Q}$ is also dense (not nowhere dense).`
+    ]
+  },
+  257: {
+    match: "set of all symmetric matrices in $M_{n}(\\mathbb{R})$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> The symmetric matrices form a linear subspace of $M_n(\mathbb{R})$, hence convex and connected.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> $\{xy=1\}$ has two branches, and $O(n)$ has two components ($\det=\pm 1$).`
+    ]
+  },
+  258: {
+    match: String.raw`Y = \{\det(A) \mid A \in X\}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> $X$ is compact and convex (hence connected) in $M_2(\mathbb{R})$, so its continuous image $Y=\det(X)$ is a compact interval $[\alpha,\beta]$. Since $\begin{pmatrix}1&0\\0&-1\end{pmatrix}\in X$ ($\det=-1$) and $\begin{pmatrix}0&-1\\1&0\end{pmatrix}\in X$ ($\det=1$), we have $\alpha<0<\beta$.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> Compactness of $S^1$ rules out (A), and no continuous injection $S^1\to\mathbb{R}$ exists (B false).`
+    ]
+  },
+  259: {
+    match: String.raw`2x^{2} + 3y^{2} \le 1`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> Viewing $S^1\subset D$, Brouwer's fixed point theorem gives $x\in D$ with $f(x)=x$; since $f(D)\subseteq S^1$, we have $x\in S^1$ (A true). Since $E\cong D$, Brouwer's theorem also gives (C).`,
+      String.raw`<strong>Eliminate (B).</strong> A nontrivial rotation of $S^1$ has no fixed point.`
+    ]
+  },
+  260: {
+    match: String.raw`\min\{|x - x'|, |y - y'|\}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> The sum $D((x,y),(x',y'))=d(x,x')+d(y,y')$ satisfies all metric axioms on $X\times X$.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> In (A), $d((0,0),(0,1))=0$ for distinct points. In (B), $d((1,0),(1,0))=2\neq 0$.`
+    ]
+  },
+  261: {
+    match: String.raw`d(A, B) = \inf\{d(a, B) \mid a \in A\}`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $|d(x,A)-d(y,A)|\le d(x,y)$ shows $x\mapsto d(x,A)$ is $1$-Lipschitz, hence uniformly continuous (A true). Since $\partial A=\overline{A}\cap\overline{X\setminus A}$, $\partial A$ is closed (B true).`,
+      String.raw`<strong>Verify (C).</strong> $d(A,B)=\inf_{a\in A}\inf_{b\in B}d(a,b)=\inf_{b\in B}\inf_{a\in A}d(b,a)=d(B,A)$.`
+    ]
+  },
+  262: {
+    match: String.raw`\overline{A \cup B} = \overline{A} \cup \overline{B}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> Closure always distributes over finite unions (A true), and the $x$-axis contains no open ball in $\mathbb{R}^2$, so $\mathbb{R}^\circ=\emptyset$ (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> For $A=(0,1)$ and $B=(1,2)$ in $\mathbb{R}$, $\overline{A\cap B}=\emptyset\neq\{1\}=\overline{A}\cap\overline{B}$.`
+    ]
+  },
+  263: {
+    match: "smallest topology such that all linear functionals on $X$ are continuous",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Both are the standard initial-topology characterizations of the product and subspace topologies.`,
+      String.raw`<strong>Verify (C).</strong> Because the coordinate projections $\pi_1,\dots,\pi_n$ are linear functionals and every linear functional on $\mathbb{R}^n$ is continuous in the usual topology, the weak topology coincides with the product (= usual) topology on $\mathbb{R}^n$.`
+    ]
+  },
+  264: {
+    match: "trigonometric polynomials in the space of continuous functions",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> Trigonometric polynomials are dense in $2\pi$-periodic $C[-\pi,\pi]$ by Stone–Weierstrass (A true), and $GL(n;\mathbb{R})$ is dense in $M(n;\mathbb{R})$ (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> Every $g\in C_c^\infty(\mathbb{R})$ vanishes outside a compact set, so $\|1-g\|_\infty\ge 1$ for the constant function $1$.`
+    ]
+  },
+  265: {
+    match: String.raw`\operatorname{Tr}(A) \mid A \in M(n; \mathbb{R}), A \text{ orthogonal}`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> The orthogonal group $O(n)$ is compact and $\operatorname{Tr}:M(n;\mathbb{R})\to\mathbb{R}$ is continuous, so $\operatorname{Tr}(O(n))$ is compact.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> The hyperbola $x^2-y^2=1$ is unbounded (A false), and for $n\ge 2$ nilpotent matrices with arbitrarily large off-diagonal entries have eigenvalues $0$ (C false).`
+    ]
+  },
+  266: {
+    match: "invertible diagonal matrices in $M(n; \\mathbb{R})$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> Upper triangular matrices form a linear subspace of $M(n;\mathbb{R})$, hence connected.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> $\{xy=1\}$ has two branches, and invertible diagonal matrices are homeomorphic to $(\mathbb{R}\setminus\{0\})^n$, which has $2^n$ components.`
+    ]
+  },
+  267: {
+    match: String.raw`D\setminus\{(0, 0)\} \to \{x \in \mathbb{R} \mid |x| > 1\}`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Piecewise linear interpolation on each $[n,n+1]$ extends any $f:\mathbb{Z}\to\mathbb{Z}^2$ continuously to $\mathbb{R}\to\mathbb{R}^2$ (A true). The projection $(x,y)\mapsto x$ maps $D\setminus\{(0,0)\}$ continuously onto $[-1,1]$ (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> $D\setminus\{(0,0)\}$ is connected, whereas $\{|x|>1\}$ is disconnected.`
+    ]
+  },
+  268: {
+    match: "there exist non-constant real-valued continuous functions on $X$",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> Every metric space is normal (A true). In a normal Hausdorff space with distinct points $a,b$, $\{a\}$ and $\{b\}$ are disjoint closed sets, so Urysohn's lemma gives a continuous $f:X\to[0,1]$ with $f(a)=0, f(b)=1$ (B true). Closed subspaces of normal spaces are normal (C true).`
+    ]
+  },
+  269: {
+    match: "x^2 + y^2 - 2x + 4y - 5 = 0",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> Completing the square gives $(x-1)^2+(y+2)^2=10$ (a circle), and $5x^2+3y^2=1$ is an ellipse; both are homeomorphic to $S^1$.`,
+      String.raw`<strong>Eliminate (B) and (C).</strong> In (B), $5x^2-3y^2=1$ is a hyperbola (disconnected). In (C), $A$ is compact while $B$ is unbounded.`
+    ]
+  },
+  270: {
+    match: "uncountably many pairs of distinct points $x$ and $y$ in $S^{1}$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> If $f$ is constant, the claim is immediate. Otherwise $f(S^1)=[m,M]$ with $m&lt;M$; picking $p,q\in S^1$ with $f(p)=m, f(q)=M$, the two arcs between $p$ and $q$ each attain every $c\in(m,M)$ by IVT, giving uncountably many distinct pairs $(x_c,y_c)$ with $f(x_c)=f(y_c)$.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> By (B), no continuous map $S^1\to\mathbb{R}$ can be injective.`
+    ]
+  },
+  271: {
+    match: "Which of the following metric spaces are separable?",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> $C[0,1]$ is separable (rational polynomials are dense by Weierstrass), and $\ell^2$ is separable (eventually zero rational sequences are dense).`,
+      String.raw`<strong>Eliminate (B).</strong> $\ell^\infty$ contains the uncountable $1$-separated set $\{0,1\}^{\mathbb{N}}$, so it is not separable.`
+    ]
+  },
+  272: {
+    match: "The $xy$-plane in $\\mathbb{R}^{3}$",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Both the Cantor set in $[0,1]$ and the $xy$-plane in $\mathbb{R}^3$ are closed sets with empty interior, hence nowhere dense.`,
+      String.raw`<strong>Eliminate (C).</strong> $\mathbb{Q}\subset\mathbb{R}$ is countable and dense, not nowhere dense.`
+    ]
+  },
+  273: {
+    match: "If $f : ]-1, 1[ \\to \\mathbb{R}$ is bounded and continuous",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Every continuous function on compact $S^1$ is uniformly continuous (B true), and $x\mapsto d(x,A)$ is $1$-Lipschitz, hence uniformly continuous (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> $f(x)=\sin\left(\frac{1}{1-x}\right)$ on $(-1,1)$ is bounded and continuous, but not uniformly continuous.`
+    ]
+  },
+  274: {
+    match: "Which of the following maps define a homeomorphism?",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> $x\mapsto e^x$ is a homeomorphism $\mathbb{R}\to(0,\infty)$ with inverse $\ln y$ (A true), and every continuous bijection from a compact space to a Hausdorff space is a homeomorphism (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> $f(0)=f(1)=(1,0)$, so $f$ is not injective.`
+    ]
+  },
+  275: {
+    match: "determinant equal to unity",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> The orthogonal group $O(n)$ is closed and bounded ($\|A\|_F^2=n$), hence compact.`,
+      String.raw`<strong>Eliminate (B) and (C).</strong> For $n\ge 2$, $\operatorname{diag}(k,1/k,1,\dots,1)$ has determinant $1$ and is unbounded, so neither $SL(n,\mathbb{R})$ nor $GL(n,\mathbb{R})$ is compact.`
+    ]
+  },
+  276: {
+    match: "trace equal to unity",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Both $\{\operatorname{tr}(A)=1\}$ and the set of symmetric positive definite matrices are convex in $\mathbb{R}^{n^2}$, hence connected.`,
+      String.raw`<strong>Eliminate (A).</strong> $O(n)$ has two components ($\det=\pm 1$).`
+    ]
+  },
+  277: {
+    match: "Let $X$ be an arbitrary topological space. Pick out the true statement",
+    answer: "None",
+    steps: [
+      String.raw`<strong>Disprove (A) and (C).</strong> In general topological spaces, compactness does not imply sequential compactness (e.g., $[0,1]^{[0,1]}$ is compact by Tychonoff's theorem but not sequentially compact).`,
+      String.raw`<strong>Disprove (B).</strong> Sequential compactness does not imply compactness (e.g., the first uncountable ordinal $[0,\omega_1)$ with the order topology is sequentially compact but not compact).`
+    ]
+  },
+  278: {
+    match: "The space $C^{1}[0, 1]$ of continuously differentiable",
+    answer: "(None)",
+    steps: [
+      String.raw`<strong>Eliminate (A) and (B).</strong> By Weierstrass's theorem, both the polynomials and $C^1[0,1]$ are proper dense subsets of the complete space $(C[0,1],d_\infty)$, so neither is complete.`,
+      String.raw`<strong>Eliminate (C).</strong> Continuous functions approximating a step function in $L^1$ form a Cauchy sequence in $(C[0,1],d_1)$ with no continuous limit, so (C) is not complete.`
+    ]
+  },
+  279: {
+    match: "Classify the following alphabets into homeomorphism classes",
+    answer: "{N, M}, {H}, {B}",
+    steps: [
+      String.raw`<strong>Compare topological invariants.</strong> As $1$-dimensional subspaces of $\mathbb{R}^2$, both $\text{N}$ and $\text{M}$ are simple arcs homeomorphic to $[0,1]$.`,
+      String.raw`<strong>Distinguish $\text{H}$ and $\text{B}$.</strong> $\text{H}$ has two branch points of degree $3$ and no loops, whereas $\text{B}$ contains two loops (removing a single point from $\text{H}$ can yield $3$ components, while $\text{B}$ is not simply connected). Thus the classes are $\{\text{N},\text{M}\}$, $\{\text{H}\}$, and $\{\text{B}\}$.`
+    ]
+  },
+  280: {
+    match: "If $X = \\mathbb{R}^{n}$, then $f$ always maps Cauchy sequences",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Both a compact metric space $X$ and $\mathbb{R}^n$ are complete, so every Cauchy sequence in $X$ converges; continuous $f$ maps it to a convergent (hence Cauchy) sequence in $\mathbb{R}$.`,
+      String.raw`<strong>Eliminate (A).</strong> $f(x)=1/x$ on $(0,1)$ maps $\{1/n\}$ to $\{n\}$.`
+    ]
+  },
+  281: {
+    match: "closed ball in $\\mathbb{R}^{2}$ with centre at the origin and radius unity",
+    answer: "None",
+    steps: [
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> Since $S^1\subset B$, no continuous function $B\to\mathbb{R}$ can be injective (A and C false). Since $B$ is compact and $\mathbb{R}$ is not, no continuous function $B\to\mathbb{R}$ can be surjective (B false).`
+    ]
+  },
+  282: {
+    match: "C = \\{a + b : a \\in A, b \\in B\\}",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> If $c_n=a_n+b_n\to c$ with $a_n\in A$ (closed) and $b_n\in B$ (compact), pass to a subsequence $b_{n_k}\to b\in B$; then $a_{n_k}=c_{n_k}-b_{n_k}\to c-b\in A$, so $c\in A+B$.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> $\mathbb{Z}+\sqrt{2}\mathbb{Z}$ disproves (A), and $\mathbb{R}+\{0\}=\mathbb{R}$ disproves (C).`
+    ]
+  },
+  283: {
+    match: String.raw`x^{\frac{2}{3}} + y^{\frac{2}{3}} = 1`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> The astroid $\{(x,y):x^{2/3}+y^{2/3}=1\}$ is closed (level set of a continuous function) and bounded ($|x|\le 1, |y|\le 1$), hence compact.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> $\{xy=1\}$ is unbounded, and $\{x^2+y^2<1\}$ is not closed.`
+    ]
+  },
+  284: {
+    match: "1 < x^{2} + y^{2} < 2",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Both the unit circle $S^1$ and the open annulus $\{1&lt;x^2+y^2<2\}$ are path-connected, hence connected.`,
+      String.raw`<strong>Eliminate (A).</strong> The hyperbola $x^2-y^2=1$ is separated into $\{x\ge 1\}$ and $\{x\le -1\}$.`
+    ]
+  },
+  285: {
+    match: "f : [0, 2] \\to [0, 1]",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> For (A), apply IVT to $g(x)=f(x)-x$ on $[0,1]$ ($g(0)\ge 0, g(1)\le 0$). For (B), MVT gives $|f(x)-f(y)|\le\frac{1}{2}|x-y|$, so Banach's contraction principle gives a unique fixed point in $[0,1]$.`,
+      String.raw`<strong>Eliminate (C).</strong> A nontrivial rotation of $S^1$ has no fixed point.`
+    ]
+  },
+  286: {
+    match: "d(x, A) = 0$ if, and only if, $x \\in A$",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> By the triangle inequality, $|d(x,A)-d(y,A)|\le d(x,y)$, so $x\mapsto d(x,A)$ is uniformly continuous.`,
+      String.raw`<strong>Eliminate (B) and (C).</strong> $d(x,A)=0\iff x\in\overline{A}$, failing for $A=(0,1), x=0$ (B false); and $A=(0,1), B=(1,2)$ have $d(A,B)=0$ with $A\cap B=\emptyset$ (C false).`
+    ]
+  },
+  287: {
+    match: String.raw`x^{2} + y^{2} = \frac{3}{2}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> Since $B$ is closed in normal $\mathbb{R}^2$, Tietze's extension theorem gives (A). Since $\{x^2+y^2=3/2\}$ and $B\cup\{x^2+y^2\ge 2\}$ are disjoint closed sets in $\mathbb{R}^2$, Urysohn's lemma gives (C).`,
+      String.raw`<strong>Eliminate (B).</strong> $g(x,y)=\frac{1}{1-x^2-y^2}$ is continuous on $D$ but unbounded near $\partial D$, so it has no continuous extension to $\mathbb{R}^2$.`
+    ]
+  },
+  288: {
+    match: String.raw`d_2(x, y) = \sqrt{|x - y|}`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> For (B), $\sqrt{a+b}\le\sqrt{a}+\sqrt{b}$ gives the triangle inequality. For (C), strict monotonicity makes $f$ injective, so $|f(x)-f(y)|$ satisfies all metric axioms.`,
+      String.raw`<strong>Eliminate (A).</strong> $d_1(1,-1)=0$ even though $1\neq -1$.`
+    ]
+  },
+  289: {
+    match: "$X$ and $Y$ are Banach spaces and $f$ is linear",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> For Banach spaces, a continuous linear bijection has a continuous inverse by the Open Mapping Theorem (B true). A continuous bijection from compact $X$ to Hausdorff $Y$ is a homeomorphism (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> $\operatorname{id}:(\mathbb{R},\text{discrete})\to(\mathbb{R},\text{usual})$ is a continuous bijection between complete metric spaces that is not a homeomorphism.`
+    ]
+  },
+  290: {
+    match: String.raw`f(x) = \sup_{\alpha \in A} f_\alpha(x)`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (A).</strong> Equicontinuity gives, for any $\epsilon>0$, a $\delta>0$ such that $d(x,y)<\delta\implies |f_\alpha(x)-f_\alpha(y)|<\epsilon$ for all $\alpha$, hence $|f(x)-f(y)|\le\epsilon$. Thus $f$ is continuous (B true), and consequently $\{x:f(x)&lt;t\}=f^{-1}((-\infty,t))$ is open (A true).`,
+      String.raw`<strong>Verify (C).</strong> By the Arzelà–Ascoli theorem on compact $X$, every sequence in the family has a uniformly convergent subsequence.`
+    ]
+  },
+  291: {
+    match: "when $f$ will NEVER be onto",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Use compactness and connectedness of $D$.</strong> Any continuous image $f(D)$ must be both compact and connected.`,
+      String.raw`<strong>Check options.</strong> $[-1,1]\setminus\{0\}$ is disconnected (B) and $(-1,1)$ is not compact (C), so $f$ can never map $D$ onto them. By contrast, $(x_1,x_2)\mapsto x_1$ maps $D$ onto $[-1,1]$ (A).`
+    ]
+  },
+  292: {
+    match: "considered as the space $\\mathbb{R}^{n^2}$. Which of the following subsets are compact?",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> $O(n)$ is closed and bounded ($\|A\|_F^2=n$), hence compact.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> $GL(n,\mathbb{R})$ is neither closed nor bounded, and $\{\operatorname{tr}(A)=0\}$ is unbounded (for $n\ge 2$).`
+    ]
+  },
+  293: {
+    match: "With the notations as in the preceding question, which of the following sets are connected?",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> $\{\operatorname{tr}(A)=0\}$ is a linear subspace of $M_n(\mathbb{R})$, hence connected.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> Both $GL(n,\mathbb{R})$ and $O(n)$ are disconnected by the sign of the determinant.`
+    ]
+  },
+  294: {
+    match: String.raw`G = \{(x, f(x)) : x \in \mathbb{R}\}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> $G$ is the zero set of the continuous map $(x,y)\mapsto y-f(x)$, hence closed (A true), and $x\mapsto(x,f(x))$ maps connected $\mathbb{R}$ continuously onto $G$, so $G$ is connected (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> Every vertical line meets $G$ in a single point, so $G$ contains no open ball in $\mathbb{R}^2$.`
+    ]
+  },
+  295: {
+    match: "If $A$ is any subset, then $\\partial A$ is always nowhere dense",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> If $A$ is open, $\partial A=\overline{A}\setminus A$ is closed; any open $U\subseteq\partial A$ satisfies $U\cap A=\emptyset\implies U\cap\overline{A}=\emptyset\implies U=\emptyset$, so $\partial A$ is nowhere dense (A true). If $A$ is closed, $X\setminus A$ is open and $\partial A=\partial(X\setminus A)$, giving (B).`,
+      String.raw`<strong>Eliminate (C).</strong> For $A=\mathbb{Q}\subset\mathbb{R}$, $\partial A=\mathbb{R}$ is not nowhere dense.`
+    ]
+  },
+  296: {
+    match: "Pick out the cases when $f$ cannot be onto",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Check (A) and (B).</strong> $[-1,1]$ is compact and connected, while $\mathbb{R}$ is not compact (A) and $\mathbb{Q}\cap[-1,1]$ is disconnected (B); hence $f$ cannot be onto in either case.`,
+      String.raw`<strong>Check (C).</strong> $f(x)=\sin x$ maps $\mathbb{R}$ continuously onto $[-1,1]$.`
+    ]
+  },
+  297: {
+    match: "subset of all invertible matrices is dense",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> $GL(n,\mathbb{R})=\{\det\neq 0\}$ is dense in $M_n(\mathbb{R})$ (B true), and $O(n)$ is closed and bounded, hence compact (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> $GL(n,\mathbb{R})$ is disconnected ($\det>0$ vs $\det<0$).`
+    ]
+  },
+  298: {
+    match: "If $A$ and $B$ are compact and disjoint",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> If $A,B$ are nonempty, compact, and disjoint, then $d:A\times B\to\mathbb{R}$ is continuous and strictly positive on compact $A\times B$, so it attains a minimum $d(A,B)>0$.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> $A=\mathbb{N}$ and $B=\{n+\frac{1}{2n}:n\in\mathbb{N}\}$ are closed and disjoint in $\mathbb{R}$ yet satisfy $d(A,B)=0$.`
+    ]
+  },
+  299: {
+    match: "Pick out the sets that are homeomorphic to the set",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> Rotating the plane by $45^\circ$ and scaling by $\sqrt{2}$, $(x,y)\mapsto\frac{1}{\sqrt{2}}(x+y,x-y)$, maps $\{x^2-y^2=1\}$ homeomorphically onto $\{xy=1\}$.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> Both $\{xy=0\}$ and $\{x^2+y^2=1\}$ are connected, whereas $\{xy=1\}$ is disconnected.`
+    ]
+  },
+  300: {
+    match: "x \\ne y, f(x) = f(y)",
+    answer: "Yes; uncountable",
+    steps: [
+      String.raw`<strong>Check constant case.</strong> If $f$ is constant, then $A=(S^1\times S^1)\setminus\Delta$, which is nonempty and uncountable.`,
+      String.raw`<strong>Check non-constant case.</strong> By compactness and connectedness of $S^1$, $f(S^1)=[m,M]$ with $m&lt;M$. Choosing $p,q\in S^1$ with $f(p)=m, f(q)=M$, the two open arcs joining $p$ and $q$ each contain a point mapping to $c$ for every $c\in(m,M)$ by IVT, yielding uncountably many pairs in $A$.`
+    ]
+  },
   301: {
     match: "Let $f : S^1 \\to \\mathbb{R}$ be any continuous map, where $S^1$ is the unit circle in the plane. Let\n\\[A = \\{(x, y) \\in ",
     answer: "Yes",
