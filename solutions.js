@@ -1689,7 +1689,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   30: {
-    match: "intersection of all intervals (-1/n, 1/n)",
+    match: "intersection of all intervals $(-1/n, 1/n)",
     answer: "(B)",
     steps: [
       String.raw`<strong>Check $0$.</strong> Clearly $0\in(-1/n,1/n)$ for every $n\ge 1$, so $0$ lies in the intersection.`,
