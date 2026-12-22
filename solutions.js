@@ -4206,5 +4206,372 @@ const PRACTICE_SOLUTIONS = {
       String.raw`For infinite $X$ choose distinct points $p,x_1,x_2,\ldots$. Assign weights $w(p)=0$, $w(x_n)=1/n$ and weight one elsewhere. Define $d_1(x,y)=w(x)+w(y)$ for distinct points and zero on the diagonal. Only one weight vanishes, and the triangle inequality follows from nonnegativity.`,
       String.raw`Now $x_n\to p$ under $d_1$ but not under the discrete metric $d_2$. The identity from the first metric to the second is discontinuous, excluding every infinite set.`
     ]
+  },
+  341: {
+    match: "sequence of connected compact subsets of $\\mathbb{R}^2$",
+    answer: "Yes (True)",
+    steps: [
+      String.raw`<strong>Assume a disconnection of $K$.</strong> By Cantor's intersection theorem, $K$ is nonempty and compact. Suppose $K=A\cup B$ where $A,B$ are nonempty disjoint closed subsets of $K$ (hence closed in $\mathbb{R}^2$).`,
+      String.raw`<strong>Use normality and compactness.</strong> Since $\mathbb{R}^2$ is normal, choose disjoint open sets $U,V\subseteq\mathbb{R}^2$ with $A\subseteq U$ and $B\subseteq V$. The decreasing compact sets $K_i\setminus(U\cup V)$ have empty intersection, so $K_N\subseteq U\cup V$ for some $N$. Because $A\subseteq K_N\cap U$ and $B\subseteq K_N\cap V$, both intersections are nonempty, contradicting connectedness of $K_N$.`
+    ]
+  },
+  342: {
+    match: "every continuous function $f : A \\to \\mathbb{R}$ has a maximum in $A$",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Show $A$ is bounded.</strong> If $A=\emptyset$, it is compact. Otherwise the continuous function $f(x,y)=x^2+y^2$ attains a maximum on $A$, so $A$ is bounded in $\mathbb{R}^2$.`,
+      String.raw`<strong>Show $A$ is closed.</strong> If there existed $p\in\overline{A}\setminus A$, then $g(x)=1/\|x-p\|$ would be continuous on $A$ and unbounded above, hence could not attain a maximum on $A$. Thus $A$ is closed and bounded in $\mathbb{R}^2$, hence compact by Heine–Borel.`
+    ]
+  },
+  343: {
+    match: "every real valued continuous function on $K$ is bounded. Then $K$ is compact",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Boundedness.</strong> The continuous function $f(x)=\|x\|$ is bounded on $K$, so $K$ is bounded in $\mathbb{R}^n$.`,
+      String.raw`<strong>Closedness.</strong> If $p\in\overline{K}\setminus K$, then $g(x)=1/\|x-p\|$ is continuous and unbounded on $K$, a contradiction. Thus $K$ is closed and bounded in $\mathbb{R}^n$, hence compact.`
+    ]
+  },
+  344: {
+    match: "If $A \\subset \\mathbb{R}^2$ is a countable set, then $\\mathbb{R}^2 \\setminus A$ is connected",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Avoid $A$ with two intersecting lines.</strong> Let $p,q\in\mathbb{R}^2\setminus A$. Among the uncountably many lines through $p$, at most countably many meet the countable set $A$, so choose a line $L_1$ through $p$ disjoint from $A$.`,
+      String.raw`<strong>Construct a path.</strong> Similarly choose a line $L_2$ through $q$ not parallel to $L_1$ and disjoint from $A$. Let $r=L_1\cap L_2\in\mathbb{R}^2\setminus A$; the broken line $p\to r\to q$ lies in $\mathbb{R}^2\setminus A$, proving path-connectedness and hence connectedness.`
+    ]
+  },
+  345: {
+    match: "The set $A = \\{(z, w) \\in \\mathbb{C}^2 \\mid z^2 + w^2 = 1\\}$ is bounded in $\\mathbb{C}^2$.",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Construct an unbounded sequence.</strong> For every $t\in\mathbb{R}$, the pair $(z,w)=(\cosh t,\, i\sinh t)$ satisfies $z^2+w^2=\cosh^2 t-\sinh^2 t=1$, so $(\cosh t, i\sinh t)\in A$.`,
+      String.raw`<strong>Conclusion.</strong> Since $\|(z,w)\|^2=\cosh^2 t+\sinh^2 t\to\infty$ as $t\to\infty$, $A$ is unbounded in $\mathbb{C}^2$.`
+    ]
+  },
+  346: {
+    match: "whose image is contained in $\\mathbb{Q}$",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Apply connectedness.</strong> Since $\mathbb{R}$ is connected and $f$ is continuous, $f(\mathbb{R})$ is an interval in $\mathbb{R}$.`,
+      String.raw`<strong>Contradiction.</strong> If $f$ were non-constant, $f(\mathbb{R})$ would contain a non-degenerate interval and therefore irrational numbers, contradicting $f(\mathbb{R})\subseteq\mathbb{Q}$.`
+    ]
+  },
+  347: {
+    match: "If $A$ and $B$ are open, is $A + B$ open? If $A$ and $B$ are closed",
+    answer: "Open: Yes; Closed: No",
+    steps: [
+      String.raw`<strong>Open case (Yes).</strong> If $A$ and $B$ are open, then $A+B=\bigcup_{b\in B}(A+b)$ is a union of open translates of $A$, hence open in $\mathbb{R}^n$.`,
+      String.raw`<strong>Closed case (No).</strong> Let $A=\{(k,0,\dots,0):k\in\mathbb{Z}\}$ and $B=\{(\sqrt{2}m,0,\dots,0):m\in\mathbb{Z}\}$. Both are closed in $\mathbb{R}^n$, yet $A+B=(\mathbb{Z}+\sqrt{2}\mathbb{Z})\times\{0\}^{n-1}$ is not closed (since $\mathbb{Z}+\sqrt{2}\mathbb{Z}$ is a proper dense subset of $\mathbb{R}$).`
+    ]
+  },
+  348: {
+    match: "such that $g \\circ f$ is continuous. Show $g$ is continuous",
+    answer: "Proof (assuming $Y$ is Hausdorff)",
+    steps: [
+      String.raw`<strong>Show $f$ is a closed map.</strong> Assuming $Y$ is Hausdorff (needed, since otherwise taking $X=Z=[0,1]$ usual and $Y=[0,1]$ indiscrete with $f=g=\operatorname{id}$ is a counterexample), let $F\subseteq X$ be closed. Since $X$ is compact, $F$ is compact, so $f(F)$ is compact in Hausdorff $Y$ and hence closed.`,
+      String.raw`<strong>Deduce continuity of $g$.</strong> For any closed set $C\subseteq Z$, $(g\circ f)^{-1}(C)=f^{-1}(g^{-1}(C))$ is closed in $X$. Because $f$ is surjective and closed, $g^{-1}(C)=f(f^{-1}(g^{-1}(C)))$ is closed in $Y$, so $g$ is continuous.`
+    ]
+  },
+  349: {
+    match: "closed and bounded subset of a complete metric space is compact",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Consider the complete metric space $\mathbb{R}$ with the discrete metric $d(x,y)=1$ for $x\neq y$ (or the Hilbert space $\ell^2$).`,
+      String.raw`<strong>Verify failure of compactness.</strong> The whole space $\mathbb{R}$ (or the closed unit ball in $\ell^2$) is closed and bounded, yet no sequence of distinct points (or standard basis vectors $\{e_n\}$) has a convergent subsequence.`
+    ]
+  },
+  350: {
+    match: "continuous function on $\\mathbb{Q} \\cap [0, 1]$ can be extended",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Fix an irrational $\alpha\in(0,1)$ (e.g., $\alpha=1/\sqrt{2}$) and define $f:\mathbb{Q}\cap[0,1]\to\mathbb{R}$ by $f(q)=0$ for $q<\alpha$ and $f(q)=1$ for $q>\alpha$.`,
+      String.raw`<strong>Verify.</strong> Since $\alpha\notin\mathbb{Q}$, $f$ is locally constant and hence continuous on $\mathbb{Q}\cap[0,1]$, but $\lim_{q\to\alpha^-}f(q)=0\neq 1=\lim_{q\to\alpha^+}f(q)$, so $f$ cannot extend continuously to $[0,1]$.`
+    ]
+  },
+  351: {
+    match: "continuous onto function from the unit sphere in $\\mathbb{R}^3$ to the complex plane",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Compactness obstruction.</strong> The unit sphere $S^2\subset\mathbb{R}^3$ is closed and bounded, hence compact.`,
+      String.raw`<strong>Conclusion.</strong> Any continuous image of $S^2$ must be compact, whereas $\mathbb{C}$ is unbounded and therefore not compact.`
+    ]
+  },
+  352: {
+    match: "from the open unit disc $D = \\{z \\in \\mathbb{C}",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Connectedness obstruction.</strong> The open unit disc $D$ is connected, so its continuous image $f(D)$ is an interval in $\mathbb{R}$.`,
+      String.raw`<strong>Conclusion.</strong> If $f$ were non-constant, $f(D)$ would contain a non-degenerate interval and hence rational numbers, contradicting that $f$ takes only irrational values.`
+    ]
+  },
+  353: {
+    match: "How many of the statements (i)-(iii) is/are true?",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Check (i) and (ii).</strong> Let $G=\{(x,\sin(1/x)):0&lt;x\le 1\}$. Then $X=\overline{G}\subseteq[0,1]\times[-1,1]$ is closed and bounded, hence compact (i true). Since $G$ is connected, its closure $X$ is connected (ii true).`,
+      String.raw`<strong>Check (iii).</strong> The closed topologist's sine curve $X$ is not path-connected because no continuous path can join $(0,0)$ to a point of $G$ without violating continuity of the $y$-coordinate. Thus exactly $2$ statements are true.`
+    ]
+  },
+  354: {
+    match: String.raw`f(\mathbb{Q}) \subseteq \mathbb{R} - \mathbb{Q}`,
+    answer: "False",
+    steps: [
+      String.raw`<strong>Count the image.</strong> Since $\mathbb{Q}$ is countable, $f(\mathbb{Q})$ is countable; also $f(\mathbb{R}\setminus\mathbb{Q})\subseteq\mathbb{Q}$ is countable. Hence $f(\mathbb{R})=f(\mathbb{Q})\cup f(\mathbb{R}\setminus\mathbb{Q})$ is countable.`,
+      String.raw`<strong>Contradiction.</strong> Because $\mathbb{R}$ is connected and $f$ is continuous, $f(\mathbb{R})$ must be an interval; the only countable nonempty intervals are singletons, so $f$ is constant—impossible since $f(\mathbb{Q})$ and $f(\mathbb{R}\setminus\mathbb{Q})$ are disjoint.`
+    ]
+  },
+  355: {
+    match: "each continuous function $f : X \\to \\mathbb{R}^2$ is bounded. Then $X$ is necessarily finite",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Take $X=\{(1/n,0):n\in\mathbb{N}\}\cup\{(0,0)\}\subseteq\mathbb{Q}^2$.`,
+      String.raw`<strong>Verify.</strong> Since $X$ is closed and bounded in $\mathbb{R}^2$, $X$ is compact, so every continuous map $f:X\to\mathbb{R}^2$ is bounded, yet $X$ is infinite.`
+    ]
+  },
+  356: {
+    match: "expressed as a sum of (not necessarily distinct) elements of $A$",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Pick a sufficiently small element of $A$.</strong> Let $0&lt;u&lt;v$. Because $0$ is a limit point of $A\subseteq(0,\infty)$, there exists $a\in A$ with $0&lt;a&lt;v-u$.`,
+      String.raw`<strong>Use integer multiples.</strong> Let $k=\lfloor u/a\rfloor+1\in\mathbb{N}$. Then $u&lt;ka\le u+a&lt;v$, so $ka=a+\dots+a$ ($k$ times) lies in $(u,v)$. Thus the set of sums is dense in $(0,\infty)$.`
+    ]
+  },
+  357: {
+    match: "vanishes exactly on $A$",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Construct $f$.</strong> If $A=\emptyset$, take $f(x)=1$. If $A\neq\emptyset$, define $f(x)=d(x,A)=\inf_{a\in A}|x-a|$.`,
+      String.raw`<strong>Verify zeros.</strong> Then $f$ is continuous ($1$-Lipschitz), and since $A$ is closed, $f(x)=0\iff x\in\overline{A}=A$.`
+    ]
+  },
+  358: {
+    match: "continuous surjection from $\\mathbb{R}^3 - S^2$ to $\\mathbb{R}^2 - \\{(0, 0)\\}$",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Separate inside and outside of $S^2$.</strong> $\mathbb{R}^3\setminus S^2$ is the disjoint union of the open sets $B=\{r<1\}$ and $E=\{r>1\}$, where $r=\sqrt{x^2+y^2+z^2}$.`,
+      String.raw`<strong>Define the surjection.</strong> Set $f(x,y,z)=(1,0)$ on $B$, and on $E$ define $f(x,y,z)=(r-1)\left(\cos\frac{\pi z}{r},\,\sin\frac{\pi z}{r}\right)$. As $r$ ranges over $(1,\infty)$ and $z/r$ ranges over $[-1,1]$, $r-1$ covers $(0,\infty)$ and $\pi z/r$ covers $[-\pi,\pi]$, so $f$ is continuous and maps onto $\mathbb{R}^2\setminus\{(0,0)\}$.`
+    ]
+  },
+  359: {
+    match: "four hyperplanes in $\\mathbb{R}^3$",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Count regions in general position.</strong> $k$ hyperplanes in general position in $\mathbb{R}^d$ divide $\mathbb{R}^d$ into $\sum_{j=0}^{d}\binom{k}{j}$ connected components.`,
+      String.raw`<strong>Evaluate for $k=4, d=3$.</strong> We get $\binom{4}{0}+\binom{4}{1}+\binom{4}{2}+\binom{4}{3}=1+4+6+4=15$ regions (e.g., the three coordinate planes plus $x+y+z=1$), not $14$.`
+    ]
+  },
+  360: {
+    match: "isometric embedding $f : X \\to \\mathbb{R}^4$",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Let $X$ be a $6$-element set with the discrete metric $d(x,y)=1$ for $x\neq y$.`,
+      String.raw`<strong>Dimension bound.</strong> In Euclidean $\mathbb{R}^4$, at most $4+1=5$ points can be mutually equidistant, so $X$ admits no isometric embedding into $\mathbb{R}^4$.`
+    ]
+  },
+  361: {
+    match: "projection map $\\mathbb{R}^2 \\to \\mathbb{R}$ sending $(x, y)$ to $x$",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> The hyperbola $C=\{(x,y)\in\mathbb{R}^2:xy=1\}$ is closed in $\mathbb{R}^2$.`,
+      String.raw`<strong>Check projection.</strong> Its image under $(x,y)\mapsto x$ is $\mathbb{R}\setminus\{0\}$, which is not closed in $\mathbb{R}$.`
+    ]
+  },
+  362: {
+    match: "continuous function $f : \\mathbb{Q} \\to \\mathbb{Q}$, there exists a continuous function",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Define $f:\mathbb{Q}\to\mathbb{Q}$ by $f(q)=0$ if $q<\sqrt{2}$ and $f(q)=1$ if $q>\sqrt{2}$.`,
+      String.raw`<strong>Verify.</strong> Since $\sqrt{2}\notin\mathbb{Q}$, $f$ is continuous on $\mathbb{Q}$, but its left and right limits at $\sqrt{2}$ disagree, so it has no continuous extension to $\mathbb{R}$.`
+    ]
+  },
+  363: {
+    match: "continuous onto function $f : S^2 \\to S^1$",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Explicit formula.</strong> Define $f:S^2\to S^1$ by $f(x,y,z)=(\cos(\pi z),\sin(\pi z))$.`,
+      String.raw`<strong>Verify surjectivity.</strong> As $(x,y,z)$ varies over $S^2$, $z$ takes all values in $[-1,1]$, so $\pi z$ covers $[-\pi,\pi]$ and $f$ maps continuously onto all of $S^1$.`
+    ]
+  },
+  364: {
+    match: "d(f(x), f(y)) < d(x, y)$ whenever $x \\neq y$",
+    answer: "False (Disproved)",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Take the complete metric space $X=[1,\infty)$ with the usual metric and $f(x)=x+\frac{1}{x}$.`,
+      String.raw`<strong>Verify strict contraction and no fixed point.</strong> For $x>1$, $f'(x)=1-\frac{1}{x^2}\in(0,1)$, so by the Mean Value Theorem $|f(x)-f(y)|=|f'(c)||x-y|<|x-y|$ for all $x\neq y$. However, $f(x)>x$ for all $x\in[1,\infty)$, so $f$ has no fixed point.`
+    ]
+  },
+  365: {
+    match: "Which of the following conditions ensures that their intersection is non-empty?",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Verify (D).</strong> By Cantor's intersection theorem, any nested decreasing sequence of nonempty compact sets in $\mathbb{R}^3$ has a nonempty intersection.`,
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> The sets $A_n=(n,\infty)\times\mathbb{R}^2$ are nonempty, uncountable, open, and connected, yet $\bigcap_{n=1}^\infty A_n=\emptyset$.`
+    ]
+  },
+  366: {
+    match: "has exactly 4 dense subsets",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Characterize the count of dense subsets.</strong> Let $I$ be the set of isolated points of $X$ and $Y=X\setminus I$. Every dense subset must contain $I$. If $Y$ is finite with $|Y|=k$, then $I$ itself is dense and every $I\cup S$ ($S\subseteq Y$) is dense, giving $2^k$ dense subsets; if $Y$ is infinite, there are infinitely many dense subsets.`,
+      String.raw`<strong>Construct an example for $4=2^2$.</strong> Take $X=\{0,2\}\cup\{1/n:n\ge 2\}\cup\{2+1/n:n\ge 2\}\subset\mathbb{R}$. Its dense subsets are $I$, $I\cup\{0\}$, $I\cup\{2\}$, and $X$—exactly $4$.`
+    ]
+  },
+  367: {
+    match: "Any homeomorphism from $[0, 1)$ to $[0, 1)$ has a fixed point",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Disprove (D).</strong> The continuous function $f:(0,1)\to(0,1)$ defined by $f(x)=x/2$ has no fixed point.`,
+      String.raw`<strong>Confirm (A), (B), (C).</strong> (A) holds by IVT on $f(x)-x$; (B) holds because $0$ is the unique non-cut point of $[0,1)$, so any homeomorphism fixes $0$; (C) holds by IVT on $f(x)-x$ over $[0,M+1]$, where $M$ is an upper bound of $f$.`
+    ]
+  },
+  368: {
+    match: String.raw`X = \mathbb{Z} \times \mathbb{Z} \subset \mathbb{R} \times \mathbb{R}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> A subspace of the complete metric space $\mathbb{R}^n$ is complete iff it is closed in $\mathbb{R}^n$. Since $\mathbb{Z}\times\mathbb{Z}$ is closed in $\mathbb{R}^2$, it is complete.`,
+      String.raw`<strong>Eliminate (B), (C), (D).</strong> None of $\mathbb{Q}\times\mathbb{R}$, $(-\pi,\pi)\cap\mathbb{Q}$, or $[-\pi,\pi]\cap(\mathbb{R}\setminus\mathbb{Q})$ is closed in its ambient Euclidean space.`
+    ]
+  },
+  369: {
+    match: String.raw`\mathbb{Q} + A = \{q + a : q \in \mathbb{Q}, a \in A\}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Use the nonempty interior.</strong> Since $A$ has nonempty interior, there exist $c&lt;d$ such that $(c,d)\subseteq A$.`,
+      String.raw`<strong>Cover $\mathbb{R}$.</strong> For any $x\in\mathbb{R}$, by density of $\mathbb{Q}$ choose $q\in\mathbb{Q}\cap(x-d,x-c)$. Then $a=x-q\in(c,d)\subseteq A$, so $x=q+a\in\mathbb{Q}+A$. Hence $\mathbb{Q}+A=\mathbb{R}$.`
+    ]
+  },
+  370: {
+    match: "decreasing sequence of open sets in Euclidean $3$-space",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> Taking $U_n=B(0,1/n)$ gives $\bigcap U_n=\{0\}$, which is neither infinite (A false) nor open (B false). Taking $U_n=(n,\infty)\times\mathbb{R}^2$ gives $\bigcap U_n=\emptyset$ (C false).`,
+      String.raw`<strong>Conclusion.</strong> None of (A), (B), (C) holds in general.`
+    ]
+  },
+  371: {
+    match: "S = \\{d(x, y) : x, y \\in X\\}",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Disprove (D).</strong> For the path-connected space $X=(0,1)\subset\mathbb{R}$, we have $S=[0,1)$, which is not closed in $\mathbb{R}$.`,
+      String.raw`<strong>Confirm (A), (B), (C).</strong> Since $X\times X$ is connected and $d$ is continuous, $S=d(X\times X)$ is connected (C) and contains $[0,d(x_0,y_0)]$ for distinct $x_0,y_0\in X$, hence is infinite (A) and contains positive rationals (B).`
+    ]
+  },
+  372: {
+    match: "f(X) \\cap g(X) = \\emptyset$ and $f(X) \\cup g(X) = X$",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Rule out $X=[0,1]$.</strong> If $X=[0,1]$, compactness of $X$ makes $f(X)$ and $g(X)$ compact (hence closed), nonempty, and disjoint subsets covering $X$, contradicting connectedness of $[0,1]$.`,
+      String.raw`<strong>Confirm (B), (C), (D) are possible.</strong> On $(0,1)$, take $f(x)=x/2$ and $g(x)=\frac{1}{2}+2(x-\frac{1}{2})^2$; on $[0,1)$, take $f(x)=x/2$ and $g(x)=(x+1)/2$; on $\mathbb{R}$, take $f(x)=e^x$ and $g(x)=-x^2$.`
+    ]
+  },
+  373: {
+    match: "Endow $\\mathbb{R}^2$ with the discrete topology",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> In the discrete topology on $\mathbb{R}^2$, every subset—including $X$—is open.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> Since $X$ is infinite and inherits the discrete topology, $X$ is neither compact nor connected.`
+    ]
+  },
+  374: {
+    match: "proper closed subset of $[0, 1]$",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Test with the Cantor set.</strong> Let $X$ be the Cantor set $C\subsetneq[0,1]$, which is closed in $[0,1]$.`,
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> $C$ is uncountable (A false), has no isolated points so $C\setminus\{x\}$ is never closed (B false), and contains no open interval (C false). Hence (D).`
+    ]
+  },
+  375: {
+    match: "Let $\\mathbb{Q}^2 \\subset \\mathbb{R}^2$ with the metric $d(x, y)$.",
+    answer: "Incomplete source entry (see ID 376)",
+    steps: [
+      String.raw`<strong>Source note.</strong> This entry is a truncated fragment of Question ID 376 (option A) in the source file; refer to ID 376 for the full problem and solution.`
+    ]
+  },
+  376: {
+    match: String.raw`d'(x, y) = \frac{d(x, y)}{1 + d(x, y)}`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> $Y=[0,1]\times[0,\infty)$ is closed in $\mathbb{R}^2$, hence complete under $d$. Since $t\mapsto\frac{t}{1+t}$ is strictly increasing with $d'(x,y)\to 0\iff d(x,y)\to 0$, $d'$ and $d$ have the exact same Cauchy and convergent sequences, so $(Y,d')$ is complete.`,
+      String.raw`<strong>Eliminate (A), (C), (D).</strong> None of $\mathbb{Q}^2$, $(0,\infty)\times[0,\infty)$, or $[0,1]\times[0,1)$ is closed in $\mathbb{R}^2$, so none is complete under $d$ or $d''=\min\{1,d\}$.`
+    ]
+  },
+  377: {
+    match: "distance between any two points in Y is at most 1",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Let $X=Y=\mathbb{N}$ with the discrete metric $d(m,n)=1$ ($m\neq n$).`,
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> $Y$ is closed in $X$ with diameter $1$, yet $Y$ is not compact (A false), $f(n)=n$ is continuous and unbounded (B false), and $Y=X$ is open in $X$ (C false).`
+    ]
+  },
+  378: {
+    match: String.raw`f(\bar{S}) \supseteq f(S)`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> Since $S\subseteq\bar{S}$ always holds, taking images immediately gives $f(S)\subseteq f(\bar{S})$ for every function $f$.`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> For (A), $f(x)=x^2$ and $S=(-2,-1]\cup[0,1]$ gives $1\in f(S)^\circ\setminus f(S^\circ)$. For (B), $f(x)=x$ and $S=(0,1)$. For (D), $f(x)=0$ and $S=(0,1)$ gives $f(S)^\circ=\emptyset\not\supseteq\{0\}=f(S^\circ)$.`
+    ]
+  },
+  379: {
+    match: "f(x) = 0$ for only finitely many values of $x$",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Remove the finite zero set.</strong> Let $F=f^{-1}(\{0\})$. Since $F$ is finite, $\mathbb{R}^2\setminus F$ is connected.`,
+      String.raw`<strong>Apply connectedness.</strong> Because $f$ is continuous and nonzero on $\mathbb{R}^2\setminus F$, $f(\mathbb{R}^2\setminus F)$ is a connected subset of $\mathbb{R}\setminus\{0\}$, so either $f>0$ everywhere on $\mathbb{R}^2\setminus F$ or $f<0$ everywhere on $\mathbb{R}^2\setminus F$. Thus either $f\ge 0$ or $f\le 0$ on all of $\mathbb{R}^2$.`
+    ]
+  },
+  380: {
+    match: "infinite cardinality which is homeomorphic to $X \\times X$",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Eliminate (A) and (B).</strong> The Hilbert cube $X=[0,1]^{\mathbb{N}}$ is infinite, connected, compact, and satisfies $X\times X\cong X$.`,
+      String.raw`<strong>Eliminate (C).</strong> The Cantor set $C\subset\mathbb{R}$ (or discrete $\mathbb{N}\subset\mathbb{R}$) is infinite, embeds in $\mathbb{R}$, and satisfies $C\times C\cong C$. Thus (D) holds.`
+    ]
+  },
+  381: {
+    match: "every function $f : X \\to \\mathbb{R}$ is continuous",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Prove (A).</strong> For any subset $A\subseteq X$, its characteristic function $\chi_A:X\to\mathbb{R}$ is continuous, so $A=\chi_A^{-1}((1/2,3/2))$ is open in $X$. Hence $X$ has the discrete topology.`,
+      String.raw`<strong>Eliminate (B), (C), (D).</strong> An infinite discrete space is neither indiscrete nor compact, and a singleton discrete space is connected.`
+    ]
+  },
+  382: {
+    match: "Then $f(X)$ is a complete subset of $Y$ if",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> If $X$ is compact, then $f(X)$ is a compact subset of $Y$, and every compact metric space is complete.`,
+      String.raw`<strong>Eliminate (B), (C), (D).</strong> Taking $f(x)=\arctan x$ on $X=\mathbb{R}$ into $Y=[-\pi/2,\pi/2]$ (or $Y=\mathbb{R}$) gives the incomplete image $(-\pi/2,\pi/2)$ even though $X$ is complete and $Y$ is compact/complete.`
+    ]
+  },
+  383: {
+    match: "The negation of the following statementFor every",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Negate quantifiers and connectives.</strong> Keep the domain condition $\epsilon>1$ intact while flipping quantifiers: $\exists\epsilon>1\;\forall a\in A\;\forall b\in B\;\exists c\in C$.`,
+      String.raw`<strong>Apply De Morgan's law.</strong> Negating "$|a-c|<\epsilon$ and $|b-c|>\epsilon$" gives "$|a-c|\ge\epsilon$ or $|b-c|\le\epsilon$", which matches (D).`
+    ]
+  },
+  384: {
+    match: "There exists a map $f : \\mathbb{Z} \\to \\mathbb{Q}$ such that",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> Both $\mathbb{Z}_{\le 0}$ and $\mathbb{Q}_{\ge 0}$ are countably infinite, and both $\mathbb{Z}_{>0}$ and $\mathbb{Q}_{<0}$ are countably infinite. Combining any bijection $\mathbb{Z}_{\le 0}\to\mathbb{Q}_{\ge 0}$ with a bijection $\mathbb{Z}_{>0}\to\mathbb{Q}_{<0}$ yields a map satisfying (C).`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> No monotone map $\mathbb{Z}\to\mathbb{Q}$ can be surjective because there are infinitely many rationals between $f(0)$ and $f(1)$ (ruling out A and B), and the image of countable $\mathbb{Z}$ is countable (ruling out D).`
+    ]
+  },
+  385: {
+    match: "Let $X = \\{(x_1, x_2, \\dots) : x_i \\in \\mathbb{R} \\text{ and only finitely many } x_i\\text{'s are non-zero}\\}$ and ",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Disprove P.</strong> The sequence $x^{(n)}=(1,1/2,\dots,1/n,0,0,\dots)\in X$ is Cauchy in the sup-metric, but its coordinatewise limit $(1,1/2,1/3,\dots)$ does not lie in $X$; hence $(X,d)$ is not complete.`,
+      String.raw`<strong>Disprove Q.</strong> The standard unit vectors $e_n\in X$ all lie in $\{d(\underline{0},x)\le 1\}$ and satisfy $d(e_n,e_m)=1$ for $n\neq m$, so $\{e_n\}$ has no convergent subsequence. Thus neither P nor Q is true.`
+    ]
+  },
+  386: {
+    match: "co-countable topology on $\\mathbb{R}$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Check I and III (co-countable $T_1$).</strong> In $T_1$, $\mathbb{R}\setminus\{1/n:n\ge 1\}$ is an open neighbourhood of $0$ avoiding all $1/n$ (I false), and $\mathbb{R}\setminus\mathbb{Q}$ is an open neighbourhood of $\sqrt{3}$ avoiding all rationals (III true).`,
+      String.raw`<strong>Check II and IV (co-finite $T_2$).</strong> In $T_2$, every open set misses only finitely many points, so any sequence of distinct terms (such as $\{1/n\}$) converges to every real number—including $0$ and $\sqrt{3}$ (II true, IV false). Thus II and III only.`
+    ]
   }
 };
