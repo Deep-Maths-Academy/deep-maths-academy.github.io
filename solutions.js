@@ -5902,7 +5902,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   647: {
-    match: String.raw`\sum_{n=1}^{\infty} |a_n|^p`,
+    match: String.raw`\sum_{n=1}^{\infty} \vert{}a_n\vert{}^2$ is convergent`,
     answer: "(A), (B)",
     steps: [
       String.raw`<strong>Verify (A) and (B).</strong> Cauchy–Schwarz gives $\sum\frac{|a_n|}{n}\le(\sum|a_n|^2)^{1/2}(\sum n^{-2})^{1/2}<\infty$ (A true). Since $a_n\to 0$, $|a_n|^p\le|a_n|^2$ eventually for all $p>2$ (B true).`,
@@ -6318,7 +6318,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   699: {
-    match: String.raw`k \text{ even}} \frac{C_k}{k + 1}`,
+    match: String.raw`k \text{ even}}} \frac{C_k}{k + 1}`,
     answer: "$\\frac{2^n}{n+1}$",
     steps: [
       String.raw`<strong>Average $(1+x)^n$ and $(1-x)^n$.</strong> $\frac{(1+x)^n+(1-x)^n}{2}=\sum_{k\text{ even}} C_k x^k$.`,
