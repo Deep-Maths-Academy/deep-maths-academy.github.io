@@ -2424,5 +2424,137 @@ const PRACTICE_SOLUTIONS = {
       String.raw`If $f\in F$ were nonconstant, its connected image would contain a rational $r$ strictly between two values. Then $f-r$ would be a nonzero field element vanishing somewhere.`,
       String.raw`Its inverse would have to satisfy $(f-r)g=1$ even at that zero, an impossibility. Hence every member is constant.`
     ]
+  },
+  201: {
+    match: "Let $(X, d)$ be a metric space and let $\\{x_n\\}_{n=1}^{\\infty}$ be a sequence in $X$. Let $x \\in X$. Define a sequence $",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`If $x_n\to x$, the odd terms tend to $x$ and the even terms equal $x$. Thus $y_n\to x$, so $(y_n)$ is Cauchy.`,
+      String.raw`Conversely, if $(y_n)$ is Cauchy, then $d(x_n,x)=d(y_{2n-1},y_{2n})\to0$. This proves (B) without assuming completeness.`,
+      String.raw`For any $x_n\to x$, apply (A) and then the Cauchy-preserving property to get a Cauchy sequence $(f(y_n))$. Applying (B) to its alternating terms gives $f(x_n)\to f(x)$. Sequential continuity implies continuity in metric spaces.`
+    ]
+  },
+  202: {
+    match: "Let $\\{V_n\\}_{n=1}^{\\infty}$ be a sequence of open and dense subsets of $\\mathbb{R}^N$. Set $V = \\cap_{n=1}^{\\infty}V_n$",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`Euclidean space is a nonempty complete metric space. By the Baire category theorem a countable intersection of open dense sets is dense, hence nonempty.`,
+      String.raw`Enumerate the rational-coordinate points as $q_n$ and remove just $q_n$ from the space to form $V_n$. Each $V_n$ is open and dense, but the intersection misses a dense set and has empty interior. Thus (B) can fail.`
+    ]
+  },
+  203: {
+    match: "Let $X$ be a topological space and let $U \\subset X$. In which of the following cases is $U$ open?\n<ul class=\"mt-2.5 spa",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`In (A), add an arbitrarily small nonzero entry below the diagonal of the identity matrix. This leaves the set of upper triangular matrices, so the identity is not an interior point.`,
+      String.raw`A real two-by-two matrix has nonreal eigenvalues exactly when $(\operatorname{tr} A)^2-4\det A<0$. This strict inequality for a continuous function defines an open set.`,
+      String.raw`In (C) the excluded values are the finitely many roots of $\det(A-\lambda I)$. Their complement is open.`
+    ]
+  },
+  204: {
+    match: "Let $X$ be an infinite set. Define a topology $\\tau$ on $X$ as follows:$$\\tau = \\{X, \\emptyset\\} \\cup \\{U \\mid X\\setminu",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`Two nonempty open sets intersect because the union of their complements is finite while the space is infinite. Thus distinct points cannot have disjoint neighbourhoods, and no separation of the space exists.`,
+      String.raw`From any open cover select one nonempty member. Only finitely many points remain uncovered. Adding one cover member per remaining point yields a finite subcover.`
+    ]
+  },
+  205: {
+    match: "Which of the following sets are connected?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`On the orthogonal group the continuous determinant takes both values $1$ and $-1$, witnessed by the identity and a reflection. This disconnected image rules out (A).`,
+      String.raw`The difference of the two integrals is linear. Its level set at one contains $f(t)=-4t$ and every segment between its members. Hence (B) is path connected.`,
+      String.raw`Fix a transcendental number $a$. From any allowed point keep a transcendental coordinate fixed while moving the other to $a$. Then move the first coordinate to $a$ while keeping the new one fixed. These two segments connect every point to $(a,a)$.`
+    ]
+  },
+  206: {
+    match: "Which of the following sets are nowhere dense?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"f",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`The trace-zero set is closed by continuity of trace. Adding $tI$ for arbitrarily small nonzero $t$ changes the trace by $nt$, so this closed set has empty interior.`,
+      String.raw`Every finitely supported sequence has infinitely many zeros. Truncating any $\ell^2$ sequence gives such approximants with error tending to zero. Thus (B) is dense in the entire space.`,
+      String.raw`The Cantor set is closed. At stage $k$ it lies in disjoint intervals of length $3^{-k}$, so it contains no interval of positive length. Its relative interior is empty.`
+    ]
+  },
+  207: {
+    match: "Let $D$ denote the closed unit disc and let $S^1$ denote the unit circle in $\\mathbb{R}^2$. Let$$E = \\left\\{ (x, y) \\in ",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`The map $T(u,v)=(2u,3v)$ carries the closed unit disk homeomorphically onto $E$. Brouwer’s theorem gives a fixed point of $T^{-1}fT$ in the disk. Applying $T$ gives a fixed point of $f$ in $E$.`,
+      String.raw`In (B), regard the circle-valued map as a self-map of the disk. Brouwer gives $x=f(x)$, and the range forces $x\in S^1$.`,
+      String.raw`For (C), the antipodal map $x\mapsto-x$ is continuous and has no fixed point on the circle.`
+    ]
+  },
+  208: {
+    match: "Let $(X, d)$ be a metric space and let $\\{x_n\\}_{n=1}^{\\infty}$ and $\\{y_n\\}_{n=1}^{\\infty}$ be arbitrary Cauchy sequenc",
+    answer: "(A)",
+    steps: [
+      String.raw`Apply the triangle inequality in both directions to get $\lvert d(x_n,y_n)-d(x_m,y_m)\rvert\le d(x_n,x_m)+d(y_n,y_m)$.`,
+      String.raw`Both terms tend to zero as $m,n\to\infty$. The distances therefore form a Cauchy sequence in $\mathbb R$, which is complete. This works even for an incomplete space such as $\mathbb Q$.`
+    ]
+  },
+  209: {
+    match: "Which of the following statements are true?<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-",
+    answer: "None",
+    steps: [
+      String.raw`On an uncountable set compare the discrete and co-countable topologies. In the latter, removing all sequence values other than the proposed limit leaves an open neighbourhood of that limit. Convergence thus forces eventual equality, just as in the discrete topology. The topologies differ, disproving (A).`,
+      String.raw`The identity from the co-countable space to the discrete space preserves all converging sequences. It is discontinuous because singleton preimages are not open. This disproves (B).`,
+      String.raw`For (C), the product $\{0,1\}^{\mathcal P(\mathbb N)}$ of discrete two-point spaces is compact by Tychonoff’s theorem. Define $x_n(A)=1$ if $n\in A$ and zero otherwise. For any subsequence indexed by $n_k$, the coordinate $A=\{n_2,n_4,\ldots\}$ alternates between zero and one. No subsequence converges.`
+    ]
+  },
+  210: {
+    match: "Which of the following statements are true?<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-",
+    answer: "(A), (B), (C) if zero is included",
+    steps: [
+      String.raw`An $n\times n$ matrix is nilpotent exactly when $A^n=0$. This is a closed condition since matrix powers depend continuously on the entries.`,
+      String.raw`Orthogonal projections are characterized by $A^2=A$ and $A^*=A$. Both equalities are preserved under limits.`,
+      String.raw`Taking purely imaginary to mean membership in $i\mathbb R$, a real two-by-two matrix qualifies exactly when $\operatorname{tr}A=0$ and $\det A\ge0$. Its characteristic polynomial is then $t^2+\det A$. These conditions are closed. If zero is excluded, (C) fails since $\begin{pmatrix}0&-1/n\\1/n&0\end{pmatrix}$ tends to the zero matrix.`
+    ]
+  },
+  211: {
+    match: "Which of the following sets are dense?<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-semib",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`For $x\in[0,1]$ take $m=\lfloor2^nx\rfloor$. Then $m/2^n$ is allowed and the error is below $2^{-n}$, proving density.`,
+      String.raw`Continuous functions on $[0,1]$ are dense in $L^1(0,1)$. Weierstrass approximation gives polynomials uniformly close to each such function. On an interval of length one the uniform error bounds the $L^1$ error.`,
+      String.raw`Every sine is orthogonal to the nonzero constant function one on $(-\pi,\pi)$. Their closed span stays in its proper orthogonal complement, excluding (C).`
+    ]
+  },
+  212: {
+    match: "Let $n \\ge 2$. Which of the following subsets are nowhere dense in $M_n(\\mathbb{R})$?<ul class=\"mt-2.5 space-y-1.5 pl-1\"",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`Invertible matrices form a nonempty open set by continuity of the determinant, so (A) cannot be nowhere dense.`,
+      String.raw`The trace-zero set is closed. Adding an arbitrarily small nonzero multiple of $I$ changes the trace by a nonzero amount, showing that its interior is empty.`,
+      String.raw`Singular matrices form the closed zero set of the determinant. For any matrix $A$, $\det(A+tI)$ is a monic polynomial in $t$ with finitely many roots. Arbitrarily small perturbations therefore give invertible matrices, proving (C).`
+    ]
+  },
+  213: {
+    match: "Which of the following topological spaces are separable?<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`Finite rational linear combinations of Schauder basis vectors form a countable set. Approximate any vector by a partial sum, then approximate the finitely many coefficients by rationals. This proves (A).`,
+      String.raw`By Weierstrass approximation, polynomials are uniformly dense in $C[0,1]$. Approximating coefficients by rationals gives a countable dense family.`,
+      String.raw`For finite $p$, rational step functions on rational intervals are dense in $L^p(0,1)$. But in $L^\infty$ the indicators of $(0,t)$ for $0<t<1$ have pairwise distance one. Their disjoint radius-$1/3$ balls cannot all meet a countable set. Thus (C) fails for the full stated range.`
+    ]
+  },
+  214: {
+    match: "Which of the following sets are connected?<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-s",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`Fix $a=\sqrt2$. Keep an irrational coordinate fixed while moving the other to $a$, then move the remaining coordinate to $a$. The path stays in the set and ends at $(a,a)$, proving (A).`,
+      String.raw`In an infinite cofinite space any two nonempty open sets intersect because the union of their complements is finite. Thus there is no separation.`,
+      String.raw`The integral difference defines a linear functional $L$ with $L(-4t)=1$, writing $-4t$ for the function of $t$. For $f,g\in K$ and $0\le s\le1$, $L((1-s)f+sg)=1$. This segment connects $f$ to $g$ inside $K$.`
+    ]
+  },
+  215: {
+    match: "Which of the following statements are true?<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-",
+    answer: "None",
+    steps: [
+      String.raw`A continuous bijection from a compact space to a Hausdorff space is a homeomorphism. Removing an interior point disconnects the interval, but removing any point from the square leaves it path connected. Join two remaining points through an interior point off both lines determined by each endpoint and the deleted point.`,
+      String.raw`A continuous injection of the circle into $\mathbb R$ would likewise be a homeomorphism onto a nondegenerate compact interval. Removing the preimage of an interior point leaves the circle connected while disconnecting that interval.`,
+      String.raw`A continuous image of $[0,1]$ must be compact. Yet $SL_2(\mathbb R)$ contains the unbounded family $\operatorname{diag}(t,1/t)$ for $t>0$, so (C) is impossible.`
+    ]
   }
 };
