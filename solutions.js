@@ -1736,6 +1736,173 @@ const PRACTICE_SOLUTIONS = {
       String.raw`<strong>Count valid bijections.</strong> Since $\{1\}$ is the unique open set of cardinality $1$, we must have $f(\{1\})=\{1\}$, i.e., $f(1)=1$. The remaining four elements $\{2,3,4,5\}$ can be permuted freely in $4!=24$ ways.`
     ]
   },
-
-
+  101: {
+    match: "Consider $\\mathbb{R}^2$ with the usual Euclidean metric. Let \n$X=\\{(x,x \\sin\\frac{1}{x})\\in\\mathbb{R}^2:x\\in(0,1]\\}\\cup\\",
+    answer: "(A)",
+    steps: [
+      String.raw`Each graph over $(0,1]$ is connected as a continuous image of an interval. At $x_n=1/(n\pi)$ both graphs contain $(x_n,0)$, which tends to the origin.`,
+      String.raw`Adding a limit point preserves connectedness. Each enlarged graph now meets the connected vertical axis at the origin, so both unions are connected.`
+    ]
+  },
+  102: {
+    match: "Let $C[0,1]=\\{f:[0,1]\\rightarrow\\mathbb{R}:f \\text{ is continuous}\\}$. Consider the metric space $(C[0,1],d_\\infty)$ whe",
+    answer: "(D)",
+    steps: [
+      String.raw`Both $x$ and $1-x$ have supremum norm one on $[0,1]$, attained at opposite endpoints.`,
+      String.raw`For either $i$, if $d_\infty(g,f_i)<1/2$, the reverse triangle inequality gives $\lVert g\rVert_\infty\ge1-d_\infty(g,f_i)>1/2$. Thus an open ball around each function lies in $X$.`
+    ]
+  },
+  103: {
+    match: "Consider the metrics $\\rho_1$ and $\\rho_2$ on $\\mathbb{R}$, defined by \n$$\\rho_2(x,y)=\\begin{cases}0,& \\text{if } x=y\\\\ ",
+    answer: "(B)",
+    steps: [
+      String.raw`For $n\ge3$, the inputs $n$ and $n+1/n$ have usual distance $1/n\to0$, but their outputs differ by one. This violates uniform continuity for $\epsilon=1/2$.`,
+      String.raw`In the discrete metric choose $\delta=1$. Inputs at distance strictly below one coincide, so their outputs coincide for every tolerance.`
+    ]
+  },
+  104: {
+    match: "Let X and Y be two topological spaces. A continuous map $f:X\\rightarrow Y$ is said to be proper if $f^{-1}(K)$ is compac",
+    answer: "(B)",
+    steps: [
+      String.raw`The inverse in (B) is $(u,v)\mapsto(u-v,v)$, a continuous map. The preimage of a compact set is its image under this inverse and hence compact.`,
+      String.raw`In (A) the compact interval $[0,1]$ pulls back to $(0,1]$, where $1/n$ has no convergent subsequence. In (C) and (D) the preimage of $\{0\}$ contains an unbounded line.`
+    ]
+  },
+  105: {
+    match: "Let $(\\mathbb{R}, \\tau)$ be a topological space, where the topology $\\tau$ is defined as \n$\\tau = \\{U \\subset \\mathbb{R}",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`The smallest open neighbourhood of $x$ is $\{1,x\}$. This single set gives a local base. All nonempty open sets meet at $1$, so the space is separable with dense singleton $\{1\}$ and fails to be Hausdorff.`,
+      String.raw`Every set missing $1$ is closed because its complement contains $1$. Thus $(1,5)$ is already closed, ruling out (D).`
+    ]
+  },
+  106: {
+    match: "Let $C[0,1]=\\{f:[0,1]\\rightarrow\\mathbb{R}: f \\text{ is continuous}\\}$ and \n$d_\\infty(f,g)=\\sup\\{|f(x)-g(x)|: x \\in [0, ",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`Every function has norm one. If $m\ge2n$, choose $x=2^{-1/n}$. Then $x^n=1/2$ and $x^m\le1/4$. The powers indexed by $2^k$ are therefore separated by at least $1/4$, precluding total boundedness.`,
+      String.raw`A uniformly converging sequence of these powers cannot have unbounded exponents. Such a subsequence would converge pointwise to the discontinuous indicator of $\{1\}$. Bounded exponents give a finite set of possibilities, so the limit belongs to $P$.`,
+      String.raw`Adding an arbitrarily small positive constant changes the value at one. Thus no member has a neighbourhood contained in $P$.`
+    ]
+  },
+  107: {
+    match: "Let D denote a proper dense subset of a metric space X. Suppose that $f:D\\rightarrow\\mathbb{R}$ is a uniformly continuou",
+    answer: "(b), (c)",
+    steps: [
+      String.raw`By density choose $x_n\in B_n(p)$. Then $x_n\to p$, so uniform continuity makes $f(x_n)$ Cauchy. Its real limit $L$ belongs to every $\overline{f(B_k(p))}$ because the entire tail from $k$ lies there.`,
+      String.raw`The diameters of $B_n(p)$ are at most $2/n$. Uniform continuity makes the image diameters tend to zero, and closure preserves diameter. Thus $W_p=\{L\}\subseteq\overline{f(D)}$, proving both statements.`
+    ]
+  },
+  108: {
+    match: "Let X be a connected metric space with at least two points. Which of the following is necessarily true?\n<ul class=\"mt-2.",
+    answer: "(c)",
+    steps: [
+      String.raw`Choose distinct $a,b\in X$. The reverse triangle inequality makes $x\mapsto d(a,x)$ continuous.`,
+      String.raw`Its connected image contains both zero and $d(a,b)>0$, hence the entire interval between them. A countable domain cannot have an uncountable image.`
+    ]
+  },
+  109: {
+    match: "Let (X, d) be a finite non-singleton metric space. Which of the following statements are true?\n<ul class=\"mt-2.5 space-y",
+    answer: "(b), (c)",
+    steps: [
+      String.raw`The finitely many positive pairwise distances have a positive minimum. Balls of half this radius are singletons, so every subset is open and every function on $X$ is continuous.`,
+      String.raw`One singleton and its nonempty complement separate $X$. Also, choosing one covering set per point yields a finite subcover of any open cover.`
+    ]
+  },
+  110: {
+    match: "Let $X\\subset\\mathbb{R}^{5}$ be given the subspace topology. Which of the following statements are correct?\n<ul class=\"m",
+    answer: "(a), (d)",
+    steps: [
+      String.raw`A finite metric space is discrete, proving (a). The infinite discrete set $\{(n,0,0,0,0):n\in\mathbb N\}$ also makes every function continuous, disproving (b).`,
+      String.raw`A convergent sequence $(1/n,0,0,0,0)$ together with its limit is countably infinite and compact, disproving (c).`,
+      String.raw`For distinct $a,b$ in a connected $X$, the continuous distance from $a$ takes every value in $[0,d(a,b)]$. This proves (d).`
+    ]
+  },
+  111: {
+    match: "Let $\\mathbb{R}$ denote the set of real numbers with Euclidean topology. Let $\\mathbb{R}_{l}$ denote the space of real n",
+    answer: "(a), (b), (c)",
+    steps: [
+      String.raw`If $x<y$ belong to a subspace, the lower-limit open rays $(-\infty,y)$ and $[y,\infty)$ separate it. Every nonempty basic interval contains a rational, proving separability.`,
+      String.raw`The usual real line has a countable base of rational-endpoint intervals. For each basic interval contained in some cover member, choose one such member. These choices give a countable subcover.`,
+      String.raw`The countable cover $(-n,n)$ for $n\ge1$ has no finite subcover, ruling out (d).`
+    ]
+  },
+  112: {
+    match: "Consider the surface S in $\\mathbb{R}^3$ defined by the equation $z^2-xy=0$. What is the number of connected components ",
+    answer: "3",
+    steps: [
+      String.raw`Set $u=(x+y)/2$ and $v=(x-y)/2$. This invertible change gives $z^2-xy=v^2+z^2-u^2$. Write $r=\sqrt{v^2+z^2}$.`,
+      String.raw`The negative region consists of two disjoint convex cones $u>r$ and $u<-r$. The sign of $u$ cannot change within that region.`,
+      String.raw`In the positive region $r>\lvert u\rvert$, move $u$ to zero while keeping $v,z$ fixed. The resulting punctured plane is path connected. The sign of the quadratic form separates this region from the cones, giving three components.`
+    ]
+  },
+  113: {
+    match: "Consider the topology on the set $\\mathbb{C}$ of complex numbers given by the following prescription: a subset Z of $\\ma",
+    answer: "$4,\\ 8,\\ \\infty$",
+    steps: [
+      String.raw`For an algebraic point every rational polynomial vanishing there is divisible by its minimal polynomial. Thus the closure consists precisely of its conjugates.`,
+      String.raw`For $s=\sqrt2+\sqrt3$, $1/s=\sqrt3-\sqrt2$. Adding and subtracting recovers both radicals, so $\mathbb Q(s)=\mathbb Q(\sqrt2,\sqrt3)$ has degree four since $\sqrt3\notin\mathbb Q(\sqrt2)$.`,
+      String.raw`A primitive fifteenth root has degree $\varphi(15)=8$. Since $\pi$ is transcendental, only the zero polynomial vanishes there and its closure is all of $\mathbb C$.`
+    ]
+  },
+  114: {
+    match: "Let S be the set $\\mathbb{R}^2\\setminus\\{(0,y)|y\\ne0\\}$ obtained by removing from $\\mathbb{R}^2$ the y-axis except for t",
+    answer: "F, T, F, F, F",
+    steps: [
+      String.raw`Write $L$ for the vertical axis. For every quotient-open $U$, $U=S\cap\pi^{-1}(U)$ is subspace-open. Thus $\tau_2\subseteq\tau_1$. A subspace unit ball at the origin pulls back to the disk together with $L$, which is not open. This disproves (a).`,
+      String.raw`For (b), lift a closed set and an outside point to disjoint closed sets in the plane. If neither contains $L$, add $L$ to the closed-set lift. By normality separate the two lifts by disjoint open sets. One contains all of $L$ and the other misses it, so both are saturated and descend to disjoint open neighbourhoods.`,
+      String.raw`For any proposed countable open local base $U_n$ at the origin choose $(t_n,n)\in\pi^{-1}(U_n)$ with $t_n\ne0$. These points form a closed set since their heights escape to infinity. Its complement is saturated and open, giving an origin neighbourhood containing no $U_n$. First countability fails, so (c) and (d) are false.`,
+      String.raw`For (e) choose $p_n=(1/n,1)$. In the quotient $p_n\to(0,0)$ because their lifts tend to $(0,1)\in L$. The sequence together with the origin is quotient-compact but misses its Euclidean limit, so it is not subspace-compact.`
+    ]
+  },
+  115: {
+    match: "Let $\\mathbb{R}'$ be the set of real numbers with the topology for which $\\{[a,\\infty)|a\\in\\mathbb{R}\\}$ forms a basis. ",
+    answer: "(a) False, (b) False",
+    steps: [
+      String.raw`Every basic neighbourhood of $(0,0)$ in the graph contains all graph points with $x\ge0$ and $\sin x\ge0$, since the basic product rays extend upward in both coordinates.`,
+      String.raw`Both proposed images are nonempty subsets of this region. Thus every neighbourhood of the origin meets each image, although neither contains the origin. Both fail to be closed.`
+    ]
+  },
+  116: {
+    match: "Let d, e be positive integers and $T:\\mathbb{R}^d\\rightarrow\\mathbb{R}^e$ a linear transformation. Then:\n<ul class=\"mt-2",
+    answer: "(a) True, (b) True",
+    steps: [
+      String.raw`If $T$ is open, its range is an open linear subspace and must be the entire target. Conversely, for a surjection restrict $T$ to a complement of its kernel. This restriction is a linear homeomorphism onto the target, so small neighbourhoods in that complement, translated to any input, map onto neighbourhoods of its image.`,
+      String.raw`The zero map sends closed sets to the empty set or a singleton. An injection is a homeomorphism onto its closed finite-dimensional range, so it also sends closed sets to closed sets.`,
+      String.raw`Otherwise choose nonzero $v\in\ker T$ and $u$ with $Tu\ne0$. The set $\{nv+u/n:n\ge1\}$ is closed because its norms tend to infinity. Its image $\{Tu/n:n\ge1\}$ misses its limit zero. Thus no other case gives a closed map.`
+    ]
+  },
+  117: {
+    match: "Consider the following properties of a metric space (X, d):\\\\<br><br>(I) (X, d) is complete as a metric space.\\\\<br><br>",
+    answer: "(a)",
+    steps: [
+      String.raw`Assume completeness and choose $z_n\in Z_n$. For $m,n\ge k$ both points lie in $Z_k$, so shrinking diameters make the sequence Cauchy. Its limit lies in every closed $Z_k$. Any two points of the intersection are at distance zero.`,
+      String.raw`Conversely, for a Cauchy sequence take $Z_n=\overline{\{x_j:j\ge n\}}$. These nonempty nested closed sets have diameters tending to zero. Their common point $p$ satisfies $d(x_n,p)\le\operatorname{diam}(Z_n)\to0$, proving completeness.`
+    ]
+  },
+  118: {
+    match: "Consider the following assertions:\\\\<br><br>(I) $\\{(x,y)\\in\\mathbb{R}^{2}|xy=1\\}$ is connected.\\\\<br><br>(II) $\\{(x,y)\\i",
+    answer: "(c)",
+    steps: [
+      String.raw`Over either field the map $t\mapsto(t,1/t)$ is a homeomorphism from the nonzero scalars to the given set. Its inverse is projection onto the first coordinate.`,
+      String.raw`The punctured real line separates into positive and negative halves. The punctured complex plane is path connected since points can move radially to the unit circle and then along it. Only (II) holds.`
+    ]
+  },
+  119: {
+    match: "$\\mathbb{R}^{2}\\backslash\\mathbb{Q}^{2}$ is connected but not path-connected. (T/F)",
+    answer: "False",
+    steps: [
+      String.raw`At least one coordinate of each allowed point is irrational. Fix an irrational number $a$. If $x$ is irrational, move vertically from $(x,y)$ to $(x,a)$ and then horizontally to $(a,a)$.`,
+      String.raw`If $x$ is rational then $y$ is irrational, so move horizontally first to $(a,y)$ and then vertically to $(a,a)$. Every segment retains an irrational coordinate. All points connect to the same point, proving path connectedness.`
+    ]
+  },
+  120: {
+    match: "If X is a connected metric space, and F is a subring of $C(X,\\mathbb{R})$ that is a field, then every element of $C(X,\\m",
+    answer: "True",
+    steps: [
+      String.raw`Let $e$ be the field identity. Since $e^2=e$, its values are zero or one. Connectedness and $e\ne0$ force $e$ to be the constant one. Consequently $F$ contains every rational constant.`,
+      String.raw`If $f\in F$ were nonconstant, its connected image would contain a rational $r$ strictly between two values. Then $f-r$ would be a nonzero field element vanishing somewhere.`,
+      String.raw`Its inverse would have to satisfy $(f-r)g=1$ even at that zero, an impossibility. Hence every member is constant.`
+    ]
+  }
 };
