@@ -3196,5 +3196,337 @@ const PRACTICE_SOLUTIONS = {
       String.raw`A continuous injection of the circle into $\mathbb R$ would likewise be a homeomorphism onto a nondegenerate compact interval. Removing the preimage of an interior point leaves the circle connected while disconnecting that interval.`,
       String.raw`A continuous image of $[0,1]$ must be compact. Yet $SL_2(\mathbb R)$ contains the unbounded family $\operatorname{diag}(t,1/t)$ for $t>0$, so (C) is impossible.`
     ]
+  },
+  301: {
+    match: "Let $f : S^1 \\to \\mathbb{R}$ be any continuous map, where $S^1$ is the unit circle in the plane. Let\n\\[A = \\{(x, y) \\in ",
+    answer: "Yes",
+    steps: [
+      String.raw`Define $g(x)=f(x)-f(-x)$ on the circle. This function is continuous and $g(-x)=-g(x)$.`,
+      String.raw`If $g(x)=0$ we are done. Otherwise its values at the ends of a semicircle from $x$ to $-x$ have opposite signs. The intermediate value theorem gives a zero $u$, so $(u,-u)\in A$.`
+    ]
+  },
+  302: {
+    match: "Let $A$ and $B$ be two finite subsets of $\\mathbb{R}$. Describe a necessary and sufficient condition for the spaces $\\ma",
+    answer: "$\\lvert A\\rvert=\\lvert B\\rvert$",
+    steps: [
+      String.raw`Deleting $k$ distinct points splits the line into exactly $k+1$ connected components. A homeomorphism must preserve this number.`,
+      String.raw`Conversely, if the counts agree, pair the complementary intervals in order. Each open interval, bounded or unbounded, is homeomorphic to $\mathbb R$. Combine the interval homeomorphisms. Both directions are continuous because the components are open.`
+    ]
+  },
+  303: {
+    match: "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be a continuous function. Let $D$ be the closed unit disc in $\\mathbb{R}^2$. Is $f",
+    answer: "$[a,b]$, $a\\le b$",
+    steps: [
+      String.raw`The disk is convex, hence connected. Its continuous image is connected in $\mathbb R$, so it contains every intermediate value.`,
+      String.raw`Compactness of the disk ensures that the minimum $a$ and maximum $b$ are attained. Thus the image is $[a,b]$, including a singleton for a constant map. The function $(a+b)/2+(b-a)x/2$ realizes any such interval.`
+    ]
+  },
+  304: {
+    match: "For $v \\in \\mathbb{R}^2$ and $r > 0$ let $D(v, r)$ denote the closed disc with centre at $v$ and radius $r$. Let $v = (5",
+    answer: "$0<\\alpha\\le3/4$, otherwise 3 components",
+    steps: [
+      String.raw`The disks are disjoint since their centres are ten units apart. The distance of either centre to $\alpha x-y=0$ is $5\alpha/\sqrt{1+\alpha^2}$.`,
+      String.raw`The line meets both closed disks exactly when $25\alpha^2\le9(1+\alpha^2)$, or $\alpha\le3/4$. Even tangency joins the three connected sets. Above this threshold the three pieces have positive pairwise distances.`
+    ]
+  },
+  305: {
+    match: "Which two of the following spaces are homeomorphic to each other?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex ga",
+    answer: "(2), (4)",
+    steps: [
+      String.raw`The two positive coordinate rays joined at zero form a copy of $\mathbb R$ via $t\mapsto(\max(t,0),\max(-t,0))$, with inverse $x-y$. The positive hyperbola branch is another copy via $t\mapsto(e^t,e^{-t})$, with inverse $\log x$.`,
+      String.raw`The full hyperbola has two components. The full cross is connected but deleting its origin leaves four components, whereas deleting any point of a line leaves two.`
+    ]
+  },
+  306: {
+    match: "Which of the following spaces are compact?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-",
+    answer: "(2), (3)",
+    steps: [
+      String.raw`The closed diamond and closed annulus are bounded and defined by closed inequalities of continuous functions. Heine–Borel gives compactness.`,
+      String.raw`The open diamond misses its boundary point $(10^{-100},0)$. The punctured circle misses the limit $(1,0)$ of $(\cos(1/n),\sin(1/n))$. Neither is closed.`
+    ]
+  },
+  307: {
+    match: "Which of the following spaces are locally compact?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span clas",
+    answer: "(1), (2), (3)",
+    steps: [
+      String.raw`Odd lattice points have compact singleton neighbourhoods. The strict polynomial inequality defines an open set, so every point has a small closed disk inside it.`,
+      String.raw`For (3), choose a closed disk about the point avoiding $x=1$ and $y=0$, then intersect it with $x\ge0,y\le1$. This compact set is a relative neighbourhood.`,
+      String.raw`In (4) every relative neighbourhood contains irrational pairs converging to a point with rational first coordinate outside the space. No compact neighbourhood can contain such a sequence, since compact subsets are closed in the plane.`
+    ]
+  },
+  308: {
+    match: "Which of the following metric spaces $(X_i, d_i)$, $1 \\le i \\le 4$, are complete?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><l",
+    answer: "(2), (3)",
+    steps: [
+      String.raw`Tangent on $(0,\pi/2)$ and exponential on $\mathbb R$ identify (1) and (4) isometrically with $(0,\infty)$. There $1/n$ is Cauchy with missing limit zero.`,
+      String.raw`For (2), $\lvert x-y\rvert/2\le d_2(x,y)\le\lvert x-y\rvert$. Thus Cauchy sequences converge by usual completeness of $[0,1]$. In (3) the discrete distance forces every Cauchy sequence to be eventually constant.`
+    ]
+  },
+  309: {
+    match: "On which of the following spaces is every continuous (real-valued) function bounded?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"",
+    answer: "(2)",
+    steps: [
+      String.raw`A continuous real function on the compact interval $[0,1]$ attains finite extrema.`,
+      String.raw`The function $1/t$ is continuous and unbounded on (1) and (4), since both approach zero without containing it. On (3) use $1/(1-t)$ near one.`
+    ]
+  },
+  310: {
+    match: "Let $(X_i, d_i)$, $i = 1, 2, 3$, be the metric spaces where $X_1 = X_2 = X_3 = C[0, 1]$ and\n\\begin{align*}\nd_1(f, g) &= ",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`On an interval of length one, Cauchy–Schwarz gives $d_2\le d_3$, and bounding the integrand by the supremum gives $d_2\le d_1$. Both indicated identity maps are continuous.`,
+      String.raw`Take $f_n(x)=x^n$. Then $d_2(f_n,0)=1/(n+1)\to0$ but $d_1(f_n,0)=1$, disproving (B).`
+    ]
+  },
+  311: {
+    match: "Pick out the compact sets.\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-semibold shrink-",
+    answer: "(C)",
+    steps: [
+      String.raw`For real $t$, $(\sqrt{1+t^2},it)$ satisfies the equation in (A) and escapes every bounded set. In (B) the unit coordinate vectors have pairwise distance $\sqrt2$, so no subsequence converges.`,
+      String.raw`With the usual $C^1$ norm, the unit ball has uniformly bounded values and derivatives. The mean value theorem gives equicontinuity. Arzelà–Ascoli therefore makes its closure compact in the uniform norm.`
+    ]
+  },
+  312: {
+    match: "Let $f : S^1 \\to \\mathbb{R}$ be any continuous map, where $S^1$ is the unit circle in the plane. Let\n\\[A = \\{(x, y) \\in ",
+    answer: "Yes, uncountable",
+    steps: [
+      String.raw`For constant $f$, fix one point and pair it with any other point. Otherwise choose points attaining the minimum and maximum, which exist by compactness.`,
+      String.raw`The two arcs joining these points have disjoint interiors. Each intermediate value occurs inside both arcs by continuity. Each such value yields a distinct pair of equal-value points, and there are uncountably many intermediate values.`
+    ]
+  },
+  313: {
+    match: "Let $f : S^1 \\to \\mathbb{R}$ be any continuous map, where $S^1$ is the unit circle in the plane. Let\n\\[A = \\{(x, y) \\in ",
+    answer: "Yes",
+    steps: [
+      String.raw`Parametrize the circle by $u(t)=(\cos t,\sin t)$ and put $h(t)=f(u(t))-f(-u(t))$.`,
+      String.raw`Since $h(\pi)=-h(0)$, continuity gives a zero on $[0,\pi]$, possibly at an endpoint. At that angle the two antipodal points give a pair in $A$.`
+    ]
+  },
+  314: {
+    match: "Put $\\theta := \\pi/2019$ and let $\\mathbb{N}$ denote the set of positive integers. Which of the following subsets of the",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`Sine and cosine are bounded. The tangent values also form a bounded finite list repeated every $2019$ indices, since $2n=2019(2k+1)$ is impossible and hence no pole occurs. All three sequences tend to zero.`,
+      String.raw`At $n=2019$ both sine and tangent vanish. Their ranges include the limit and are compact. Cosine never vanishes by the same parity argument, so its range misses zero and is not closed.`
+    ]
+  },
+  315: {
+    match: "If $P = (x_1, y_1)$ and $Q = (x_2, y_2)$ are arbitrary points in the plane, define the metric\n$d(P, Q) = \\max\\{\\vert{}x_",
+    answer: "(C)",
+    steps: [
+      String.raw`For $Q=(x,y)$ in the square the horizontal separation $2-x$ is at least one. The vertical separation $\lvert y-1/2\rvert$ is at most $1/2$.`,
+      String.raw`Thus $d(P,Q)=2-x$. The minimum is one and is attained by every point $(1,y)$ for $0\le y\le1$.`
+    ]
+  },
+  316: {
+    match: "From a set of three women and four men, three are chosen at random to stand in a row for a photograph. What is the proba",
+    answer: "$6/35$",
+    steps: [
+      String.raw`There are $7\cdot6\cdot5=210$ equally likely ordered photographs.`,
+      String.raw`Choose the middle woman in three ways, the left man in four ways and the right man in three ways. The probability is $36/210=6/35$.`
+    ]
+  },
+  317: {
+    match: "For $a \\in \\mathbb{R}$, define $a^+ = \\max\\{a, 0\\}$. Let $u : \\mathbb{R} \\to \\mathbb{R}$ be an arbitrary function. Let $",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`The definition simplifies to $v(x)=\max(u(x),t)$. Hence $v(x)=t$ whenever $u(x)\le t$, so taking $u$ constantly below $t$ disproves (A).`,
+      String.raw`For every $\tau\ge t$ the maximum exceeds $\tau$ exactly when $u(x)>\tau$. This proves (C), and setting $\tau=t$ gives (B).`
+    ]
+  },
+  318: {
+    match: "Let $\\{X, d\\}$ be a metric space and let $E \\subset X$. For $x \\in X$, define\n\\[ d(x, E) = \\inf_{y \\in E} d(x, y). \\]\nPi",
+    answer: "(A) for nonempty $E$",
+    steps: [
+      String.raw`For every $z\in E$, $d(x,E)\le d(x,z)\le d(x,y)+d(y,z)$. Take the infimum over $z$ and then exchange $x,y$ to get the absolute difference bound.`,
+      String.raw`For $E=(0,1)$ and $x=0$ in the real line the infimum is zero, but no point of $E$ attains it. Thus (B) fails.`
+    ]
+  },
+  319: {
+    match: "Let $(X, d)$ and $(Y, \\rho)$ be metric spaces and $f : X \\longrightarrow Y$ a homeomorphism. Choose the correct statemen",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`The inverse map is continuous, so it carries compact sets to compact sets and connected sets to connected sets.`,
+      String.raw`Take $f(x)=\arctan x$ from $\mathbb R$ onto $(-\pi/2,\pi/2)$. The bounded target has unbounded preimage. Also $y_n=\arctan n$ is Cauchy while $f^{-1}(y_n)=n$ is not.`
+    ]
+  },
+  320: {
+    match: "Fix a non-negative integer $d$. Let$$A_d := \\{A \\subseteq \\mathbb{C} \\mid A \\text{ is the zero-set of a polynomial of de",
+    answer: "(A) No, (B) continuous",
+    steps: [
+      String.raw`For $d=0$ the topology is indiscrete, so it is non-Hausdorff and every self-map is continuous.`,
+      String.raw`For $d\ge1$, linear polynomials give all singletons as closed sets, hence all finite sets. Every nonzero polynomial has finitely many roots, so the coarsest topology is exactly the cofinite topology. Any two nonempty open sets intersect.`,
+      String.raw`Under a nonconstant polynomial the preimage of a finite set is a finite union of finite root sets. A constant map gives either the whole space or the empty set. Thus preimages of closed sets are closed.`
+    ]
+  },
+  321: {
+    match: "A compactification of a topological space $X$ is a compact topological space $Y$ which contains a dense subspace homeomo",
+    answer: "(A)\u2013(D) all hold",
+    steps: [
+      String.raw`The interval $[0,1]$ is compact and contains $(0,1]$ densely. Along $t_n=1/(2\pi n+\pi/2)$ and $s_n=1/(2\pi n+3\pi/2)$ the inputs tend to zero but the outputs are $1$ and $-1$. No continuous extension at zero exists.`,
+      String.raw`The graph map $t\mapsto(t,\sin(1/t))$ is a continuous bijection onto $X_1$ with continuous inverse given by first projection.`,
+      String.raw`The closure $Y_1$ is closed in the compact rectangle $[0,1]\times[-1,1]$ and contains $X_1$ densely. Thus it compactifies $X$. The second projection on $Y_1$ is continuous and agrees with $f$ under the graph identification.`
+    ]
+  },
+  322: {
+    match: "Which of the following spaces are connected?<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font",
+    answer: "(B), (D)",
+    steps: [
+      String.raw`On the hyperbola the first coordinate takes both signs but never zero, yielding a separation. The same argument applies to the first diagonal entry of an invertible diagonal matrix.`,
+      String.raw`Upper triangular matrices form a vector space, so straight segments stay inside. In (D) scaling any point by a factor in $[0,1]$ preserves both inequalities, connecting it to the origin.`
+    ]
+  },
+  323: {
+    match: "A subspace $Y$ of $\\mathbb{R}$ is said to be a retract of $\\mathbb{R}$ if there exists a continuous map $r : \\mathbb{R} ",
+    answer: "(A) Yes, (B) No, (C) No",
+    steps: [
+      String.raw`The continuous map $r(x)=\min(1,\max(0,x))$ fixes every point of $[0,1]$ and takes all values there.`,
+      String.raw`A retract is the continuous image of the connected line, so the closed set $\{0,1\}$ cannot be a retract.`,
+      String.raw`If a retraction onto $(0,1)$ existed, continuity at zero would give $r(0)=\lim_{n\to\infty}r(1/n)=0$ using $n\ge2$. This contradicts its range.`
+    ]
+  },
+  324: {
+    match: "Let $m > 1$ be an integer and consider the following equivalence relation on $\\mathbb{C} \\setminus \\{0\\}$: $z_1 \\sim z_2",
+    answer: "Not compact",
+    steps: [
+      String.raw`Equivalent points differ by a factor of modulus one. Therefore $h([z])=\lvert z\rvert$ is well defined. Its composition with the quotient map is continuous, so $h$ is continuous by the quotient topology.`,
+      String.raw`Every positive radius occurs. If $X$ were compact, its image $(0,\infty)$ would be compact, contradicting unboundedness.`
+    ]
+  },
+  325: {
+    match: "Let $A = \\{(x, y) \\in \\mathbb{R}^2 \\mid x^2 + y^2 < 1\\}$ and $B = \\{(x, y) \\in \\mathbb{R}^2 \\mid 1 < x^2 + y^2 < 2\\}$, b",
+    answer: "(C)",
+    steps: [
+      String.raw`On the open disk, $1/(1-x^2-y^2)$ is continuous and unbounded near the boundary. The annulus is path connected by radial and circular paths, so any continuous map from it into the discrete naturals is constant.`,
+      String.raw`The disk and annulus each have connected image. Surjectivity covers the target by these two images, so at most two components occur.`,
+      String.raw`The unit circle is compact. The annulus misses its boundary and is not compact, excluding a homeomorphism.`
+    ]
+  },
+  326: {
+    match: "Let $(X, d)$ be a metric space. Choose the correct statement(s) from below:<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class",
+    answer: "(A)",
+    steps: [
+      String.raw`Put $\tilde d(x,y)=\min(d(x,y),1)$. The triangle inequality follows from $\min(a+b,1)\le\min(a,1)+\min(b,1)$ for nonnegative $a,b$. Balls of radii below one are unchanged.`,
+      String.raw`On an infinite set assign distance $\sqrt2$ to every distinct pair. The entire space is closed and bounded but its singleton cover has no finite subcover. It is disconnected and has no positive rational distance, disproving (B)–(D).`
+    ]
+  },
+  327: {
+    match: "Let $(X, \\tau)$ be a topological space and $d : X \\times X \\longrightarrow \\mathbb{R}_{\\ge 0}$ be a continuous function ",
+    answer: "Hausdorff, $\\tau_0\\subseteq\\tau$",
+    steps: [
+      String.raw`Putting $z=x$ gives $d(x,y)\le d(y,x)$. Reversing the variables gives symmetry. The given inequality is now the metric triangle inequality, and the zero condition makes $d$ a metric.`,
+      String.raw`For fixed $x$ the function $y\mapsto d(x,y)$ is continuous, so each ball is $\tau$-open. Distinct points have disjoint balls of radius one third of their distance. Thus $\tau$ is Hausdorff.`,
+      String.raw`Balls cover $X$. At any point of two balls choose a radius below both distances remaining to their respective boundaries, namely the two radii minus the distances to their centres. The triangle inequality puts this smaller ball inside both. Hence the balls form a basis, and their unions belong to $\tau$.`
+    ]
+  },
+  328: {
+    match: "Let $f : X \\longrightarrow Y$ be a continuous surjective map such that for every closed $A \\subseteq X$, $f(A)$ is close",
+    answer: "Both implications hold",
+    steps: [
+      String.raw`Given an open cover of $X$, cover each compact fibre over $y$ by finitely many members with union $U_y$. Since $f$ is closed, $V_y=Y\setminus f(X\setminus U_y)$ is an open neighbourhood of $y$ and $f^{-1}(V_y)\subseteq U_y$.`,
+      String.raw`Compactness of $Y$ selects finitely many $V_y$ covering it. Combining the associated finite selections covers $X$.`,
+      String.raw`Conversely, a continuous surjection from compact $X$ makes $Y$ compact. If $Y$ is Hausdorff, each singleton is closed. Its preimage is then a closed subset of compact $X$, hence compact.`
+    ]
+  },
+  329: {
+    match: "Let $U \\subseteq \\mathbb{R}$ be a non-empty open subset. Choose the correct statement(s) from below:<ul class=\"mt-2.5 sp",
+    answer: "(A), (B), (C), (D)",
+    steps: [
+      String.raw`Choose $x\in U$ and $r>0$ with $(x-r,x+r)\subseteq U$. This interval is uncountable, contains the smaller closed interval $[x-r/2,x+r/2]$, and contains the sequence $x+r/(2n)\to x$.`,
+      String.raw`The maximal open intervals contained in $U$ cover it and are pairwise disjoint, since overlapping intervals combine into an interval. Each contains a distinct rational, so there are at most countably many, allowing unbounded intervals.`
+    ]
+  },
+  330: {
+    match: "Let $U = \\{(x, y) \\in \\mathbb{R}^2 \\mid 1 < x^2 + y^2 < 4\\}$. Let $p, q \\in U$. Show that there is a continuous map $\\ga",
+    answer: "Interpolate radius and angle",
+    steps: [
+      String.raw`Write $p=r_0(\cos a,\sin a)$ and $q=r_1(\cos b,\sin b)$ with both radii strictly between one and two. Choose any real representatives for the angles.`,
+      String.raw`Set $r(t)=(1-t)r_0+tr_1$ and $\theta(t)=(1-t)a+tb$. Then $\gamma(t)=r(t)(\cos\theta(t),\sin\theta(t))$ is smooth with the required endpoints. Its radius stays strictly between one and two.`
+    ]
+  },
+  331: {
+    match: "Let $A \\subseteq \\mathbb{R}^n$ be a closed proper subset. For $x, y \\in \\mathbb{R}^n$, denote the usual (Euclidean) dist",
+    answer: "Attained for nonempty $A$",
+    steps: [
+      String.raw`Assume $A\ne\emptyset$, since otherwise no $y$ can exist. Choose $a\in A$ and put $R=d(x,a)$. The intersection $K=A\cap\overline B(x,R)$ is nonempty, closed and bounded in Euclidean space, hence compact.`,
+      String.raw`The continuous distance to $x$ attains its minimum on $K$ at some $y$. That minimum is at most $R$, while every point of $A$ outside $K$ has larger distance. Thus $d(x,y)=\delta$.`
+    ]
+  },
+  332: {
+    match: "Let $S^1 = \\{z \\in \\mathbb{C} \\mid \\vert{}z\\vert{} = 1\\}$. Consider the map $\\text{Sq} : S^1 \\longrightarrow S^1$, $\\tex",
+    answer: "No continuous square root",
+    steps: [
+      String.raw`Suppose $s(w)^2=w$ continuously. Define $H(w,\epsilon)=\epsilon s(w)$ on $S^1\times\{1,-1\}$. This map is continuous. For each $z\in S^1$, squaring forces $w=z^2$, and exactly one sign gives $z$.`,
+      String.raw`Thus $H$ is a continuous bijection from a compact space to a Hausdorff space, hence a homeomorphism. The domain has two disjoint open copies of the circle, while the target is connected. This is impossible.`
+    ]
+  },
+  333: {
+    match: "Choose the correct statement(s):<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-semibold sh",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`The map $x\mapsto t=x/(1-x)$ takes $[0,1)$ onto $[0,\infty)$. Then $t\sin t$ attains arbitrarily large positive and negative values, so continuity gives every real value.`,
+      String.raw`Removing zero leaves $(0,1)$ connected, whereas removing any point disconnects $\mathbb R$. This disproves (B).`,
+      String.raw`The bounded interval $(0,1)$ is homeomorphic to the line via $\tan(\pi(x-1/2))$, disproving (D). This gives an injection of the line into $[0,1)$, and inclusion gives the reverse injection. Cantor–Bernstein proves (C).`
+    ]
+  },
+  334: {
+    match: "Let $X$ be a topological space and $f : X \\longrightarrow [0, 1]$ be a closed continuous surjective map such that $f^{-1",
+    answer: "True",
+    steps: [
+      String.raw`For an arbitrary open cover, compactness of the fibre over $a$ gives a finite selection with union $U_a$ containing that fibre. Its complement has closed image, so $V_a=[0,1]\setminus f(X\setminus U_a)$ is open and contains $a$.`,
+      String.raw`Every point mapping into $V_a$ lies in $U_a$. Choose finitely many $V_a$ covering the compact interval. The corresponding finite selections from the original cover together cover $X$.`
+    ]
+  },
+  335: {
+    match: "Let $W \\subset \\mathbb{R}^n$ be a linear subspace of dimension at most $n - 1$. Which of the following statement(s) is/a",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`The orthogonal projection onto $W^\perp$ is continuous and has kernel $W$. Thus $W$ is closed. Adding arbitrarily small nonzero vectors from $W^\perp$ leaves $W$, so it has empty interior and is nowhere dense.`,
+      String.raw`For codimension one the complement has two open half-spaces as components. For codimension $k\ge2$ it is homeomorphic to $W\times(\mathbb R^k\setminus\{0\})$, which is path connected. Neither (C) nor (D) holds in general.`
+    ]
+  },
+  336: {
+    match: "For $F = \\mathbb{R}$ and $F = \\mathbb{C}$, let $\\text{O}_n(F) = \\{A \\in M_{n \\times n}(F) \\mid AA^t = I_n\\}$.<ul class=\"",
+    answer: "(A) Yes, (B) No, (C) No for $n\\ge2$",
+    steps: [
+      String.raw`The equation $AA^t=I$ defines a closed set. Over the reals each row has Euclidean norm one, so entries are bounded. Finite-dimensional Heine–Borel gives compactness.`,
+      String.raw`For $n\ge1$ the determinant takes both signs on the identity and a reflection, and takes only those signs. Its disconnected image rules out connectedness.`,
+      String.raw`Over $\mathbb C$ the transpose does not conjugate. The block $\begin{pmatrix}\cosh t&i\sinh t\\-i\sinh t&\cosh t\end{pmatrix}$ times its transpose equals $I$ by $\cosh^2t-\sinh^2t=1$. Its entries are unbounded. Adjoin an identity block for larger $n$. For $n=1$ the complex group is just $\{1,-1\}$, hence compact.`
+    ]
+  },
+  337: {
+    match: "Consider the following subsets of $\\mathbb{R}^2$: $X_1 = \\left\\{(x, \\sin \\frac{1}{x}) \\mid 0 < x < 1\\right\\}$, $X_2 = [0",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`The graph and horizontal segment are path connected and meet at $(1/\pi,0)$. Their union is path connected. The points with $x=1/(\pi/2+2\pi n)$ on the graph tend to $(0,1)$, so adding this limit point preserves connectedness.`,
+      String.raw`Suppose a path starts at $(0,1)$ and reaches another point. Take the last time it visits $(0,1)$. Immediately afterwards its height stays above $1/2$, so it must follow the graph with positive first coordinate.`,
+      String.raw`By continuity the first coordinate takes every sufficiently small positive value, including $1/(n\pi)$ for large $n$. There the graph has height zero, a contradiction. Hence the enlarged union is not path connected.`
+    ]
+  },
+  338: {
+    match: "For a set $A \\subset \\mathbb{R}$, denote by $\\text{Cl}(A)$ the closure of $A$, and by $\\text{Int}(A)$ the interior of $A",
+    answer: "(A), (B), (C), (D)",
+    steps: [
+      String.raw`Use $A=(0,1)\cup(\mathbb Q\cap(2,3))$. The second part is dense in $(2,3)$ but contains no interval. Thus $\operatorname{Int}A=(0,1)$ and $\operatorname{Cl}A=[0,1]\cup[2,3]$.`,
+      String.raw`Taking the other operations gives $\operatorname{Cl}(\operatorname{Int}A)=[0,1]$ and $\operatorname{Int}(\operatorname{Cl}A)=(0,1)\cup(2,3)$. All five sets differ, so this one example works for every option.`
+    ]
+  },
+  339: {
+    match: "Let $f : X \\to Y$ be a nonconstant continuous map of topological spaces. Which of the following statements are true?<ul ",
+    answer: "(A), (C), (D)",
+    steps: [
+      String.raw`A nonconstant continuous real image of a connected space contains the interval between two distinct values. Hence both image and domain are uncountable.`,
+      String.raw`The identity from a discrete two-point space onto the same set with the indiscrete topology is continuous and nonconstant. Its domain is Hausdorff while its image is not.`,
+      String.raw`An open cover of the image pulls back to an open cover of the domain, so compactness passes to the image. Likewise a separation of the image would pull back to a separation of the domain, proving (D).`
+    ]
+  },
+  340: {
+    match: "Let $X$ be a set with the property that for any two metrics $d_1$, and $d_2$ on $X$, the identity map$\\text{id} : (X, d_",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`Every metric on a finite set induces the discrete topology. Indeed, around each point choose a ball excluding the finitely many other points. Thus the identity is always continuous, even for finite sets larger than a singleton.`,
+      String.raw`For infinite $X$ choose distinct points $p,x_1,x_2,\ldots$. Assign weights $w(p)=0$, $w(x_n)=1/n$ and weight one elsewhere. Define $d_1(x,y)=w(x)+w(y)$ for distinct points and zero on the diagonal. Only one weight vanishes, and the triangle inequality follows from nonnegativity.`,
+      String.raw`Now $x_n\to p$ under $d_1$ but not under the discrete metric $d_2$. The identity from the first metric to the second is discontinuous, excluding every infinite set.`
+    ]
   }
 };
