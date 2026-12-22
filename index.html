@@ -778,9 +778,18 @@
         return;
       }
 
+      // A failed initializer can leave the solutions constant unreadable even with typeof.
+      let solutionBank;
+      try {
+        solutionBank = PRACTICE_SOLUTIONS;
+      } catch (error) {
+        console.warn("Solutions unavailable. Showing questions only.", error);
+      }
       const solutions = shown.map(q => {
-        const entry = typeof PRACTICE_SOLUTIONS !== "undefined" && PRACTICE_SOLUTIONS[q.id];
-        return entry && q.html.includes(entry.match) ? entry : null;
+        const entry = solutionBank?.[q.id];
+        return entry && typeof entry.match === "string" && entry.match && q.html.includes(entry.match)
+          && typeof entry.answer === "string" && Array.isArray(entry.steps) && entry.steps.length
+          ? entry : null;
       });
       const key = solutions.every(Boolean) ? `
         <section class="print-only hidden practice-card">
