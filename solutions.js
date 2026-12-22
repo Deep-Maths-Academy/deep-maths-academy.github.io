@@ -5373,6 +5373,966 @@ const PRACTICE_SOLUTIONS = {
       String.raw`<strong>Check endpoints $[-1,1]$.</strong> The first series diverges at $x=\pm 1$ (C false). For the second series, $\left|(-1)^n\frac{x^{n+1}}{n(n+1)}\right|\le\frac{1}{n(n+1)}$ for all $x\in[-1,1]$, so it converges on $[-1,1]$ (D true).`
     ]
   },
+   581: {
+    match: String.raw`\frac{2n+1}{(n^2+1)(n^2+2n+2)}`,
+    answer: "0.50",
+    steps: [
+      String.raw`<strong>Telescope the series.</strong> Notice $n^2+2n+2=(n+1)^2+1$ and $((n+1)^2+1)-(n^2+1)=2n+1$, so $\frac{2n+1}{(n^2+1)(n^2+2n+2)}=\frac{1}{n^2+1}-\frac{1}{(n+1)^2+1}$.`,
+      String.raw`<strong>Evaluate the sum.</strong> The $N$-th partial sum is $\frac{1}{1^2+1}-\frac{1}{(N+1)^2+1}\to\frac{1}{2}=0.50$.`
+    ]
+  },
+  582: {
+    match: String.raw`\frac{1}{(2023)^n}`,
+    answer: "1",
+    steps: [
+      String.raw`<strong>Squeeze the $n$-th root.</strong> For every $n\ge 1$, $1\le 1+\frac{1}{2^n}+\dots+\frac{1}{2023^n}\le 2023$.`,
+      String.raw`<strong>Take limits.</strong> Taking $n$-th roots gives $1\le a_n\le 2023^{1/n}\to 1$, so the limit is $1$.`
+    ]
+  },
+  583: {
+    match: String.raw`(-1)^{n+1}\frac{a_{n+1}}{n!}`,
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Split the general term.</strong> Using $a_{n+1}=n+1+\frac{1}{n+1}$, rewrite $\sum_{n=1}^\infty (-1)^{n+1}\frac{a_{n+1}}{n!}=\sum_{n=1}^\infty\frac{(-1)^{n+1}}{(n-1)!}+\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n!}+\sum_{n=1}^\infty\frac{(-1)^{n+1}}{(n+1)!}$.`,
+      String.raw`<strong>Evaluate each exponential series.</strong> The three sums equal $e^{-1}$, $1-e^{-1}$, and $e^{-1}$, respectively, giving $e^{-1}+(1-e^{-1})+e^{-1}=e^{-1}+1$.`
+    ]
+  },
+  584: {
+    match: String.raw`\frac{a^{n}}{n^{b}(\log_{e}n)^{c}}`,
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Identify the divergent case.</strong> When $a=1$, $0\le b\le 1$, and $c<1$, the terms satisfy $\frac{1}{n^b(\log_e n)^c}\ge\frac{1}{n\log_e n}$ for large $n$, so the series diverges (c).`,
+      String.raw`<strong>Confirm convergence in (a), (b), (d).</strong> (a) converges by the root test, (b) by comparison with $p$-series, and (d) by the alternating series test since $n^b(\log_e n)^c\uparrow\infty$.`
+    ]
+  },
+  585: {
+    match: String.raw`\limsup_{n\rightarrow\infty}(a_{n}+(-1)^{n}b_{n})`,
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Verify (c).</strong> By subadditivity of $\limsup$, $\limsup(a_n+(-1)^n b_n)\le\limsup a_n+\limsup((-1)^n b_n)$. Since $(-1)^n b_n\le|b_n|$, we have $\limsup((-1)^n b_n)\le\max(|\limsup b_n|,|\liminf b_n|)\le|\limsup b_n|+|\liminf b_n|$.`,
+      String.raw`<strong>Eliminate (a), (b), (d).</strong> Taking $a_n=(-1)^n, b_n=-1$ disproves (a); taking $a_n=0, b_n=-1$ disproves (b); and boundedness guarantees $\limsup$ exists (d false).`
+    ]
+  },
+  586: {
+    match: String.raw`=-\liminf_{n\rightarrow\infty}a_{n}`,
+    answer: "(a), (b), (d)",
+    steps: [
+      String.raw`<strong>Check $\limsup a_n = -\liminf a_n$.</strong> (Reading $\lim$ as the standard CSIR NET typo for $\limsup$): (a) $0=-0$, (b) $1=-(-1)$, and (d) $1=-(-1)$ all satisfy $\limsup a_n=-\liminf a_n$, whereas (c) has $1\neq -1$.`,
+      String.raw`<strong>Literal note.</strong> If $\lim_{n\to\infty}a_n$ is read literally as a limit, only (a) has an existing limit ($0=-0$).`
+    ]
+  },
+  587: {
+    match: String.raw`a_{n}=\frac{1+2^{\alpha}+\cdot\cdot\cdot+n^{\alpha}}{n^{\alpha+1}}`,
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Recognize the Riemann sum.</strong> Write $a_n=\frac{1}{n}\sum_{k=1}^n\left(\frac{k}{n}\right)^\alpha$.`,
+      String.raw`<strong>Integrate.</strong> As $n\to\infty$, $a_n\to\int_0^1 x^\alpha\,dx=\frac{1}{\alpha+1}$.`
+    ]
+  },
+  588: {
+    match: String.raw`F_{n}=\frac{\alpha^{n}-\beta^{n}}{\alpha-\beta}`,
+    answer: "(a), (d)",
+    steps: [
+      String.raw`<strong>Check the Fibonacci recurrence.</strong> Since $\alpha,\beta$ are roots of $t^2-t-1=0$, $F_n=F_{n-1}+F_{n-2}$ for all $n\ge 3$ (a true, c false), giving $F_1=1, F_3=2, F_5=5$.`,
+      String.raw`<strong>Interpolate $p(x)$.</strong> For quadratic $p$ with $p(1)=1, p(3)=2, p(5)=5$, the first differences are $1,3$ and the constant second difference is $2$, so $p(7)=5+(3+2)=10$ (d true, b false).`
+    ]
+  },
+  589: {
+    match: String.raw`f(x)=1-sin~x`,
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Take logarithms.</strong> Since $1-\sin x\ge 1-\sin 1>0$ on $[0,1]$, $\log a_n=\frac{1}{n}\sum_{k=1}^n\log\left(1-\sin\frac{k}{n}\right)\to\int_0^1\log(1-\sin x)\,dx=I\in\mathbb{R}$.`,
+      String.raw`<strong>Exponentiate.</strong> Therefore $a_n\to e^I>0$, so $\{a_n\}$ converges with $\lim_{n\to\infty} a_n\ge 0$.`
+    ]
+  },
+  590: {
+    match: String.raw`x_{1}(1+\frac{x}{n})^{n}+x_{2}(1+\frac{x}{n-1})^{n-1}`,
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Apply Cauchy's convolution mean theorem.</strong> Let $y_m=(1+x/m)^m$. Then $x_n\to x$ and $y_m\to e^x$.`,
+      String.raw`<strong>Evaluate the limit.</strong> Since $z_n=\frac{1}{n}\sum_{k=1}^n x_k y_{n+1-k}$, we have $z_n\to x e^x$ (note that option (d) repeats option (a) in the source).`
+    ]
+  },
+  591: {
+    match: String.raw`\sum_{n=1}^{\infty}\frac{a_{n}}{n^{1/4}}`,
+    answer: "True",
+    steps: [
+      String.raw`<strong>Bound $a_n$ by $\sqrt{a_n}$.</strong> Since $\sum\sqrt{a_n}$ converges, $\sqrt{a_n}\to 0$, so $0\le a_n\le\sqrt{a_n}$ for all sufficiently large $n$.`,
+      String.raw`<strong>Compare series.</strong> Thus $0\le\frac{a_n}{n^{1/4}}\le a_n\le\sqrt{a_n}$ eventually, so $\sum\frac{a_n}{n^{1/4}}$ converges by the comparison test.`
+    ]
+  },
+  592: {
+    match: String.raw`\frac{1}{n}(1 + \sqrt{2} + \sqrt[3]{3}`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Limit of the $k$-th term.</strong> We have $\lim_{k\to\infty} k^{1/k}=1$.`,
+      String.raw`<strong>Cesàro's theorem.</strong> The arithmetic mean of a sequence converging to $1$ also converges to $1$.`
+    ]
+  },
+  593: {
+    match: String.raw`5\left(-\frac{1}{2}\right)^{n}`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Simplify $a_n$.</strong> Rewrite $a_n=3+5(-1/2)^n+(-1)^n\frac{1}{4}+\frac{2}{n}$.`,
+      String.raw`<strong>Find $\liminf$ and $\limsup$.</strong> Since $5(-1/2)^n\to 0$ and $2/n\to 0$, the even terms tend to $3+\frac{1}{4}=\frac{13}{4}$ and the odd terms tend to $3-\frac{1}{4}=\frac{11}{4}$, giving $\left(\frac{11}{4},\frac{13}{4}\right)$.`
+    ]
+  },
+  594: {
+    match: String.raw`S_{1} = \frac{1}{3} - \frac{1}{2}`,
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Use the Maclaurin series for $\log(1\pm x)$.</strong> $S_1=\log\left(1+\frac{1}{3}\right)=\log\frac{4}{3}$.`,
+      String.raw`<strong>Evaluate $S_2$.</strong> $S_2=-\log\left(1-\frac{1}{4}\right)=-\log\frac{3}{4}=\log\frac{4}{3}$, so $S_1=S_2$.`
+    ]
+  },
+  595: {
+    match: String.raw`\limsup_{n \to \infty}(a_{n} + b_{n})`,
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Verify (a).</strong> Subadditivity of $\limsup$ states $\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n$ whenever the right-hand side is well-defined.`,
+      String.raw`<strong>Eliminate (c) and (d).</strong> $\liminf$ is superadditive ($\liminf(a_n+b_n)\ge\liminf a_n+\liminf b_n$), disproving (c); (d) is false in general. (Note: if $\limsup$ of a set in (b) denotes $\sup$, then $\sup(E+F)=\sup E+\sup F$ also makes (b) true.)`
+    ]
+  },
+  596: {
+    match: String.raw`(\frac{2^{2n}+3^{2n}}{6^{n}})^{1/n}`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Factor out the dominant term.</strong> $\left(\frac{4^n+9^n}{6^n}\right)^{1/n}=\frac{9}{6}\left(1+\left(\frac{4}{9}\right)^n\right)^{1/n}$.`,
+      String.raw`<strong>Take the limit.</strong> Since $(4/9)^n\to 0$, we obtain $L=\frac{9}{6}=\frac{3}{2}$.`
+    ]
+  },
+  597: {
+    match: String.raw`a_{n}=\frac{(3+(-1)^{n})^{n}}{4^{n}}`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Find the radius of convergence.</strong> For even $n$, $a_n=1$; for odd $n$, $a_n=2^{-n}$. Thus $\limsup a_n^{1/n}=1$, so $R=1$.`,
+      String.raw`<strong>Test endpoints $x=\pm 1$.</strong> At $x=\pm 1$, the even terms are $a_{2k}(\pm 1)^{2k}=1\not\to 0$, so the series diverges at both endpoints. Hence it converges iff $x\in(-1,1)$.`
+    ]
+  },
+  598: {
+    match: String.raw`x_{n}=\frac{1+2^{a}+\cdots+n^{a}}{n^{a+1}}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Express as a Riemann sum.</strong> $x_n=\frac{1}{n}\sum_{k=1}^n\left(\frac{k}{n}\right)^a$.`,
+      String.raw`<strong>Integrate.</strong> As $n\to\infty$, $x_n\to\int_0^1 t^a\,dt=\frac{1}{1+a}$.`
+    ]
+  },
+  599: {
+    match: String.raw`\frac{n}{2n+1}\sin(\frac{2\pi}{3}n)`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Find the values of $\sin(2\pi n/3)$.</strong> Depending on $n\bmod 3$, $\sin(2\pi n/3)$ cycles through $\frac{\sqrt{3}}{2}, -\frac{\sqrt{3}}{2}, 0$.`,
+      String.raw`<strong>Compute $\limsup a_n$.</strong> Since $\frac{n}{2n+1}\to\frac{1}{2}$, the largest subsequential limit is $\frac{1}{2}\cdot\frac{\sqrt{3}}{2}=\frac{\sqrt{3}}{4}$.`
+    ]
+  },
+  600: {
+    match: "x_{n+1}=ax_{n}+(1-a)x_{n-1}",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Compute consecutive differences.</strong> $x_{n+1}-x_n=(a-1)(x_n-x_{n-1})=\dots=(a-1)^n(x_1-x_0)$.`,
+      String.raw`<strong>Determine convergence.</strong> Since $x_1\neq x_0$, $x_n=x_0+(x_1-x_0)\sum_{k=0}^{n-1}(a-1)^k$ converges iff $|a-1|<1\iff a\in(0,2)$.`
+    ]
+  },
+  601: {
+    match: "converges at $x=-3$ and diverges at $x=6$",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Check P.</strong> Convergence at $x=-3$ implies $R\ge 3$, so the series converges at $x=-1$, meaning $\sum(-1)^n a_n$ converges (P true).`,
+      String.raw`<strong>Check Q.</strong> At $x=-4$, $\sum_{n=2}^\infty\frac{(-1)^n(-4)^n}{4^n\log_e n}=\sum_{n=2}^\infty\frac{1}{\log_e n}$ diverges, so $-4$ is not in the interval of convergence (Q false).`
+    ]
+  },
+  602: {
+    match: String.raw`\left(\frac{n^{3}}{4^{n}}\right)x^{5n}`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Apply the root test.</strong> $\left|\frac{n^3}{4^n}x^{5n}\right|^{1/n}=\frac{n^{3/n}}{4}|x|^5\to\frac{|x|^5}{4}$.`,
+      String.raw`<strong>Solve for $|x|$.</strong> Convergence requires $\frac{|x|^5}{4}<1\iff |x|<\sqrt[5]{4}$, so $R=\sqrt[5]{4}$.`
+    ]
+  },
+  603: {
+    match: String.raw`y_{n+1}=\sqrt{x_{n}y_{n}}`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Apply AM–GM.</strong> For all $n\ge 1$, $y_n\le y_{n+1}\le x_{n+1}\le x_n$, so $(x_n)$ decreases and $(y_n)$ increases, both bounded in $[1/2,1]$. Hence both converge.`,
+      String.raw`<strong>Equate the limits.</strong> Taking limits in $x_{n+1}=\frac{x_n+y_n}{2}$ gives $L_x=\frac{L_x+L_y}{2}\implies L_x=L_y$.`
+    ]
+  },
+  604: {
+    match: String.raw`a_{n}=\frac{3^{n}+3}{5^{n}-5}`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Test $\sum a_n$.</strong> Since $a_n\sim(3/5)^n$ and $3/5<1$, $\sum a_n$ converges by limit comparison.`,
+      String.raw`<strong>Test $\sum b_n$.</strong> Since $b_n=(1+n^2)^{-1/4}\sim n^{-1/2}$ and $1/2\le 1$, $\sum b_n$ diverges.`
+    ]
+  },
+  605: {
+    match: String.raw`\frac{1}{n^{m}(1+\frac{1}{n^{p}})}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Analyze both regimes of $p$.</strong> If $p\ge 0$, then $n^m(1+n^{-p})\sim c n^m$, so the series converges iff $m>1$. If $p<0$, then $n^m(1+n^{-p})\sim n^{m-p}$, which also converges whenever $m>1$ (since $m-p>m>1$).`,
+      String.raw`<strong>Eliminate (B), (C), (D).</strong> For $p\ge 0$ and $m\le 1$, the general term is $\sim c n^{-m}$ with $m\le 1$, so the series diverges.`
+    ]
+  },
+  606: {
+    match: String.raw`a_{3m-2}=\frac{1}{2m-1}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Group $S$ in triples.</strong> For each $m\ge 1$, $a_{3m-2}+a_{3m-1}+a_{3m}=\left(\frac{1}{2m-1}-\frac{1}{4m-2}\right)-\frac{1}{4m}=\frac{1}{2(2m-1)}-\frac{1}{2(2m)}$.`,
+      String.raw`<strong>Compare with $T$.</strong> Summing over $m\ge 1$ gives $S=\frac{1}{2}\left(1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4}+\dots\right)=\frac{1}{2}T$, so $T=2S$ with $S=\frac{1}{2}\ln 2\neq 0$.`
+    ]
+  },
+  607: {
+    match: String.raw`\frac{\sqrt{n+1}-\sqrt{n}}{k(\ln k)^{2}}`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Factor out the $n$-dependent term.</strong> The expression equals $(\sqrt{n+1}-\sqrt{n})\sum_{k=2}^n\frac{1}{k(\ln k)^2}$.`,
+      String.raw`<strong>Take the limit.</strong> Since $\sum_{k=2}^\infty\frac{1}{k(\ln k)^2}<\infty$ (integral test) and $\sqrt{n+1}-\sqrt{n}=\frac{1}{\sqrt{n+1}+\sqrt{n}}\to 0$, the limit is $0$.`
+    ]
+  },
+  608: {
+    match: String.raw`P=\{n\in\mathbb{N}:x_{n}>x_{m}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>If $P$ is infinite.</strong> Listing the elements of $P$ in increasing order $n_1<n_2<\dots$ gives $x_{n_1}>x_{n_2}>\dots$, a strictly decreasing subsequence (C true, D false).`,
+      String.raw`<strong>If $P$ is finite.</strong> Pick $n_1>\max P$. Since $n_1\notin P$, there exists $n_2>n_1$ with $x_{n_2}\ge x_{n_1}$; repeating inductively produces a monotonically increasing subsequence (A true, B false).`
+    ]
+  },
+  609: {
+    match: String.raw`\frac{1}{(4n-3)(4n+1)}`,
+    answer: "0.25",
+    steps: [
+      String.raw`<strong>Partial fractions.</strong> $\frac{1}{(4n-3)(4n+1)}=\frac{1}{4}\left(\frac{1}{4n-3}-\frac{1}{4n+1}\right)$.`,
+      String.raw`<strong>Telescope.</strong> The $N$-th partial sum is $\frac{1}{4}\left(1-\frac{1}{4N+1}\right)\to\frac{1}{4}=0.25$.`
+    ]
+  },
+  610: {
+    match: String.raw`\frac{1}{3}+\frac{x}{5}+\frac{x^{2}}{3^{2}}`,
+    answer: "3.00",
+    steps: [
+      String.raw`<strong>Compute $\limsup |a_n|^{1/n}$.</strong> For even $n=2k$, $a_{2k}=3^{-(k+1)}$ gives $a_{2k}^{1/2k}\to 3^{-1/2}$; for odd $n=2k+1$, $a_{2k+1}=5^{-(k+1)}$ gives $a_{2k+1}^{1/(2k+1)}\to 5^{-1/2}$.`,
+      String.raw`<strong>Find $r^2$.</strong> Thus $\frac{1}{r}=\max(3^{-1/2},5^{-1/2})=3^{-1/2}$, giving $r=\sqrt{3}$ and $r^2=3.00$.`
+    ]
+  },
+  611: {
+    match: String.raw`\left(\frac{1}{n}-\sin\left(\frac{1}{n}\right)\right)^{p}`,
+    answer: "$p > \\frac{1}{3}$",
+    steps: [
+      String.raw`<strong>Taylor expansion.</strong> As $n\to\infty$, $\frac{1}{n}-\sin\left(\frac{1}{n}\right)=\frac{1}{6n^3}+O\left(\frac{1}{n^5}\right)\sim\frac{1}{6n^3}$.`,
+      String.raw`<strong>Apply the $p$-series test.</strong> Thus the $n$-th term is $\sim 6^{-p}n^{-3p}$, which converges iff $3p>1$, i.e., $p>\frac{1}{3}$.`
+    ]
+  },
+  612: {
+    match: "a_{n}=2a_{n-2}+a_{n-1}",
+    answer: "$a_n = \\frac{2^{n+1} + (-1)^n}{3}$",
+    steps: [
+      String.raw`<strong>Solve the characteristic equation.</strong> $r^2-r-2=(r-2)(r+1)=0$ gives $a_n=A\cdot 2^n + B(-1)^n$.`,
+      String.raw`<strong>Apply initial conditions.</strong> $a_0=A+B=1$ and $a_1=2A-B=1$ yield $A=\frac{2}{3}, B=\frac{1}{3}$, so $a_n=\frac{2^{n+1}+(-1)^n}{3}$.`
+    ]
+  },
+  613: {
+    match: String.raw`\sum_{n\ge1}\sqrt{\frac{a_{n}}{n}}`,
+    answer: "(a) False, (b) True",
+    steps: [
+      String.raw`<strong>(a) Counterexample.</strong> Take $a_n=\frac{1}{n(\log(n+1))^2}$ (convergent); then $\sqrt{\frac{a_n}{n}}=\frac{1}{n\log(n+1)}$, whose series diverges.`,
+      String.raw`<strong>(b) Proof via Cauchy–Schwarz.</strong> $\sum_{n=1}^N\frac{\sqrt{a_n}}{n}\le\left(\sum_{n=1}^N a_n\right)^{1/2}\left(\sum_{n=1}^N\frac{1}{n^2}\right)^{1/2}<\infty$, so the series converges.`
+    ]
+  },
+  614: {
+    match: String.raw`\sum_{n=1}^{\infty}\frac{g(n)}{n^{2}}<\infty`,
+    answer: "(1)",
+    steps: [
+      String.raw`<strong>Lower bound on dyadic blocks.</strong> For each $k\ge 1$, consider the $2^k$ indices $n\in\{2^k,\dots,2^{k+1}-1\}$. Since $g$ is injective, at most $2^{k-1}$ of these indices can satisfy $g(n)\le 2^{k-1}$, so at least $2^{k-1}$ satisfy $g(n)>2^{k-1}$.`,
+      String.raw`<strong>Prove divergence.</strong> Thus $\sum_{n=2^k}^{2^{k+1}-1}\frac{g(n)}{n^2}\ge 2^{k-1}\cdot\frac{2^{k-1}}{(2^{k+1})^2}=\frac{1}{16}$ for every $k\ge 1$, so $\sum\frac{g(n)}{n^2}=\infty$. Hence there are $0$ such bijections.`
+    ]
+  },
+  615: {
+    match: String.raw`\prod_{k=2}^{n}(1-\frac{1}{k^{2}})`,
+    answer: "(1)",
+    steps: [
+      String.raw`<strong>Factor and telescope.</strong> $\prod_{k=2}^n\frac{(k-1)(k+1)}{k^2}=\frac{1\cdot 3}{2^2}\cdot\frac{2\cdot 4}{3^2}\cdots\frac{(n-1)(n+1)}{n^2}=\frac{n+1}{2n}$.`,
+      String.raw`<strong>Take the limit.</strong> $\lim_{n\to\infty}\frac{n+1}{2n}=\frac{1}{2}$.`
+    ]
+  },
+  616: {
+    match: String.raw`a+b+c = \frac{3}{2}`,
+    answer: "(4)",
+    steps: [
+      String.raw`<strong>Use the AP condition.</strong> Since $a<b<c$ are in A.P. with sum $3/2$, we have $b=\frac{1}{2}$, $a=\frac{1}{2}-d$, and $c=\frac{1}{2}+d$ for some $d>0$.`,
+      String.raw`<strong>Use the GP condition.</strong> $b^4=a^2 c^2\implies\frac{1}{16}=\left(\frac{1}{4}-d^2\right)^2\implies\frac{1}{4}-d^2=-\frac{1}{4}$ (as $d>0$). Thus $d=\frac{1}{\sqrt{2}}$ and $a=\frac{1}{2}-\frac{1}{\sqrt{2}}$.`
+    ]
+  },
+  617: {
+    match: String.raw`x_{n+1} = \alpha x_n + (1-\alpha)x_{n-1}`,
+    answer: "(2)",
+    steps: [
+      String.raw`<strong>Find an invariant linear combination.</strong> Rearranging gives $x_{n+1}+(1-\alpha)x_n = x_n+(1-\alpha)x_{n-1}=\dots=x_1+(1-\alpha)x_0$.`,
+      String.raw`<strong>Take limits.</strong> Letting $n\to\infty$ gives $(2-\alpha)l=(1-\alpha)x_0+x_1$, so $l=\frac{(1-\alpha)x_0+x_1}{2-\alpha}$.`
+    ]
+  },
+  618: {
+    match: String.raw`7 \cdot 10 \cdot 13`,
+    answer: "(1)",
+    steps: [
+      String.raw`<strong>Ratio test.</strong> $\frac{a_{n+1}}{a_n}=\frac{3n+3}{3n+7}x\to x$, so the series converges for $0<x<1$ and diverges for $x>1$.`,
+      String.raw`<strong>Check $x=1$ via Raabe's test.</strong> $n\left(\frac{a_n}{a_{n+1}}-1\right)=n\left(\frac{3n+7}{3n+3}-1\right)=\frac{4n}{3n+3}\to\frac{4}{3}>1$, so it also converges at $x=1$.`
+    ]
+  },
+  619: {
+    match: String.raw`\sum_{n=1}^{\infty} \frac{f(n)}{n^2} < +\infty`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Dyadic block lower bound.</strong> In each block $\{2^k,\dots,2^{k+1}-1\}$, at least $2^{k-1}$ indices have $f(n)>2^{k-1}$ by injectivity, so the block sum is at least $\frac{2^{k-1}\cdot 2^{k-1}}{(2^{k+1})^2}=\frac{1}{16}$.`,
+      String.raw`<strong>Conclusion.</strong> Hence $\sum_{n=1}^\infty\frac{f(n)}{n^2}$ always diverges, so there are zero such bijective maps.`
+    ]
+  },
+  620: {
+    match: String.raw`\left(1 - \frac{1}{2^2}\right) \left(1 - \frac{1}{3^2}\right)`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Telescope the finite product.</strong> $\prod_{k=2}^n\frac{(k-1)(k+1)}{k^2}=\frac{n+1}{2n}$.`,
+      String.raw`<strong>Take the limit.</strong> $S=\lim_{n\to\infty}\frac{n+1}{2n}=\frac{1}{2}$.`
+    ]
+  },
+  621: {
+    match: String.raw`\frac{1}{n^{1+(1/n)}}`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Test Series I.</strong> Since $n^{1/n}\to 1$, $\frac{1}{n^{1+1/n}}=\frac{1}{n\cdot n^{1/n}}\sim\frac{1}{n}$, so Series I diverges.`,
+      String.raw`<strong>Test Series II.</strong> $\frac{1}{n^{1-n}}=n^{n-1}\to\infty\neq 0$, so Series II diverges.`
+    ]
+  },
+  622: {
+    match: String.raw`(3^n + 5^n + 7^n)^{\frac{1}{n}}`,
+    answer: "7",
+    steps: [
+      String.raw`<strong>Factor out $7^n$.</strong> $(3^n+5^n+7^n)^{1/n}=7\left((3/7)^n+(5/7)^n+1\right)^{1/n}$.`,
+      String.raw`<strong>Take the limit.</strong> Since $1\le (3/7)^n+(5/7)^n+1\le 3$, the $n$-th root tends to $1$, giving limit $7$.`
+    ]
+  },
+  623: {
+    match: String.raw`\cos\left(\frac{\pi}{4}\right) \cos\left(\frac{\pi}{8}\right)`,
+    answer: "1",
+    steps: [
+      String.raw`<strong>Apply the double-angle identity repeatedly.</strong> Multiplying and dividing by $2^n\sin\left(\frac{\pi}{2^{n+1}}\right)$ collapses the product to $\frac{\sin(\pi/2)}{2^n\sin(\pi/2^{n+1})}=\frac{1}{2^n\sin(\pi/2^{n+1})}$.`,
+      String.raw`<strong>Take the limit.</strong> As $n\to\infty$, $2^n\sin\left(\frac{\pi}{2^{n+1}}\right)=\frac{\pi}{2}\cdot\frac{\sin(\pi/2^{n+1})}{\pi/2^{n+1}}\to\frac{\pi}{2}$. Multiplying by $\frac{\pi}{2}$ gives $1$.`
+    ]
+  },
+  624: {
+    match: String.raw`\sigma_m = \frac{1}{m} \sum_{n=1}^{m} s_n`,
+    answer: "1",
+    steps: [
+      String.raw`<strong>Evaluate even and odd terms.</strong> For even $n$, $s_n=\frac{1}{2^{n+1}}(2^{n-1}-1)=\frac{1}{4}-\frac{1}{2^{n+1}}\to\frac{1}{4}$. For odd $n$, $s_n=\frac{1}{2^n}(2^n-1)=1-\frac{1}{2^n}\to 1$.`,
+      String.raw`<strong>Find the Cesàro limit.</strong> Because half the terms tend to $1/4$ and half tend to $1$, $\sigma_m\to\frac{1/4+1}{2}=\frac{5}{8}$. A convergent sequence has exactly $1$ limit point.`
+    ]
+  },
+  625: {
+    match: String.raw`\left|b-\frac{a_{n_{k}}}{1+|a_{n_{k}}|}\right|`,
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Verify (d).</strong> The sequence $y_n=\frac{a_n}{1+|a_n|}$ lies in $(-1,1)$, so by Bolzano–Weierstrass it has a limit point $b\in[-1,1]$. Choosing $n_1<n_2<\dots$ with $|b-y_{n_k}|<2^{-k}$ makes $\sum_{k\ge 1}|b-y_{n_k}|<\infty$.`,
+      String.raw`<strong>Eliminate (a), (b), (c).</strong> Take $a_n=1$ for all $n$ (so $y_n=1/2$): (a) and (b) diverge; take $y_n=(-1)^n/2$ to disprove (c) (since $|b-y_n|$ alternates between two values, one of which is $\ge 1/2$).`
+    ]
+  },
+  626: {
+    match: String.raw`\liminf_{n\rightarrow\infty}(f(n)+n)\in\mathbb{N}`,
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Check (c) and (d).</strong> Since $f(n)\ge 1$, we have $f(n)+n\ge n+1\to\infty$, so $\liminf(f(n)+n)=\limsup(f(n)+n)=\infty\notin\mathbb{N}$. Thus (c) is false and (d) is true.`,
+      String.raw`<strong>Confirm (a) and (b).</strong> Since $f(\mathbb{N})$ is a finite subset of $\mathbb{N}$, both $\limsup f(n)$ and $\liminf f(n)$ belong to $f(\mathbb{N})\subseteq\mathbb{N}$.`
+    ]
+  },
+  627: {
+    match: String.raw`\frac{[1+(-1)^{n}]\sqrt{n}+\log n}{n^{3/2}}`,
+    answer: "(a), (d)",
+    steps: [
+      String.raw`<strong>Verify (a) and (d).</strong> (a) converges by Leibniz's alternating series test. In (d), $\frac{(-1)^n\sqrt{n}+1}{n^{3/2}}=\frac{(-1)^n}{n}+\frac{1}{n^{3/2}}$, a sum of two convergent series (assuming "is convergent" was omitted in the source).`,
+      String.raw`<strong>Eliminate (b) and (c).</strong> In (b), $\frac{1}{\sqrt{n}+n}\sim\frac{1}{n}$ (not absolutely convergent). In (c), the nonnegative even terms are $\ge\frac{2}{n}$, so the series diverges.`
+    ]
+  },
+  628: {
+    match: String.raw`\frac{\log^{2}n}{n^{2}}`,
+    answer: "(a) divergent, (b) convergent, (c) convergent, (d) convergent",
+    steps: [
+      String.raw`<strong>(a) and (c).</strong> By the integral test, $\sum\frac{1}{n(\log n)^p}$ converges iff $p>1$, so (a) ($p=1$) diverges and (c) ($p=2$) converges.`,
+      String.raw`<strong>(b) and (d).</strong> For (b), $\frac{\log^2 n}{n^2}\le\frac{1}{n^{3/2}}$ for large $n$ (convergent). For (d), $\frac{\sqrt{n+1}-\sqrt{n}}{n}=\frac{1}{n(\sqrt{n+1}+\sqrt{n})}\sim\frac{1}{2n^{3/2}}$ (convergent).`
+    ]
+  },
+  629: {
+    match: String.raw`a_{n}=(2^{n}+3^{n})^{1/n}`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Find $\lim a_n$.</strong> $a_n=3(1+(2/3)^n)^{1/n}\to 3$, so $\frac{1}{a_n}\to\frac{1}{3}$.`,
+      String.raw`<strong>Apply Cesàro's theorem.</strong> $\frac{1}{n}\sum_{i=1}^n\frac{1}{a_i}\to\frac{1}{3}$, hence $b_n\to 3$.`
+    ]
+  },
+  630: {
+    match: String.raw`\limsup_{n\rightarrow\infty}\frac{1}{a_{n}}=\frac{1}{\liminf_{n\rightarrow\infty}a_{n}}`,
+    answer: "False",
+    steps: [
+      String.raw`<strong>Check the zero-$\liminf$ edge case.</strong> Take $a_n=1/n$, which is a bounded sequence of positive real numbers.`,
+      String.raw`<strong>Conclusion.</strong> Then $\liminf_{n\to\infty} a_n=0$, so the right-hand side $\frac{1}{0}$ is undefined as a real number (though the identity holds whenever $\liminf a_n>0$).`
+    ]
+  },
+  631: {
+    match: String.raw`\sum\frac{1}{n}a_{n}`,
+    answer: "(C), (D)",
+    steps: [
+      String.raw`<strong>Verify (C) and (D).</strong> If $\sum a_n^2<\infty$, Cauchy–Schwarz gives $\sum\frac{|a_n|}{n}\le(\sum a_n^2)^{1/2}(\sum n^{-2})^{1/2}<\infty$ (C true). If $\sum|a_n|<\infty$, then $\frac{|a_n|}{n}\le|a_n|$ gives (D).`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> $a_n=(-1)^n/\sqrt{n}$ disproves (A), and $a_n=1/n$ disproves (B).`
+    ]
+  },
+  632: {
+    match: String.raw`\frac{a_{1}+2a_{2}+3a_{3}+\cdots+na_{n}}{n^{2}}`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Apply Stolz–Cesàro theorem.</strong> Set $X_n=\sum_{k=1}^n k a_k$ and $Y_n=n^2$. Since $Y_n$ is strictly increasing to $+\infty$, check the ratio of differences.`,
+      String.raw`<strong>Evaluate the limit.</strong> $\frac{X_n-X_{n-1}}{Y_n-Y_{n-1}}=\frac{n a_n}{2n-1}\to\frac{a}{2}$ as $n\to\infty$, hence $b_n=\frac{X_n}{Y_n}\to\frac{a}{2}$.`
+    ]
+  },
+  633: {
+    match: String.raw`\sum_{n=0}^\infty \frac{5n + 1}{(2n + 1)!}`,
+    answer: "$\\frac{e + 4e^{-1}}{2}$",
+    steps: [
+      String.raw`<strong>Rewrite the numerator in terms of $2n+1$.</strong> Write $5n+1=\frac{5}{2}(2n+1)-\frac{3}{2}$, so $\sum_{n=0}^\infty\frac{5n+1}{(2n+1)!}=\frac{5}{2}\sum_{n=0}^\infty\frac{1}{(2n)!}-\frac{3}{2}\sum_{n=0}^\infty\frac{1}{(2n+1)!}$.`,
+      String.raw`<strong>Use hyperbolic series.</strong> This equals $\frac{5}{2}\cosh 1-\frac{3}{2}\sinh 1=\frac{5(e+e^{-1})-3(e-e^{-1})}{4}=\frac{e+4e^{-1}}{2}$.`
+    ]
+  },
+  634: {
+    match: String.raw`f(x) = \sin^2 x`,
+    answer: "(a), (b)",
+    steps: [
+      String.raw`<strong>Verify (a) and (b).</strong> $f'(x)=\sin 2x$ is bounded on $(0,\infty)$, so $\sin^2 x$ is Lipschitz and hence uniformly continuous (a true). Any uniformly continuous $f:(0,\infty)\to\mathbb{R}$ maps Cauchy sequences to Cauchy sequences, so $\lim_{x\to 0^+}f(x)$ exists (b true).`,
+      String.raw`<strong>Eliminate (c).</strong> $f(x)=\sin^2 x$ is uniformly continuous on $(0,\infty)$ yet $\lim_{x\to\infty}\sin^2 x$ does not exist.`
+    ]
+  },
+  635: {
+    match: String.raw`e^\pi > \pi^e`,
+    answer: "(a), (c)",
+    steps: [
+      String.raw`<strong>Verify (a) and disprove (b).</strong> Let $g(x)=\frac{x}{e}-\log x$ on $(0,\infty)$. Then $g'(x)=\frac{1}{e}-\frac{1}{x}$ vanishes only at $x=e$, where $g$ attains its global minimum $g(e)=0$. Thus $\log x\le\frac{x}{e}$ for all $x>0$ (a true, b false).`,
+      String.raw`<strong>Deduce (c).</strong> Setting $x=\pi\neq e$ gives $\log\pi<\frac{\pi}{e}\implies e\log\pi<\pi\implies \pi^e<e^\pi$.`
+    ]
+  },
+  636: {
+    match: "C_0^2 + 3C_1^2 + \\cdots + (2n + 1)C_n^2",
+    answer: "$(n+1)\\binom{2n}{n}$",
+    steps: [
+      String.raw`<strong>Use symmetry $C_r=C_{n-r}$.</strong> Let $S=\sum_{r=0}^n(2r+1)C_r^2$. Reversing the index $r\mapsto n-r$ gives $S=\sum_{r=0}^n(2n-2r+1)C_r^2$.`,
+      String.raw`<strong>Add both expressions.</strong> $2S=2(n+1)\sum_{r=0}^n C_r^2=2(n+1)\binom{2n}{n}$, so $S=(n+1)\binom{2n}{n}$.`
+    ]
+  },
+  637: {
+    match: String.raw`\sum_{n=0}^{\infty} \frac{5n + 1}{(2n + 1)!}`,
+    answer: "$\\frac{e + 4e^{-1}}{2}$",
+    steps: [
+      String.raw`<strong>Split the numerator.</strong> $5n+1=\frac{5}{2}(2n+1)-\frac{3}{2}$, giving $\frac{5}{2}\cosh 1-\frac{3}{2}\sinh 1$.`,
+      String.raw`<strong>Simplify.</strong> Substituting $\cosh 1=\frac{e+e^{-1}}{2}$ and $\sinh 1=\frac{e-e^{-1}}{2}$ gives $\frac{e+4e^{-1}}{2}$.`
+    ]
+  },
+  638: {
+    match: String.raw`\sum_{n=1}^{N} [\sqrt{n}]`,
+    answer: "$\\frac{(k+1)(4k^2+5k+6)}{6}$",
+    steps: [
+      String.raw`<strong>Group by constant value $m=[\sqrt{n}]$.</strong> For each $1\le m\le k$, there are $(m+1)^2-m^2=2m+1$ integers $n$ with $[\sqrt{n}]=m$, plus the single term $n=(k+1)^2$ giving $k+1$.`,
+      String.raw`<strong>Sum the polynomial.</strong> $(k+1)+\sum_{m=1}^k(2m^2+m)=(k+1)+\frac{k(k+1)(2k+1)}{3}+\frac{k(k+1)}{2}=\frac{(k+1)(4k^2+5k+6)}{6}$.`
+    ]
+  },
+  639: {
+    match: String.raw`\sum_{n=1}^{\infty} a_n^{3/2}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> If $\sum a_n<\infty$, then $a_n\le 1$ eventually, so $a_n^5\le a_n$ and $\sum a_n^5<\infty$ (A true). For (C), Hölder's inequality with $p=3/2, q=3$ gives $\sum\frac{a_n}{n}\le(\sum a_n^{3/2})^{2/3}(\sum n^{-3})^{1/3}<\infty$.`,
+      String.raw`<strong>Eliminate (B).</strong> $a_n=1/n$ has $\sum a_n^5<\infty$ while $\sum a_n=\infty$.`
+    ]
+  },
+  640: {
+    match: "3C_1 + 7C_2 + 11C_3",
+    answer: "$(2n-1)2^n + 1$",
+    steps: [
+      String.raw`<strong>Write the general term.</strong> The sum is $\sum_{r=1}^n (4r-1)C_r = 4\sum_{r=1}^n r\binom{n}{r} - \sum_{r=1}^n \binom{n}{r}$.`,
+      String.raw`<strong>Evaluate standard binomial sums.</strong> Using $\sum_{r=1}^n r\binom{n}{r}=n2^{n-1}$ and $\sum_{r=1}^n\binom{n}{r}=2^n-1$, we get $2n2^n-(2^n-1)=(2n-1)2^n+1$.`
+    ]
+  },
+  641: {
+    match: String.raw`\frac{1}{5} + \frac{1}{3} \cdot \frac{1}{5^3}`,
+    answer: "$\\frac{1}{2}\\ln\\frac{3}{2}$",
+    steps: [
+      String.raw`<strong>Recognize the $\operatorname{artanh}$ series.</strong> For $|x|<1$, $\sum_{k=0}^\infty\frac{x^{2k+1}}{2k+1}=\frac{1}{2}\ln\frac{1+x}{1-x}$.`,
+      String.raw`<strong>Substitute $x=1/5$.</strong> $\frac{1}{2}\ln\frac{1+1/5}{1-1/5}=\frac{1}{2}\ln\frac{6/5}{4/5}=\frac{1}{2}\ln\frac{3}{2}$.`
+    ]
+  },
+  642: {
+    match: String.raw`\alpha = \liminf_{n \to \infty} x_n`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> By definition of $\liminf$, there always exists a subsequence $x_{n_k}\to\alpha$ (C true), and for any $\varepsilon>0$ this subsequence eventually satisfies $x_{n_k}\le\alpha+\varepsilon$ (A true).`,
+      String.raw`<strong>Eliminate (B).</strong> At most finitely many terms of $\{x_n\}$ can satisfy $x_n<\alpha-\varepsilon$, so no such subsequence exists.`
+    ]
+  },
+  643: {
+    match: String.raw`\frac{a_n}{1 + n^2 a_n}`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> Since $a_n>0$, $\frac{a_n}{1+n^2 a_n}<\frac{a_n}{n^2 a_n}=\frac{1}{n^2}$, so (B) converges by comparison.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> Taking $a_n=1/n$ makes (A) equal $\sum\frac{1}{2n}$ (divergent), and $a_n=1$ makes (C) equal $\sum\frac{1}{2}$ (divergent).`
+    ]
+  },
+  644: {
+    match: String.raw`\frac{a_n^{\frac{1}{4}}}{n^{\frac{4}{5}}}`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> $\frac{a_n}{1+a_n}\le a_n$ gives (A), and since $n\sin(1/n)\le 1$, $n a_n\sin(1/n)\le a_n$ gives (C).`,
+      String.raw`<strong>Verify (B).</strong> By Hölder's inequality with $p=4, q=4/3$, $\sum\frac{a_n^{1/4}}{n^{4/5}}\le\left(\sum a_n\right)^{1/4}\left(\sum\frac{1}{n^{16/15}}\right)^{3/4}<\infty$.`
+    ]
+  },
+  645: {
+    match: String.raw`\sin\left(x + \frac{k\pi}{2}\right)`,
+    answer: "$2^{n/2}\\sin\\left(x + \\frac{n\\pi}{4}\\right)$",
+    steps: [
+      String.raw`<strong>Use complex exponentials.</strong> Write the sum as $\operatorname{Im}\left(e^{ix}\sum_{k=0}^n\binom{n}{k}e^{ik\pi/2}\right)=\operatorname{Im}\left(e^{ix}(1+i)^n\right)$.`,
+      String.raw`<strong>Convert $1+i$ to polar form.</strong> Since $1+i=\sqrt{2}e^{i\pi/4}$, we get $\operatorname{Im}\left(2^{n/2}e^{i(x+n\pi/4)}\right)=2^{n/2}\sin\left(x+\frac{n\pi}{4}\right)$.`
+    ]
+  },
+  646: {
+    match: String.raw`\frac{1}{2 \cdot 3 \cdot 4} + \frac{1}{4 \cdot 5 \cdot 6}`,
+    answer: "$\\frac{3}{4} - \\ln 2$",
+    steps: [
+      String.raw`<strong>Partial fractions.</strong> $\frac{1}{2n(2n+1)(2n+2)}=\frac{1}{2}\left[\left(\frac{1}{2n}-\frac{1}{2n+1}\right)-\left(\frac{1}{2n+1}-\frac{1}{2n+2}\right)\right]$.`,
+      String.raw`<strong>Sum using $\ln 2$.</strong> Using $\sum_{n=1}^\infty\left(\frac{1}{2n}-\frac{1}{2n+1}\right)=1-\ln 2$ and $\sum_{n=1}^\infty\left(\frac{1}{2n+1}-\frac{1}{2n+2}\right)=\ln 2-\frac{1}{2}$, the sum is $\frac{1}{2}\left(\frac{3}{2}-2\ln 2\right)=\frac{3}{4}-\ln 2$.`
+    ]
+  },
+  647: {
+    match: String.raw`\sum_{n=1}^{\infty} |a_n|^p`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Cauchy–Schwarz gives $\sum\frac{|a_n|}{n}\le(\sum|a_n|^2)^{1/2}(\sum n^{-2})^{1/2}<\infty$ (A true). Since $a_n\to 0$, $|a_n|^p\le|a_n|^2$ eventually for all $p>2$ (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> $a_n=n^{-2/3}$ satisfies $\sum a_n^2<\infty$, while $\sum a_n^{3/2}=\sum n^{-1}=\infty$.`
+    ]
+  },
+  648: {
+    match: String.raw`1 \cdot 3 \cdot 5 \cdots (2n - 1) < n^n`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> For $n>1$, every factor $\frac{2k-1}{2k}>\frac{1}{2}$ for $k\ge 2$, proving (A). By strict AM–GM on the distinct numbers $1,3,\dots,2n-1$, $(1\cdot 3\cdots(2n-1))^{1/n}<\frac{n^2}{n}=n$, proving (C).`,
+      String.raw`<strong>Verify (B).</strong> Let $P_n=\prod_{k=1}^n\frac{2k-1}{2k}$. Since $\frac{2k-1}{2k}<\frac{2k}{2k+1}$, we have $P_n^2<P_n\prod_{k=1}^n\frac{2k}{2k+1}=\frac{1}{2n+1}$, so $P_n<\frac{1}{\sqrt{2n+1}}$.`
+    ]
+  },
+  649: {
+    match: String.raw`\frac{(n+1)^{m} + (n+2)^{m} + \dots + (n+k)^{m}}{n^{m-1}}`,
+    answer: "$\\frac{mk(k+1)}{2}$",
+    steps: [
+      String.raw`<strong>Expand by the binomial theorem.</strong> $(n+j)^m = n^m + m j n^{m-1} + O(n^{m-2})$ for each $1\le j\le k$.`,
+      String.raw`<strong>Sum and take the limit.</strong> Summing over $j=1,\dots,k$, dividing by $n^{m-1}$, and subtracting $kn$ leaves $m\sum_{j=1}^k j + O(1/n)\to\frac{mk(k+1)}{2}$.`
+    ]
+  },
+  650: {
+    match: String.raw`\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n(n+1)}`,
+    answer: "$2\\ln 2 - 1$",
+    steps: [
+      String.raw`<strong>Partial fractions.</strong> $\frac{(-1)^{n+1}}{n(n+1)}=\frac{(-1)^{n+1}}{n}+\frac{(-1)^n}{n+1}$.`,
+      String.raw`<strong>Evaluate.</strong> $\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n}+\sum_{m=2}^\infty\frac{(-1)^{m-1}}{m}=\ln 2+(\ln 2-1)=2\ln 2-1$.`
+    ]
+  },
+  651: {
+    match: "C_{0}^{2} + C_{1}^{2} + \\dots + C_{n}^{2}",
+    answer: "$\\binom{2n}{n}$",
+    steps: [
+      String.raw`<strong>Use Vandermonde's identity.</strong> Since $C_k=\binom{n}{k}=\binom{n}{n-k}$, the sum is $\sum_{k=0}^n\binom{n}{k}\binom{n}{n-k}$.`,
+      String.raw`<strong>Identify the coefficient.</strong> This equals the coefficient of $x^n$ in $(1+x)^n(1+x)^n=(1+x)^{2n}$, which is $\binom{2n}{n}$.`
+    ]
+  },
+  652: {
+    match: "a_{0} = a_{1} = 1 \\text{ and } a_{n} = a_{n-1} + a_{n-2}",
+    answer: "$F(z) = \\frac{1}{1 - z - z^2}$",
+    steps: [
+      String.raw`<strong>Multiply the recurrence by $z^n$ and sum for $n\ge 2$.</strong> $F(z)-a_0-a_1 z = z(F(z)-a_0)+z^2 F(z)$.`,
+      String.raw`<strong>Solve for $F(z)$.</strong> Substituting $a_0=a_1=1$ gives $(1-z-z^2)F(z)=1$, so $F(z)=\frac{1}{1-z-z^2}$.`
+    ]
+  },
+  653: {
+    match: String.raw`\sin \left( 2n\pi + \frac{1}{2n\pi} \right)`,
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Use periodicity of $\sin$.</strong> $\sin\left(2n\pi+\frac{1}{2n\pi}\right)=\sin\left(\frac{1}{2n\pi}\right)$.`,
+      String.raw`<strong>Take the limit.</strong> As $n\to\infty$, $\sin^2\left(\frac{1}{2n\pi}\right)\to\sin^2(0)=0$.`
+    ]
+  },
+  654: {
+    match: String.raw`[(n + 1)(n + 2)\cdots(n + n)]^{\frac{1}{n}}`,
+    answer: "$\\frac{4}{e}$",
+    steps: [
+      String.raw`<strong>Take logarithms.</strong> $\log L = \lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n\log\left(1+\frac{k}{n}\right)=\int_0^1\log(1+x)\,dx$.`,
+      String.raw`<strong>Evaluate.</strong> $\int_0^1\log(1+x)\,dx=2\log 2-1=\log(4/e)$, so $L=\frac{4}{e}$.`
+    ]
+  },
+  655: {
+    match: String.raw`\frac{1}{2 + (-1)^n n}`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> Pairing odd and even terms gives $\frac{1}{2-(2k-1)}+\frac{1}{2+2k}=\frac{5}{(3-2k)(2k+2)}\sim-\frac{5}{4k^2}$ (convergent), and the individual terms tend to $0$, so (A) converges.`,
+      String.raw`<strong>Verify (B) and (C).</strong> (B) converges by Leibniz's test since $\sqrt{n+1}-\sqrt{n}\downarrow 0$. (C) converges absolutely by comparison with $\sum n^{-3/2}$.`
+    ]
+  },
+  656: {
+    match: "C_0 + 4C_1 + 7C_2",
+    answer: "$(3n+2)2^{n-1}$",
+    steps: [
+      String.raw`<strong>Split the sum.</strong> $\sum_{r=0}^n(3r+1)C_r=3\sum_{r=0}^n r\binom{n}{r}+\sum_{r=0}^n\binom{n}{r}$.`,
+      String.raw`<strong>Evaluate.</strong> $3n2^{n-1}+2^n=(3n+2)2^{n-1}$.`
+    ]
+  },
+  657: {
+    match: String.raw`x_{n+2} = \frac{1}{3}(x_n + 2x_{n+1})`,
+    answer: "$\\frac{a + 3b}{4}$",
+    steps: [
+      String.raw`<strong>Check convergence and invariant.</strong> Since $x_{n+2}-x_{n+1}=-\frac{1}{3}(x_{n+1}-x_n)$, $\{x_n\}$ is Cauchy and converges to some $L$. Also $3x_{n+2}+x_{n+1}=3x_{n+1}+x_n=\dots=3b+a$.`,
+      String.raw`<strong>Solve for $L$.</strong> Letting $n\to\infty$ gives $4L=a+3b$, so $L=\frac{a+3b}{4}$.`
+    ]
+  },
+  658: {
+    match: String.raw`\frac{a_{mn}}{m^{2}n}`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Since $a_{mn}^2\ge 0$, Tonelli's theorem allows interchanging the order of summation in (B). For (C), $\sum_m\sum_n\frac{|a_{mn}|}{m^2 n}\le\left(\sum_m m^{-3/2}\right)\left(\sum_n n^{-3/2}\right)<\infty$, so Fubini's theorem applies.`,
+      String.raw`<strong>Eliminate (A).</strong> Setting $a_{m,m}=1, a_{m,m+1}=-1$ and $0$ otherwise gives row sums $0$ (sum $0$) and column sums $1,0,0,\dots$ (sum $1$).`
+    ]
+  },
+  659: {
+    match: String.raw`a^{-nk} \prod_{j=1}^{k} \left(a + \frac{j}{n}\right)^{n}`,
+    answer: "$e^{\\frac{k(k+1)}{2a}}$",
+    steps: [
+      String.raw`<strong>Factor $a$ from each term.</strong> The product equals $\prod_{j=1}^k\left(1+\frac{j}{an}\right)^n$.`,
+      String.raw`<strong>Take the limit.</strong> Each factor tends to $e^{j/a}$, so the finite product tends to $\exp\left(\frac{1}{a}\sum_{j=1}^k j\right)=e^{\frac{k(k+1)}{2a}}$.`
+    ]
+  },
+  660: {
+    match: String.raw`\prod_{k=1}^{n}(1 + a_{k}) \le \frac{1}{1 - S}`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Expanding $\prod_{k=1}^n(1+a_k)$ with $a_k\ge 0$ gives $1+S+\text{nonnegative terms}\ge 1+S$ (A true). By AM–GM, $\prod_{k=1}^n(1+a_k)\le\left(1+\frac{S}{n}\right)^n=\sum_{j=0}^n\binom{n}{j}\frac{S^j}{n^j}\le\sum_{j=0}^n\frac{S^j}{j!}$ (B true).`,
+      String.raw`<strong>Verify (C).</strong> For $0\le S<1$, (B) gives $\prod_{k=1}^n(1+a_k)\le\sum_{j=0}^n\frac{S^j}{j!}\le\sum_{j=0}^\infty S^j=\frac{1}{1-S}$.`
+    ]
+  },
+  661: {
+    match: "a_{0} = 0, a_{1} = 1, a_{n+1} = a_{n} + a_{n-1}",
+    answer: "$\\frac{x}{1 - x - x^2}$",
+    steps: [
+      String.raw`<strong>Form the generating function $F(x)=\sum_{n=0}^\infty a_n x^n$.</strong> Multiplying $a_{n+1}=a_n+a_{n-1}$ by $x^{n+1}$ and summing for $n\ge 1$ yields $F(x)-x=xF(x)+x^2 F(x)$.`,
+      String.raw`<strong>Solve for $F(x)$.</strong> $(1-x-x^2)F(x)=x$, so $F(x)=\frac{x}{1-x-x^2}$.`
+    ]
+  },
+  662: {
+    match: String.raw`x_{n+1} = \left(1 - \frac{1}{2n}\right)x_{n} + \frac{1}{2n}x_{n-1}`,
+    answer: "$a + (b-a)e^{-1/2}$",
+    steps: [
+      String.raw`<strong>Find consecutive differences.</strong> $x_{n+1}-x_n=-\frac{1}{2n}(x_n-x_{n-1})=\dots=\frac{(-1)^n}{2^n n!}(b-a)$.`,
+      String.raw`<strong>Sum the telescoping series.</strong> $x_n=a+(b-a)\sum_{k=0}^{n-1}\frac{(-1/2)^k}{k!}\to a+(b-a)e^{-1/2}$.`
+    ]
+  },
+  663: {
+    match: String.raw`\sum_{n=1}^\infty n^2 a_n^2 < \infty`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> In (A), $a_n\sim\frac{3}{2}n^{-3/2}$ converges by limit comparison. In (B), Cauchy–Schwarz gives $\sum a_n\le(\sum n^2 a_n^2)^{1/2}(\sum n^{-2})^{1/2}<\infty$.`,
+      String.raw`<strong>Verify (C).</strong> Telescoping $\frac{a_{k+1}}{a_k}<\frac{k^2}{(k+1)^2}$ from $k=1$ to $n-1$ yields $a_n<\frac{a_1}{n^2}$, so $\sum a_n$ converges.`
+    ]
+  },
+  664: {
+    match: "Sum to $n$ terms:",
+    answer: "$(2n-1)2^n + 1$",
+    steps: [
+      String.raw`<strong>Split the sum.</strong> $\sum_{k=1}^n (4k-1)C_k = 4\sum_{k=1}^n k\binom{n}{k}-\sum_{k=1}^n\binom{n}{k}$.`,
+      String.raw`<strong>Evaluate.</strong> $4(n2^{n-1})-(2^n-1)=(2n-1)2^n+1$.`
+    ]
+  },
+  665: {
+    match: String.raw`\frac{1\cdot 4}{5\cdot 10}`,
+    answer: "$1 - \\frac{5^{1/3}}{2}$",
+    steps: [
+      String.raw`<strong>Match with the binomial series for $(1+x)^{-1/3}$.</strong> $(1+x)^{-1/3}=1-\frac{1}{3}x+\frac{1\cdot 4}{3\cdot 6}x^2-\frac{1\cdot 4\cdot 7}{3\cdot 6\cdot 9}x^3+\dots$.`,
+      String.raw`<strong>Substitute $x=3/5$.</strong> $(8/5)^{-1/3}=1-\left(\frac{1}{5}-\frac{1\cdot 4}{5\cdot 10}+\frac{1\cdot 4\cdot 7}{5\cdot 10\cdot 15}-\dots\right)$, so the given sum is $1-(5/8)^{1/3}=1-\frac{5^{1/3}}{2}$.`
+    ]
+  },
+  666: {
+    match: String.raw`\lim_{n\to\infty} \frac{a_{n+1}}{a_{n}} = r < 1`,
+    answer: "Yes; $0$",
+    steps: [
+      String.raw`<strong>Bound $a_n$ geometrically.</strong> Pick $q\in(r,1)$. There exists $N$ such that $a_{n+1}<q a_n$ for all $n\ge N$, so $0<a_n<a_N q^{n-N}$.`,
+      String.raw`<strong>Take limits.</strong> Since $0<q<1$, $q^{n-N}\to 0$, forcing $\lim_{n\to\infty} a_n=0$.`
+    ]
+  },
+  667: {
+    match: String.raw`\frac{(n + 1)^{n}}{n^{n+ \frac{5}{4}}}`,
+    answer: "(A) Convergent, (B) Convergent",
+    steps: [
+      String.raw`<strong>Test (A).</strong> $\frac{(n+1)^n}{n^{n+5/4}}=\frac{(1+1/n)^n}{n^{5/4}}\sim\frac{e}{n^{5/4}}$, which converges since $5/4>1$.`,
+      String.raw`<strong>Test (B).</strong> $\frac{1}{\sqrt{n}}\tan\left(\frac{1}{n}\right)\sim\frac{1}{n^{3/2}}$, which converges since $3/2>1$.`
+    ]
+  },
+  668: {
+    match: String.raw`\left(1 + \frac{1}{n}\right)\left(1 + \frac{2}{n}\right) \dots`,
+    answer: "$\\frac{4}{e}$",
+    steps: [
+      String.raw`<strong>Take logarithms (reading the $1/n$ exponent on the full product).</strong> $\frac{1}{n}\sum_{k=1}^n\log\left(1+\frac{k}{n}\right)\to\int_0^1\log(1+x)\,dx=2\log 2-1$.`,
+      String.raw`<strong>Exponentiate.</strong> The limit is $e^{2\log 2-1}=\frac{4}{e}$.`
+    ]
+  },
+  669: {
+    match: String.raw`C_{0} + \frac{C_{1}}{2} + \frac{C_{2}}{3}`,
+    answer: "$\\frac{2^{n+1} - 1}{n+1}$",
+    steps: [
+      String.raw`<strong>Integrate $(1+x)^n$.</strong> Integrating $(1+x)^n=\sum_{k=0}^n C_k x^k$ from $0$ to $1$ gives $\sum_{k=0}^n\frac{C_k}{k+1}=\left[\frac{(1+x)^{n+1}}{n+1}\right]_0^1$.`,
+      String.raw`<strong>Evaluate.</strong> This equals $\frac{2^{n+1}-1}{n+1}$.`
+    ]
+  },
+  670: {
+    match: String.raw`\frac{1}{2.3} + \frac{1}{4.5} + \frac{1}{6.7}`,
+    answer: "$1 - \\ln 2$",
+    steps: [
+      String.raw`<strong>Split each term.</strong> $\frac{1}{2k(2k+1)}=\frac{1}{2k}-\frac{1}{2k+1}$.`,
+      String.raw`<strong>Compare with $\ln 2$.</strong> $\left(\frac{1}{2}-\frac{1}{3}\right)+\left(\frac{1}{4}-\frac{1}{5}\right)+\dots=1-\left(1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4}+\dots\right)=1-\ln 2$.`
+    ]
+  },
+  671: {
+    match: String.raw`1 + \frac{3}{4} + \frac{3.5}{4.8}`,
+    answer: "$2\\sqrt{2}$",
+    steps: [
+      String.raw`<strong>Match with $(1-x)^{-3/2}$.</strong> $(1-x)^{-3/2}=1+\frac{3}{2}x+\frac{3\cdot 5}{2\cdot 4}x^2+\frac{3\cdot 5\cdot 7}{2\cdot 4\cdot 6}x^3+\dots$.`,
+      String.raw`<strong>Substitute $x=1/2$.</strong> The series equals $(1-1/2)^{-3/2}=2^{3/2}=2\sqrt{2}$.`
+    ]
+  },
+  672: {
+    match: String.raw`\frac{1}{3} + \frac{1}{4}\cdot\frac{1}{2!}`,
+    answer: "$S_n = \\frac{1}{2} - \\frac{1}{(n+2)!}$; $S_\\infty = \\frac{1}{2}$",
+    steps: [
+      String.raw`<strong>Telescope the $k$-th term.</strong> For $k\ge 1$, $\frac{1}{(k+2)k!}=\frac{k+1}{(k+2)!}=\frac{(k+2)-1}{(k+2)!}=\frac{1}{(k+1)!}-\frac{1}{(k+2)!}$.`,
+      String.raw`<strong>Sum to $n$ and $\infty$.</strong> $S_n=\frac{1}{2!}-\frac{1}{(n+2)!}=\frac{1}{2}-\frac{1}{(n+2)!}$, and letting $n\to\infty$ gives $S_\infty=\frac{1}{2}$.`
+    ]
+  },
+  673: {
+    match: String.raw`n \sin(2\pi e n!)`,
+    answer: "$2\\pi$",
+    steps: [
+      String.raw`<strong>Extract the fractional part of $e n!$.</strong> Using $e=\sum_{k=0}^\infty\frac{1}{k!}$, we have $e n!=\text{integer}+\frac{1}{n+1}+O\left(\frac{1}{n^2}\right)$.`,
+      String.raw`<strong>Evaluate the limit.</strong> By $2\pi$-periodicity of $\sin$, $n\sin(2\pi e n!)=n\sin\left(\frac{2\pi}{n+1}+O\left(\frac{1}{n^2}\right)\right)\to 2\pi$.`
+    ]
+  },
+  674: {
+    match: String.raw`\sqrt{\frac{1 + 4^{n}}{1 + 5^{n}}}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> In (A), $\frac{(n+1)^n}{n^{n+3/2}}\sim e n^{-3/2}$ converges. In (C), $\sqrt{\frac{1+4^n}{1+5^n}}\sim(4/5)^{n/2}$ converges geometrically.`,
+      String.raw`<strong>Eliminate (B).</strong> The $n$-th term $\frac{n^n}{(n+1)^{n+1}}=\frac{1}{(n+1)(1+1/n)^n}\sim\frac{1}{e(n+1)}$, so (B) diverges.`
+    ]
+  },
+  675: {
+    match: "least angle being $120^{\\circ}$",
+    answer: "9",
+    steps: [
+      String.raw`<strong>Equate the sum of interior angles.</strong> $\frac{n}{2}[2(120)+5(n-1)]=180(n-2)\implies n^2-25n+144=0\implies n=9\text{ or }16$.`,
+      String.raw`<strong>Enforce convexity.</strong> Every interior angle must be $<180^\circ$. For $n=16$, the largest angle is $120^\circ+15(5^\circ)=195^\circ>180^\circ$ (invalid), whereas for $n=9$ it is $160^\circ<180^\circ$. Hence $n=9$.`
+    ]
+  },
+  676: {
+    match: "maximum number of pieces that can be obtained from a pizza",
+    answer: "29",
+    steps: [
+      String.raw`<strong>Use the lazy caterer's formula.</strong> $n$ straight cuts in general position divide a disc into $\frac{n(n+1)}{2}+1$ pieces.`,
+      String.raw`<strong>Evaluate for $n=7$.</strong> $\frac{7\times 8}{2}+1=29$.`
+    ]
+  },
+  677: {
+    match: "C_{1} + 2C_{2} + \\dots + nC_{n}",
+    answer: "$n 2^{n-1}$",
+    steps: [
+      String.raw`<strong>Differentiate $(1+x)^n$.</strong> Differentiating $(1+x)^n=\sum_{r=0}^n C_r x^r$ gives $n(1+x)^{n-1}=\sum_{r=1}^n r C_r x^{r-1}$.`,
+      String.raw`<strong>Set $x=1$.</strong> This yields $C_1+2C_2+\dots+nC_n=n2^{n-1}$.`
+    ]
+  },
+  678: {
+    match: String.raw`x_{n+1} = x_{n}^{2} + \frac{1}{4}`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Boundedness and monotonicity.</strong> By induction, $0\le x_n<\frac{1}{2}$ (since $x_n<\frac{1}{2}\implies x_n^2+\frac{1}{4}<\frac{1}{2}$), and $x_{n+1}-x_n=\left(x_n-\frac{1}{2}\right)^2>0$, so $\{x_n\}$ is strictly increasing and bounded.`,
+      String.raw`<strong>Convergence.</strong> By the Monotone Convergence Theorem, $\{x_n\}$ converges (to $1/2$). All three are true.`
+    ]
+  },
+  679: {
+    match: String.raw`1 + \frac{1 + 3}{2!} + \frac{1 + 3 + 3^2}{3!}`,
+    answer: "$\\frac{e^3 - e}{2}$",
+    steps: [
+      String.raw`<strong>Sum the geometric numerator.</strong> $1+3+\dots+3^{n-1}=\frac{3^n-1}{2}$.`,
+      String.raw`<strong>Evaluate the exponential series.</strong> $\sum_{n=1}^\infty\frac{3^n-1}{2\cdot n!}=\frac{1}{2}\left((e^3-1)-(e-1)\right)=\frac{e^3-e}{2}$.`
+    ]
+  },
+  680: {
+    match: String.raw`1 + \frac{1}{3}\frac{1}{4} + \frac{1}{5}\frac{1}{4^2}`,
+    answer: "$\\ln 3$",
+    steps: [
+      String.raw`<strong>Relate to $\ln\frac{1+x}{1-x}$.</strong> For $0<x<1$, $\frac{1}{2x}\ln\frac{1+x}{1-x}=1+\frac{x^2}{3}+\frac{x^4}{5}+\dots$.`,
+      String.raw`<strong>Substitute $x=1/2$.</strong> $\frac{1}{1}\ln\frac{3/2}{1/2}=\ln 3$.`
+    ]
+  },
+  681: {
+    match: String.raw`\frac{(-1)^n n \log n}{e^n}`,
+    answer: "(A) Conditionally convergent, (B) Divergent, (C) Absolutely convergent",
+    steps: [
+      String.raw`<strong>(A) and (B).</strong> In (A), $\frac{1}{2n+3}\downarrow 0$ gives convergence by Leibniz, while $\sum\frac{1}{2n+3}=\infty$, so conditionally convergent. In (B), $\left|\frac{n}{n+2}\right|\to 1\neq 0$, so divergent.`,
+      String.raw`<strong>(C).</strong> By the ratio test, $\sum\frac{n\log n}{e^n}$ converges, so (C) is absolutely convergent.`
+    ]
+  },
+  682: {
+    match: String.raw`\sum_{k=2}^n \frac{n!}{(n - k)!(k - 2)!}`,
+    answer: "$n(n-1)2^{n-2}$",
+    steps: [
+      String.raw`<strong>Factor out $n(n-1)$.</strong> $\frac{n!}{(n-k)!(k-2)!}=n(n-1)\binom{n-2}{k-2}$.`,
+      String.raw`<strong>Sum over $k$.</strong> Summing $\binom{n-2}{j}$ for $j=0,\dots,n-2$ gives $n(n-1)2^{n-2}$.`
+    ]
+  },
+  683: {
+    match: String.raw`\prod_{n=2}^\infty \left(1 + \frac{1}{n^2} + \frac{1}{n^4}`,
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Sum each geometric factor.</strong> $1+\frac{1}{n^2}+\frac{1}{n^4}+\dots=\frac{n^2}{(n-1)(n+1)}$.`,
+      String.raw`<strong>Telescope.</strong> $\prod_{n=2}^N\frac{n^2}{(n-1)(n+1)}=\frac{2N}{N+1}\to 2$.`
+    ]
+  },
+  684: {
+    match: String.raw`\sum_{k=1}^\infty \frac{k^2}{k!}`,
+    answer: "$2e$",
+    steps: [
+      String.raw`<strong>Split the numerator.</strong> $\frac{k^2}{k!}=\frac{k}{(k-1)!}=\frac{(k-1)+1}{(k-1)!}$.`,
+      String.raw`<strong>Sum.</strong> $\sum_{k=2}^\infty\frac{1}{(k-2)!}+\sum_{k=1}^\infty\frac{1}{(k-1)!}=e+e=2e$.`
+    ]
+  },
+  685: {
+    match: String.raw`\frac{n}{n^4 + n^2 + 1}`,
+    answer: "$\\frac{1}{2}$",
+    steps: [
+      String.raw`<strong>Factor the denominator.</strong> $n^4+n^2+1=(n^2-n+1)(n^2+n+1)$, so $\frac{n}{n^4+n^2+1}=\frac{1}{2}\left(\frac{1}{n^2-n+1}-\frac{1}{n^2+n+1}\right)$.`,
+      String.raw`<strong>Telescope.</strong> Since $(n+1)^2-(n+1)+1=n^2+n+1$, the $N$-th partial sum is $\frac{1}{2}\left(1-\frac{1}{N^2+N+1}\right)\to\frac{1}{2}$.`
+    ]
+  },
+  686: {
+    match: String.raw`A = \{t \in [-1, 1] : f(t) = t\}`,
+    answer: "Yes; $1$",
+    steps: [
+      String.raw`<strong>Contraction mapping.</strong> Since $|f(t)|\le 1$, $f$ maps the complete metric space $[-1,1]$ into itself; by MVT, $|f'(t)|\le\frac{1}{2}$ implies $|f(x)-f(y)|\le\frac{1}{2}|x-y|$.`,
+      String.raw`<strong>Conclusion.</strong> By the Banach fixed point theorem, $f$ has a unique fixed point in $[-1,1]$, so $A$ is nonempty with cardinality $1$.`
+    ]
+  },
+  687: {
+    match: String.raw`p_n(t) = \cos(n \cos^{-1} t)`,
+    answer: "$8t^4 - 8t^2 + 1$",
+    steps: [
+      String.raw`<strong>Apply double-angle identities.</strong> Let $\theta=\cos^{-1}t$ so $\cos\theta=t$. Then $\cos 2\theta=2t^2-1$.`,
+      String.raw`<strong>Compute $\cos 4\theta$.</strong> $p_4(t)=\cos 4\theta=2\cos^2 2\theta-1=2(2t^2-1)^2-1=8t^4-8t^2+1$.`
+    ]
+  },
+  688: {
+    match: String.raw`w_j(x) = \sup\{|f(u) - f(v)|`,
+    answer: "$C = \\bigcap_{n=1}^{\\infty} A_n$",
+    steps: [
+      String.raw`<strong>Characterize continuity via oscillation.</strong> $f$ is continuous at $x$ iff for every $n\in\mathbb{N}$ there exists $j\in\mathbb{N}$ such that $|f(u)-f(v)|<\frac{1}{n}$ for all $u,v\in[x-1/j,x+1/j]$, i.e., $w_j(x)<1/n$.`,
+      String.raw`<strong>Express in terms of $A_n$.</strong> Translating $\forall n\;\exists j$ gives $C=\bigcap_{n=1}^\infty\bigcup_{j=1}^\infty A_{j,n}=\bigcap_{n=1}^\infty A_n$.`
+    ]
+  },
+  689: {
+    match: String.raw`\frac{d}{dx} \int_0^x (2x - t)^n f(t) \,dt`,
+    answer: "$x^n f(x) + 2n\\int_0^x (2x - t)^{n-1} f(t)\\,dt$",
+    steps: [
+      String.raw`<strong>Apply Leibniz's integral rule.</strong> Differentiating with respect to the upper limit $x$ gives $(2x-x)^n f(x)=x^n f(x)$.`,
+      String.raw`<strong>Differentiate under the integral sign.</strong> $\frac{\partial}{\partial x}(2x-t)^n=2n(2x-t)^{n-1}$, yielding $x^n f(x)+2n\int_0^x (2x-t)^{n-1}f(t)\,dt$.`
+    ]
+  },
+  690: {
+    match: "function of bounded variation",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> A $C^1$ function has bounded derivative on compact $[-n,n]$, hence is Lipschitz and of bounded variation (B true). For a monotone function on $[0,1]$, every variation sum telescopes to $|f(1)-f(0)|$ (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> $f(x)=x\sin(\pi/x)$ ($f(0)=0$) is continuous on $[0,1]$ but not of bounded variation.`
+    ]
+  },
+  691: {
+    match: String.raw`\frac{p+\sqrt{2}}{q+\sqrt{2}} - \frac{p}{q}`,
+    answer: "(i) All irrational numbers; (ii) Only at $t = 1$",
+    steps: [
+      String.raw`<strong>Simplify $f(p/q)$.</strong> $f(p/q)=\frac{\sqrt{2}(q-p)}{q(q+\sqrt{2})}=\frac{\sqrt{2}(1-p/q)}{q+\sqrt{2}}$.`,
+      String.raw`<strong>Check limits.</strong> As $p_n/q_n\to t$, if $t$ is irrational then $q_n\to\infty$, so $f(p_n/q_n)\to 0=f(t)$ (continuous at all irrationals). At a rational $t=p/q$, irrational sequences give limit $0$, so $f$ is continuous at $t$ iff $f(p/q)=0\iff p=q\iff t=1$.`
+    ]
+  },
+  692: {
+    match: "J_a(f, g)(t) = f(t)",
+    answer: "All $a \\in \\mathbb{R}$ such that $f(a) = g(a)$",
+    steps: [
+      String.raw`<strong>Check continuity away from $a$.</strong> Since $f$ and $g$ are continuous, $J_a(f,g)$ is automatically continuous on $(-\infty,a)$ and $(a,\infty)$.`,
+      String.raw`<strong>Match one-sided limits at $a$.</strong> Left limit is $f(a)=J_a(f,g)(a)$ and right limit is $g(a)$, so $J_a(f,g)$ is continuous iff $f(a)=g(a)$.`
+    ]
+  },
+  693: {
+    match: "distance of $x$ from the nearest integer",
+    answer: "$[0, \\frac{1}{2}]$",
+    steps: [
+      String.raw`<strong>Note the range of $f$.</strong> For all $x\in\mathbb{R}$, $0\le f(x)\le\frac{1}{2}$, and $f$ is continuous with period $1$.`,
+      String.raw`<strong>Cover a full period.</strong> Every closed interval $I(k)=[k\pi,k\pi+1]$ of length $1$ contains an integer (where $f=0$) and a half-integer (where $f=1/2$), so by IVT $f(I(k))=[0,1/2]$.`
+    ]
+  },
+  694: {
+    match: String.raw`\sum_{2 \le k \le n} \frac{1}{k} \ge 5`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Use the harmonic approximation.</strong> The condition is $H_n=\sum_{k=1}^n\frac{1}{k}\ge 6$. Since $\ln(n+1)<H_n<\ln n + 1$, we have $e^5<n<e^6$.`,
+      String.raw`<strong>Estimate $n$.</strong> More precisely, $H_n\approx\ln n+\gamma\implies \ln n\approx 6-0.577=5.423\implies n\approx 227$, which lies in $(96,729]$.`
+    ]
+  },
+  695: {
+    match: String.raw`\left(1 - \frac{1}{n} + \frac{1}{n^2} - \frac{1}{n^3}\right)^n`,
+    answer: "$e^{-1}$",
+    steps: [
+      String.raw`<strong>Take logarithms.</strong> $n\log\left(1-\frac{1}{n}+O\left(\frac{1}{n^2}\right)\right)=n\left(-\frac{1}{n}+O\left(\frac{1}{n^2}\right)\right)=-1+O\left(\frac{1}{n}\right)\to -1$.`,
+      String.raw`<strong>Exponentiate.</strong> Thus the limit is $e^{-1}$.`
+    ]
+  },
+  696: {
+    match: String.raw`\frac{(n + 1)^n}{n^{\frac{3}{2} + n}}`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Both $\sum\frac{(n+1)^n}{n^{n+3/2}}$ ($\sim e n^{-3/2}$) and $\sum\frac{n\log n}{e^n}$ converge, so $|a_m-a_n|\le\sum_{k=n}^{m-1}|a_k-a_{k+1}|\to 0$, proving $\{a_n\}$ is Cauchy.`,
+      String.raw`<strong>Eliminate (A).</strong> The harmonic partial sums $a_n=\sum_{k=1}^n\frac{1}{k}$ satisfy $|a_n-a_{n+1}|\le\frac{1}{n}$ yet diverge.`
+    ]
+  },
+  697: {
+    match: "series $\\sum_{n=1}^{\\infty} a_n$ is convergent and if the series $\\sum_{n=1}^{\\infty} b_n$ is absolutely convergent",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> In (B), $\sum a_n$ converges $\implies \{a_n\}$ is bounded ($|a_n|\le M$), so $|a_n b_n|\le M|b_n|$ and $\sum a_n b_n$ converges absolutely. In (C), $|b_n|\le M$ gives $|a_n b_n|\le M a_n$, so $\sum a_n b_n$ converges absolutely.`,
+      String.raw`<strong>Eliminate (A).</strong> $a_n=b_n=(-1)^n/\sqrt{n}$ gives convergent $\sum a_n, \sum b_n$ while $\sum a_n b_n=\sum 1/n$ diverges.`
+    ]
+  },
+  698: {
+    match: String.raw`\sum_{k=1}^{n} k e^{kx}`,
+    answer: "$\\frac{n e^{(n+2)x} - (n+1)e^{(n+1)x} + e^x}{(e^x - 1)^2}$",
+    steps: [
+      String.raw`<strong>Differentiate the geometric sum.</strong> For $x\neq 0$, $\sum_{k=1}^n e^{kx}=\frac{e^{(n+1)x}-e^x}{e^x-1}$.`,
+      String.raw`<strong>Apply the quotient rule.</strong> Differentiating with respect to $x$ gives $\frac{((n+1)e^{(n+1)x}-e^x)(e^x-1)-(e^{(n+1)x}-e^x)e^x}{(e^x-1)^2}=\frac{n e^{(n+2)x}-(n+1)e^{(n+1)x}+e^x}{(e^x-1)^2}$.`
+    ]
+  },
+  699: {
+    match: String.raw`k \text{ even}} \frac{C_k}{k + 1}`,
+    answer: "$\\frac{2^n}{n+1}$",
+    steps: [
+      String.raw`<strong>Average $(1+x)^n$ and $(1-x)^n$.</strong> $\frac{(1+x)^n+(1-x)^n}{2}=\sum_{k\text{ even}} C_k x^k$.`,
+      String.raw`<strong>Integrate on $[0,1]$.</strong> $\int_0^1\frac{(1+x)^n+(1-x)^n}{2}\,dx=\frac{1}{2}\left[\frac{(1+x)^{n+1}-(1-x)^{n+1}}{n+1}\right]_0^1=\frac{2^{n+1}}{2(n+1)}=\frac{2^n}{n+1}$.`
+    ]
+  },
+  700: {
+    match: String.raw`\left(\prod_{k=1}^n(n + k)\right)^{\frac{1}{n}}`,
+    answer: "$\\frac{4}{e}$",
+    steps: [
+      String.raw`<strong>Take logarithms.</strong> $\log L = \lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n\log\left(1+\frac{k}{n}\right)=\int_0^1\log(1+x)\,dx=2\log 2-1$.`,
+      String.raw`<strong>Exponentiate.</strong> $L=e^{2\log 2-1}=\frac{4}{e}$.`
+    ]
+  },
   386: {
     match: "co-countable topology on $\\mathbb{R}$",
     answer: "(B)",
