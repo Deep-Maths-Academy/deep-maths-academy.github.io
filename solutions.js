@@ -1453,5 +1453,289 @@ const PRACTICE_SOLUTIONS = {
       String.raw`The primal maximizes with right-hand side $(6,4)$. Introduce a free multiplier $u$ for the equality and $v\le0$ for the lower-bound constraint.`,
       String.raw`The dual minimizes the right-hand side paired with the multipliers, giving $6u+4v$. Equivalently, with $w=-v\ge0$ the objective is $6u-4w$.`
     ]
-  }
+  },
+    1: {
+    match: "is compact whenever",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> For (A), the Dirichlet function $f=\mathbf{1}_{\mathbb{Q}}$ maps every compact set into $\{0,1\}$ (compact) yet is nowhere continuous. For (B), $f(x)=0$ is continuous and $K=\{0\}$ is compact, but $f^{-1}(K)=\mathbb{R}$ is not compact. For (C), $f(x)=1/x$ on $(0,1)$ sends the Cauchy sequence $x_n=1/n$ to $f(x_n)=n$, which is not Cauchy.`,
+      String.raw`<strong>Prove (D).</strong> Since $[0,\infty)$ is closed in the complete metric space $\mathbb{R}$, it is complete. Hence any Cauchy sequence $\{x_n\}$ in $[0,\infty)$ converges to some $L\in[0,\infty)$. By continuity of $f$, $f(x_n)\to f(L)$, and every convergent sequence in $\mathbb{R}$ is Cauchy.`
+    ]
+  },
+  2: {
+    match: String.raw`d(b,x) < \frac{1}{4}`,
+    answer: "Proof (a), (b), (c)",
+    steps: [
+      String.raw`<strong>(a) Nonemptiness.</strong> For each $b\in B$, the open ball $B(b,1/4)$ is nonempty. Since $A$ is dense in $X$, $S_b = A\cap B(b,1/4)\neq\emptyset$.`,
+      String.raw`<strong>(b) Disjointness.</strong> Suppose $x\in S_b\cap S_{b'}$ for distinct $b,b'\in B$. By the triangle inequality, $1=d(b,b')\le d(b,x)+d(x,b')<\frac{1}{4}+\frac{1}{4}=\frac{1}{2}$, a contradiction. Hence $S_b\cap S_{b'}=\emptyset$.`,
+      String.raw`<strong>(c) Uncountability.</strong> Choosing one element $x_b\in S_b\subseteq A$ for each $b\in B$ defines an injective map $b\mapsto x_b$ from $B$ into $A$ because the sets $S_b$ are pairwise disjoint. Since $B$ is uncountable, $A$ must be uncountable.`
+    ]
+  },
+  3: {
+    match: String.raw`A^c \text{ is finite}`,
+    answer: "(B), (C), (D)",
+    steps: [
+      String.raw`<strong>Check (A) and (B).</strong> Any two nonempty open sets have finite complements, so their intersection has finite complement and is nonempty; thus $(\mathbb{R},\tau)$ is not Hausdorff, making (A) false. The complement of any finite set is cofinite (open), so every finite set is closed, making (B) true.`,
+      String.raw`<strong>Check (C) and (D).</strong> Given an open cover $\mathcal{U}$ of $\mathbb{R}$, pick a nonempty $U_0\in\mathcal{U}$; then $\mathbb{R}\setminus U_0$ is finite, so finitely many additional sets from $\mathcal{U}$ cover it, proving compactness (C). Because no two nonempty open sets are disjoint, $\mathbb{R}$ cannot be separated, proving connectedness (D).`
+    ]
+  },
+  4: {
+    match: "consisting of exactly four elements",
+    answer: "9",
+    steps: [
+      String.raw`<strong>Structure of a $4$-element topology.</strong> Every topology on $X=\{1,2,3\}$ contains $\emptyset$ and $X$, so it has the form $\{\emptyset, A, B, X\}$ with distinct nonempty proper subsets $A,B$ closed under $\cup$ and $\cap$.`,
+      String.raw`<strong>Count both cases.</strong> If $A$ and $B$ are nested ($\emptyset\subset\{a\}\subset\{a,b\}\subset X$), there are $3\times 2=6$ chains. If $A$ and $B$ are incomparable, closure forces $A\cap B=\emptyset$ and $A\cup B=X$, giving $\binom{3}{1}=3$ complementary partitions $\{\emptyset,\{a\},X\setminus\{a\},X\}$.`,
+      String.raw`<strong>Total.</strong> Adding both cases gives $6+3=9$ distinct topologies.`
+    ]
+  },
+  5: {
+    match: "continuous and bijective mapping",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Prove (C).</strong> Let $F\subseteq X$ be closed. Since $X$ is compact, $F$ is compact; since $f$ is continuous, $f(F)$ is compact in the Hausdorff space $Y$, hence closed. Thus $f$ is a closed continuous bijection, so $f^{-1}$ is continuous and $f$ is a homeomorphism.`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> The identity map from a finite discrete space to a finite indiscrete space disproves (A), from discrete $[0,1]$ to usual $[0,1]$ disproves (B), and from discrete $\mathbb{R}$ to usual $\mathbb{R}$ disproves (D).`
+    ]
+  },
+  6: {
+    match: String.raw`(x - n)^2 + y^2 = \frac{1}{n^2}`,
+    answer: "(A), (D)",
+    steps: [
+      String.raw`<strong>Compactness.</strong> Each circle $C_n$ has center $(n,0)$ and radius $r_n=1/n$. Since $(n,1/n)\in S$ for all $n\ge 1$, $S$ is unbounded in $\mathbb{R}^2$, hence not compact. Thus (A) is true and (B) is false.`,
+      String.raw`<strong>Connectedness.</strong> The $x$-projection of $C_n$ is $I_n=[n-1/n, n+1/n]$. We have $I_1=[0,2]$ and $I_2=[3/2,5/2]$, whereas for all $n\ge 3$, $n-1/n\ge 8/3 > 2.6 > 5/2$. The disjoint open half-planes $\{x<2.6\}$ and $\{x>2.6\}$ separate $S$ into $C_1\cup C_2$ and $\bigcup_{n\ge 3}C_n$, so $S$ is not connected. Thus (D) is true.`
+    ]
+  },
+  7: {
+    match: String.raw`\{5,6,7\}, \{8,9,10\}`,
+    answer: "60",
+    steps: [
+      String.raw`<strong>Identify open and closed sets.</strong> The complement of every set in $\tau=\{\emptyset, X, \{5,6,7\}, \{8,9,10\}\}$ is again in $\tau$. Thus the family of closed sets coincides with $\tau$, giving exactly $4$ subsets that are open or closed.`,
+      String.raw`<strong>Subtract from all subsets.</strong> Since $|X|=6$, $X$ has $2^6=64$ subsets in total. Therefore $64-4=60$ subsets are neither open nor closed.`
+    ]
+  },
+  8: {
+    match: "x^2 + bx + c",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Characterize $X$.</strong> The quadratic $x^2+bx+c$ has distinct roots in $\mathbb{C}$ if and only if its discriminant $b^2-4c\neq 0$.`,
+      String.raw`<strong>Separate $X$.</strong> The parabola $c=b^2/4$ divides $\mathbb{R}^2$ into two nonempty disjoint open regions $U=\{(b,c): b^2-4c>0\}$ and $V=\{(b,c): b^2-4c<0\}$ with $X=U\cup V$. Hence $X$ is disconnected.`
+    ]
+  },
+  9: {
+    match: String.raw`|x - y|^{1/2}`,
+    answer: "False",
+    steps: [
+      String.raw`<strong>Check boundedness.</strong> Every constant function $f_n(x)=n$ ($n\in\mathbb{N}$) satisfies $|f_n(x)-f_n(y)|=0\le |x-y|^{1/2}$, so $f_n\in X$.`,
+      String.raw`<strong>Conclusion.</strong> Since $\|f_n\|_\infty=n\to\infty$, the set $X$ is unbounded in $C([0,1],\mathbb{R})$ and therefore cannot be compact.`
+    ]
+  },
+  10: {
+    match: String.raw`f : \mathbb{R} \to [0, 1]`,
+    answer: "True",
+    steps: [
+      String.raw`<strong>Use monotonicity.</strong> Any continuous injective function $f:\mathbb{R}\to\mathbb{R}$ must be strictly monotonic on $\mathbb{R}$ (by the intermediate value theorem).`,
+      String.raw`<strong>Check the endpoints.</strong> If $f(x_0)=1$ for some $x_0\in\mathbb{R}$, then strict monotonicity implies $f$ takes values strictly greater than $1$ on one side of $x_0$, contradicting $f(\mathbb{R})\subseteq[0,1]$. Hence no such bijection exists.`
+    ]
+  },
+  11: {
+    match: String.raw`\#(\Gamma \cap \ell) = n`,
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Eliminate (a) and (c).</strong> The line $y=x$ meets $y=\sin x$ only at $(0,0)$, giving $n=1$ (odd), which rules out (a). A line $y=\varepsilon x$ with sufficiently small $\varepsilon>0$ crosses $y=\sin x$ more than $10$ times (yet finitely many times), ruling out (c).`,
+      String.raw`<strong>Eliminate (b).</strong> The tangent line to $y=\sin x$ at $x=\pi/3$ is $y=\frac{\sqrt{3}}{2}+\frac{1}{2}\left(x-\frac{\pi}{3}\right)$. On $[0,\infty)$ it meets the graph only at the tangency point $x=\pi/3$, and on $(-\infty,0)$ it crosses the graph exactly once (in $(-\pi,-\pi/3)$), giving $n=2$ (even). Thus none of (a), (b), (c) is necessarily true.`
+    ]
+  },
+  12: {
+    match: String.raw`2 & -2 \\ -2 & 3`,
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Identify the target matrix.</strong> Let $P=\begin{pmatrix}2 & -2 \\ -2 & 3\end{pmatrix}$. Since $P$ is real symmetric with $\operatorname{tr}(P)=5>0$ and $\det(P)=2>0$, $P$ is positive definite and admits an invertible symmetric square root $B=P^{1/2}$.`,
+      String.raw`<strong>Relate $X$ to $O(2)$.</strong> We have $AA^T=P=BB^T \iff (B^{-1}A)(B^{-1}A)^T=I \iff B^{-1}A\in O(2)$. Thus $Q\mapsto BQ$ is a homeomorphism from $O(2)$ onto $X$. Since $O(2)$ has $2$ connected components ($\det=\pm 1$), $X$ has $2$ connected components.`
+    ]
+  },
+  13: {
+    match: String.raw`\max\{d(x, z), d(y, z)\}`,
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Prove (i).</strong> Suppose $d(x,z)<d(y,z)$. Then $d(x,y)\le \max\{d(x,z),d(y,z)\}=d(y,z)$. Also $d(y,z)\le \max\{d(y,x),d(x,z)\}$; since $d(x,z)<d(y,z)$, we must have $d(y,z)\le d(x,y)$. Thus $d(x,y)=d(y,z)$, so at least two distances are equal.`,
+      String.raw`<strong>Prove (ii).</strong> If $z\in B(x,r)\cap B(y,r)$, then $d(x,y)\le\max\{d(x,z),d(y,z)\}<r$. For any $w\in B(x,r)$, $d(w,y)\le\max\{d(w,x),d(x,y)\}<r$, giving $B(x,r)\subseteq B(y,r)$, and equality follows by symmetry. Thus both (i) and (ii) are true.`
+    ]
+  },
+  14: {
+    match: String.raw`\{x\} \times Y \subseteq U`,
+    answer: "(4)",
+    steps: [
+      String.raw`<strong>Apply the Tube Lemma.</strong> Statement $S$ is precisely the conclusion of the Tube Lemma, which holds whenever $Y$ is compact. Thus (4) is true.`,
+      String.raw`<strong>Eliminate (1), (2), (3).</strong> Take $X=Y=\mathbb{R}$ (so $X\times Y$ is Hausdorff and regular, and $Y$ is connected) and $U=\{(a,b)\in\mathbb{R}^2 : |ab|<1\}$. Then $\{0\}\times\mathbb{R}\subseteq U$, but no open strip $(-\delta,\delta)\times\mathbb{R}$ is contained in $U$.`
+    ]
+  },
+  15: {
+    match: String.raw`\prod_{c\in(0,\infty)} [0, c]`,
+    answer: "(2), (3), (4)",
+    steps: [
+      String.raw`<strong>Verify (2), (3), (4).</strong> Each factor $[0,c]$ is compact, Hausdorff, and connected. In the product topology, arbitrary products of compact spaces (by Tychonoff's theorem), Hausdorff spaces, and connected spaces retain those respective properties.`,
+      String.raw`<strong>Eliminate (1).</strong> An uncountable product of non-singleton Hausdorff spaces is not first countable, so $X$ is not metrizable.`
+    ]
+  },
+  16: {
+    match: String.raw`(\mathbb{R},\tau_E)`,
+    answer: "(1), (3)",
+    steps: [
+      String.raw`<strong>Check (1) and (3).</strong> Every metric space is normal, so $(\mathbb{R},\tau_E)$ is normal, proving (1). Continuity of $\operatorname{id}:(\mathbb{R},\tau)\to(\mathbb{R},\tau_E)$ means $\tau_E\subseteq\tau$; any topology finer than a Hausdorff topology is Hausdorff, proving (3).`,
+      String.raw`<strong>Eliminate (2) and (4).</strong> The cofinite topology $\tau_{\text{cof}}$ satisfies $\tau_{\text{cof}}\subseteq\tau_E$, so $\operatorname{id}:(\mathbb{R},\tau_E)\to(\mathbb{R},\tau_{\text{cof}})$ is continuous. However, $(\mathbb{R},\tau_{\text{cof}})$ is $T_1$ and not Hausdorff, hence not regular—disproving both (2) and (4).`
+    ]
+  },
+  17: {
+    match: "Cantor set with standard topology",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Prove (D).</strong> The Cantor set $C$ contains no nonempty open interval, so any subset of $C$ with two distinct points $x<y$ can be separated using a point $z\in(x,y)\setminus C$. Hence every connected component of $C$ is a singleton, i.e., $C$ is totally disconnected.`,
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> The endpoints of the removed intervals form a countable dense subset of $C$, disproving (A). For (B), $\mathbb{Q}$ is disconnected while $\overline{\mathbb{Q}}=\mathbb{R}$ is connected. For (C), $x\mapsto 1-x$ is a non-identity homeomorphism of $C$.`
+    ]
+  },
+  18: {
+    match: "Subspaces of a normal topological space",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Identify the false statement.</strong> Normality is not hereditary: an arbitrary subspace of a normal space need not be normal (for instance, the Tychonoff plank is a non-normal subspace of a compact Hausdorff, hence normal, space). Thus (A) is not correct.`,
+      String.raw`<strong>Confirm (B), (C), (D).</strong> Regularity and the Hausdorff property are hereditary, and every closed subspace of a compact space is compact.`
+    ]
+  },
+  19: {
+    match: "Cantor set with standard topology",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Prove (D).</strong> The Cantor set $C$ contains no non-trivial intervals, so no subset with more than one point can be connected; hence $C$ is totally disconnected.`,
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> $C$ is separable (disproving (A)), $\overline{\mathbb{Q}}=\mathbb{R}$ is connected while $\mathbb{Q}$ is not (disproving (B)), and $x\mapsto 1-x$ is a non-identity self-homeomorphism of $C$ (disproving (C)).`
+    ]
+  },
+  20: {
+    match: "countably compact, then",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Recall metric equivalences.</strong> In any metric space, compactness, countable compactness, and sequential compactness are all equivalent, so (A), (B), and (C) are false.`,
+      String.raw`<strong>Confirm (D).</strong> Compactness does not imply connectedness; for example, $\{0,1\}\subset\mathbb{R}$ is compact but disconnected.`
+    ]
+  },
+  21: {
+    match: "product of two second countable spaces",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Disprove (D).</strong> If $\mathcal{B}_1$ and $\mathcal{B}_2$ are countable bases for $X$ and $Y$, then $\{U\times V : U\in\mathcal{B}_1,\, V\in\mathcal{B}_2\}$ is a countable basis for $X\times Y$. Thus the product of two second countable spaces is always second countable, making (D) false.`,
+      String.raw`<strong>Confirm (A), (B), (C).</strong> Every compact regular space is normal, every compact Hausdorff space is normal, and $\mathbb{R}$ is connected.`
+    ]
+  },
+  22: {
+    match: "topology has a countable base",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Construct a countable dense set.</strong> Let $\{B_n\}_{n\ge 1}$ be a countable basis of nonempty open sets. Picking one point $x_n\in B_n$ for each $n$ gives a countable subset $D=\{x_n\}$ that meets every nonempty open set, so $D$ is dense.`,
+      String.raw`<strong>Conclusion.</strong> Every second countable space is separable, while $\mathbb{R}$ and $\mathbb{Q}$ show it need not be compact or connected.`
+    ]
+  },
+  23: {
+    match: "Each compact subset of a Hausdorff space",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Show the complement is open.</strong> Let $K$ be compact in a Hausdorff space $X$, and let $x\in X\setminus K$. For each $y\in K$, choose disjoint open neighbourhoods $U_y$ of $x$ and $V_y$ of $y$.`,
+      String.raw`<strong>Extract a finite subcover.</strong> By compactness, $K\subseteq V_{y_1}\cup\dots\cup V_{y_m}$. Then $U=\bigcap_{i=1}^m U_{y_i}$ is an open neighbourhood of $x$ disjoint from $K$, so $X\setminus K$ is open and $K$ is closed.`
+    ]
+  },
+  24: {
+    match: "will be a compact space if and only if",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Necessity.</strong> If $X\times Y$ is compact (and nonempty), the coordinate projections $\pi_X:X\times Y\to X$ and $\pi_Y:X\times Y\to Y$ are continuous surjections, so both $X$ and $Y$ are compact.`,
+      String.raw`<strong>Sufficiency.</strong> Conversely, if both $X$ and $Y$ are compact, then $X\times Y$ is compact by Tychonoff's theorem (finite product case).`
+    ]
+  },
+  25: {
+    match: "Every second countable space is first countable",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check Statement I.</strong> If $\mathcal{B}$ is a countable basis for $X$, then for any $x\in X$ the subfamily $\{B\in\mathcal{B}: x\in B\}$ is a countable local basis at $x$, so $X$ is first countable. Statement I is true.`,
+      String.raw`<strong>Check Statement II.</strong> Nonempty subsets of $\mathbb{R}$ need not be connected (for example, $\{0,1\}$ is disconnected). Thus only I is true.`
+    ]
+  },
+  26: {
+    match: String.raw`(x-1)^2 + y^2 = 1`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> Since $\cos x = \sin(x+\pi/2)$, the translation $(x,y)\mapsto(x-\pi/2, y)$ is a homeomorphism from $\{(x,\sin x):x\in\mathbb{R}\}$ onto $\{(x,\cos x):x\in\mathbb{R}\}$.`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> In (A), removing $(0,0)$ disconnects the union of two tangent circles, whereas removing any point from $S^1$ leaves it connected. In (B), $xy=1$ has two components while $|x|=|y|$ is connected. In (D), $x^2+y^2=1$ is compact while $2x^2-3y^2=1$ is unbounded.`
+    ]
+  },
+  27: {
+    match: String.raw`converges to $\sqrt{2}$ in $\mathbb{R}$ with co-finite`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Prove (B).</strong> Let $U$ be any open neighbourhood of $\sqrt{2}$ in the cofinite topology on $\mathbb{R}$. Then $\mathbb{R}\setminus U$ is finite, so it contains at most finitely many positive integers. Hence $n\in U$ for all sufficiently large $n$, meaning $\{n\}\to\sqrt{2}$.`,
+      String.raw`<strong>Eliminate (A), (C), (D).</strong> In the discrete topology only eventually constant sequences converge, ruling out (A). In the cofinite topology $\{1/n\}$ converges to every point including $0$, ruling out (C). For (D), $\mathbb{R}\setminus\{1\}$ is an open neighbourhood of $0$ missing all odd-indexed terms.`
+    ]
+  },
+  28: {
+    match: String.raw`\sqrt{2} < x^2 + y^2 \le \sqrt{3}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Confirm (C).</strong> Every metric space is closed in itself, and in $(\mathbb{Q}, d_{\text{discrete}})$ every subset—including $\mathbb{Q}$—is closed.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> The annulus in (A) omits its inner boundary circle $x^2+y^2=\sqrt{2}$, so it is not closed in $\mathbb{R}^2$. By the Weierstrass approximation theorem, the polynomials form a proper dense subset of $(C[0,1], \|\cdot\|_\infty)$, so (B) is not closed.`
+    ]
+  },
+  29: {
+    match: "properties of real numbers",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Prove (D).</strong> If $0\le x<y$, then $y-x>0$ and $y+x>0$, so $y^2-x^2=(y-x)(y+x)>0$, i.e., $x^2<y^2$.`,
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> Taking $x=-2$ and $y=1$ gives $x<y$ with $x^2=4>1=y^2$ (disproving (A) and (C)), while $x=1, y=-2$ gives $x^2<y^2$ with $x>y$ (disproving (B)).`
+    ]
+  },
+  30: {
+    match: "intersection of all intervals (-1/n, 1/n)",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Check $0$.</strong> Clearly $0\in(-1/n,1/n)$ for every $n\ge 1$, so $0$ lies in the intersection.`,
+      String.raw`<strong>Exclude nonzero reals.</strong> If $x\neq 0$, then $|x|>0$, and by the Archimedean property there exists $n\in\mathbb{N}$ such that $1/n < |x|$, so $x\notin(-1/n,1/n)$. Hence the intersection is $\{0\}$.`
+    ]
+  },
+  31: {
+    match: "statements about the closure of",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Disprove (D).</strong> In $\mathbb{R}$ with the usual topology, $A=(0,1)$ is open, but its closure $\overline{A}=[0,1]$ is not open. Thus (D) is false.`,
+      String.raw`<strong>Confirm (A), (B), (C).</strong> By standard properties of closure, $\overline{A}$ is the smallest closed set containing $A$, contains all limit points of $A$, and equals $A$ if and only if $A$ is closed.`
+    ]
+  },
+  32: {
+    match: "compact subsets of",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Heine–Borel theorem.</strong> A subset of $\mathbb{R}^n$ with the standard Euclidean topology is compact if and only if it is closed and bounded.`,
+      String.raw`<strong>Conclusion.</strong> Therefore (D) is true, while (A), (B), and (C) contradict the Heine–Borel characterization.`
+    ]
+  },
+  33: {
+    match: "general topological space, which of the following",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Prove (D).</strong> If $f:X\to Y$ is continuous, $K\subseteq X$ is compact, and $\{U_\alpha\}$ is an open cover of $f(K)$, then $\{f^{-1}(U_\alpha)\}$ is an open cover of $K$ with a finite subcover, whose images give a finite subcover of $f(K)$.`,
+      String.raw`<strong>Eliminate (A), (B), (C).</strong> Compact sets need not be closed in non-Hausdorff spaces (and boundedness is undefined without a metric), need not be open (e.g., $[0,1]\subset\mathbb{R}$), and need not be finite.`
+    ]
+  },
+  34: {
+    match: "defining property of a Hausdorff",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Definition.</strong> A topological space $X$ is Hausdorff ($T_2$) if for every pair of distinct points $x,y\in X$, there exist disjoint open sets $U,V$ with $x\in U$ and $y\in V$.`,
+      String.raw`<strong>Eliminate others.</strong> (A) defines compactness, (B) defines sequential compactness, and (D) is false in standard Hausdorff spaces like $\mathbb{R}$.`
+    ]
+  },
+  35: {
+    match: String.raw`\tau = \{\emptyset, \{1\}, S\}`,
+    answer: "(3)",
+    steps: [
+      String.raw`<strong>Characterize homeomorphisms.</strong> A bijection $f:S\to S$ on a finite space is a homeomorphism if and only if $f(U)\in\tau$ for every $U\in\tau$.`,
+      String.raw`<strong>Count valid bijections.</strong> Since $\{1\}$ is the unique open set of cardinality $1$, we must have $f(\{1\})=\{1\}$, i.e., $f(1)=1$. The remaining four elements $\{2,3,4,5\}$ can be permuted freely in $4!=24$ ways.`
+    ]
+  },
+
+
 };
