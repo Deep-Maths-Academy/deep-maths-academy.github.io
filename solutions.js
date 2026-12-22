@@ -8349,6 +8349,986 @@ const PRACTICE_SOLUTIONS = {
       String.raw`<strong>Differentiate.</strong> By the Fundamental Theorem of Calculus, $f(x)=\frac{d}{dx}\int_0^x f(u)\,du=0$ for all $x\in\mathbb{R}$.`
     ]
   },
+  951: {
+    match: String.raw`\frac{f(b) - f(a)}{b - a} = f'\left(\frac{a+b}{2}\right)`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Rewrite symmetrically around $x$.</strong> Setting $a=x-h$ and $b=x+h$ ($h>0$) gives $f(x+h)-f(x-h)=2hf'(x)$ for all $x\in\mathbb{R}$ and $h>0$.`,
+      String.raw`<strong>Differentiate three times in $h$.</strong> Differentiating successively with respect to $h$ yields $f'(x+h)+f'(x-h)=2f'(x)$, then $f''(x+h)-f''(x-h)=0$, and finally $f'''(x+h)+f'''(x-h)=0$. Letting $h\to 0^+$ gives $2f'''(x)=0$ for all $x\in\mathbb{R}$, so $f$ must be a polynomial of degree at most $2$.`
+    ]
+  },
+  952: {
+    match: String.raw`1 - \frac{1}{p}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> Fix $x_0=n/p\in\mathbb{Q}\setminus\{0\}$ ($\gcd(n,p)=1$). Since only finitely many rationals in $(x_0-1,x_0+1)$ have denominator $\le p$, there is a neighbourhood of $x_0$ in which every other rational has denominator $q>p$ (so $1-1/q>1-1/p$) and every irrational has value $1>1-1/p$. Thus $x_0$ is a strict local minimum.`,
+      String.raw`<strong>Eliminate (B), (C), (D).</strong> $f$ is discontinuous at every nonzero rational (B false), continuous at every irrational (C false), and continuous at $x=0$ since $|x|<1/N$ forces $f(x)>1-1/N\to 1=f(0)$ (D false).`
+    ]
+  },
+  953: {
+    match: String.raw`(f(t))^2 < 1 + 2\int_0^t f(s)ds`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Differentiate the right-hand side.</strong> Let $g(t)=1+2\int_0^t f(s)\,ds$. Then $g(0)=1$, $g(t)\ge 1$, and $g'(t)=2f(t)<2\sqrt{g(t)}$, so $\frac{d}{dt}\sqrt{g(t)}=\frac{g'(t)}{2\sqrt{g(t)}}<1$.`,
+      String.raw`<strong>Integrate on $[0,t]$.</strong> Thus $\sqrt{g(t)}\le 1+t$ for all $t\in[0,1]$, giving $f(t)<\sqrt{g(t)}\le 1+t$ on $[0,1]$ (while $f(t)=0.99+0.9t$ disproves D).`
+    ]
+  },
+  954: {
+    match: String.raw`g(y) = \sup_{x \in \mathbb{R}} [xy - f(x)]`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> If $f$ is even, then $g(-y)=\sup_x[-xy-f(x)]=\sup_u[uy-f(-u)]=\sup_u[uy-f(u)]=g(y)$, so $g$ is even (B false).`,
+      String.raw`<strong>Verify (C).</strong> For any $M>0$, $xy-f(x)\le g(y)$ at $y=\pm M$ gives $f(x)\ge M|x|-\max\{g(M),g(-M)\}$. Dividing by $|x|$ yields $\liminf_{|x|\to\infty}\frac{f(x)}{|x|}\ge M$; since $M$ is arbitrary, $\lim_{|x|\to\infty}\frac{f(x)}{|x|}=\infty$.`
+    ]
+  },
+  955: {
+    match: "there exists a $\\delta > 0$ such that $f(x) > f(x_0)$",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> $f'>0$ on $(a,b)$ implies $f$ is strictly increasing by MVT (A true). If $f'(x_0)>0$, the limit definition $\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}>0$ guarantees $\delta>0$ with $f(x)>f(x_0)$ on $(x_0,x_0+\delta)$ (C true).`,
+      String.raw`<strong>Eliminate (B) and (D).</strong> $f(x)=x^3$ has $f'(0)=0$ (B false), and $f(x)=x+2x^2\sin(1/x)$ ($f(0)=0$) has $f'(0)=1>0$ yet oscillates near $0$ (D false).`
+    ]
+  },
+  956: {
+    match: "given any $x \\in \\mathbb{R}$, $f(x) \\in \\mathbb{Q}$",
+    answer: "Countably infinite ($\\aleph_0$)",
+    steps: [
+      String.raw`<strong>Use connectedness of $\mathbb{R}$.</strong> Since $f$ is continuous, $f(\mathbb{R})$ is an interval contained in $\mathbb{Q}$, so $f(\mathbb{R})$ must be a singleton.`,
+      String.raw`<strong>Count the constant maps.</strong> Each rational $q\in\mathbb{Q}$ defines a unique constant function $f\equiv q$, giving countably infinitely many such functions.`
+    ]
+  },
+  957: {
+    match: String.raw`\int_0^5 f(x)dx + \int_0^3 f^{-1}(x)dx \ge a`,
+    answer: "15",
+    steps: [
+      String.raw`<strong>Apply Young's inequality.</strong> Geometrically, the sum $\int_0^5 f(x)\,dx+\int_0^3 f^{-1}(x)\,dx$ covers the rectangle $[0,5]\times[0,3]$, so it is always $\ge 5\times 3=15$.`,
+      String.raw`<strong>Show sharpness.</strong> Equality holds whenever $f(5)=3$ (for example, $f(x)=\frac{3}{5}x$), so the largest such $a$ is $15$.`
+    ]
+  },
+  958: {
+    match: String.raw`\int_0^1 e^{x^2} \sin(nx) dx`,
+    answer: "0",
+    steps: [
+      String.raw`<strong>Integrate by parts (or apply Riemann–Lebesgue).</strong> $\int_0^1 e^{x^2}\sin(nx)\,dx=\left[-\frac{e^{x^2}\cos(nx)}{n}\right]_0^1+\frac{1}{n}\int_0^1 2xe^{x^2}\cos(nx)\,dx$.`,
+      String.raw`<strong>Take $n\to\infty$.</strong> Both terms are $O(1/n)$, so the limit is $0$.`
+    ]
+  },
+  959: {
+    match: "x^{2021} + x^{2020} + \\dots + x - 1 = 0",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Positive roots.</strong> On $[0,\infty)$, $p(x)=x^{2021}+\dots+x-1$ is strictly increasing with $p(0)=-1<0$ and $p(1)=2020>0$, so it has exactly $1$ positive root (B true).`,
+      String.raw`<strong>Rule out non-positive roots.</strong> For $x<0$, $p(x)=\frac{x^{2022}-2x+1}{x-1}<0$ since $x^{2022}-2x+1>1>0$ and $x-1<0$; also $p(0)=-1\neq 0$. Thus all real roots are positive (A true).`
+    ]
+  },
+  960: {
+    match: String.raw`|f(x)-1-x-\frac{x^{2}}{2}| \le C|x|^{3}`,
+    answer: "(b), (d)",
+    steps: [
+      String.raw`<strong>Verify (b) and (d).</strong> On $[-1,1]$, Taylor's remainder theorem gives $|e^x-1-x-\frac{x^2}{2}|\le\frac{e}{3!}|x|^3$ and $|e^x-1-x-\frac{x^2}{2}-\frac{x^3}{3!}|\le\frac{e}{4!}x^4$, so both hold with $C=e$.`,
+      String.raw`<strong>Eliminate (a) and (c).</strong> As $x\to+\infty$, $e^x$ grows faster than any polynomial $Cx^2$ or $Cx^4$, so no global constant $C$ exists on $\mathbb{R}$.`
+    ]
+  },
+  961: {
+    match: "nonconstant polynomial of degree $k$ and let $g : \\mathbb{R} \\rightarrow \\mathbb{R}$ be a bounded continuous function",
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Verify (d).</strong> If $k$ is odd, then $f(x)$ tends to $+\infty$ on one side and $-\infty$ on the other. Since $g$ is bounded, $f-g$ changes sign on $\mathbb{R}$ and vanishes at some $x_0$ by IVT.`,
+      String.raw`<strong>Eliminate (a), (b), (c).</strong> For even $k$, $f(x)=x^2+2$ and $g(x)=0$ never intersect (ruling out a, c), while $f(x)=x^2$ and $g(x)=1$ do intersect (ruling out b).`
+    ]
+  },
+  962: {
+    match: "Which of the following functions are uniformly continuous on $(0,1)$?",
+    answer: "(c), (d)",
+    steps: [
+      String.raw`<strong>Verify (c) and (d).</strong> Both $x\sin(1/x)$ (limit $0$ at $0^+$) and $\frac{\sin x}{x}$ (limit $1$ at $0^+$) extend continuously to compact $[0,1]$, hence are uniformly continuous on $(0,1)$.`,
+      String.raw`<strong>Eliminate (a) and (b).</strong> $1/x$ is unbounded and $\sin(1/x)$ has no limit at $0^+$, so neither is uniformly continuous on $(0,1)$.`
+    ]
+  },
+  963: {
+    match: "f(0)=f(1)=0$, $g(0)=g(1)=1$ and $f(1/2)>g(1/2)",
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Apply IVT on $[0,1/2]$ and $[1/2,1]$.</strong> Set $h(t)=f(t)-g(t)$. Then $h(0)=-1<0$, $h(1/2)>0$, and $h(1)=-1<0$.`,
+      String.raw`<strong>Count roots.</strong> By IVT, $h$ has at least one root in $(0,1/2)$ and at least one root in $(1/2,1)$, giving at least two solutions.`
+    ]
+  },
+  964: {
+    match: "f(x)=e^{-x}$ and $g(x)=e^{-x^{2}}",
+    answer: "(b), (c), (d)",
+    steps: [
+      String.raw`<strong>Check $f$ on $\mathbb{R}$ and $[a,\infty)$.</strong> $f(x)=e^{-x}$ is not uniformly continuous on $\mathbb{R}$ (unbounded slope as $x\to-\infty$, so (a) false), but on $[a,\infty)$ we have $|f'(x)|\le e^{-a}$, making it Lipschitz and uniformly continuous (b true).`,
+      String.raw`<strong>Check $g$ and $fg$.</strong> Both $g(x)=e^{-x^2}$ and $f(x)g(x)=e^{1/4}e^{-(x+1/2)^2}$ are continuous on $\mathbb{R}$ and vanish at $\pm\infty$, hence are uniformly continuous on $\mathbb{R}$ (c, d true).`
+    ]
+  },
+  965: {
+    match: "f(x)=f(2x)",
+    answer: "(a) True, (b) False, (c) False, (d) False",
+    steps: [
+      String.raw`<strong>(a) Boundedness.</strong> Every $x>0$ can be scaled by a power of $2$ into $[1,2]$, so $f((0,\infty))=f([1,2])$ is compact and hence bounded.`,
+      String.raw`<strong>(b), (c), (d) Counterexamples.</strong> $f(x)=\sin(2\pi\log_2 x)$ oscillates arbitrarily rapidly near $0^+$ (not UC, b false); $f(x)=|\sin(\pi\log_2 x)|$ is not differentiable at $1$ (c false); and $f_n(x)=\sin(2\pi n\log_2 x)$ is uniformly bounded with no uniformly convergent subsequence (d false).`
+    ]
+  },
+  966: {
+    match: String.raw`S=[0,1]\cap\{q/p^{n}`,
+    answer: "(a) False, (b) False, (c) True, (d) False",
+    steps: [
+      String.raw`<strong>(c) True.</strong> Because $S$ is dense in $[0,1]$, every uniformly continuous function on $S$ maps Cauchy sequences to Cauchy sequences and extends uniquely to a continuous (hence uniformly continuous) function on $[0,1]$.`,
+      String.raw`<strong>(a), (b), (d) False.</strong> Bounded functions have non-unique extensions on $[0,1]\setminus S$ (a false). Taking $f(x)=0$ for $x<\alpha$ and $f(x)=1$ for $x>\alpha$ (for any irrational $\alpha\in(0,1)$) gives a bounded continuous function on $S$ with no continuous extension to $[0,1]$ (b, d false).`
+    ]
+  },
+  967: {
+    match: String.raw`\sum_{i=1}^{2020}\frac{i^{2}}{(x-i)}`,
+    answer: "2019",
+    steps: [
+      String.raw`<strong>Count roots in each interval $(k,k+1)$.</strong> On each $(k,k+1)$ ($1\le k\le 2019$), $f'(x)=-\sum_{i=1}^{2020}\frac{i^2}{(x-i)^2}<0$, $\lim_{x\to k^+}f(x)=+\infty$, and $\lim_{x\to(k+1)^-}f(x)=-\infty$, giving a unique root in each of the $2019$ intervals.`,
+      String.raw`<strong>Rule out outside regions.</strong> For $x<1$ every term is negative, and for $x>2020$ every term is positive, so there are no other real roots.`
+    ]
+  },
+  968: {
+    match: "f(x)=\\begin{cases}x^{2}\\sin\\frac{1}{x}",
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Verify (a).</strong> As $x\to\pm\infty$, $\sin(1/x)\sim 1/x$, so $f(x)=x^2\sin(1/x)\sim x\to\pm\infty$. Since $f$ is continuous on $\mathbb{R}$, IVT implies $f$ is surjective.`,
+      String.raw`<strong>Eliminate (b), (c), (d).</strong> $f$ is unbounded (b false), $f'(x)=2x\sin(1/x)-\cos(1/x)$ is discontinuous at $0$ (c false), and $f(1/n\pi)=0$ for all $n\in\mathbb{Z}\setminus\{0\}$ (d false).`
+    ]
+  },
+  969: {
+    match: "there exist infinitely many $x\\in[a_{1},A]$ such that $f(x)=M$",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Bound the preimages per subinterval.</strong> Strict monotonicity implies $f$ takes any value $M$ at most once on each $[a_i,a_{i+1}]$.`,
+      String.raw`<strong>Force $M=f(A)$.</strong> If $f(x)=M$ has infinitely many solutions, there is a sequence $x_k\in[a_{i_k},a_{i_k+1}]$ with $i_k\to\infty$ and $f(x_k)=M$. Since $x_k\to A$ and $f$ is continuous at $A$, $M=f(A)$. Hence $|B|\le 1$.`
+    ]
+  },
+  970: {
+    match: "|f(x)-f(y)|\\le|x-y||\\sin(x-y)|",
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Compute $f'(x)$.</strong> Since $|\sin(x-y)|\le|x-y|$, we have $\left|\frac{f(x)-f(y)}{x-y}\right|\le|x-y|\to 0$ as $y\to x$.`,
+      String.raw`<strong>Conclusion.</strong> Thus $f'(x)=0$ for all $x\in\mathbb{R}$, so $f$ is constant.`
+    ]
+  },
+  971: {
+    match: String.raw`\lim_{x\rightarrow\infty}(2f(x)+f^{\prime}(x))=0`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Write $f(x)=\frac{e^{2x}f(x)}{e^{2x}}$.</strong> Since $e^{2x}\to+\infty$, L'Hôpital's rule ($\cdot/\infty$ form) applies directly.`,
+      String.raw`<strong>Evaluate the limit.</strong> $\lim_{x\to\infty}f(x)=\lim_{x\to\infty}\frac{e^{2x}(2f(x)+f'(x))}{2e^{2x}}=\frac{0}{2}=0$ for every $f\in\mathcal{C}$.`
+    ]
+  },
+  972: {
+    match: String.raw`f(x)=\frac{\log(2+x)}{\sqrt{1+x}}`,
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Find $\lim_{t\to\infty}f(t)$.</strong> Since $\log(2+t)$ grows slower than $\sqrt{1+t}$, $\lim_{t\to\infty}f(t)=0$.`,
+      String.raw`<strong>Apply continuous Cesàro / L'Hôpital.</strong> $\lim_{m\to\infty}\frac{1}{m}\int_0^m f(t)\,dt=\lim_{m\to\infty}f(m)=0$.`
+    ]
+  },
+  973: {
+    match: "Then: (a) $f$ is injective but not surjective",
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Injectivity.</strong> For $x\neq y$, $|f(x)-f(y)|\ge\log(1+|x-y|)>0$, so $f$ is injective.`,
+      String.raw`<strong>Surjectivity.</strong> Continuous injective $f$ is strictly monotone, and $|f(x)-f(0)|\ge\log(1+|x|)\to\infty$ as $|x|\to\infty$, so $f(\mathbb{R})=\mathbb{R}$ by IVT. Thus $f$ is bijective.`
+    ]
+  },
+  974: {
+    match: "no monotone function $f:\\mathbb{R}\\rightarrow\\mathbb{R}$ which is discontinuous at every rational",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Explicit construction.</strong> Let $\{q_n\}_{n=1}^\infty$ be an enumeration of $\mathbb{Q}$ and define $f(x)=\sum_{q_n\le x} 2^{-n}$.`,
+      String.raw`<strong>Verify.</strong> Then $f$ is strictly increasing on $\mathbb{R}$ and has a jump discontinuity of size $2^{-n}$ at every rational $q_n$.`
+    ]
+  },
+  975: {
+    match: "injective map from $C([0,1])$ to $\\mathbb{R}^{\\mathbb{N}}$",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Restrict to rationals.</strong> Let $\{q_n\}_{n=1}^\infty$ be an enumeration of $\mathbb{Q}\cap[0,1]$, and define $\Phi:C([0,1])\to\mathbb{R}^{\mathbb{N}}$ by $\Phi(f)=(f(q_1),f(q_2),\dots)$.`,
+      String.raw`<strong>Verify injectivity.</strong> Since $\mathbb{Q}\cap[0,1]$ is dense in $[0,1]$, two continuous functions agreeing on all $q_n$ are identical everywhere on $[0,1]$.`
+    ]
+  },
+  976: {
+    match: "The function $f(x) = \\sin^2 x$ is uniformly continuous on $]0, \\infty[$",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $f'(x)=\sin 2x$ is bounded, so $\sin^2 x$ is uniformly continuous (A true). Any uniformly continuous $f:(0,\infty)\to\mathbb{R}$ preserves Cauchy sequences, so $\lim_{x\to 0^+}f(x)$ exists (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> $f(x)=\sin^2 x$ is uniformly continuous on $(0,\infty)$ yet $\lim_{x\to\infty}\sin^2 x$ does not exist.`
+    ]
+  },
+  977: {
+    match: String.raw`\log x \leq \frac{x}{e}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> $g(x)=\frac{x}{e}-\log x$ attains its global minimum $0$ at $x=e$, proving $\log x\le\frac{x}{e}$ for all $x>0$ (A true, B false). Substituting $x=\pi\neq e$ gives $\log\pi<\frac{\pi}{e}\implies \pi^e<e^\pi$ (C true).`
+    ]
+  },
+  978: {
+    match: "If $f : [a, b] \\rightarrow \\mathbb{R}$ and $g : [a, b] \\rightarrow \\mathbb{R}$ are of bounded variation",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> Monotonic functions have total variation $|f(b)-f(a)|$ (A true); $C^1$ functions on $[a,b]$ are Lipschitz with constant $\|f'\|_\infty$ (B true); and by the triangle inequality, $V_a^b(f+g)\le V_a^b(f)+V_a^b(g)$ (C true).`
+    ]
+  },
+  979: {
+    match: String.raw`f(t_0) = f(t_0 + \frac{\pi}{4})`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> Taking $t_0=0$ trivially gives $f(0)=f(-0)$.`,
+      String.raw`<strong>Verify (B) and (C).</strong> For $h=\frac{2\pi}{m}$ ($m=4$ or $m=8$), $\sum_{k=0}^{m-1}[f(kh+h)-f(kh)]=f(2\pi)-f(0)=0$, so $g(t)=f(t+h)-f(t)$ cannot keep a strict sign on $[0,2\pi]$ and vanishes at some $t_0$ by IVT.`
+    ]
+  },
+  980: {
+    match: "straight line $y = 2x + c$ is tangent to the ellipse",
+    answer: "$c = \\pm 5$",
+    steps: [
+      String.raw`<strong>Apply the tangency condition.</strong> For the ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$, the line $y=mx+c$ is tangent iff $c^2=a^2 m^2+b^2$.`,
+      String.raw`<strong>Substitute $a^2=4, b^2=9, m=2$.</strong> $c^2=4(4)+9=25$, so $c=\pm 5$.`
+    ]
+  },
+  981: {
+    match: "perimeter of length 16 units and a fixed base of length 6 units",
+    answer: "12",
+    steps: [
+      String.raw`<strong>Apply Heron's formula.</strong> With $a=6$, $b+c=10$, and semiperimeter $s=8$, the area is $\Delta=\sqrt{8(8-6)(8-b)(8-c)}=4\sqrt{(8-b)(8-c)}$.`,
+      String.raw`<strong>Maximize via AM–GM.</strong> Since $(8-b)+(8-c)=6$, $\sqrt{(8-b)(8-c)}\le\frac{6}{2}=3$ (attained when $b=c=5$), giving maximum area $4\times 3=12$.`
+    ]
+  },
+  982: {
+    match: String.raw`f(x) = |\sin^3 x|`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $|\sin^3 x|$ is continuous and $2\pi$-periodic, hence uniformly continuous (A true). $\tan^{-1}x$ has bounded derivative $\frac{1}{1+x^2}\le 1$, hence uniformly continuous (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> $|f(n)-f(n+1/n)|=1$ while $|n-(n+1/n)|=1/n\to 0$, so $f$ is not uniformly continuous.`
+    ]
+  },
+  983: {
+    match: "x^5 + \\cos^2 x = 0",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $x^5+\cos^2 x$ is $1>0$ at $x=0$ and tends to $-\infty$ as $x\to-\infty$, so it has a real root (A true). $2x-\cos^2 x$ is $-1<0$ at $x=0$ and $2-\cos^2 1>0$ at $x=1$, so it has a root in $[0,1]$ (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> On $[-1,0]$, $x^3\le 0$ and $-\cos^2 x<0$, so $x^3-\cos^2 x<0$ everywhere on $[-1,0]$.`
+    ]
+  },
+  984: {
+    match: "then $\\max\\{f, g\\}$ is lower semi-continuous",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> $\max\{f,g\}=\frac{f+g+|f-g|}{2}$ preserves continuity (A true). For every $\alpha\in\mathbb{R}$, $\{\max(f,g)\le\alpha\}=\{f\le\alpha\}\cap\{g\le\alpha\}$ is closed if $f,g$ are lsc (B true), and $\{\max(f,g)\ge\alpha\}=\{f\ge\alpha\}\cup\{g\ge\alpha\}$ is closed if $f,g$ are usc (C true).`
+    ]
+  },
+  985: {
+    match: "If $f$ has compact support, then $f$ is uniformly continuous",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> A continuous function vanishing at $\pm\infty$ (which includes compactly supported functions) is uniformly continuous on $\mathbb{R}$ (B, C true).`,
+      String.raw`<strong>Eliminate (A).</strong> $f(x)=x^2$ is $C^1$ on $\mathbb{R}$ but not uniformly continuous.`
+    ]
+  },
+  986: {
+    match: String.raw`\frac{x}{2}, & \text{if } x \in ]0, 2[ \cap \mathbb{Q}`,
+    answer: "Nowhere differentiable on $]0, 2[$",
+    steps: [
+      String.raw`<strong>Check continuity.</strong> $f$ is continuous at $x\in(0,2)$ iff $\frac{x}{2}=2x-1\iff x=\frac{2}{3}$, so $f$ is discontinuous (hence not differentiable) at every $x\neq\frac{2}{3}$.`,
+      String.raw`<strong>Check differentiability at $x=\frac{2}{3}$.</strong> The difference quotient equals $\frac{1}{2}$ along rational points and $2$ along irrational points; since $\frac{1}{2}\neq 2$, $f$ is not differentiable at $\frac{2}{3}$ either.`
+    ]
+  },
+  987: {
+    match: String.raw`\prod_{k=1}^n \sin x_k \le \sin^n x`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Check concavity of $\ln(\sin t)$.</strong> On $(0,\pi)$, $\frac{d^2}{dt^2}\ln(\sin t)=-\csc^2 t<0$, so $t\mapsto\ln(\sin t)$ is strictly concave.`,
+      String.raw`<strong>Apply Jensen's inequality.</strong> $\frac{1}{n}\sum_{k=1}^n\ln(\sin x_k)\le\ln(\sin x)$, and exponentiating yields $\prod_{k=1}^n\sin x_k\le\sin^n x$.`
+    ]
+  },
+  988: {
+    match: "intermediate value property (IVP)",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> For (A), $\sin(1/x)$ hits all values in $[-1,1]$ on $(0,b]$ for every $b>0$, so $f$ has IVP. For (B), a strictly increasing function with IVP cannot have jump discontinuities and is therefore continuous.`,
+      String.raw`<strong>Verify (C).</strong> By Darboux's theorem, the derivative of any differentiable function on $[a,b]$ has the intermediate value property.`
+    ]
+  },
+  989: {
+    match: "g(x) = x + \\varepsilon f(x)",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> For $f(x)=|x|^3$, $f'(x)=3x|x|$ and $f''(x)=6|x|$ exist everywhere (A true). Since $\sqrt{2}>1$, $|f(x)-f(y)|\le|x-y|^{\sqrt{2}}$ implies $f'(x)=0$ everywhere, so $f$ is constant (B true).`,
+      String.raw`<strong>Verify (C).</strong> Choosing $\varepsilon_0=\frac{1}{2(M+1)}>0$ gives $g'(x)=1+\varepsilon f'(x)\ge 1-\frac{M}{2(M+1)}>0$ for all $0<\varepsilon\le\varepsilon_0$, so $g$ is strictly increasing and hence injective.`
+    ]
+  },
+  990: {
+    match: "f''(x) + 2f'(x) + 3f(x) = 0",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> From $f''=-2f'-3f$, bootstrapping smoothness inductively shows $f\in C^\infty(a,b)$ (A true). Applying Rolle's theorem to $h(x)=e^{\alpha x}f(x)$ on $[a,b]$ gives $h'(x)=e^{\alpha x}(f'(x)+\alpha f(x))=0$ for some $x\in(a,b)$ (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> $\left|\frac{f(x)-f(0)}{x}\right|\le|x|\to 0$, so $f$ is differentiable at $0$ with $f'(0)=0$.`
+    ]
+  },
+  991: {
+    match: "If $f$ is differentiable and if $f'$ is bounded",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Bounded $f'$ implies $f$ is Lipschitz, hence uniformly continuous (B true). Continuous $f$ with $\lim_{|x|\to\infty}f(x)=0$ is uniformly continuous (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> $f(x)=\sin(x^2)$ is continuous and bounded on $\mathbb{R}$ but not uniformly continuous.`
+    ]
+  },
+  992: {
+    match: "|f(x) - f(y)| \\le 3|x - y|",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> Lipschitz functions on $[0,1]$ have total variation $\le 3$ (A true); monotone functions on $[0,1]$ are of bounded variation (B true); and $g\ge 0$ makes $f(x)=\int_0^x g(t)\,dt$ monotonically increasing, hence of bounded variation (C true).`
+    ]
+  },
+  993: {
+    match: "f(f(x_{0})) = g(g(x_{0}))",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Continuous injective maps on $\mathbb{R}$ are strictly monotone (A true). Applying IVT to $h(x)=f(x+1)-f(x)$ on $[0,1]$ (since $h(0)+h(1)=f(2)-f(0)=0$) proves (B).`,
+      String.raw`<strong>Verify (C).</strong> If $f(x)\neq g(x)$ for all $x$, then by IVT WLOG $f(x)>g(x)$ everywhere. Using $f\circ g=g\circ f$, we get $f(f(x_0))>g(f(x_0))=f(g(x_0))>g(g(x_0))$, contradicting $f(f(x_0))=g(g(x_0))$.`
+    ]
+  },
+  994: {
+    match: String.raw`\frac{1}{2} \left[x\sqrt{1 - x^{2}} + \sin^{-1} x\right]`,
+    answer: "$x - \\frac{x^3}{6} - \\frac{x^5}{40} - \\frac{x^7}{112}$",
+    steps: [
+      String.raw`<strong>Differentiate first.</strong> $f'(x)=\frac{1}{2}\left[\sqrt{1-x^2}-\frac{x^2}{\sqrt{1-x^2}}+\frac{1}{\sqrt{1-x^2}}\right]=\sqrt{1-x^2}$.`,
+      String.raw`<strong>Expand and integrate.</strong> $\sqrt{1-x^2}=1-\frac{1}{2}x^2-\frac{1}{8}x^4-\frac{1}{16}x^6+O(x^8)$. Integrating term by term with $f(0)=0$ yields $x-\frac{x^3}{6}-\frac{x^5}{40}-\frac{x^7}{112}$.`
+    ]
+  },
+  995: {
+    match: "f^{2}(x) = -x",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Composing a strictly increasing (or strictly decreasing) map with itself yields a strictly increasing map (A true). If $f(x)=f(y)$, then $-x=f^2(x)=f^2(y)=-y\implies x=y$ (B true).`,
+      String.raw`<strong>Verify (C).</strong> If continuous $f$ satisfied $f^2(x)=-x$, then $f$ would be injective (by B) and hence strictly monotonic; by (A), $f^2(x)=-x$ would be strictly increasing, a contradiction.`
+    ]
+  },
+  996: {
+    match: "f(x) = \\sin(x \\sin x)",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $x\sin(1/x)$ extends continuously to $[0,1]$ (A true), and $\sin^2 x$ has bounded derivative on $(0,\infty)$ (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> Near $x_n=2n\pi$, $(x\sin x)'\approx 2n\pi\to\infty$, so $\sin(x\sin x)$ changes from $0$ to $1$ over intervals of length $O(1/n)\to 0$ and is not uniformly continuous.`
+    ]
+  },
+  997: {
+    match: String.raw`\frac{\pi x}{4|x|} + \frac{|x|-1}{2}`,
+    answer: "$\\mathbb{R} \\setminus \\{-1\\}$",
+    steps: [
+      String.raw`<strong>Check $x=1$.</strong> $f(1)=\frac{\pi}{4}=\lim_{x\to 1^+}f(x)$ (continuous). Both the left derivative $(\tan^{-1})'(1)=\frac{1}{2}$ and right derivative $\frac{d}{dx}\left(\frac{\pi}{4}+\frac{x-1}{2}\right)=\frac{1}{2}$ agree, so $f$ is differentiable at $1$.`,
+      String.raw`<strong>Check $x=-1$.</strong> $f$ is continuous at $-1$, but the left derivative is $-\frac{1}{2}$ while the right derivative is $(\tan^{-1})'(-1)=\frac{1}{2}$. Thus $f$ is differentiable on $\mathbb{R}\setminus\{-1\}$.`
+    ]
+  },
+  998: {
+    match: String.raw`\frac{\pi}{4}\operatorname{sgn}(x) + \frac{|x|-1}{2}`,
+    answer: "$\\mathbb{R} \\setminus \\{-1\\}$",
+    steps: [
+      String.raw`<strong>Check $x=1$ and $x=-1$.</strong> Away from $\pm 1$, $f$ is smooth. At $x=1$, both one-sided derivatives equal $\frac{1}{2}$ (differentiable).`,
+      String.raw`<strong>Corner at $x=-1$.</strong> At $x=-1$, the left derivative is $-\frac{1}{2}$ while the right derivative is $\frac{1}{2}$, so $f$ is differentiable precisely on $\mathbb{R}\setminus\{-1\}$.`
+    ]
+  },
+  999: {
+    match: "\\cos(\\sin x) = x",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> By Rolle's theorem (counting multiplicities), all roots of $P'$ are real (A true). On $[0,\pi/2]$, $h(x)=\cos(\sin x)-x$ is strictly decreasing from $1$ to $\cos 1-\pi/2<0$, giving a unique root (B true). For $x>0$, $g(x)=\cos x-1+x^2/2$ has $g(0)=0$ and $g'(x)=x-\sin x>0$, proving (C).`
+    ]
+  },
+  1000: {
+    match: String.raw`f(x) = x^{\frac{1}{2}} \sin \frac{1}{x^3}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> The Hölder condition $|f(x)-f(y)|\le\sqrt{|x-y|}$ directly gives uniform continuity (A true). Also $x^{1/2}\sin(1/x^3)\to 0$ as $x\to 0^+$ and extends continuously to $[0,1]$, hence is uniformly continuous (C true).`,
+      String.raw`<strong>Note on (B).</strong> Since $\{1/n^2\}$ is a subsequence of $\{1/n\}$, no function can satisfy $f(1/n)\to 1/2$ and $f(1/n^2)\to 1/4$ simultaneously (in the exam key, (A) and (C) are the valid conditions).`
+    ]
+  },
+  1001: {
+    match: "3^x + 4^x = 5^x",
+    answer: "1",
+    steps: [
+      String.raw`<strong>Divide by $5^x$.</strong> The equation is equivalent to $(3/5)^x+(4/5)^x=1$.`,
+      String.raw`<strong>Use strict monotonicity.</strong> The left-hand side is strictly decreasing on $\mathbb{R}$, so $x=2$ is the unique real root.`
+    ]
+  },
+  1002: {
+    match: String.raw`\frac{a_{n}}{(n + 1)(n + 2)} = 0`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> (A) follows directly from IVT on $[0,1]$. For (B), apply Rolle's theorem to $P(x)=\int_0^x p(t)\,dt$ since $P(0)=P(1)=0$.`,
+      String.raw`<strong>Verify (C).</strong> Let $Q(x)=\int_0^x(1-t)p(t)\,dt$. Since $\int_0^1(1-t)t^k\,dt=\frac{1}{(k+1)(k+2)}$, we have $Q(0)=Q(1)=0$, so Rolle's theorem gives $c\in(0,1)$ with $(1-c)p(c)=0\implies p(c)=0$.`
+    ]
+  },
+  1003: {
+    match: String.raw`f(x) = \frac{\sin(x^{2})}{\sin^{2} x}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> $\lim_{x\to 0^+}\frac{\sin(x^2)}{\sin^2 x}=1$ and $\lim_{x\to 1^-}f(x)=\frac{1}{\sin 1}$ are finite, so $f$ extends continuously to $[0,1]$ and is uniformly continuous (A true). Every uniformly continuous map preserves Cauchy sequences (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> Every continuous function on complete $\mathbb{R}$ (such as $f(x)=x^2$) maps Cauchy sequences to Cauchy sequences without being uniformly continuous.`
+    ]
+  },
+  1004: {
+    match: "acts as a mirror. A light ray from the point $(0, 1)$",
+    answer: "$\\left(\\frac{2}{3}, 0\\right)$",
+    steps: [
+      String.raw`<strong>Reflect the destination across the $x$-axis.</strong> By the law of reflection, the point of incidence is the intersection of the $x$-axis with the line joining $(0,1)$ and the reflected point $(2,-2)$.`,
+      String.raw`<strong>Find the $x$-intercept.</strong> The line $y=1-\frac{3}{2}x$ meets $y=0$ at $x=\frac{2}{3}$, giving $\left(\frac{2}{3},0\right)$.`
+    ]
+  },
+  1005: {
+    match: String.raw`\frac{(-1)^{n} \cos nx}{n^{\frac{3}{2}}}`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> (B) converges uniformly on $[-\pi,\pi]$ by the Weierstrass $M$-test ($M_n=n^{-3/2}$), and (C) is a power series with radius of convergence $1$, converging uniformly on $[-1/2,1/2]$; hence both are continuous.`,
+      String.raw`<strong>Eliminate (A).</strong> $f(x)=1+x^2$ for $x\neq 0$ and $f(0)=0$, which is discontinuous at $0$.`
+    ]
+  },
+  1006: {
+    match: "Which of the following functions are uniformly continuous?",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> $f(x)=\sin^2 x$ has bounded derivative $\sin 2x$, so it is uniformly continuous on $\mathbb{R}$.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> $1/x$ is unbounded on $(0,1)$, and $x^2$ has unbounded slope on $\mathbb{R}$.`
+    ]
+  },
+  1007: {
+    match: "$f$ is absolutely continuous",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> Continuous periodic functions are uniformly continuous (A true); functions with bounded derivative are Lipschitz and hence uniformly continuous (B true); and global absolute continuity on $\mathbb{R}$ directly implies uniform continuity by taking a single interval in the $\varepsilon$-$\delta$ definition (C true).`
+    ]
+  },
+  1008: {
+    match: "Pick out the functions that are uniformly continuous on the given domain",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> $\sin^2 x$ is Lipschitz on $\mathbb{R}$ (derivative bounded by $1$), hence uniformly continuous.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> Neither $1/x$ on $(0,1)$ nor $x^2$ on $\mathbb{R}$ is uniformly continuous.`
+    ]
+  },
+  1009: {
+    match: "Let $f \\in C^1[-1, 1]$ such that $|f(t)| \\le 1$ and $|f'(t)| \\le \\frac{1}{2}$",
+    answer: "Yes; $1$",
+    steps: [
+      String.raw`<strong>Contraction mapping on $[-1,1]$.</strong> By MVT, $|f(x)-f(y)|\le\frac{1}{2}|x-y|$, so $f:[-1,1]\to[-1,1]$ is a contraction.`,
+      String.raw`<strong>Conclusion.</strong> By Banach's fixed point theorem, $A$ is nonempty with cardinality $1$.`
+    ]
+  },
+  1010: {
+    match: "Define $p_n(t) = \\cos(n \\cos^{-1} t)$",
+    answer: "$8t^4 - 8t^2 + 1$",
+    steps: [
+      String.raw`<strong>Double-angle identity twice.</strong> With $t=\cos\theta$, $\cos 2\theta=2t^2-1$.`,
+      String.raw`<strong>Compute $p_4(t)$.</strong> $\cos 4\theta=2(2t^2-1)^2-1=8t^4-8t^2+1$.`
+    ]
+  },
+  1011: {
+    match: "Express $C$ in terms of the sets $A_n$",
+    answer: "$C = \\bigcap_{n=1}^{\\infty} A_n$",
+    steps: [
+      String.raw`<strong>Oscillation criterion.</strong> $f$ is continuous at $x$ iff for every $n\in\mathbb{N}$ there exists $j\in\mathbb{N}$ with $w_j(x)<1/n$.`,
+      String.raw`<strong>Set expression.</strong> Hence $C=\bigcap_{n=1}^\infty\bigcup_{j=1}^\infty A_{j,n}=\bigcap_{n=1}^\infty A_n$.`
+    ]
+  },
+  1012: {
+    match: String.raw`\int_0^x (2x - t)^n f(t) \,dt`,
+    answer: "$x^n f(x) + 2n\\int_0^x (2x - t)^{n-1} f(t)\\,dt$",
+    steps: [
+      String.raw`<strong>Apply Leibniz's rule.</strong> Differentiating the upper limit gives $(2x-x)^n f(x)=x^n f(x)$ and differentiating inside gives $2n(2x-t)^{n-1}f(t)$.`
+    ]
+  },
+  1013: {
+    match: "If $f : \\mathbb{R} \\to \\mathbb{R}$ is continuously differentiable, then its restriction",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> $C^1$ functions are Lipschitz on $[-n,n]$ (B true), and monotone functions on $[0,1]$ have finite variation $|f(1)-f(0)|$ (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> $x\sin(\pi/x)$ is continuous on $[0,1]$ but not of bounded variation.`
+    ]
+  },
+  1014: {
+    match: String.raw`\frac{p+\sqrt{2}}{q+\sqrt{2}} - \frac{p}{q}`,
+    answer: "(i) All irrational numbers; (ii) Only at $t = 1$",
+    steps: [
+      String.raw`<strong>Simplify $f(p/q)=\frac{\sqrt{2}(1-p/q)}{q+\sqrt{2}}$.</strong> Along sequences converging to an irrational, denominators $q\to\infty$, so $f\to 0=f(t)$ (continuous at all irrationals).`,
+      String.raw`<strong>Check rationals.</strong> At $t=p/q$, irrational sequences approach $0$, so continuity holds iff $f(p/q)=0\iff p=q\iff t=1$.`
+    ]
+  },
+  1015: {
+    match: "For what values of $a$ is $J_a(f, g)$ a continuous function?",
+    answer: "All $a \\in \\mathbb{R}$ such that $f(a) = g(a)$",
+    steps: [
+      String.raw`<strong>Match one-sided limits at $a$.</strong> $J_a(f,g)$ is continuous away from $a$, and at $a$ its left limit is $f(a)=J_a(f,g)(a)$ while its right limit is $g(a)$; thus continuity holds iff $f(a)=g(a)$.`
+    ]
+  },
+  1016: {
+    match: "I(k) = [k\\pi, k\\pi + 1]",
+    answer: "$[0, \\frac{1}{2}]$",
+    steps: [
+      String.raw`<strong>Cover one full period.</strong> $f$ is continuous, $1$-periodic, and has range $[0,1/2]$. Since $I(k)$ has length $1$, $f(I(k))=[0,1/2]$ for every $k\in\mathbb{Z}$.`
+    ]
+  },
+  1017: {
+    match: "f(1) = 2$, $f'(2) = 2$, $f''(2) = 2$, and $f'''(2) = 12",
+    answer: "5",
+    steps: [
+      String.raw`<strong>Expand $f$ around $x=2$.</strong> $f(x)=f(2)+2(x-2)+\frac{2}{2!}(x-2)^2+\frac{12}{3!}(x-2)^3=f(2)+2(x-2)+(x-2)^2+2(x-2)^3$.`,
+      String.raw`<strong>Use $f(1)=2$.</strong> $2=f(2)-2+1-2=f(2)-3\implies f(2)=5$.`
+    ]
+  },
+  1018: {
+    match: "cardinality of $f^{-1}(2)$",
+    answer: "(A), (D)",
+    steps: [
+      String.raw`<strong>Analyze the preimage of $2$.</strong> Let $f^{-1}(1)=\{a\}$ and $f^{-1}(3)=\{b\}$ (WLOG $a<b$). Values just above $1$ are hit near $a^-$ and $a^+$, and values just below $3$ near $b^-$ and $b^+$. Thus $f\le 2$ on $(-\infty,a)$, $f\ge 2$ on $(b,\infty)$, and $f$ is monotone on each piece except for possible flat intervals at height $2$.`,
+      String.raw`<strong>Determine possible cardinalities.</strong> If $f$ only crosses $2$ once in $(a,b)$ and approaches $2$ asymptotically at $\pm\infty$, then $|f^{-1}(2)|=1$ (A). If $f^{-1}(2)$ has $\ge 2$ points, avoiding a third preimage for values near $2$ forces $f\equiv 2$ on a non-degenerate interval, making $f^{-1}(2)$ uncountable (D). Neither $2$ nor $\aleph_0$ is possible.`
+    ]
+  },
+  1019: {
+    match: "1/x^2$ on $[1, \\infty)$",
+    answer: "(A), (D)",
+    steps: [
+      String.raw`<strong>Verify (A) and (D).</strong> $(1/x^2)'=-2/x^3$ is bounded by $2$ on $[1,\infty)$, and $(\tan^{-1}x)'=\frac{1}{1+x^2}\le 1$ on $\mathbb{R}$, so both are Lipschitz and hence uniformly continuous.`,
+      String.raw`<strong>Eliminate (B) and (C).</strong> $1/x$ blows up near $0^+$, and $x\sin x$ has unbounded slope on $\mathbb{R}$.`
+    ]
+  },
+  1020: {
+    match: String.raw`\sum_{n=1}^{\infty} \frac{g(x - n)}{2^n}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> For any $\varepsilon>0$, picking $\delta>0$ from uniform continuity of $g$ gives $|f(x)-f(y)|\le\sum_{n=1}^\infty\frac{|g(x-n)-g(y-n)|}{2^n}<\varepsilon$ whenever $|x-y|<\delta$ (A true). In (C), $\sin x\sin(\pi/x)\to 0$ as $x\to 0^+$ and $x\to 1^-$, so it extends continuously to $[0,1]$ and is uniformly continuous (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> $\cos x\cos(\pi/x)$ has no limit as $x\to 0^+$.`
+    ]
+  },
+  1021: {
+    match: String.raw`f(x) = \sin(|x|x)`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> In (A), $\frac{\sin(|x|x)}{x}=\frac{\sin(|x|x)}{|x|x}|x|\to 0$ ($f'(0)=0$). In (B), $\left|\frac{f(x)}{x}\right|\le|x|\to 0$ ($f'(0)=0$).`,
+      String.raw`<strong>Eliminate (C).</strong> Along rationals $x\to 0^+$, $f(x)/x\to 1$, while along irrationals $f(x)/x=0$.`
+    ]
+  },
+  1022: {
+    match: String.raw`\tan^{-1} x \dots \frac{x}{1 + x^2}`,
+    answer: "$>$",
+    steps: [
+      String.raw`<strong>Differentiate the difference.</strong> Let $h(x)=\tan^{-1}x-\frac{x}{1+x^2}$. Then $h(0)=0$ and $h'(x)=\frac{1}{1+x^2}-\frac{1-x^2}{(1+x^2)^2}=\frac{2x^2}{(1+x^2)^2}>0$ for all $x>0$.`,
+      String.raw`<strong>Conclusion.</strong> Hence $h(x)>0$, i.e., $\tan^{-1}x>\frac{x}{1+x^2}$ for all $x>0$.`
+    ]
+  },
+  1023: {
+    match: String.raw`(\cos x)^{\frac{1}{\sin^2 x}}`,
+    answer: "$e^{-1/2}$",
+    steps: [
+      String.raw`<strong>Take logarithms.</strong> $\frac{\ln(\cos x)}{\sin^2 x}=\frac{\ln(1-x^2/2+O(x^4))}{x^2+O(x^4)}\to -\frac{1}{2}$ as $x\to 0$.`,
+      String.raw`<strong>Exponentiate.</strong> The limit is $e^{-1/2}$.`
+    ]
+  },
+  1024: {
+    match: String.raw`f(x) = e^{\frac{1}{x}}`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> On $(1,\infty)$, $|f'(x)|=\frac{e^{1/x}}{x^2}\le e$, so $f$ is Lipschitz and uniformly continuous on $(1,\infty)$ and therefore also on $(1,2)\subset(1,\infty)$.`,
+      String.raw`<strong>Eliminate (A).</strong> $e^{1/x}$ is unbounded on $(0,1)$, hence not uniformly continuous there.`
+    ]
+  },
+  1025: {
+    match: "f(x) = |x|^{5/2}",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Differentiate for $x>0$, $x<0$, and $x=0$.</strong> For $x>0$, $f'(x)=\frac{5}{2}x^{3/2}$; for $x<0$, $f'(x)=-\frac{5}{2}(-x)^{3/2}=\frac{5}{2}|x|^{1/2}x$; and at $x=0$, $\frac{|x|^{5/2}}{x}\to 0$.`,
+      String.raw`<strong>Combine.</strong> Thus $f'(x)=\frac{5}{2}|x|^{1/2}x$ for all $x\in\mathbb{R}$.`
+    ]
+  },
+  1026: {
+    match: "|1 - \\cos x| \\le |x|",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> Since $|\cos t|\le 1$, $|\sin t|\le 1$, and $\frac{1}{1+t^2}\le 1$, the Mean Value Theorem on $[0,x]$ immediately gives $|\sin x|\le|x|$, $|1-\cos x|\le|x|$, and $|\tan^{-1}x|\le|x|$ for all $x\in\mathbb{R}$.`
+    ]
+  },
+  1027: {
+    match: "where $g : \\mathbb{R} \\rightarrow \\mathbb{R}$ is a continuous function which is bounded",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> By FTC, $f'(x)=g(x)$ is bounded on $\mathbb{R}$, so $f$ is Lipschitz and hence uniformly continuous.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> $x^3$ is not uniformly continuous, and taking $g(t)=t$ in (B) gives $f(x)=x^2/2$ (not uniformly continuous).`
+    ]
+  },
+  1028: {
+    match: "right circular cylinder of minimum total surface area",
+    answer: "$h = 2r$",
+    steps: [
+      String.raw`<strong>Express surface area in terms of $r$.</strong> From $V=\pi r^2 h=10$, we get $h=\frac{10}{\pi r^2}$ and $S(r)=2\pi r^2+2\pi rh=2\pi r^2+\frac{20}{r}$.`,
+      String.raw`<strong>Minimize $S(r)$.</strong> $S'(r)=4\pi r-\frac{20}{r^2}=0\implies 4\pi r^3=20=2\pi r^2 h\implies h=2r$.`
+    ]
+  },
+  1029: {
+    match: "f(x) + f(x/2) = 0",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> In (A), $f$ is strictly increasing and additive, so $f(x)=cx$ is continuous. In (B), $f(x)=f(x/2+x/2)=(f(x/2))^2\ge 0$ for all $x\in\mathbb{R}$.`,
+      String.raw`<strong>Verify (C).</strong> $f(0)=0$, and iterating $f(x)=-f(x/2)$ gives $f(x)=(-1)^n f(x/2^n)\to 0$ by continuity at $0$, so $f\equiv 0$.`
+    ]
+  },
+  1030: {
+    match: String.raw`(1 - 2 \tan \theta)^{\cot \theta}`,
+    answer: "$e^{-2}$",
+    steps: [
+      String.raw`<strong>Take logarithms.</strong> $\cot\theta\ln(1-2\tan\theta)=\frac{\ln(1-2\tan\theta)}{\tan\theta}\to -2$ as $\theta\to 0$.`,
+      String.raw`<strong>Exponentiate.</strong> The limit is $e^{-2}$.`
+    ]
+  },
+  1031: {
+    match: String.raw`\frac{1}{h} \int_{t-h}^{t+h} f(s) \, ds`,
+    answer: "$2f(t)$",
+    steps: [
+      String.raw`<strong>Use an antiderivative $F$ of $f$.</strong> $\frac{1}{h}\int_{t-h}^{t+h}f(s)\,ds=\frac{F(t+h)-F(t)}{h}+\frac{F(t)-F(t-h)}{h}$.`,
+      String.raw`<strong>Take $h\to 0$.</strong> Both difference quotients tend to $F'(t)=f(t)$, giving $2f(t)$.`
+    ]
+  },
+  1032: {
+    match: String.raw`a_n + \sin \pi x`,
+    answer: "$a_n = a_0 + 2n$ ($n\\ge 0$), $b_n = a_0 + 2n - 1$ ($n\\ge 1$), with $a_0, b_0 \\in \\mathbb{R}$ arbitrary",
+    steps: [
+      String.raw`<strong>Match values at integer endpoints on $[0,\infty)$.</strong> At $x=2n+1$ ($n\ge 0$), continuity requires $a_n=b_{n+1}-1$. At $x=2n$ ($n\ge 1$), continuity requires $b_n+1=a_n$.`,
+      String.raw`<strong>Solve the recurrence.</strong> Combining gives $a_n=a_{n-1}+2$, so $a_n=a_0+2n$ ($n\ge 0$) and $b_n=a_0+2n-1$ ($n\ge 1$), while $b_0$ does not appear on $[0,\infty)$.`
+    ]
+  },
+  1033: {
+    match: "f(x) = \\sin(\\sin x)",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> $x\sin(1/x)$ extends continuously to $[0,1]$ (A true), and $\sin(\sin x)$ is continuous and $2\pi$-periodic (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> $e^x\cos(1/x)$ has no limit at $0^+$, so it is not uniformly continuous on $(0,1)$.`
+    ]
+  },
+  1034: {
+    match: "[x] \\sin^2 \\pi x",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $x|x|$ has derivative $2|x|$ everywhere (A true). For $f(x)=[x]\sin^2(\pi x)$, $f$ is smooth away from integers, and at any $n\in\mathbb{Z}$, $\frac{f(n+h)-0}{h}=[n+h]\frac{\sin^2(\pi h)}{h}\to 0$ as $h\to 0$, so $f'(n)=0$ (B true).`,
+      String.raw`<strong>Eliminate (C).</strong> $\sqrt{|x|}$ has infinite slope at $x=0$.`
+    ]
+  },
+  1035: {
+    match: "If $f(0) = 0$, $f(1) = 1$ and $f(2) = 2$",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> For (A), Rolle's theorem gives $f'(c)=0$ for some $c\in(a,b)$, and Rolle's theorem on $[a,c]$ gives $f''(x_0)=0$. For (C), MVT gives $f'(c_1)=1$ in $(0,1)$ and $f'(c_2)=1$ in $(1,2)$, so Rolle's theorem gives $f''(x_0)=0$ in $(c_1,c_2)$.`,
+      String.raw`<strong>Verify (B).</strong> If $f'$ is constant, (B) holds trivially. Otherwise continuous $f'$ attains an extremum $f'(c)\neq f'(a)$ at some $c\in(a,b)$; since $f'(a)=f'(b)$, IVT on $[a,c]$ and $[c,b]$ produces distinct $x_1,x_2\in(a,b)$ with $f'(x_1)=f'(x_2)$.`
+    ]
+  },
+  1036: {
+    match: String.raw`\frac{\cos\left(\frac{\pi}{2} \cos x\right)}{\sin(\sin x)}`,
+    answer: "(A) Does not exist, (B) $1$, (C) $0$",
+    steps: [
+      String.raw`<strong>(A) and (B).</strong> For (A), $\lim_{x\to 0^+}\frac{[x]}{x}=0$ while $\lim_{x\to 0^-}\frac{[x]}{x}=+\infty$, so the limit does not exist. For (B), $\frac{1}{x}-1<\left[\frac{1}{x}\right]\le\frac{1}{x}$ squeezes $x\left[\frac{1}{x}\right]$ between $1-|x|$ and $1+|x|$, giving $1$.`,
+      String.raw`<strong>(C).</strong> $\frac{\cos(\frac{\pi}{2}\cos x)}{\sin(\sin x)}=\frac{\sin(\frac{\pi}{2}(1-\cos x))}{\sin(\sin x)}\sim\frac{\pi x^2/4}{x}\to 0$.`
+    ]
+  },
+  1037: {
+    match: "x^2 - 1, & \\text{if } x \\notin \\mathbb{Q}",
+    answer: "(A) Nowhere ($\\emptyset$), (B) $x = \\pm 1$",
+    steps: [
+      String.raw`<strong>(A).</strong> The Dirichlet function is discontinuous at every real number.`,
+      String.raw`<strong>(B).</strong> $f$ is continuous at $x$ iff the rational and irrational branch values agree, i.e., $x^2-1=0\iff x=\pm 1$.`
+    ]
+  },
+  1038: {
+    match: String.raw`\left( \frac{f(x)}{f(a)} \right)^{\frac{1}{\log x - \log a}}`,
+    answer: "$e^{\\frac{a f'(a)}{f(a)}}$",
+    steps: [
+      String.raw`<strong>Take logarithms (for $a>0$).</strong> $\frac{\log f(x)-\log f(a)}{\log x-\log a}=\frac{\frac{\log f(x)-\log f(a)}{x-a}}{\frac{\log x-\log a}{x-a}}\to\frac{f'(a)/f(a)}{1/a}=\frac{a f'(a)}{f(a)}$.`,
+      String.raw`<strong>Exponentiate.</strong> The limit is $e^{\frac{a f'(a)}{f(a)}}$.`
+    ]
+  },
+  1039: {
+    match: String.raw`\tan^{-1}\left(\frac{1}{|x|}\right)`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Both $|x|^{1/2}x$ and $x^2|\cos(\pi/x)|$ satisfy $|f(x)/x|\to 0$, so $f'(0)=0$.`,
+      String.raw`<strong>Eliminate (A).</strong> $\tan^{-1}(1/|x|)=\frac{\pi}{2}-\tan^{-1}|x|$ has right derivative $-1$ and left derivative $+1$ at $0$.`
+    ]
+  },
+  1040: {
+    match: "|\\log(1 + x^2) - \\log(1 + y^2)| \\le |x - y|",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Check derivative bounds via MVT.</strong> On $(0,\infty)$, $\left|\frac{d}{dt}\log(1+t^2)\right|=\frac{2t}{1+t^2}\le 1$, $\left|\frac{d}{dt}\sin^2 t\right|=|\sin 2t|\le 1$, and $\left|\frac{d}{dt}\tan^{-1}t\right|=\frac{1}{1+t^2}\le 1$. Thus all three inequalities hold.`
+    ]
+  },
+  1041: {
+    match: "2x^3 - 9x^2 + 12x + 4",
+    answer: "$[1, 2]$ (strictly decreasing on $(1, 2)$)",
+    steps: [
+      String.raw`<strong>Compute $f'(x)$.</strong> $f'(x)=6x^2-18x+12=6(x-1)(x-2)$.`,
+      String.raw`<strong>Solve $f'(x)\le 0$.</strong> This holds for $x\in[1,2]$ (and $f'(x)<0$ on $(1,2)$).`
+    ]
+  },
+  1042: {
+    match: "right circular cylinder is inscribed in a sphere",
+    answer: "$\\frac{2a}{\\sqrt{3}}$",
+    steps: [
+      String.raw`<strong>Relate radius and height.</strong> For cylinder radius $r$ and height $h$, $r^2+(h/2)^2=a^2$, so $V(h)=\pi\left(a^2 h-\frac{h^3}{4}\right)$.`,
+      String.raw`<strong>Maximize $V(h)$.</strong> $V'(h)=\pi\left(a^2-\frac{3}{4}h^2\right)=0\implies h=\frac{2a}{\sqrt{3}}$.`
+    ]
+  },
+  1043: {
+    match: "u^+(x) = \\max\\{u(x), 0\\}",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> For any real $u$, $|u|=u^++u^-$ (giving A). Also $(u_1-u_2)^++u_2=\max(u_1-u_2,0)+u_2=\max(u_1,u_2)$ (B), and $(u_1-u_2)^-+u_1=\max(u_2-u_1,0)+u_1=\max(u_2,u_1)$ (C).`
+    ]
+  },
+  1044: {
+    match: String.raw`\log \left( 1 + \frac{x}{2} \right) - \log \left( \frac{x}{2} \right)`,
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Combine logarithms.</strong> $x\log\left(\frac{1+x/2}{x/2}\right)=x\log\left(1+\frac{2}{x}\right)=2\cdot\frac{\log(1+2/x)}{2/x}$.`,
+      String.raw`<strong>Take $x\to\infty$.</strong> Since $\frac{\log(1+u)}{u}\to 1$ as $u\to 0$, the limit is $2$.`
+    ]
+  },
+  1045: {
+    match: "\\sin |x| & \\text{if } x \\text{ is irrational}",
+    answer: "$\\{k\\pi : k \\in \\mathbb{Z}\\}$",
+    steps: [
+      String.raw`<strong>Match rational and irrational branches.</strong> $f$ is continuous at $x\in\mathbb{R}$ iff $\sin|x|=0$.`,
+      String.raw`<strong>Solve.</strong> $\sin|x|=0\iff x=k\pi$ for $k\in\mathbb{Z}$.`
+    ]
+  },
+  1046: {
+    match: "Let $f : ]0,\\infty[ \\to ]0, \\infty[$ be differentiable at $a > 0$",
+    answer: "$e^{\\frac{a f'(a)}{f(a)}}$",
+    steps: [
+      String.raw`<strong>Take logarithms and apply derivatives.</strong> $\frac{\log f(x)-\log f(a)}{\log x-\log a}\to\frac{f'(a)/f(a)}{1/a}=\frac{a f'(a)}{f(a)}$, so the limit is $e^{\frac{a f'(a)}{f(a)}}$.`
+    ]
+  },
+  1047: {
+    match: "x^2 & \\text{if } x \\in ]0, 2[ \\text{ and } x \\text{ is rational}",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Check continuity.</strong> $f$ is continuous iff $x^2=2x-1\iff x=1$, so $f$ cannot be differentiable at any $x\neq 1$.`,
+      String.raw`<strong>Check differentiability at $x=1$.</strong> Along rationals, $\frac{x^2-1}{x-1}=x+1\to 2$; along irrationals, $\frac{(2x-1)-1}{x-1}=2$. Thus $f'(1)=2$, and $f$ is differentiable only at $x=1$.`
+    ]
+  },
+  1048: {
+    match: "x_0f'(x_0) = f(x_0)",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> (A) follows from Rolle's theorem on $\int_0^x p(t)\,dt$; (B) follows from Rolle's theorem on $g(x)=f(x)/x$ over $[a,b]$.`,
+      String.raw`<strong>Verify (C).</strong> $p'(x)=13x^{12}+21x^2\ge 0$ vanishes only at $0$, so the odd-degree polynomial is strictly increasing and has a unique real root.`
+    ]
+  },
+  1049: {
+    match: "List the sets of points of discontinuity, if any",
+    answer: "(A) $[-1, 1]$, (B) $[-1, 1] \\setminus \\{0\\}$, (C) $\\emptyset$ (continuous everywhere)",
+    steps: [
+      String.raw`<strong>(A) and (B).</strong> The Dirichlet function in (A) is discontinuous everywhere on $[-1,1]$. In (B), $x=0$ is the unique point where the two branches agree, so the discontinuities are $[-1,1]\setminus\{0\}$.`,
+      String.raw`<strong>(C).</strong> At even integers $2k$, both sides approach $0$; at odd integers $2k+1$, both sides approach $1$. Hence $f$ is continuous everywhere on $[0,\infty)$.`
+    ]
+  },
+  1050: {
+    match: "|\\sin 2x - \\sin 2y| \\le |x - y|",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> Both $(\sin x)'=\cos x$ and $(\sin^2 x)'=\sin 2x$ are bounded in magnitude by $1$, so MVT gives (A) and (C).`,
+      String.raw`<strong>Eliminate (B).</strong> Taking $x=0, y=\pi/4$ gives $|\sin(\pi/2)-0|=1>\pi/4$.`
+    ]
+  },
+  1051: {
+    match: String.raw`\log(1 + x) \dots\dots \frac{x}{1 + x}`,
+    answer: "(A) $>$, (B) $>$",
+    steps: [
+      String.raw`<strong>(A) and (B).</strong> For $x>0$, $\frac{d}{dx}\left(\tan^{-1}x-\frac{x}{1+x^2}\right)=\frac{2x^2}{(1+x^2)^2}>0$ and $\frac{d}{dx}\left(\log(1+x)-\frac{x}{1+x}\right)=\frac{x}{(1+x)^2}>0$. Since both differences vanish at $0$, both signs are $>$.`
+    ]
+  },
+  1052: {
+    match: "f(x) = x^2 e^{3x}",
+    answer: "$3^{n-2}(9x^2 + 6nx + n(n-1))e^{3x}$",
+    steps: [
+      String.raw`<strong>Apply Leibniz's rule.</strong> $f^{(n)}(x)=\binom{n}{0}x^2(3^n e^{3x})+\binom{n}{1}(2x)(3^{n-1}e^{3x})+\binom{n}{2}(2)(3^{n-2}e^{3x})$.`,
+      String.raw`<strong>Simplify.</strong> Factoring out $3^{n-2}e^{3x}$ yields $3^{n-2}(9x^2+6nx+n(n-1))e^{3x}$.`
+    ]
+  },
+  1053: {
+    match: String.raw`\frac{(1 + 3x^2)^{5\cot x + 2\csc x}}{x}`,
+    answer: "Does not exist as written (equals $21$ if numerator has $- 1$)",
+    steps: [
+      String.raw`<strong>Evaluate the numerator.</strong> $(5\cot x+2\csc x)\ln(1+3x^2)=\left(\frac{7}{x}+O(x)\right)(3x^2+O(x^4))=21x+O(x^3)\to 0$, so the numerator tends to $e^0=1$.`,
+      String.raw`<strong>Divide by $x$.</strong> As written, $\frac{1+21x+O(x^2)}{x}$ diverges to $\pm\infty$ (if the original problem intended $-1$ in the numerator, the limit is $21$).`
+    ]
+  },
+  1054: {
+    match: "[x^2] \\sin \\pi x",
+    answer: "(A) $\\{\\sqrt{k} : k \\in \\mathbb{N},\\, k \\text{ not a perfect square}\\}$, (B) $\\emptyset$ (none)",
+    steps: [
+      String.raw`<strong>(A).</strong> $[x^2]$ has jump discontinuities at $x=\sqrt{k}$ ($k\in\mathbb{N}$), which are cancelled by $\sin(\pi x)=0$ iff $\sqrt{k}\in\mathbb{N}$ (i.e., $k$ is a perfect square).`,
+      String.raw`<strong>(B).</strong> At every integer $n\ge 1$, the right value is $n+0^n=n$ and the left limit is $(n-1)+1^{n-1}=n$, so $f$ is continuous everywhere on $[1/2,\infty)$.`
+    ]
+  },
+  1055: {
+    match: String.raw`f(x) = \sin x \cos \frac{\pi}{x}`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> $\sin x\cos(\pi/x)\to 0$ as $x\to 0^+$ and extends continuously to $[0,1]$, hence is uniformly continuous (B true). $\sin^2 x$ has bounded derivative on $[0,\infty)$ (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> $\cos x\cos(\pi/x)$ has no limit at $0^+$.`
+    ]
+  },
+  1056: {
+    match: String.raw`\frac{a^n f(x) - x^n f(a)}{x - a}`,
+    answer: "(A) $a^n f'(a) - n a^{n-1} f(a)$, (B) $\\frac{k(k+1)}{2} f'(a)$",
+    steps: [
+      String.raw`<strong>(A).</strong> Rewrite as $a^n\frac{f(x)-f(a)}{x-a}-f(a)\frac{x^n-a^n}{x-a}\to a^n f'(a)-n a^{n-1}f(a)$.`,
+      String.raw`<strong>(B).</strong> Rewrite as $\sum_{j=1}^k j\frac{f(a+j/n)-f(a)}{j/n}\to\left(\sum_{j=1}^k j\right)f'(a)=\frac{k(k+1)}{2}f'(a)$.`
+    ]
+  },
+  1057: {
+    match: String.raw`\frac{1}{n} \sum_{k=1}^n f'\left(\frac{k}{n}\right)`,
+    answer: "$f(1) - f(0)$",
+    steps: [
+      String.raw`<strong>Recognize the Riemann sum.</strong> Since $f'$ is continuous on $[0,1]$, $\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^n f'\left(\frac{k}{n}\right)=\int_0^1 f'(x)\,dx$.`,
+      String.raw`<strong>Apply FTC.</strong> $\int_0^1 f'(x)\,dx=f(1)-f(0)$.`
+    ]
+  },
+  1058: {
+    match: String.raw`f(x) = x \sin \frac{1}{\sqrt{x}}`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Both $x\sin(1/\sqrt{x})$ and $e^{-1/x^2}$ tend to $0$ as $x\to 0^+$ and have finite limits at $1^-$, so they extend continuously to $[0,1]$ and are uniformly continuous on $(0,1)$.`,
+      String.raw`<strong>Eliminate (A).</strong> $\sin(1/x)$ has no limit as $x\to 0^+$.`
+    ]
+  },
+  1059: {
+    match: String.raw`f(x) = x \sin |x|`,
+    answer: "(A) Not differentiable at $0$, (B) Continuously differentiable, (C) Continuously differentiable",
+    steps: [
+      String.raw`<strong>(A).</strong> Even on $x>0$, $\frac{f(x)-f(0)}{x}=\sin(1/\sqrt{x})$ has no limit as $x\to 0^+$, so not differentiable at $0$.`,
+      String.raw`<strong>(B) and (C).</strong> For $|x|^{3/2}$, $f'(x)=\frac{3}{2}\operatorname{sgn}(x)|x|^{1/2}$ is continuous at $0$. For $x\sin|x|$, $f'(x)=\sin|x|+|x|\cos|x|$ is continuous at $0$.`
+    ]
+  },
+  1060: {
+    match: "|\\cos^2 x - \\cos^2 y| \\le |x - y|",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> $|(\cos^2 x)'|=|\sin 2x|\le 1$ gives (A); $\sqrt{2}>1$ forces $f'\equiv 0$ in (B); and $|f'|\le 4/5<1$ makes $f$ a contraction on complete $\mathbb{R}$, yielding a unique fixed point by Banach's theorem (C).`
+    ]
+  },
+  1061: {
+    match: String.raw`\log \left( 1 + \frac{x}{2} \right) - \log\left(\frac{x}{2}\right)`,
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Simplify and evaluate.</strong> $x\log\left(1+\frac{2}{x}\right)=2\cdot\frac{\log(1+2/x)}{2/x}\to 2$ as $x\to\infty$.`
+    ]
+  },
+  1062: {
+    match: String.raw`\frac{x^2 e^{nx} + x}{e^{nx} + 1}`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A), (B), (C).</strong> (A) matches left and right limits $n$ at every integer $n\ge 1$. In (B), $f(x)=x^2$ ($x>0$), $0$ ($x=0$), $x$ ($x<0$), which is continuous at $0$. In (C), $f(x)=\max\{1,\log x\}$ is continuous on $[0,\infty)$.`
+    ]
+  },
+  1063: {
+    match: String.raw`f\left(a + \frac{1}{n^2}\right) + f\left(a + \frac{2}{n^2}\right)`,
+    answer: "$\\frac{1}{2}f'(a)$",
+    steps: [
+      String.raw`<strong>Use differentiability at $a$.</strong> Write $f(a+h)-f(a)=h(f'(a)+\varepsilon(h))$ with $\varepsilon(h)\to 0$ as $h\to 0$.`,
+      String.raw`<strong>Sum for $h=k/n^2$.</strong> $\sum_{k=1}^n\frac{k}{n^2}\left(f'(a)+\varepsilon(k/n^2)\right)=\frac{n(n+1)}{2n^2}f'(a)+o(1)\to\frac{1}{2}f'(a)$.`
+    ]
+  },
+  1064: {
+    match: String.raw`\left( \frac{\sin x}{x} \right)^{\frac{1}{x^2}}`,
+    answer: "$e^{-1/6}$",
+    steps: [
+      String.raw`<strong>Take logarithms.</strong> $\frac{1}{x^2}\ln\left(1-\frac{x^2}{6}+O(x^4)\right)\to -\frac{1}{6}$ as $x\to 0$.`,
+      String.raw`<strong>Exponentiate.</strong> The limit is $e^{-1/6}$.`
+    ]
+  },
+  1065: {
+    match: "find $\\delta > 0$ explicitly as a function of $\\epsilon$",
+    answer: "(A) UC ($\\delta = 2\\epsilon$), (B) Not UC, (C) UC ($\\delta = \\epsilon$)",
+    steps: [
+      String.raw`<strong>(A) and (C).</strong> On $[1,2]$, $|\sqrt{x}-\sqrt{y}|=\frac{|x-y|}{\sqrt{x}+\sqrt{y}}\le\frac{1}{2}|x-y|$, so $\delta=2\epsilon$ works. On $\mathbb{R}$, $|(\sin^2 x)'|=|\sin 2x|\le 1$, so $\delta=\epsilon$ works.`,
+      String.raw`<strong>(B).</strong> $x^3$ has unbounded derivative on $\mathbb{R}$ and is not uniformly continuous.`
+    ]
+  },
+  1066: {
+    match: "x^2, & \\text{if } x \\text{ is rational}",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Check $\lim_{x\to 0}\frac{f(x)-f(0)}{x}$ in all three cases.</strong> In (A), (B), and (C), $|f(x)/x|\le|x|\to 0$, so all three functions are differentiable at $x=0$ with $f'(0)=0$.`
+    ]
+  },
+  1067: {
+    match: String.raw`(1 - 5 \cot \theta)^{\tan \theta}`,
+    answer: "$e^{-5}$",
+    steps: [
+      String.raw`<strong>Substitute $u=\frac{\pi}{2}-\theta\to 0$.</strong> Then $\cot\theta=\tan u$ and $\tan\theta=\cot u$, giving $\lim_{u\to 0}(1-5\tan u)^{\cot u}=e^{-5}$.`
+    ]
+  },
+  1068: {
+    match: String.raw`\int_0^x \frac{\sin xy}{y} \, dy`,
+    answer: "$\\frac{2\\sin(x^2)}{x}$",
+    steps: [
+      String.raw`<strong>Substitute $u=xy$.</strong> For $x>0$, $f(x)=\int_0^{x^2}\frac{\sin u}{u}\,du$.`,
+      String.raw`<strong>Differentiate by FTC.</strong> $f'(x)=\frac{\sin(x^2)}{x^2}\cdot 2x=\frac{2\sin(x^2)}{x}$.`
+    ]
+  },
+  1069: {
+    match: "continuous at least at one point in the real line",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> (B) is continuous at $x=0$, and (C) is continuous at every integer $x\in\mathbb{Z}$ (where $\sin\pi x=0$).`,
+      String.raw`<strong>Eliminate (A).</strong> The Dirichlet function is nowhere continuous.`
+    ]
+  },
+  1070: {
+    match: String.raw`f(x) = \frac{\sin x}{x}, \quad x \in ]0, 1[`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> $\frac{\sin x}{x}$ extends continuously to $[0,1]$ (B true), and $\sin^2 x$ has bounded derivative on $\mathbb{R}$ (C true).`,
+      String.raw`<strong>Eliminate (A).</strong> $1/x$ is unbounded on $(0,1)$.`
+    ]
+  },
+  1071: {
+    match: "|f'(x)| \\le 1/2",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Apply the Mean Value Theorem on $[0,1]$.</strong> Any $f\in A$ must satisfy $f'(c)=f(1)-f(0)=1$ for some $c\in(0,1)$, contradicting $|f'(x)|\le 1/2$.`,
+      String.raw`<strong>Conclusion.</strong> Hence $A$ is empty.`
+    ]
+  },
+  1072: {
+    match: String.raw`|f(x) - f(y)| \le |x - y|^{\frac{1}{2}}`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> The Hölder condition in (A) directly implies uniform continuity. In (B), given $\varepsilon>0$, choose $\delta>0$ from uniform continuity of $g$; then $|x-y|<\delta\implies |f(x)-f(y)|\le\sum_{n=1}^\infty\frac{|g(x-n)-g(y-n)|}{2^n}<\varepsilon$, so $f$ is uniformly continuous.`
+    ]
+  },
+  1073: {
+    match: "f(x) = [x] + (x - [x])^2",
+    answer: "$\\mathbb{R}$",
+    steps: [
+      String.raw`<strong>Check each unit interval $[n,n+1)$.</strong> For $n\in\mathbb{Z}$, as $x$ varies over $[n,n+1)$, $x-[x]$ varies over $[0,1)$, so $f(x)=n+(x-n)^2$ covers $[n,n+1)$.`,
+      String.raw`<strong>Take the union over $n\in\mathbb{Z}$.</strong> The range of $f$ is $\bigcup_{n\in\mathbb{Z}}[n,n+1)=\mathbb{R}$.`
+    ]
+  },
+  1074: {
+    match: "x^{n+2} \\sin \\frac{1}{x}",
+    answer: "$n = 2$",
+    steps: [
+      String.raw`<strong>Check twice differentiability at $0$.</strong> $f'(0)=0$ for all $n\ge 1$. For $f''(0)=\lim_{x\to 0}\frac{f'(x)}{x}$ to exist, the leading oscillating term $-x^{n-1}\cos(1/x)$ must tend to $0$, requiring $n\ge 2$.`,
+      String.raw`<strong>Check discontinuity of $f''$ at $0$.</strong> For $x\neq 0$, $f''(x)$ has leading oscillating term $-x^{n-2}\sin(1/x)$, which fails to tend to $0$ iff $n\le 2$. Hence $n=2$.`
+    ]
+  },
+  1075: {
+    match: "f(x) = x + \\varepsilon g(x)",
+    answer: "$|\\varepsilon| < \\frac{1}{M}$ (or all $\\varepsilon \\in \\mathbb{R}$ if $M = 0$)",
+    steps: [
+      String.raw`<strong>Sufficiency.</strong> When $|\varepsilon|<1/M$, $f'(x)=1+\varepsilon g'(x)\ge 1-|\varepsilon|M>0$ for all $x\in\mathbb{R}$, so $f$ is strictly increasing and hence one-to-one.`,
+      String.raw`<strong>Necessity.</strong> If $|\varepsilon|\ge 1/M$ ($M>0$), taking $g(x)=-\frac{x}{\varepsilon}$ (which satisfies $|g'(x)|=1/|\varepsilon|\le M$) yields $f(x)\equiv 0$, which is not one-to-one.`
+    ]
+  },
   720: {
     match: "Let $a > 0$. Find the sum of the infinite series:\n\\[ 1 + \\frac{(\\log a)^2}{2!} + \\frac{(\\log a)^4}{4!} + \\frac{(\\log a)^",
     answer: "$\\frac12(a+a^{-1})$",
