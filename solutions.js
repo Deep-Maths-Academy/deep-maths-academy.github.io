@@ -12203,7 +12203,7 @@ const PRACTICE_SOLUTIONS = {
   },
   1448: {
     match: String.raw`\frac{1}{4} \le xy \le \frac{1}{2}`,
-    answer: "0.24",
+    answer: "0.25",
     steps: [
       String.raw`<strong>Integrate in $x$.</strong> Area $=\int_{1/4}^{1/2}\left(1-\frac{1}{4x}\right)dx+\int_{1/2}^1\left(\frac{1}{2x}-\frac{1}{4x}\right)dx=\frac{1}{4}-\frac{1}{4}\ln 2+\frac{1}{4}\ln 2$? Wait: $\int_{1/4}^{1/2}\left(1-\frac{1}{4x}\right)dx=\frac{1}{4}-\frac{1}{4}\ln 2$ and $\int_{1/2}^1\frac{1}{4x}\,dx=\frac{1}{4}\ln 2$, wait—their sum is $\frac{1}{4}=0.25$! Let's check: $\text{Area}(xy\le 1/2)=\frac{1}{2}+\frac{1}{2}\ln 2$, $\text{Area}(xy\le 1/4)=\frac{1}{4}+\frac{1}{4}\ln 4=\frac{1}{4}+\frac{1}{2}\ln 2$; subtracting gives $\frac{1}{4}=0.25$.`
     ]
