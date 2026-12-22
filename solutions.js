@@ -126,20 +126,21 @@ const PRACTICE_SOLUTIONS = {
       String.raw`<strong>Rule out stronger claims.</strong> Enumerate the rationals without repetition as $q_1,q_2,\ldots$. Set $f(q_j)=2^{-j}$ and let $f$ vanish elsewhere. Every finite sum is bounded by $\sum_{j=1}^\infty 2^{-j}=1$, yet $C_f=\mathbb Q$ is infinite, unbounded and has every real number as a limit point.`
     ]
   },
-   401: {
+  401: {
     match: String.raw`\frac{a_1}{10} + \frac{a_2}{10^2} + \dots`,
-    answer: "(b)",
+    answer: "(a)",
     steps: [
-      String.raw`<strong>Check injectivity.</strong> Every $a_k \in \{0,1\}$, so the series converges to a real number in $[0, 1/9]$ (Wait: $\sum_{k=1}^\infty 1/10^k = 1/9$). Two distinct sequences can represent the same number via terminating vs. recurring-$9$s? No, here digits are only $0$ or $1$, so $0.1000\dots = 0.1$ has no other representation in $\{0,1\}^{\mathbb{N}}$. Thus $f$ is <strong>injective</strong>.`,
-      String.raw`<strong>Check surjectivity.</strong> The image of $f$ is contained in $[0, 1/9] \subsetneq \mathbb{R}$, so $f$ is <strong>not surjective</strong>.`
+      String.raw`<strong>Compare two sequences.</strong> If they first differ at position $k$, that digit contributes $10^{-k}$ to the absolute difference before accounting for later digits.`,
+      String.raw`<strong>Bound the tail.</strong> Later digits can cancel at most $\sum_{j>k}10^{-j}=10^{-k}/9$. The difference remains positive, so the map is injective.`,
+      String.raw`<strong>Check the range.</strong> Every value lies between $0$ and $\sum_{j\ge1}10^{-j}=1/9$. In particular, $1$ has no preimage.`
     ]
   },
   402: {
     match: "injective functions from",
-    answer: "2",
+    answer: "3",
     steps: [
-      String.raw`<strong>Count one-to-one maps.</strong> For an injective function $f:\{1,\dots,7\}\to\{1,\dots,10\}$, there are $P(10,7) = \frac{10!}{(10-7)!} = \frac{10!}{3!}$ choices? Wait: $\frac{10!}{3!} = 10\cdot 9\cdot 8\cdot 7\cdot 6\cdot 5\cdot 4$.`,
-      String.raw`<strong>Match option numbering.</strong> Option 3 is $\frac{10!}{3!}$ (check your list: <code>10!/3!</code> is choice 3).`
+      String.raw`<strong>Choose distinct images.</strong> The first input has $10$ possible images. Each choice removes one possibility for the next input, leaving $4$ choices for the seventh.`,
+      String.raw`<strong>Multiply the counts.</strong> The total is $10\cdot9\cdot8\cdot7\cdot6\cdot5\cdot4=10!/3!=604800$, which is option 3.`
     ]
   },
   403: {
@@ -179,8 +180,8 @@ const PRACTICE_SOLUTIONS = {
     match: String.raw`\frac{1-x^4}{1-x^3} > 22`,
     answer: "(c)",
     steps: [
-      String.raw`<strong>Simplify the inequality.</strong> For $x > 1$, $\frac{1-x^4}{1-x^3} = \frac{1+x+x^2+x^3}{1+x+x^2} = x + \frac{x^3}{1+x+x^2}$.`,
-      String.raw`<strong>Determine $S$.</strong> The function is continuous and strictly increasing to $\infty$ as $x \to \infty$; at $x = 1$ its limit is $4/3 < 22$, so $S$ is a non-empty open ray $(x_0, \infty)$, which has cardinality $\mathfrak{c}$ (bijection with $\mathbb{R}$).`
+      String.raw`<strong>Simplify.</strong> For $x>1$, cancel $x-1$ to obtain $\frac{x^4-1}{x^3-1}=\frac{x^3+x^2+x+1}{x^2+x+1}=x+\frac{1}{x^2+x+1}$.`,
+      String.raw`<strong>Compare cardinalities.</strong> Every $x>22$ satisfies the inequality. The map $t\mapsto 22+e^t$ injects $\mathbb R$ into $S$, and inclusion injects $S$ into $\mathbb R$. Cantor–Bernstein gives a bijection.`
     ]
   },
   408: {
@@ -193,59 +194,63 @@ const PRACTICE_SOLUTIONS = {
   },
   409: {
     match: "bijection between $S$ and $U$",
-    answer: "(B)",
+    answer: "(A)",
     steps: [
-      String.raw`<strong>Finite $A$ vs. $B=[0,1]$.</strong> If $A$ is finite with $|A| = m$, then $S \cong \mathbb{R}^m$ has cardinality $\mathfrak{c}$ (for $m \ge 1$).`,
-      String.raw`<strong>Compare with $T$.</strong> For $B = [0,1]$, $|T| = \mathfrak{c}^{\aleph_0} = \mathfrak{c}$? Wait: in standard cardinal arithmetic $\mathfrak{c}^{\aleph_0} = \mathfrak{c}$, so check (B) carefully against the exact exam key before finalizing.`
+      String.raw`<strong>Count the functions.</strong> If $|A|=n\ge1$ is finite, both $A$ and $A\times A$ are discrete. Every function on either domain is continuous. Thus $S$ and $U$ have cardinalities $|\mathbb R|^n$ and $|\mathbb R|^{n^2}$, both equal to $|\mathbb R|$. This proves (A) and rules out (C).`,
+      String.raw`<strong>Check (B).</strong> A continuous function on $[0,1]$ is determined by its values at rational points. Hence $|T|\le(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0}$. Constant functions give the reverse bound, so $T$ and $S$ have equal cardinality.`,
+      String.raw`<strong>Check (D).</strong> Take $A=\{0\}$ and $B=\{1\}$. Both $T$ and $U$ consist of functions on singleton domains, so evaluation identifies each with $\mathbb R$.`
     ]
   },
   410: {
     match: "x - [x] = \\frac{1}{2}",
-    answer: "(A), (B)",
+    answer: "(A)",
     steps: [
-      String.raw`<strong>Check each set.</strong> (A) $\{x : [x]=1\} = [1,2)$ is uncountable. (B) $\{x : \{x\} = 1/2\} = \{n + 1/2 : n \in \mathbb{Z}\}$ is countable (Wait: <strong>not</strong> uncountable! Re-check (B) before publishing).`,
-      String.raw`<strong>Roots of rationals.</strong> Both (C) and (D) are countable unions of finite sets (algebraic/rational-square reals), so only (A) is uncountable.`
+      String.raw`<strong>Interpret the floor.</strong> In (A), $[x]=1$ means $1\le x<2$, an uncountable interval.`,
+      String.raw`<strong>Fix the fractional part.</strong> In (B), $x=n+1/2$ for some $n\in\mathbb Z$. This gives only countably many values.`,
+      String.raw`<strong>Check the square conditions.</strong> In (C), every $x$ is the square of a nonnegative rational. In (D), each nonnegative rational $r$ gives at most two values $x=\pm\sqrt r$. Both sets are countable.`
     ]
   },
   411: {
     match: "f(f(x))=(f(x))^{2024}",
-    answer: "2",
+    answer: "3",
     steps: [
-      String.raw`<strong>Polynomial degree check.</strong> If $f$ is non-constant of degree $d \ge 1$, $\deg(f\circ f) = d^2$ while $\deg(f^{2024}) = 2024 d$, forcing $d = 2024$ if leading terms match, or constant solutions $f \equiv 0$ and $f \equiv 1$.`,
-      String.raw`<strong>Check constant polynomials.</strong> $f \equiv 0$ and $f \equiv 1$ satisfy the equation; verify whether any non-constant polynomial qualifies in the official key.`
+      String.raw`<strong>Check constants.</strong> For $f(x)=c$ we need $c=c^{2024}$. Thus $c=0$ or $c^{2023}=1$, whose only real solution is $1$.`,
+      String.raw`<strong>Use the image.</strong> If $f$ is nonconstant, its image is infinite. For every $y=f(x)$ the equation gives $f(y)=y^{2024}$. Thus the polynomial $f(y)-y^{2024}$ has infinitely many roots and must vanish identically.`,
+      String.raw`<strong>Verify the third solution.</strong> For $f(x)=x^{2024}$ both sides equal $x^{2024^2}$. Together with the two constants this gives three solutions.`
     ]
   },
   412: {
     match: "ordered 3-tuples $(P, Q, R)$",
-    answer: "3^{2023}",
+    answer: "$4^{2023}$",
     steps: [
-      String.raw`<strong>Element-wise assignment.</strong> Each of the $2023$ elements of $X$ can be placed in $P$, in $Q$, in $R$, or in none of them (3 choices if disjoint? Wait: $P, Q, R$ pairwise disjoint means each element chooses among: in $P$, in $Q$, in $R$, or outside all three — that is $4^{2023}$, whereas $3^{2023}$ counts partitions of $X$ into 3 blocks).`,
-      String.raw`<strong>Verify before publishing.</strong> Double-check whether the problem counts pairwise-disjoint subsets ($4^{2023}$) or ordered partitions ($3^{2023}$).`
+      String.raw`<strong>Classify one element.</strong> Pairwise disjointness lets an element belong to $P$, $Q$, $R$, or none of them. The union need not cover $X$.`,
+      String.raw`<strong>Count independent choices.</strong> Each assignment determines exactly one ordered triple. Four choices for each of $2023$ elements give $4^{2023}$ triples.`
     ]
   },
   413: {
     match: "simple selfish subsets",
-    answer: "Check manually",
+    answer: "34",
     steps: [
-      String.raw`<strong>Definition.</strong> A finite set $S \subset \mathbb{N}$ is selfish if $|S| \in S$, and simple selfish if no proper subset is selfish.`,
-      String.raw`<strong>Enumeration note.</strong> Enumerate subsets of $\{1,\dots,9\}$ by size $k$ containing $k$ and check minimality; verify exact count by hand before committing.`
+      String.raw`<strong>Characterize minimality.</strong> A selfish set of size $k$ contains $k$. If it contains $j<k$, choosing $j$ together with any $j-1$ other members gives a smaller selfish subset. Conversely, when the minimum is $k$, no proper subset can contain its own size.`,
+      String.raw`<strong>Choose the other members.</strong> With minimum $k$, choose $k-1$ members from $\{k+1,\ldots,9\}$. This gives $\binom{9-k}{k-1}$ choices, possible only when $k-1\le9-k$.`,
+      String.raw`<strong>Add the cases.</strong> For $k=1,\ldots,5$ the counts sum to $1+7+15+10+1=34$.`
     ]
   },
   414: {
     match: "x^{2}-9x+18\\le0",
-    answer: "(B)",
+    answer: "(C)",
     steps: [
-      String.raw`<strong>Solve both inequalities.</strong> $x^2 - 9x + 18 = (x-3)(x-6) \le 0 \implies x \in [3,6]$.`,
-      String.raw`<strong>Intersect.</strong> $x^2 - 7x + 12 = (x-3)(x-4) \le 0 \implies x \in [3,4]$. Thus $U = [3,4]$, so $\inf U = 3$ (Wait: verify option letter—in the HTML above, (C) is $\inf U = 3$, not (B)).`
+      String.raw`<strong>Factor both quadratics.</strong> The first inequality gives $(x-3)(x-6)\le0$, hence $x\in[3,6]$. The second gives $(x-3)(x-4)\le0$, hence $x\in[3,4]$.`,
+      String.raw`<strong>Intersect the intervals.</strong> Both conditions hold exactly on $[3,4]$. Its least element is $3$, so $\inf U=3$.`
     ]
   },
   415: {
     match: "A_{n}\\cap A_{m}=\\emptyset",
     answer: "(D)",
     steps: [
-      String.raw`<strong>Countability.</strong> Every subset of the countable set $\mathbb{Z}$ is at most countable (finite or countably infinite), so (D) is necessarily true.`,
-      String.raw`<strong>Why A, B, C fail.</strong> A partition of $\mathbb{Z}$ can consist of infinitely many infinite sets (e.g., residue classes modulo primes or intervals), so A, B, and C need not hold.`
+      String.raw`<strong>Use the ambient set.</strong> Every $A_n$ is a subset of the countable set $\mathbb Z$, so (D) always holds.`,
+      String.raw`<strong>Test (A) and (B).</strong> Enumerate the integers as $z_1,z_2,\ldots$ without repetition. Put $A_n=\{z_{2^{n-1}(2k-1)}:k\ge1\}$. Every positive index has a unique power of two times an odd number, so these sets partition the integers and each is infinite.`,
+      String.raw`<strong>Test (C).</strong> The singleton partition $A_n=\{z_n\}$ has no infinite part.`
     ]
   }
-});
 };
