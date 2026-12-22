@@ -2425,6 +2425,646 @@ const PRACTICE_SOLUTIONS = {
       String.raw`Its inverse would have to satisfy $(f-r)g=1$ even at that zero, an impossibility. Hence every member is constant.`
     ]
   },
+  121: {
+    match: String.raw`C([0,1],\mathbb{R})\rightarrow C(K,\mathbb{R})`,
+    answer: "False",
+    steps: [
+      String.raw`<strong>Use the Cantor–Lebesgue surjection.</strong> There exists a continuous surjective map $g:K\to[0,1]$ (the Cantor function restricted to $K$).`,
+      String.raw`<strong>Construct an injective ring homomorphism.</strong> Define $\Phi:C([0,1],\mathbb{R})\to C(K,\mathbb{R})$ by $\Phi(f)=f\circ g$. Then $\Phi$ is a ring homomorphism, and since $g$ is surjective, $f\circ g=0\implies f=0$, so $\Phi$ is injective.`
+    ]
+  },
+  122: {
+    match: "group of isometries of X is isomorphic to",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Construct an asymmetric periodic subset of $\mathbb{R}$.</strong> Let $X=\bigcup_{n\in\mathbb{Z}}\{n,\, n+0.1,\, n+0.3\}\subset\mathbb{R}$ with the usual Euclidean metric.`,
+      String.raw`<strong>Determine $\operatorname{Isom}(X)$.</strong> The smallest mutual distances $0.1$ and $0.2$ occur exclusively within each triple $\{n,n+0.1,n+0.3\}$, and because $0.1\neq 0.2$, no reflection can preserve $X$. Hence every isometry is a translation $x\mapsto x+k$ ($k\in\mathbb{Z}$), giving $\operatorname{Isom}(X)\cong\mathbb{Z}$.`
+    ]
+  },
+  123: {
+    match: "any continuous function $f:A\\rightarrow\\mathbb{R}$ is constant",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Separate two points.</strong> If $A$ contained two distinct points $p\neq q$, then the continuous map $f(x)=d(x,p)$ satisfies $f(p)=0\neq d(q,p)=f(q)$, contradicting that every continuous function on $A$ is constant.`,
+      String.raw`<strong>Conclusion.</strong> Since $A$ is nonempty, $A$ must be a singleton.`
+    ]
+  },
+  124: {
+    match: "If $A$ is closed and bounded then $f(A)$ is closed and bounded",
+    answer: "(c), (d)",
+    steps: [
+      String.raw`<strong>Verify (c) and (d).</strong> If $A$ is closed and bounded, then $A$ is compact, so $f(A)$ is compact (hence closed and bounded), proving (c). If $A$ is bounded, then $\overline{A}$ is compact, so $f(A)\subseteq f(\overline{A})$ is bounded, proving (d).`,
+      String.raw`<strong>Eliminate (a) and (b).</strong> For (a), $f(x)=\arctan x$ maps closed $\mathbb{R}$ to $(-\pi/2,\pi/2)$. For (b), $f(x)=0$ has $f^{-1}(\{0\})=\mathbb{R}$.`
+    ]
+  },
+  125: {
+    match: "does there exist a continuous and onto function",
+    answer: "(a), (c)",
+    steps: [
+      String.raw`<strong>Verify (a) and (c).</strong> The continuous map $f(x)=\sin(\pi x)$ maps $(0,1)$ onto $(0,1]$ (a true), and $f(x)=\tan(\pi(x-1/2))$ maps $(0,1)$ onto $\mathbb{R}$ (c true).`,
+      String.raw`<strong>Eliminate (b) and (d).</strong> $[0,1]$ is compact while $(0,1]$ is not (b false), and $(0,2)$ is connected while $\{0,1\}$ is disconnected (d false).`
+    ]
+  },
+  126: {
+    match: String.raw`\overline{Y} \subseteq \bigcup_{j \ge 1} U_{j}`,
+    answer: "(a), (b)",
+    steps: [
+      String.raw`<strong>Verify (a) and (b).</strong> Since $Y$ is bounded in $\mathbb{R}^n$, $\overline{Y}$ is closed and bounded, hence compact. Thus $\overline{Y}$ (and therefore $Y$) is covered by finitely many sets $U_{j_1},\dots,U_{j_M}$, proving (a). Taking $N=\max\{j_1,\dots,j_M\}$ gives $Y\subseteq\bigcup_{j=1}^N U_j$, proving (b).`,
+      String.raw`<strong>Eliminate (c) and (d).</strong> Taking $U_1=\mathbb{R}^n$ and $U_j=\emptyset$ for $j\ge 2$ disproves (c); taking $U_j=\mathbb{R}^n$ for all $j$ disproves (d).`
+    ]
+  },
+  127: {
+    match: "connected implies $\\partial E$ is connected",
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Verify (a).</strong> The closure of any connected subset of a topological space is always connected.`,
+      String.raw`<strong>Eliminate (b), (c), (d).</strong> For (b), $E=(0,1)\subset\mathbb{R}$ has $\partial E=\{0,1\}$. For (c), the topologist's sine curve is connected and path-connected on $x>0$, but its closure is not path-connected. For (d), on $\mathbb{N}$ with $\tau=\{\emptyset\}\cup\{U:1\in U\}$, $E=\{1\}$ is compact while $\overline{E}=\mathbb{N}$ is not compact.`
+    ]
+  },
+  128: {
+    match: "Union of two compact subsets is compact",
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Verify (c).</strong> Any open cover of $K_1\cup K_2$ covers $K_1$ and $K_2$ separately; combining finite subcovers for each gives a finite subcover of $K_1\cup K_2$.`,
+      String.raw`<strong>Eliminate (a), (b), (d).</strong> For (a), $A=\mathbb{Q}^2$ is disconnected while $\overline{A}=\mathbb{R}^2$ is connected. For (b), two arcs forming a circle intersect in two points. For (d), $\mathbb{Q}^2$ has infinitely many clopen subsets, yielding uncountably many continuous maps into $\{(0,0),(1,1)\}$.`
+    ]
+  },
+  129: {
+    match: "A = \\{1, 1/2, 1/3",
+    answer: "(b), (c)",
+    steps: [
+      String.raw`<strong>Check closedness.</strong> Since $1/n\to 0\notin A$, $A$ is not closed (a false), while $B=A\cup\{0\}=\overline{A}$ is closed (b true).`,
+      String.raw`<strong>Check homeomorphisms.</strong> Every point of $A$ is isolated, so $A$ is a countably infinite discrete space, hence homeomorphic to $\mathbb{Z}$ (c true). Since $B$ is compact and $\mathbb{Z}$ is not, $B\not\cong\mathbb{Z}$ (d false).`
+    ]
+  },
+  130: {
+    match: String.raw`f([0,1])\subset[0,\frac{1}{2})\cup(\frac{1}{2},1]`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Check (A) and (C).</strong> The sequences $f_n(x)=x^n\in Y$ and $g_n(x)=\frac{1}{4}x^n\in Z$ have no uniformly convergent subsequences, so neither $Y$ nor $Z$ is compact; thus (A) is false and (C) is true.`,
+      String.raw`<strong>Check (B) and (D).</strong> Both $X$ and $Y$ are convex, hence connected (B true). By the intermediate value theorem, every $f\in Z$ maps $[0,1]$ either wholly into $[0,1/2)$ or wholly into $(1/2,1]$, separating $Z$ into two nonempty clopen subsets (D false).`
+    ]
+  },
+  131: {
+    match: String.raw`z\le 0 \text{ or } x,y\in\mathbb{Q}`,
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Check (A) and (B).</strong> Every point $(x,y,z)\in X$ with $z>0$ connects vertically to $(x,y,0)$ in the convex half-space $\{z\le 0\}$, so $X$ is path-connected. However, near $(0,0,1)$, every small neighbourhood contains points on multiple disjoint rational vertical lines, so $X$ is not locally connected (A true). Since $X$ is connected, no continuous surjection onto $\mathbb{Q}_{\ge 0}$ exists (B false).`,
+      String.raw`<strong>Check (C) and (D).</strong> If $p\in S$, there is an open $U\subseteq X$ and compact $K\subseteq X$ with $p\in U\subseteq K$; then $K$ is also a compact neighbourhood of every $q\in U$, so $U\subseteq S$ and $S$ is open (C true). Since $X$ is not closed in $\mathbb{R}^3$, closed bounded subsets of $X$ need not be compact (D false).`
+    ]
+  },
+  132: {
+    match: String.raw`S(x):=\sum_{n}\frac{x_{n}}{n^{2}}`,
+    answer: "Proof (A)–(D)",
+    steps: [
+      String.raw`<strong>(A) and (B).</strong> Each $[0,1/n]$ is compact, so $Q_2=\prod_{n=1}^\infty[0,1/n]$ is compact by Tychonoff's theorem. $Q=[0,1]^{\mathbb{N}}$ is Hausdorff (product of Hausdorff spaces), and $D:Q_2\to Q$ is a continuous bijection (each coordinate map $y\mapsto ny_n$ is continuous), hence a homeomorphism.`,
+      String.raw`<strong>(C) and (D).</strong> In $\ell^2$, $a=(1/n)\in\ell^2$ and $Q_2\subseteq\ell^2$, with $(S\circ D)(y)=\sum_{n=1}^\infty y_n/n = \langle y,a\rangle$. Since $\sum_{n>N}1/n^2\to 0$, the product topology on $Q_2$ coincides with the $\ell^2$ subspace topology, so $S\circ D$ is continuous. Therefore $S=(S\circ D)\circ D^{-1}$ is continuous.`
+    ]
+  },
+  133: {
+    match: "bilipschitz map",
+    answer: "(D) No such bilipschitz map exists",
+    steps: [
+      String.raw`<strong>(A) and (B).</strong> For any $p\in C_R$, $d_X(p,-p)=2R$, so $2R/\lambda\le d_Y(f(p),f(-p))\le 2+|\bar{f}(p)-\bar{f}(-p)|\le 2+L_R$, giving $L_R\ge 2R/\lambda-2$ and $d_X(a,b)\ge L_R/\lambda\ge(2R-2\lambda)/\lambda^2$. By the IVT on each arc $C_1,C_2$, there exist $x_i\in C_i$ with $\bar{f}(x_1)=\bar{f}(x_2)=\frac{\bar{f}(a)+\bar{f}(b)}{2}$; since their $\mathbb{R}$-coordinates agree, $d_Y(f(x_1),f(x_2))\le\operatorname{diam}(S^1)=2$.`,
+      String.raw`<strong>(C) and (D).</strong> Both $x_1,x_2$ satisfy $d_X(a,x_i)\ge\frac{L_R}{2\lambda}\ge\frac{R-\lambda}{\lambda^2}$ (and similarly from $b$), so for large $R$, $d_X(x_1,x_2)$ grows linearly in $R$, forcing $d_Y(f(x_1),f(x_2))\ge d_X(x_1,x_2)/\lambda > 2$, contradicting (B). Hence no bilipschitz map $f:X\to Y$ exists.`
+    ]
+  },
+  134: {
+    match: String.raw`(x-2)^{2}+y^{2}\le1`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Check $M$.</strong> Both closed discs $A$ and $B$ are connected and share the point $(1,0)$, so $M=A\cup B$ is connected.`,
+      String.raw`<strong>Check $N$.</strong> The open discs $\operatorname{int}(A)$ and $\operatorname{int}(B)$ are nonempty and disjoint, so $N$ is disconnected.`
+    ]
+  },
+  135: {
+    match: String.raw`$T_{1}$ is a proper subset of $T_{2}$`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Check P.</strong> If $T_1\subsetneq T_2$ and $([0,1],T_2)$ were compact, then $\operatorname{id}:([0,1],T_2)\to([0,1],T_1)$ would be a continuous bijection from compact to Hausdorff, hence a homeomorphism, forcing $T_1=T_2$. Thus P is true.`,
+      String.raw`<strong>Check Q.</strong> Similarly, if $T_2\subsetneq T_1$ and $([0,1],T_2)$ were Hausdorff, then $\operatorname{id}:([0,1],T_1)\to([0,1],T_2)$ would be a homeomorphism, forcing $T_1=T_2$. Thus Q is true.`
+    ]
+  },
+  136: {
+    match: "arising from the characteristic function",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Identify the quotient topology.</strong> For a characteristic function $p=\chi_A$ of a proper closed interval $A$ (in the original GATE question, $p=\chi_{[0,1]}$ on $\mathbb{R}$), $p^{-1}(\{0\})$ is open while $p^{-1}(\{1\})$ is closed and not open, so $T_2=\{\emptyset,\{0\},\{0,1\}\}$.`,
+      String.raw`<strong>Test open and closed.</strong> The image of an open set contained in $A$ is $\{1\}$ (not open in $T_2$), so $p$ is not open. The image of a closed set disjoint from $A$ is $\{0\}$ (not closed in $T_2$), so $p$ is not closed.`
+    ]
+  },
+  137: {
+    match: String.raw`\Delta=\{(x,x,x,\dots)|x\in\mathbb{R}\}`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Homeomorphism with $\mathbb{R}$.</strong> The map $x\mapsto(x,x,\dots)$ is a homeomorphism from $\mathbb{R}$ onto $\Delta$ (with inverse $\pi_1|_\Delta$). Since $\mathbb{R}$ is locally compact, $\Delta$ is locally compact (B true).`,
+      String.raw`<strong>Eliminate (A), (C), (D).</strong> Basic open sets in $Y$ restrict only finitely many coordinates, so $\Delta$ has empty interior (A false). Since $Y$ is Hausdorff, $\Delta$ is closed and proper, hence not dense (C false). As $\Delta\cong\mathbb{R}$, $\Delta$ is connected (D false).`
+    ]
+  },
+  138: {
+    match: String.raw`E=\{p\in\mathbb{Q}:2<p^{2}<3\}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Closed in $\mathbb{Q}$.</strong> Since $\pm\sqrt{2},\pm\sqrt{3}\notin\mathbb{Q}$, we have $E=\{p\in\mathbb{Q}:2\le p^2\le 3\}=\big([-\sqrt{3},-\sqrt{2}]\cup[\sqrt{2},\sqrt{3}]\big)\cap\mathbb{Q}$, which is closed in $\mathbb{Q}$.`,
+      String.raw`<strong>Not compact.</strong> A sequence of rationals in $E$ converging to $\sqrt{2}$ in $\mathbb{R}$ has no convergent subsequence in $E$, so $E$ is not compact.`
+    ]
+  },
+  139: {
+    match: "smallest topology on $\\mathbb{R}$ in which all the singleton sets are closed",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Identify $T$ and check (A).</strong> $T$ is the cofinite topology on $\mathbb{R}$. Every subset of a cofinite space is compact, so $[0,1)$ is compact (A true).`,
+      String.raw`<strong>Check (B), (C), (D).</strong> If $\{U_n\}_{n\ge 1}$ were a countable local basis at $0$, then $\bigcap_n U_n=\{0\}$ (since $X$ is $T_1$), so $\mathbb{R}\setminus\{0\}=\bigcup_n(\mathbb{R}\setminus U_n)$ would be a countable union of finite sets, contradicting uncountability of $\mathbb{R}$. Thus $X$ is neither first countable nor second countable (B true).`
+    ]
+  },
+  140: {
+    match: String.raw`A_{m,n}=\{m+nk|k\in\mathbb{Z}\}`,
+    answer: "(B), (C), (D)",
+    steps: [
+      String.raw`<strong>Check (A), (B), (C).</strong> Each $A_{m,n}$ has complement $\bigcup_{r=1}^{|n|-1}A_{m+r,n}$, which is open, so each $A_{m,n}$ is clopen (B true, A false). For $x\neq y$, choosing $n>|x-y|$ separates $x$ and $y$ by disjoint open sets $A_{x,n}$ and $A_{y,n}$, so $(\mathbb{Z},T)$ is Hausdorff (C true).`,
+      String.raw`<strong>Check (D).</strong> The family $\{A_{m,n}:m\in\mathbb{Z}, n\ge 1\}$ is a countable basis of clopen sets, so $(\mathbb{Z},T)$ is second-countable and regular ($T_3$), hence metrizable by Urysohn's metrization theorem.`
+    ]
+  },
+  141: {
+    match: "uncountably many pairwise disjoint open sets",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Construct disjoint open balls.</strong> For each unit vector $u\in S^1=\{(a,b)\in\mathbb{R}^2:a^2+b^2=1\}$, consider the open ball $U_u=B_d(u,1/2)$.`,
+      String.raw`<strong>Verify disjointness.</strong> If $x\in U_u$, then $x$ must be collinear with $u$ (else $d(x,u)=\|x\|+1\ge 1$), and $x=tu$ with $1/2&lt;t<3/2$. For distinct $u,v\in S^1$, the open radial segments $U_u$ and $U_v$ are disjoint. Since $S^1$ is uncountable, $\{U_u:u\in S^1\}$ is an uncountable pairwise disjoint family of open sets.`
+    ]
+  },
+  142: {
+    match: String.raw`\lim_{n\rightarrow\infty}(n!-2)^{2}`,
+    answer: "$4$",
+    steps: [
+      String.raw`<strong>Check congruence modulo $r$.</strong> For any positive integer $r$ and every $n\ge r$, we have $r\mid n!$, so $(n!-2)^2=(n!)^2-4n!+4\equiv 4\pmod r$.`,
+      String.raw`<strong>Conclude convergence.</strong> Thus for every basic open neighbourhood $B(4,r)$ of $4$, $(n!-2)^2\in B(4,r)$ for all $n\ge r$. Since the topology is Hausdorff, the limit exists uniquely and equals $4$.`
+    ]
+  },
+  143: {
+    match: String.raw`\lim_{n\rightarrow\infty}x_{n}=\infty`,
+    answer: "(a) True, (b) True",
+    steps: [
+      String.raw`<strong>(a) Closedness.</strong> Observe that $S=\bigcap_{M=1}^\infty \overline{f([M,\infty))}$. As an intersection of closed sets in $\mathbb{R}$, $S$ is closed.`,
+      String.raw`<strong>(b) Connectedness.</strong> If $y_1&lt;c&lt;y_2$ with $y_1,y_2\in S$, then for every $M\in\mathbb{N}$ there exist $u_M,v_M>M$ with $f(u_M)&lt;c&lt;f(v_M)$. By the intermediate value theorem, there exists $w_M$ between $u_M$ and $v_M$ (hence $w_M>M$) with $f(w_M)=c$. Thus $w_M\to\infty$ and $f(w_M)\to c$, so $c\in S$. Hence $S$ is an interval and therefore connected.`
+    ]
+  },
+  144: {
+    match: "surjective (not necessarily continuous) function",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Bound the cardinality of $X$.</strong> Every compact metric space is separable, so it has a countable dense subset $D$. Each $x\in X$ is the limit of a sequence in $D$, giving $|X|\le |D^{\mathbb{N}}|\le \aleph_0^{\aleph_0}=|\mathbb{R}|$.`,
+      String.raw`<strong>Conclusion.</strong> For any nonempty compact metric space $X$, $|X|\le|\mathbb{R}|$ implies the existence of a surjection $\mathbb{R}\to X$.`
+    ]
+  },
+  145: {
+    match: String.raw`\text{Graph}(f)=\{(x,f(x))`,
+    answer: "(1)",
+    steps: [
+      String.raw`<strong>(I) $\implies$ (II).</strong> If $f$ is continuous, then $x\mapsto(x,f(x))$ is a continuous map from connected $\mathbb{R}$ onto $\operatorname{Graph}(f)$, so $\operatorname{Graph}(f)$ is connected.`,
+      String.raw`<strong>(II) $\not\implies$ (I).</strong> Define $f(x)=\sin(1/x)$ for $x\neq 0$ and $f(0)=0$. Then $f$ is discontinuous at $0$, yet $\operatorname{Graph}(f)$ is connected because the closures of the left and right branches both contain $(0,0)$.`
+    ]
+  },
+  146: {
+    match: "d(f(x), f(y))>d(x,y)",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Assume for contradiction such an $f$ exists.</strong> Pick $x\neq y$ in $X$ and set $\delta=d(f(x),f(y))-d(x,y)>0$. Since $X\times X$ is compact, the sequence $\{(f^n(x),f^n(y))\}_{n\ge 0}$ has a convergent subsequence, so there exist $n&lt;m$ with $d(f^n(x),f^m(x))<\delta/2$ and $d(f^n(y),f^m(y))<\delta/2$.`,
+      String.raw`<strong>Derive a contradiction.</strong> Because $f$ is distance-increasing, $d(x,f^{m-n}(x))\le d(f^n(x),f^m(x))<\delta/2$ and $d(y,f^{m-n}(y))<\delta/2$. Since $m-n\ge 1$, $d(f(x),f(y))\le d(f^{m-n}(x),f^{m-n}(y))\le d(f^{m-n}(x),x)+d(x,y)+d(y,f^{m-n}(y))&lt;d(x,y)+\delta=d(f(x),f(y))$, impossible.`
+    ]
+  },
+  147: {
+    match: "infinite closed subset of $\\mathbb{R}^{n}$ is the closure of a countable set",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Hereditary separability of $\mathbb{R}^n$.</strong> Since $\mathbb{R}^n$ is second-countable, every subspace $F\subseteq\mathbb{R}^n$ is second-countable and therefore separable.`,
+      String.raw`<strong>Conclusion.</strong> Thus any closed set $F\subseteq\mathbb{R}^n$ contains a countable dense subset $D$, and $F=\overline{D}$.`
+    ]
+  },
+  148: {
+    match: "every isometry $f : X \\rightarrow X$ is surjective",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Assume $y\in X\setminus f(X)$.</strong> Since $f$ is continuous and $X$ is compact, $f(X)$ is compact and hence closed, so $\delta=d(y,f(X))>0$.`,
+      String.raw`<strong>Build a separated sequence.</strong> Define $x_n=f^n(y)$. For any $m>n$, $d(x_n,x_m)=d(y,f^{m-n}(y))\ge\delta$ since $f^{m-n}(y)\in f(X)$. Thus $\{x_n\}$ has no convergent subsequence, contradicting compactness of $X$.`
+    ]
+  },
+  149: {
+    match: "admits an isometry into $\\mathbb{R}^n$",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Find infinitely many equidistant points.</strong> Consider the singleton sets $A_k=\{k\}$ for $k\in\mathbb{Z}$. For all $j\neq k$, $d(A_j,A_k)=|\{j,k\}|=2$.`,
+      String.raw`<strong>Dimension obstruction.</strong> In Euclidean space $\mathbb{R}^n$, at most $n+1$ points can be mutually equidistant. Hence no isometric embedding into $\mathbb{R}^n$ exists for any $n$.`
+    ]
+  },
+  150: {
+    match: "If $A$ is compact, $B$ is open and $A\\cup B$ is compact",
+    answer: "(2), (4)",
+    steps: [
+      String.raw`<strong>Eliminate (1) and (3).</strong> For (1), take $A=\{x^2+y^2=1\}$ and $B=\{x^2+y^2<1\}$: $A$ is compact, $B$ is open, $A\cup B$ is compact, yet $A\cap B=\emptyset$. For (3), two overlapping C-shaped open regions in $\mathbb{R}^2$ can have a disconnected intersection.`,
+      String.raw`<strong>Verify (2) and (4).</strong> If $A$ and $B$ are path-connected with $p\in A\cap B$, any two points in $A\cup B$ can be joined via $p$, proving (2). Every connected metric space with $\ge 2$ points is uncountable, proving (4).`
+    ]
+  },
+  151: {
+    match: String.raw`Y=\prod_{n=1}^{\infty}Y_{n}`,
+    answer: "(2)",
+    steps: [
+      String.raw`<strong>Verify (2).</strong> Each $Y_n=[0,2^n]$ is convex (hence path-connected), so for any $a,b\in Y$ the straight-line path $\gamma(t)=(1-t)a+tb$ is continuous in every coordinate and hence continuous in the product topology.`,
+      String.raw`<strong>Eliminate (1), (3), (4).</strong> $X$ is compact by Tychonoff's theorem (1 false); $Z$ projects continuously onto non-compact $(0,1)$ (3 false); and $P$ is compact and totally disconnected, so $P\not\cong(0,1)$ (4 false).`
+    ]
+  },
+  152: {
+    match: String.raw`S=\{B\subseteq X \mid x_{0}\in B`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>$A$ is connected.</strong> Since every $B\in S$ is connected and contains the common point $x_0$, their union $A=\bigcup_{B\in S}B$ is connected.`,
+      String.raw`<strong>Closure stays in $A$.</strong> Because $A$ is connected, $\overline{A}$ is also connected and contains $x_0$. Hence $\overline{A}\in S$, which implies $\overline{A}\subseteq A$, so $A=\overline{A}$ is closed.`
+    ]
+  },
+  153: {
+    match: "every continuous real-valued function on $C$ is bounded",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Show $C$ is bounded.</strong> The identity map $f(x)=x$ is continuous on $C$ and therefore bounded, so $C$ is bounded in $\mathbb{R}$.`,
+      String.raw`<strong>Show $C$ is closed.</strong> If there existed $a\in\overline{C}\setminus C$, then $g(x)=\frac{1}{x-a}$ would be continuous and unbounded on $C$, a contradiction. Thus $C$ is closed and bounded in $\mathbb{R}$, hence compact by Heine–Borel.`
+    ]
+  },
+  154: {
+    match: "not homeomorphic to a product $X \\times Y$",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Characterize $X$ and $Y$.</strong> Suppose $X\times Y\cong[0,1]$. Then $X$ and $Y$ are continuous images (under projections) of $[0,1]$, so both are compact and connected subsets of $\mathbb{R}$. Since neither is a singleton, $X=[a,b]$ and $Y=[c,d]$ with $a&lt;b$ and $c&lt;d$.`,
+      String.raw`<strong>Cut-point contradiction.</strong> Pick an interior point $p=(x_0,y_0)\in(a,b)\times(c,d)$. Then $(X\times Y)\setminus\{p\}$ is path-connected, whereas removing any interior point of $[0,1]$ disconnects it (and $[0,1]$ has only two non-cut points, $0$ and $1$, whereas $X\times Y$ has infinitely many). Contradiction.`
+    ]
+  },
+  155: {
+    match: String.raw`X = L_1 \cup L_{-1} \cup`,
+    answer: "(a) $L_1, L_{-1}$, and $R_n$ ($n\\ge 1$); (b) $(0,1)$ and $(0,-1)$",
+    steps: [
+      String.raw`<strong>(a) Connected components.</strong> Each $R_n$ is connected and clopen in $X$ (isolated from the other $R_k$ and $L_{\pm 1}$ by open bands), so each $R_n$ is a component. Any connected subset meeting $L_1$ must avoid every $R_n$ and hence lie in $L_1\cup L_{-1}$, which is separated by $\{y>0\}$ and $\{y<0\}$. Thus the components are $L_1$, $L_{-1}$, and $R_n$ ($n\ge 1$).`,
+      String.raw`<strong>(b) No disconnection separating $a=(0,1)$ and $b=(0,-1)$.</strong> If $X=A\cup B$ were a disconnection with $a\in A, b\in B$, then $L_1\subseteq A$ and $L_{-1}\subseteq B$. Openness of $A$ at $(0,1)$ forces $R_n\cap A\neq\emptyset$ (hence $R_n\subseteq A$ by connectedness) for all large $n$, while openness of $B$ at $(0,-1)$ forces $R_n\subseteq B$ for all large $n$, contradicting $A\cap B=\emptyset$.`
+    ]
+  },
+  156: {
+    match: String.raw`d_{1}(x,y)=\left|\log\left(\frac{x}{y}\right)\right|`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check P.</strong> Since $d_1(x,y)=|\log x-\log y|$ and $\log:(0,1)\to(-\infty,0)$ is injective, $d_1$ is a metric on $(0,1)$.`,
+      String.raw`<strong>Check Q.</strong> $d_2$ is symmetric and positive definite; for distinct $x,y,z\in(0,1)$, $d_2(x,z)=|x|+|z|\le |x|+2|y|+|z|=d_2(x,y)+d_2(y,z)$. Both P and Q are true.`
+    ]
+  },
+  157: {
+    match: "Every compact metrizable topological space is separable",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check P.</strong> A compact metric space is totally bounded: for each $n\in\mathbb{N}$ it is covered by finitely many $1/n$-balls, and the union of their centers is a countable dense subset. Thus P is true.`,
+      String.raw`<strong>Check Q.</strong> Every finite Hausdorff space has the discrete topology, which is induced by the discrete metric. Thus Q is true.`
+    ]
+  },
+  158: {
+    match: String.raw`T_{3}=T_{1}\cap T_{2}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Compute $T_3$.</strong> If $U\in T_1\cap T_2$ and $U\neq\emptyset$, then $0\in U$ (from $T_2$), which forces $U=\mathbb{R}$ (from $T_1$). Thus $T_3=\{\emptyset,\mathbb{R}\}$ is the indiscrete topology.`,
+      String.raw`<strong>Find the closure.</strong> The only closed sets in $(\mathbb{R},T_3)$ are $\emptyset$ and $\mathbb{R}$, so $\overline{\{1\}}=\mathbb{R}$.`
+    ]
+  },
+  159: {
+    match: "upper limit topology having all sets $(a, b]$ as basis",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Compare $T_2$ and $T_3$.</strong> Every finite set is closed in the standard topology $T_3$, so every cofinite open set belongs to $T_3$; hence $T_2\subset T_3$.`,
+      String.raw`<strong>Compare $T_3$ and $T_1$.</strong> Every open interval $(a,b)=\bigcup_{n=1}^\infty (a,b-1/n]$ is open in $T_1$, so $T_3\subset T_1$. Thus $T_2\subset T_3\subset T_1$.`
+    ]
+  },
+  160: {
+    match: "both $X_{1}$ and $X_{2}$ are connected",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Check $X_1$.</strong> In the upper limit topology, $(-\infty,0]=\bigcup_{n\ge 1}(-n,0]$ and $(0,\infty)=\bigcup_{n\ge 1}(0,n]$ are disjoint nonempty open sets covering $\mathbb{R}$, so $X_1$ is not connected.`,
+      String.raw`<strong>Check $X_2$.</strong> In the cofinite topology on an infinite set, any two nonempty open sets intersect, so $X_2$ is connected.`
+    ]
+  },
+  161: {
+    match: "has a non-empty interior",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Evaluate (C).</strong> The quadratic $x^2+bx+1=0$ has distinct real roots iff $b^2-4>0$, i.e., $b\in(-\infty,-2)\cup(2,\infty)$ (and distinct complex roots iff $b\neq\pm 2$). In either case the set is a nonempty open subset of $\mathbb{R}$ and has nonempty interior.`,
+      String.raw`<strong>Eliminate (A), (B), (D).</strong> Both $\mathbb{Q}$ and $\mathbb{R}\setminus\mathbb{Q}$ have empty interior, and $\{a:\sin a=1\}=\{\pi/2+2k\pi\}$ is discrete with empty interior.`
+    ]
+  },
+  162: {
+    match: String.raw`E_f = \{x \in [0, 1] : f(x) = x\}`,
+    answer: "(B), (D)",
+    steps: [
+      String.raw`<strong>Check (B) and (C).</strong> Since $g(x)=f(x)-x$ is continuous, $E_f=g^{-1}(\{0\})$ is closed (B true, A false). Because $g(0)=f(0)\ge 0$ and $g(1)=f(1)-1\le 0$, the IVT gives $E_f\neq\emptyset$ (C false).`,
+      String.raw`<strong>Check (D).</strong> Taking $f(x)=x^2$ gives $E_f=\{0,1\}$, which is not an interval, so (D) is true.`
+    ]
+  },
+  163: {
+    match: String.raw`x^3 - 2x + 1 \ge 0`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Check (B) and (C).</strong> Both $x^3-1$ and $x^3+x+1$ are strictly increasing on $\mathbb{R}$ (derivatives $3x^2\ge 0$ and $3x^2+1>0$), so each set is a closed ray $[x_0,\infty)$, hence connected.`,
+      String.raw`<strong>Eliminate (A) and (D).</strong> The irrationals are totally disconnected. For (D), $x^3-2x+1=(x-1)(x^2+x-1)$ has three distinct real roots $\frac{-1-\sqrt{5}}{2}<\frac{-1+\sqrt{5}}{2}<1$, so the set is a union of two disjoint intervals.`
+    ]
+  },
+  164: {
+    match: "f_1(x) = x^4 + 3x^3 + 7x + 1",
+    answer: "(B), (C), (D)",
+    steps: [
+      String.raw`<strong>Check (A), (B), (C).</strong> $f_1$ is an even-degree polynomial with positive leading coefficient, so its range is $[m,\infty)$ (not open). $f_2$ has odd degree, so its range is $\mathbb{R}$ (open). $\arctan$ has range $(-\pi/2,\pi/2)$ (open).`,
+      String.raw`<strong>Check (D).</strong> The range of $f_4$ is $(\mathbb{R}\setminus\mathbb{Z})\cup\{0\}=\mathbb{R}\setminus(\mathbb{Z}\setminus\{0\})$, which is the complement of a closed discrete set and is therefore open.`
+    ]
+  },
+  165: {
+    match: "x^2 = a(a+1)(a+2)",
+    answer: "2",
+    steps: [
+      String.raw`<strong>Solve the inequality.</strong> The equation $x^2=a(a+1)(a+2)$ has a real root $x$ iff $a(a+1)(a+2)\ge 0$.`,
+      String.raw`<strong>Identify components.</strong> By sign analysis at the roots $-2,-1,0$, we obtain $A=[-2,-1]\cup[0,\infty)$, which has $2$ connected components.`
+    ]
+  },
+  166: {
+    match: String.raw`\sum_{i=1}^p |f_{N+i}(x)| < \epsilon`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Negate the quantifiers in order.</strong> Negating $\forall x\in\mathbb{R}\;\forall\epsilon>0\;\exists N>0\;\forall p>0\; P(x,\epsilon,N,p)$ swaps every $\forall$ with $\exists$ and negates $P$.`,
+      String.raw`<strong>Match the options.</strong> This yields: $\exists x\in\mathbb{R}$ and $\exists\epsilon>0$ such that $\forall N>0$, $\exists p>0$ with $\sum_{i=1}^p|f_{N+i}(x)|\ge\epsilon$, which is option (C).`
+    ]
+  },
+  167: {
+    match: "ny^{n-1}(x-y)",
+    answer: "(a), (d)",
+    steps: [
+      String.raw`<strong>Factor $x^n-y^n$.</strong> Write $x^n-y^n=(x-y)(x^{n-1}+x^{n-2}y+\dots+y^{n-1})$.`,
+      String.raw`<strong>Bound the sum.</strong> Since $0&lt;y\le x$, each of the $n$ terms satisfies $y^{n-1}\le x^{n-1-k}y^k\le x^{n-1}$. Multiplying by $x-y\ge 0$ gives $ny^{n-1}(x-y)\le x^n-y^n\le nx^{n-1}(x-y)$.`
+    ]
+  },
+  168: {
+    match: "conditions imply that $C$ is empty",
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Verify (a).</strong> If $A$ and $B$ are open, then $C=A\cap B$ is open. If $C$ is also compact, then $C$ is closed in $\mathbb{R}$, so $C$ is clopen in the connected space $\mathbb{R}$. Since $\mathbb{R}$ is not compact, $C\neq\mathbb{R}$, forcing $C=\emptyset$.`,
+      String.raw`<strong>Eliminate (b), (c), (d).</strong> Taking $A=B=\mathbb{R}$ disproves (b) and (c); taking $A=(0,2)$ and $B=[0,1]$ disproves (d).`
+    ]
+  },
+  169: {
+    match: "continuous non-constant function. Which of the following statements is NOT true",
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Disprove (d).</strong> Take $f(x,y)=(1/2,\, (x+1)/3)$, which is continuous and non-constant from $[0,1]^2$ into $(0,1)^2$. Its image $\{1/2\}\times[1/3,2/3]$ is a line segment and has empty interior in $\mathbb{R}^2$.`,
+      String.raw`<strong>Confirm (a), (b), (c).</strong> Continuous images of compact path-connected $[0,1]^2$ are compact and path-connected, and any non-singleton connected subset of $\mathbb{R}^2$ is uncountable.`
+    ]
+  },
+  170: {
+    match: "f:[0,1] \\rightarrow (0,1)",
+    answer: "(a), (c), (d)",
+    steps: [
+      String.raw`<strong>Check (a) and (b).</strong> Since $[0,1]$ is compact and $(0,1)$ is not, no continuous function $[0,1]\to(0,1)$ can be onto; hence (b) is true and (a) is false (there are non-continuous surjections).`,
+      String.raw`<strong>Check (c) and (d).</strong> A one-to-one map need not be continuous (c false), and $f(x)=\frac{1}{4}+\frac{1}{2}x$ is continuous and one-to-one (d false).`
+    ]
+  },
+  171: {
+    match: String.raw`X = \mathbb{N} \cup \{\infty,-\infty\}`,
+    answer: "(a), (b), (c)",
+    steps: [
+      String.raw`<strong>Check (a), (b), (c).</strong> In any open cover of $A=\mathbb{N}\cup\{\infty\}$, the open set covering $\infty$ has a finite complement in $X$, so finitely many remaining sets cover $A$ (a true). $X\setminus A=\{-\infty\}$ is finite, hence compact (b true). Similarly $A\cup B=X$ is compact (c true).`,
+      String.raw`<strong>Eliminate (d).</strong> $A\cap B=\mathbb{N}$ has the discrete subspace topology (every $\{n\}$ is open) and is infinite, hence not compact.`
+    ]
+  },
+  172: {
+    match: "continuous image of a Hausdorff topological space",
+    answer: "(c), (d)",
+    steps: [
+      String.raw`<strong>Verify (c) and (d).</strong> For (c), if $x_1\neq x_2$ in $X$, then $f(x_1)\neq f(x_2)$ can be separated by disjoint open $U,V$ in $Y$, so $f^{-1}(U)$ and $f^{-1}(V)$ separate $x_1$ and $x_2$. For (d), connected subsets of $\mathbb{R}$ are intervals, and the intersection of two intervals is empty or an interval.`,
+      String.raw`<strong>Eliminate (a) and (b).</strong> A $2$-point indiscrete space is compact but not metrizable (a false), and $\operatorname{id}$ from discrete to indiscrete space disproves (b).`
+    ]
+  },
+  173: {
+    match: "continuous bijective maps from $\\mathbb{R}^{2}$ to $\\mathbb{R}$",
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Prove (d) and disprove (c).</strong> Suppose $f:\mathbb{R}^2\to\mathbb{R}$ were continuous and injective. Then its restriction to $S^1\subset\mathbb{R}^2$ would be a continuous injection into $\mathbb{R}$, impossible by the intermediate value theorem (Borsuk–Ulam in 1D). Hence no continuous injection or bijection exists.`,
+      String.raw`<strong>Eliminate (a) and (b).</strong> Constant maps give uncountably many continuous maps (a false), and $(x,y)\mapsto ax+y$ ($a\in\mathbb{R}$) gives infinitely many continuous surjections (b false).`
+    ]
+  },
+  174: {
+    match: String.raw`g|_{f(X)}:f(X)\rightarrow Z`,
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Prove (c).</strong> Let $F\subseteq f(X)$ be closed in $f(X)$. By continuity of $f$, $f^{-1}(F)$ is closed in $X$. Since $g\circ f$ is a closed map, $g(F)=(g\circ f)(f^{-1}(F))$ is closed in $Z$.`,
+      String.raw`<strong>Eliminate (a), (b), (d).</strong> Inclusion $(0,1)\hookrightarrow\mathbb{R}$ is not closed (a false). The projection $p_1:\mathbb{R}^2\to\mathbb{R}$ maps the closed hyperbola $\{xy=1\}$ to $\mathbb{R}\setminus\{0\}$ (b false), even though it maps every compact closed ball (square) to a closed interval (d false).`
+    ]
+  },
+  175: {
+    match: "(x-1)(x-2)(y-3)(y+4)=0",
+    answer: "(a), (c)",
+    steps: [
+      String.raw`<strong>Identify $A$.</strong> $A$ is the union of two vertical lines ($x=1, x=2$) and two horizontal lines ($y=3, y=-4$).`,
+      String.raw`<strong>Check properties.</strong> Since both vertical lines meet both horizontal lines, $A$ is path-connected (a true). As the zero set of a continuous polynomial, $A$ is closed (c true), unbounded (b false), and not dense (d false).`
+    ]
+  },
+  176: {
+    match: String.raw`\tau_{2}\subset\tau_{1}`,
+    answer: "(b), (d)",
+    steps: [
+      String.raw`<strong>Verify (b) and (d).</strong> For (b), $\operatorname{id}:(X,\tau_1)\to(X,\tau_2)$ is a continuous bijection from compact to Hausdorff, hence a homeomorphism, so $\tau_1=\tau_2$. For (d), $\tau_2\subset\tau_1$ always implies $\overline{A}^{\tau_1}\subseteq\overline{A}^{\tau_2}$, so the reverse inclusion forces $\overline{A}^{\tau_1}=\overline{A}^{\tau_2}$ for all $A$, hence $\tau_1=\tau_2$.`,
+      String.raw`<strong>Eliminate (a) and (c).</strong> Taking $\tau_1$ usual and $\tau_2$ indiscrete on $[0,1]$ disproves both (a) and (c).`
+    ]
+  },
+  177: {
+    match: "distinct homeomorphism classes of topologies on $X$ with exactly $n$ open subsets",
+    answer: "(a) 2, (b) 2, (c) 2, (d) 0",
+    steps: [
+      String.raw`<strong>List classes for $n=3,4,5$.</strong> On $X=\{a,b,c\}$: for $n=3$, $\{\emptyset,\{a\},X\}$ and $\{\emptyset,\{a,b\},X\}$ ($2$ classes). For $n=4$, the chain $\{\emptyset,\{a\},\{a,b\},X\}$ and partition $\{\emptyset,\{a\},\{b,c\},X\}$ ($2$ classes). For $n=5$, $\{\emptyset,\{a\},\{b\},\{a,b\},X\}$ and $\{\emptyset,\{a\},\{a,b\},\{a,c\},X\}$ ($2$ classes).`,
+      String.raw`<strong>Check $n=7$.</strong> Omitting a single subset of $\{a,b,c\}$ always violates closure under unions (if a $2$-element set is omitted) or intersections (if a $1$-element set is omitted), so there are $0$ topologies of size $7$.`
+    ]
+  },
+  178: {
+    match: "f(x,y)=x+y",
+    answer: "(a) True, (b) False, (c) True, (d) False",
+    steps: [
+      String.raw`<strong>Check (a) and (c).</strong> $f$ is a surjective linear map, hence open (a true). Any continuous surjection maps dense sets to dense sets (c true).`,
+      String.raw`<strong>Disprove (b) and (d).</strong> The set $F=\{(n,-n+1/n):n\in\mathbb{N}\}$ is closed and discrete in $\mathbb{R}^2$, yet $f(F)=\{1/n:n\in\mathbb{N}\}$ is not closed; and $G=\{(m,n\sqrt{2}):m,n\in\mathbb{Z}\}$ is discrete in $\mathbb{R}^2$, yet $f(G)=\mathbb{Z}+\mathbb{Z}\sqrt{2}$ is dense (not discrete) in $\mathbb{R}$.`
+    ]
+  },
+  179: {
+    match: String.raw`|\Re(z)|^{2}+|\Re(w)|^{2}=1`,
+    answer: "(a) Unbounded, (b) Unbounded, (c) Bounded, (d) Unbounded",
+    steps: [
+      String.raw`<strong>Check (a), (b), (d).</strong> Unbounded sequences in each: $(\cosh t, i\sinh t)$ in (a); $(1+it, 0)$ in (b); and $(\sqrt{1+t^2}, t)$ in (d), as $t\to\infty$.`,
+      String.raw`<strong>Check (c).</strong> $|z|^2+|w|^2=1$ defines the unit sphere $S^3\subset\mathbb{C}^2\cong\mathbb{R}^4$, which is bounded.`
+    ]
+  },
+  180: {
+    match: String.raw`X=GL_{2}(\mathbb{R})`,
+    answer: "(a) Yes, (b) Yes, (c) No, (d) Yes",
+    steps: [
+      String.raw`<strong>Check (a), (b), (d).</strong> Continuous surjections: $A\mapsto\operatorname{tr}(A)$ onto $\mathbb{R}$ (a); $A\mapsto(\det A,1/\det A)$ onto $\{(x,1/x):x\neq 0\}$ (b); and $A\mapsto(\sin(a_{11})\cos(a_{12}),\sin(a_{11})\sin(a_{12}))$ onto the closed unit disk (d, since $(a_{11},a_{12})$ can be any nonzero pair in $\mathbb{R}^2$).`,
+      String.raw`<strong>Check (c).</strong> $GL_2(\mathbb{R})$ has $2$ connected components ($\det>0$ and $\det<0$), whereas $\mathbb{R}^2\setminus\{(x,1/x):x\neq 0\}$ has $3$ connected components, so no continuous surjection can exist.`
+    ]
+  },
+  181: {
+    match: "every continuous surjective map $f:X\\rightarrow X$ have a fixed point",
+    answer: "(a) Yes, (b) No, (c) Yes, (d) Yes",
+    steps: [
+      String.raw`<strong>Check (a) and (b).</strong> Every continuous self-map of $[1,2]$ has a fixed point by IVT (a: Yes). On $[1,2]\cup[3,7]$, swapping the two intervals via affine bijections has no fixed point (b: No).`,
+      String.raw`<strong>Check (c) and (d).</strong> For a continuous surjection $f:[3,\infty)\to[3,\infty)$, pick $a\ge 3$ with $f(a)=3$; then $f(3)-3\ge 0$ and $f(a)-a\le 0$, so IVT gives a fixed point (c: Yes). For $X=[1,2]\cup[3,\infty)$, connectedness and compactness force $f([1,2])=[1,2]$ and $f([3,\infty))=[3,\infty)$, so $f$ has a fixed point on each component (d: Yes).`
+    ]
+  },
+  182: {
+    match: String.raw`X:=\mathbb{R}^{[0,1]}`,
+    answer: "(a) Not closed, (b) Closed, (c) Not closed, (d) Not closed",
+    steps: [
+      String.raw`<strong>Check (b).</strong> Since $\mathbb{Z}$ is closed in $\mathbb{R}$, $\mathbb{Z}^{[0,1]}=\bigcap_{t\in[0,1]}\pi_t^{-1}(\mathbb{Z})$ is closed in the product topology.`,
+      String.raw`<strong>Check (a), (c), (d).</strong> Every basic open neighbourhood in $\mathbb{R}^{[0,1]}$ constrains only finitely many coordinates; any prescribed values at finitely many points can be extended to a continuous function, a bounded function, or an unbounded function. Thus all three subsets are proper and dense, hence not closed.`
+    ]
+  },
+  183: {
+    match: "a_{5}t^{5}+a_{4}t^{4}+a_{3}t^{3}+a_{2}t^{2}+a_{1}t+a_{0}",
+    answer: "(a) Disconnected, (b) Connected, (c) Connected, (d) Connected",
+    steps: [
+      String.raw`<strong>Check (a).</strong> The continuous map $p\mapsto p(2)$ sends this set onto $\mathbb{R}\setminus\{0\}$, which is disconnected, so (a) is disconnected.`,
+      String.raw`<strong>Check (b), (c), (d).</strong> The sets in (b) and (c) are linear subspaces of $\mathbb{R}^6$, and the set in (d) ($p'\ge 0$ on $\mathbb{R}$) is convex; hence all three are path-connected.`
+    ]
+  },
+  184: {
+    match: "its interior $Y^{\\circ}$ is connected",
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Disprove (I).</strong> Let $Y$ be the union of two closed discs in $\mathbb{R}^2$ tangent at a single point; $Y$ is connected, but $Y^\circ$ is the union of two disjoint open discs.`,
+      String.raw`<strong>Disprove (II).</strong> Let $Y=(0,1)\subset\mathbb{R}$; $Y$ is connected, but $\partial Y=\{0,1\}$ is disconnected. Thus both are false.`
+    ]
+  },
+  185: {
+    match: "every continuous function $f:X\\rightarrow\\mathbb{R}$ is uniformly continuous, then $X$ is compact",
+    answer: "False",
+    steps: [
+      String.raw`<strong>Counterexample.</strong> Let $X=\mathbb{Z}$ with the usual Euclidean metric (or any infinite discrete metric space).`,
+      String.raw`<strong>Verify.</strong> Taking $\delta=1/2$, every function $f:\mathbb{Z}\to\mathbb{R}$ is uniformly continuous, yet $\mathbb{Z}$ is not compact.`
+    ]
+  },
+  186: {
+    match: "countable union of lines in $\\mathbb{R}^{3}$. Then $\\mathbb{R}^{3}\\setminus A$ is connected",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Path-connectedness.</strong> Given $p,q\in\mathbb{R}^3\setminus A$, pick a plane $P$ not containing $p$ or $q$. Each line in $A$ eliminates at most two lines of points $r\in P$ for which the broken line $p\to r\to q$ meets $A$.`,
+      String.raw`<strong>Conclusion.</strong> Since $P$ cannot be covered by countably many lines, a valid $r\in P$ exists, so $\mathbb{R}^3\setminus A$ is path-connected and hence connected.`
+    ]
+  },
+  187: {
+    match: "strip bounded by two parallel lines in $\\mathbb{R}^{2}$, of width strictly greater than 1",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Irrational slope case.</strong> If the lines have irrational slope $m$, the values $\{y-mx:(x,y)\in\mathbb{Z}^2\}$ are dense in $\mathbb{R}$, so every nonempty open strip contains infinitely many lattice points.`,
+      String.raw`<strong>Rational slope case.</strong> If the lines have slope $p/q$ with $\gcd(p,q)=1$, the parallel lines $px-qy=k$ ($k\in\mathbb{Z}$) all contain points of $\mathbb{Z}^2$ and have perpendicular spacing $\frac{1}{\sqrt{p^2+q^2}}\le 1$. Any open strip of width $>1$ must therefore contain at least one such line and hence lattice points.`
+    ]
+  },
+  188: {
+    match: "x<y^{2}<4",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A).</strong> $V$ is the disjoint union of two nonempty open components ($x>0,y>0$ and $x<0,y<0$), so the continuous map sending the first quadrant component to $1$ and the third to $-1$ has image $\{-1,1\}$, which is not an interval.`,
+      String.raw`<strong>Eliminate (B), (C), (D).</strong> $(x,y)\mapsto x$ is unbounded on $U$ (B false); points of $V$ approach the axes arbitrarily closely (C false); and $C=\{(x,0):x\le -1\}\subset U$ is closed in $\mathbb{R}^2$ yet unbounded (D false).`
+    ]
+  },
+  189: {
+    match: String.raw`\delta(C,C^{\prime})=\inf\{\epsilon`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Metric properties.</strong> Symmetry is immediate; $\delta(C,C')=0$ implies $C\subseteq\overline{C'}=C'$ and $C'\subseteq\overline{C}=C$; and $B_{\epsilon_1}(B_{\epsilon_2}(C''))\subseteq B_{\epsilon_1+\epsilon_2}(C'')$ yields the triangle inequality.`,
+      String.raw`<strong>Compactness (totally bounded + complete).</strong> For any $\epsilon>0$, cover $X$ by finitely many $\epsilon$-balls centered at $F\subset X$; then the finite collection of nonempty subsets of $F$ is an $\epsilon$-net in $\mathcal{K}$, proving total boundedness. If $(C_n)$ is Cauchy in $\mathcal{K}$, then $C=\bigcap_{N\ge 1}\overline{\bigcup_{n\ge N}C_n}$ is nonempty and compact, and $\delta(C_n,C)\to 0$, proving completeness.`
+    ]
+  },
+  190: {
+    match: String.raw`X=\mathbb{R}^{3}\setminus F`,
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Embed $X$ as a closed graph.</strong> Since $F$ is closed, $d(x,F)>0$ for all $x\in X$, so $g(x)=1/d(x,F)$ is continuous on $X$.`,
+      String.raw`<strong>Verify completeness.</strong> The map $x\mapsto(x,g(x))$ is a homeomorphism from $X$ onto $\Gamma=\{(x,y)\in\mathbb{R}^3\times\mathbb{R}: y\,d(x,F)=1\}$. Since $\Gamma$ is closed in the complete metric space $\mathbb{R}^4$, $\Gamma$ is complete.`
+    ]
+  },
+  191: {
+    match: "universal extension property",
+    answer: "(A) True; (B) $\\{0,1\\}$ (or $S^1$); (C) Proof",
+    steps: [
+      String.raw`<strong>(A) and (B).</strong> If $X=U\cup V$ were disconnected with $a\in U, b\in V$, the map $f:\{0,1\}\to X$ sending $0\mapsto a, 1\mapsto b$ could not extend continuously to the normal space $[0,1]$, so UEP implies connectedness. Hence $X=\{0,1\}\subset\mathbb{R}^2$ is compact and lacks UEP.`,
+      String.raw`<strong>(C) Graph of $\sin x$.</strong> The projection $\pi_1:X\to\mathbb{R}$ is a homeomorphism (inverse $x\mapsto(x,\sin x)$). Since $\mathbb{R}$ has UEP (by Tietze's extension theorem, or by composing $\mathbb{R}^2$-extensions with $\pi_1$) and UEP is preserved under homeomorphisms, $X$ has UEP.`
+    ]
+  },
+  192: {
+    match: String.raw`A^\circ = \left(\overline{A^c}\right)^c`,
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> Interior commutes with finite intersections, giving $(A\cap B)^\circ=A^\circ\cap B^\circ$, and duality between open and closed sets gives $A^\circ=(\overline{A^c})^c$.`,
+      String.raw`<strong>Eliminate (A).</strong> In $\mathbb{R}$, $A=[0,1]$ and $B=[1,2]$ satisfy $(A\cup B)^\circ=(0,2)\neq (0,1)\cup(1,2)=A^\circ\cup B^\circ$.`
+    ]
+  },
+  193: {
+    match: "weakest topology on $\\mathbb{R}$ such that all polynomials",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> If $\Delta$ is closed in $X\times X$, then any $(x,y)\notin\Delta$ has a basic open neighbourhood $U\times V$ disjoint from $\Delta$, so $U\cap V=\emptyset$ (A true). Since the identity polynomial $p(x)=x$ must be continuous, the topology in (C) contains the usual Hausdorff topology on $\mathbb{R}$, hence is Hausdorff (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> If $f$ is not injective (e.g., constant on a $2$-point set $X$), distinct points with the same image cannot be separated.`
+    ]
+  },
+  194: {
+    match: "G(f) = \\{(x, f(x))",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Verify (C).</strong> The map $\Phi:X\to G(f)$, $x\mapsto(x,f(x))$, is a continuous bijection, and its inverse $\pi_X|_{G(f)}:(x,f(x))\mapsto x$ is continuous; hence $\Phi$ is a homeomorphism.`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> $[0,2\pi)$ is not compact while $S^1$ is (A false), and removing two points disconnects $S^1$ but not $S^2$ (B false).`
+    ]
+  },
+  195: {
+    match: "d(x_j, x_k) = 1",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (C).</strong> Taking $U_j=B(x_j,1/2)$ gives pairwise disjoint open sets (A true). If $X$ is compact, $S$ cannot be infinite since no sequence of distinct elements of $S$ has a convergent subsequence (C true).`,
+      String.raw`<strong>Eliminate (B).</strong> Since $C[0,1]$ is separable, it cannot contain uncountably many pairwise disjoint nonempty open sets $B(x_j,1/2)$.`
+    ]
+  },
+  196: {
+    match: String.raw`\frac{x^2}{4} + \frac{y^2}{9} = 1`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Verify (B).</strong> The ellipse $E$ is homeomorphic to $S^1$, and $(x,y)\mapsto \alpha+\frac{\beta-\alpha}{4}(x+2)$ is a continuous surjection from $E$ onto $[\alpha,\beta]$.`,
+      String.raw`<strong>Eliminate (A) and (C).</strong> $E$ is compact so it cannot map continuously onto $\mathbb{R}$ (A false), and any continuous bijection $E\to[\alpha,\beta]$ would be a homeomorphism, impossible since $S^1\not\cong[\alpha,\beta]$ (C false).`
+    ]
+  },
+  197: {
+    match: "both the eigenvalues belonging to the interval $]0, 2[$",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Verify (B) and (C).</strong> $\operatorname{GL}_2(\mathbb{C})$ is path-connected (the polynomial $\det(A+t(B-A))$ has only finitely many roots in $\mathbb{C}$, so $0$ and $1$ can be joined in $\mathbb{C}$ avoiding them). A symmetric matrix $A\in M_2(\mathbb{R})$ has eigenvalues in $(0,2)$ iff $0&lt;v^T Av<2\|v\|^2$ for all $v\neq 0$, which defines a convex (hence connected) set.`,
+      String.raw`<strong>Eliminate (A).</strong> $\operatorname{GL}_2(\mathbb{R})$ is disconnected by $\det>0$ and $\det<0$.`
+    ]
+  },
+  198: {
+    match: "said to be lower semi-continuous if the set",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Continuous functions pull back closed intervals $(-\infty,\alpha]$ to closed sets (A true). For any $\alpha\in\mathbb{R}$, $\{f>\alpha\}=\bigcup_{q\in\mathbb{Q},\, q>\alpha}\{f>q\}$ is open if each $\{f>q\}$ is open, so $\{f\le\alpha\}$ is closed (B true).`,
+      String.raw`<strong>Verify (C).</strong> For any $\alpha\in\mathbb{R}$, $\{\min_{1\le n\le m}f_n\le\alpha\}=\bigcup_{n=1}^m\{f_n\le\alpha\}$ is a finite union of closed sets, hence closed.`
+    ]
+  },
+  199: {
+    match: "there exists at least one point $t_0 \\in [0, 1]$ such that $f(t_0) = 0$",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> The zero sets $Z_f=f^{-1}(\{0\})$ are closed in compact $[0,1]$ with the finite intersection property, so $\bigcap_{f\in\mathcal{F}}Z_f\neq\emptyset$ (A true). In (B), $\mathcal{F}$ is uniformly bounded and equicontinuous ($|f(x)-f(y)|\le|x-y|$), so Arzelà–Ascoli gives a uniformly convergent subsequence (B true).`,
+      String.raw`<strong>Verify (C).</strong> Let $m=\inf_{t\in[0,1]}f(t)$. If $f$ never attained $m$ (or if $m=-\infty$), the open sets $\{f>c\}$ ($c>m$) would cover compact $[0,1]$ with no finite subcover, a contradiction. Hence $f$ attains its minimum.`
+    ]
+  },
+  200: {
+    match: "closed unit disc in $\\mathbb{R}^2$. Let $d(\\cdot, \\cdot)$ denote",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> Every isometry $T:D\to D$ is continuous; by Brouwer's fixed point theorem $T$ has a fixed point (A true), and since $D$ is compact, $T(D)$ is compact and hence closed (B true).`,
+      String.raw`<strong>Verify (C).</strong> Every isometry of a compact metric space into itself is surjective (if $y\notin T(D)$, the orbit $\{T^n(y)\}$ stays separated by $d(y,T(D))>0$, contradicting compactness).`
+    ]
+  },
   201: {
     match: "Let $(X, d)$ be a metric space and let $\\{x_n\\}_{n=1}^{\\infty}$ be a sequence in $X$. Let $x \\in X$. Define a sequence $",
     answer: "(A), (B), (C)",
