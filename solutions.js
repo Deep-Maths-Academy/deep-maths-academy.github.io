@@ -2033,11 +2033,14 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   73: {
-    match: String.raw`\frac{ai+b}{ci+d}`,
-    answer: "Proof (A); Part (B) truncated in source",
+    match: "Let $SL(2,\\mathbb{R})$ be the group of $2\\times2$ matrices with real entries and determinant 1, endowed with the subspace topology of $\\mathbb{R}^{4}$. Consider the continuous map $f:SL(2,\\mathbb{R})\\longrightarrow\\mathbb{C}$ given by\n\\[ f\\left(\\begin{bmatrix}a&b\\\\ c&d\\end{bmatrix}\\right)=\\frac{ai+b}{ci+d}. \\]\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-semibold shrink-0\">(A)</span><div>Show that $f$ maps $SL(2,\\mathbb{R})$ onto the upper half plane $H=\\{z:\\text{Im}(z)>0\\}$.</div></li><li class=\"flex gap-2\"><span class=\"font-semibold shrink-0\">(B)</span><div>Assume the following two facts:",
+    questionHtml: "Let $SL(2,\\mathbb{R})$ be the group of $2\\times2$ matrices with real entries and determinant 1, endowed with the subspace topology of $\\mathbb{R}^{4}$. Consider the continuous map $f:SL(2,\\mathbb{R})\\longrightarrow\\mathbb{C}$ given by\n\\[ f\\left(\\begin{bmatrix}a&b\\\\ c&d\\end{bmatrix}\\right)=\\frac{ai+b}{ci+d}. \\]\n<p>(A) Prove that the image is the upper half-plane $H=\\{z:\\operatorname{Im}z>0\\}$.</p><p>(B) You may use that $f$ is open and that $f(M)=f(N)$ exactly when $M^{-1}N$ is orthogonal. Prove that $f^{-1}(K)$ is compact for every compact $K\\subseteq H$.</p>",
+    answer: "(A) $H$  (B) Compact",
     steps: [
-      String.raw`<strong>(A) Image lies in $H$.</strong> For $A=\begin{bmatrix}a&b\\ c&d\end{bmatrix}\in SL(2,\mathbb{R})$, multiplying numerator and denominator by $-ci+d$ gives $\operatorname{Im}\left(\frac{ai+b}{ci+d}\right)=\frac{ad-bc}{c^2+d^2}=\frac{1}{c^2+d^2}>0$, so $f(A)\in H$.`,
-      String.raw`<strong>(A) Surjectivity onto $H$.</strong> Given $z=x+iy\in H$ ($y>0$), take $A=\begin{bmatrix}\sqrt{y} & x/\sqrt{y}\\ 0 & 1/\sqrt{y}\end{bmatrix}\in SL(2,\mathbb{R})$. Then $f(A)=x+iy=z$. (Note: Part (B) is incomplete in the source file.)`
+      String.raw`<strong>Locate the image.</strong> Multiply by the conjugate of the denominator. The imaginary part is $(ad-bc)/(c^2+d^2)=1/(c^2+d^2)>0$, since $ad-bc=1$.`,
+      String.raw`<strong>Choose a matrix continuously.</strong> For $z=x+iy\in H$ put $S(z)=\begin{pmatrix}\sqrt y&x/\sqrt y\\0&1/\sqrt y\end{pmatrix}$. Its determinant is one and $f(S(z))=x+iy$. This proves surjectivity, and all entries depend continuously on $z$.`,
+      String.raw`<strong>Describe the fibres.</strong> By the given equivalence, $f(N)=z$ exactly when $S(z)^{-1}N$ is orthogonal. It also has determinant one. Thus the entire fibre consists of the matrices $S(z)R$ with $R\in SO(2)$.`,
+      String.raw`<strong>Use compactness.</strong> The rotation group $SO(2)$ is closed by its defining equations and bounded because its columns have unit norm. Hence $K\times SO(2)$ is compact. Its continuous image under $(z,R)\mapsto S(z)R$ is precisely $f^{-1}(K)$, proving (B).`
     ]
   },
   74: {
@@ -4481,9 +4484,12 @@ const PRACTICE_SOLUTIONS = {
   },
   375: {
     match: "Let $\\mathbb{Q}^2 \\subset \\mathbb{R}^2$ with the metric $d(x, y)$.",
-    answer: "Incomplete source entry (see ID 376)",
+    questionHtml: "Is $\\mathbb Q^2$ complete under the usual Euclidean distance inherited from $\\mathbb R^2$? Justify your answer. <em>(Reconstructed from ID 376, option A.)</em>",
+    answer: "No",
     steps: [
-      String.raw`<strong>Source note.</strong> This entry is a truncated fragment of Question ID 376 (option A) in the source file; refer to ID 376 for the full problem and solution.`
+      String.raw`<strong>Construct a rational sequence.</strong> Let $r_n=\lfloor 10^n\sqrt{2}\rfloor/10^n$ and $p_n=(r_n,0)\in\mathbb Q^2$. Since $0\le\sqrt{2}-r_n<10^{-n}$, the sequence converges in $\mathbb R^2$ to $(\sqrt{2},0)$.`,
+      String.raw`<strong>Check the metric.</strong> Every convergent sequence is Cauchy. The Euclidean distances between these points are the same in both spaces, so $(p_n)$ is Cauchy in $\mathbb Q^2$ as well.`,
+      String.raw`<strong>Exclude a rational limit.</strong> Any limit in $\mathbb Q^2$ would also be a limit in $\mathbb R^2$. Uniqueness would force its first coordinate to be $\sqrt{2}$, which is irrational. Thus the rational plane is incomplete.`
     ]
   },
   376: {
@@ -5902,7 +5908,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   647: {
-    match: String.raw`\sum_{n=1}^{\infty} |a_n|^p`,
+    match: "Let $\\{a_n\\}$ be a sequence of real numbers such that the series $\\sum_{n=1}^{\\infty} \\vert{}a_n\\vert{}^2$ is convergent. Which of the following state",
     answer: "(A), (B)",
     steps: [
       String.raw`<strong>Verify (A) and (B).</strong> Cauchy–Schwarz gives $\sum\frac{|a_n|}{n}\le(\sum|a_n|^2)^{1/2}(\sum n^{-2})^{1/2}<\infty$ (A true). Since $a_n\to 0$, $|a_n|^p\le|a_n|^2$ eventually for all $p>2$ (B true).`,
@@ -6318,7 +6324,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   699: {
-    match: String.raw`k \text{ even}} \frac{C_k}{k + 1}`,
+    match: "Let $n \\in \\mathbb{N}$ be fixed. For $0 \\leq k \\leq n$, let $C_k = \\binom{n}{k}$. Evaluate:\n$\\sum_{\\substack{0 \\leq k \\leq n \\\\ k \\text{ even}}} \\frac",
     answer: "$\\frac{2^n}{n+1}$",
     steps: [
       String.raw`<strong>Average $(1+x)^n$ and $(1-x)^n$.</strong> $\frac{(1+x)^n+(1-x)^n}{2}=\sum_{k\text{ even}} C_k x^k$.`,
@@ -6776,7 +6782,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   755: {
-    match: String.raw`|a_{n+1} - a_n| \le \frac{n^2}{2^n}`,
+    match: "Let $\\{a_n\\}$ be a sequence of real numbers such that $\\vert{}a_{n+1} - a_n\\vert{} \\le \\frac{n^2}{2^n}$ for all $n \\in \\mathbb{N}$. Then\n<ul class=\"mt",
     answer: "(D)",
     steps: [
       String.raw`<strong>Show $\{a_n\}$ is Cauchy.</strong> Since $\sum_{n=1}^\infty\frac{n^2}{2^n}<\infty$ by the ratio test, for $m>n$ we have $|a_m-a_n|\le\sum_{k=n}^{m-1}\frac{k^2}{2^k}\to 0$.`,
@@ -6784,7 +6790,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   756: {
-    match: "If $\\sum |a_n|$ converges, then so does $\\sum a_n^2$",
+    match: "If $\\sum \\vert{}a_n\\vert{}$ converges, then so does $\\sum a_n^2$",
     answer: "(B)",
     steps: [
       String.raw`<strong>Verify (B).</strong> If $\sum|a_n|<\infty$, then $|a_n|\le 1$ eventually, so $a_n^2\le|a_n|$ and $\sum a_n^2$ converges by comparison.`,
@@ -6816,7 +6822,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   760: {
-    match: String.raw`\sum_{n=0}^{\infty} |a_n|^2 < \infty`,
+    match: "Let $\\sum_{n=0}^{\\infty} a_n x^n$ be any power series of real numbers such that $\\sum_{n=0}^{\\infty} \\vert{}a_n\\vert{}^2 < \\infty$. If the radius of c",
     answer: "(A)",
     steps: [
       String.raw`<strong>Bound $\limsup |a_n|^{1/n}$.</strong> Convergence of $\sum|a_n|^2$ implies $|a_n|\to 0$, so $|a_n|\le 1$ eventually and $\limsup_{n\to\infty}|a_n|^{1/n}\le 1$.`,
@@ -7143,7 +7149,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   801: {
-    match: "f(r) = \\frac{1}{q} and f(x) = 0",
+    match: "For any rational number $r = \\frac{p}{q} \\in (0, 1)$, where $p$ and $q$ are integers with no common factor and for $q > 0, f(r) = \\frac{1}{q}$ and $f(",
     answer: "(A)",
     steps: [
       String.raw`<strong>Analyze Thomae's function.</strong> At any rational $r=p/q\in(0,1)$, $f(r)=1/q>0$, while arbitrarily close irrationals have $f(x)=0$, so $f$ is discontinuous at every rational (A true, B false).`,
@@ -7223,7 +7229,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   811: {
-    match: String.raw`x = \frac{p}{2^n}, \text{ where } p \text{ is an odd integer}`,
+    match: "Let $f : [0, 1] \\rightarrow \\mathbb{R}$ be such that\n\\[ f(x) = \\begin{cases} \\frac{1}{2^n}, & \\text{if } x = \\frac{p}{2^n}, \\text{ where } p \\text{ is",
     answer: "(d)",
     steps: [
       String.raw`<strong>Identify points of continuity.</strong> $f$ is discontinuous at every dyadic rational $p/2^n$ (where $f>0$ while nearby points have $f=0$).`,
