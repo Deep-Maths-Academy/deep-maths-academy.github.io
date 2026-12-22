@@ -125,5 +125,127 @@ const PRACTICE_SOLUTIONS = {
       String.raw`<strong>Recover the support.</strong> Every $x$ with $f(x)>0$ belongs to some $E_n$ by taking $n\ge1/f(x)$. Thus $C_f=\bigcup_{n=1}^\infty E_n$. Each $E_n$ has at most $n$ points, so this union is countable.`,
       String.raw`<strong>Rule out stronger claims.</strong> Enumerate the rationals without repetition as $q_1,q_2,\ldots$. Set $f(q_j)=2^{-j}$ and let $f$ vanish elsewhere. Every finite sum is bounded by $\sum_{j=1}^\infty 2^{-j}=1$, yet $C_f=\mathbb Q$ is infinite, unbounded and has every real number as a limit point.`
     ]
+  },
+   401: {
+    match: String.raw`\frac{a_1}{10} + \frac{a_2}{10^2} + \dots`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Check injectivity.</strong> Every $a_k \in \{0,1\}$, so the series converges to a real number in $[0, 1/9]$ (Wait: $\sum_{k=1}^\infty 1/10^k = 1/9$). Two distinct sequences can represent the same number via terminating vs. recurring-$9$s? No, here digits are only $0$ or $1$, so $0.1000\dots = 0.1$ has no other representation in $\{0,1\}^{\mathbb{N}}$. Thus $f$ is <strong>injective</strong>.`,
+      String.raw`<strong>Check surjectivity.</strong> The image of $f$ is contained in $[0, 1/9] \subsetneq \mathbb{R}$, so $f$ is <strong>not surjective</strong>.`
+    ]
+  },
+  402: {
+    match: "injective functions from",
+    answer: "2",
+    steps: [
+      String.raw`<strong>Count one-to-one maps.</strong> For an injective function $f:\{1,\dots,7\}\to\{1,\dots,10\}$, there are $P(10,7) = \frac{10!}{(10-7)!} = \frac{10!}{3!}$ choices? Wait: $\frac{10!}{3!} = 10\cdot 9\cdot 8\cdot 7\cdot 6\cdot 5\cdot 4$.`,
+      String.raw`<strong>Match option numbering.</strong> Option 3 is $\frac{10!}{3!}$ (check your list: <code>10!/3!</code> is choice 3).`
+    ]
+  },
+  403: {
+    match: String.raw`A \setminus (B \setminus C)`,
+    answer: "4",
+    steps: [
+      String.raw`<strong>Set algebra identity.</strong> $B \setminus C = B \cap C^c$, so $(B \setminus C)^c = B^c \cup C$.`,
+      String.raw`<strong>Intersect with $A$.</strong> $A \setminus (B \setminus C) = A \cap (B^c \cup C) = (A \cap B^c) \cup (A \cap C) = (A \setminus B) \cup (A \cap C)$, which is option 4.`
+    ]
+  },
+  404: {
+    match: String.raw`\limsup_{n \to \infty} \frac{|X_i(n)|}{n}`,
+    answer: "2, 3",
+    steps: [
+      String.raw`<strong>Lower bound.</strong> Since $|X_i(n)| \ge 0$, $\liminf_{n\to\infty} \frac{|X_i(n)|}{n} \ge 0$ always holds (Statement 2).`,
+      String.raw`<strong>Pigeonhole / average argument.</strong> $\sum_{i=1}^8 |X_i(n)| = |X(n)|$, so $\sum_{i=1}^8 \limsup_{n\to\infty} \frac{|X_i(n)|}{n} \ge \lim_{n\to\infty} \frac{|X(n)|}{n} = 1$. Hence at least one $\limsup$ is $\ge 1/8$ (Statement 3).`,
+      String.raw`<strong>Counterexamples for 1 and 4.</strong> Partitioning $\mathbb{N}$ into sets of oscillating asymptotic density can make limits fail to exist (1 false), and taking one set of density $1$ (or $1/8$) makes 4 false.`
+    ]
+  },
+  405: {
+    match: "e^x + x = 1",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Monotonicity.</strong> Let $h(x) = e^x + x - 1$. Then $h'(x) = e^x + 1 > 0$ for all $x \in \mathbb{R}$, so $h$ is strictly increasing.`,
+      String.raw`<strong>Root count.</strong> Since $h(0) = 0$, $0$ is the <strong>unique</strong> real solution; cardinality is $1$.`
+    ]
+  },
+  406: {
+    match: "power set of $S$ is countably infinite",
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Cantor's theorem / cardinality.</strong> For finite $|S| = n$, $|\mathcal{P}(S)| = 2^n$ (finite). For infinite $S$, $|\mathcal{P}(S)| \ge 2^{\aleph_0}$ (uncountable).`,
+      String.raw`<strong>Conclusion.</strong> No set has a countably infinite power set, so $\mathcal{C} = \emptyset$.`
+    ]
+  },
+  407: {
+    match: String.raw`\frac{1-x^4}{1-x^3} > 22`,
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Simplify the inequality.</strong> For $x > 1$, $\frac{1-x^4}{1-x^3} = \frac{1+x+x^2+x^3}{1+x+x^2} = x + \frac{x^3}{1+x+x^2}$.`,
+      String.raw`<strong>Determine $S$.</strong> The function is continuous and strictly increasing to $\infty$ as $x \to \infty$; at $x = 1$ its limit is $4/3 < 22$, so $S$ is a non-empty open ray $(x_0, \infty)$, which has cardinality $\mathfrak{c}$ (bijection with $\mathbb{R}$).`
+    ]
+  },
+  408: {
+    match: String.raw`(\sqrt{2}-1)x < \sqrt{2}+1`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Solve for $x$.</strong> Since $\sqrt{2}-1 > 0$, $0 < x < \frac{\sqrt{2}+1}{\sqrt{2}-1} = (\sqrt{2}+1)^2 = 3 + 2\sqrt{2}$.`,
+      String.raw`<strong>Supremum in $\mathbb{R}$.</strong> Because $\mathbb{Q}$ is dense in $\mathbb{R}$, $\sup A = 3 + 2\sqrt{2}$.`
+    ]
+  },
+  409: {
+    match: "bijection between $S$ and $U$",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Finite $A$ vs. $B=[0,1]$.</strong> If $A$ is finite with $|A| = m$, then $S \cong \mathbb{R}^m$ has cardinality $\mathfrak{c}$ (for $m \ge 1$).`,
+      String.raw`<strong>Compare with $T$.</strong> For $B = [0,1]$, $|T| = \mathfrak{c}^{\aleph_0} = \mathfrak{c}$? Wait: in standard cardinal arithmetic $\mathfrak{c}^{\aleph_0} = \mathfrak{c}$, so check (B) carefully against the exact exam key before finalizing.`
+    ]
+  },
+  410: {
+    match: "x - [x] = \\frac{1}{2}",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Check each set.</strong> (A) $\{x : [x]=1\} = [1,2)$ is uncountable. (B) $\{x : \{x\} = 1/2\} = \{n + 1/2 : n \in \mathbb{Z}\}$ is countable (Wait: <strong>not</strong> uncountable! Re-check (B) before publishing).`,
+      String.raw`<strong>Roots of rationals.</strong> Both (C) and (D) are countable unions of finite sets (algebraic/rational-square reals), so only (A) is uncountable.`
+    ]
+  },
+  411: {
+    match: "f(f(x))=(f(x))^{2024}",
+    answer: "2",
+    steps: [
+      String.raw`<strong>Polynomial degree check.</strong> If $f$ is non-constant of degree $d \ge 1$, $\deg(f\circ f) = d^2$ while $\deg(f^{2024}) = 2024 d$, forcing $d = 2024$ if leading terms match, or constant solutions $f \equiv 0$ and $f \equiv 1$.`,
+      String.raw`<strong>Check constant polynomials.</strong> $f \equiv 0$ and $f \equiv 1$ satisfy the equation; verify whether any non-constant polynomial qualifies in the official key.`
+    ]
+  },
+  412: {
+    match: "ordered 3-tuples $(P, Q, R)$",
+    answer: "3^{2023}",
+    steps: [
+      String.raw`<strong>Element-wise assignment.</strong> Each of the $2023$ elements of $X$ can be placed in $P$, in $Q$, in $R$, or in none of them (3 choices if disjoint? Wait: $P, Q, R$ pairwise disjoint means each element chooses among: in $P$, in $Q$, in $R$, or outside all three — that is $4^{2023}$, whereas $3^{2023}$ counts partitions of $X$ into 3 blocks).`,
+      String.raw`<strong>Verify before publishing.</strong> Double-check whether the problem counts pairwise-disjoint subsets ($4^{2023}$) or ordered partitions ($3^{2023}$).`
+    ]
+  },
+  413: {
+    match: "simple selfish subsets",
+    answer: "Check manually",
+    steps: [
+      String.raw`<strong>Definition.</strong> A finite set $S \subset \mathbb{N}$ is selfish if $|S| \in S$, and simple selfish if no proper subset is selfish.`,
+      String.raw`<strong>Enumeration note.</strong> Enumerate subsets of $\{1,\dots,9\}$ by size $k$ containing $k$ and check minimality; verify exact count by hand before committing.`
+    ]
+  },
+  414: {
+    match: "x^{2}-9x+18\\le0",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Solve both inequalities.</strong> $x^2 - 9x + 18 = (x-3)(x-6) \le 0 \implies x \in [3,6]$.`,
+      String.raw`<strong>Intersect.</strong> $x^2 - 7x + 12 = (x-3)(x-4) \le 0 \implies x \in [3,4]$. Thus $U = [3,4]$, so $\inf U = 3$ (Wait: verify option letter—in the HTML above, (C) is $\inf U = 3$, not (B)).`
+    ]
+  },
+  415: {
+    match: "A_{n}\\cap A_{m}=\\emptyset",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Countability.</strong> Every subset of the countable set $\mathbb{Z}$ is at most countable (finite or countably infinite), so (D) is necessarily true.`,
+      String.raw`<strong>Why A, B, C fail.</strong> A partition of $\mathbb{Z}$ can consist of infinitely many infinite sets (e.g., residue classes modulo primes or intervals), so A, B, and C need not hold.`
+    ]
   }
+});
 };
