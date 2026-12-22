@@ -8094,7 +8094,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   919: {
-    match: String.raw`f(\frac{1}{n})=0 \text{ for all } n\in\mathbb{N}`,
+    match: "Let $S$ be the set of all continuous functions $f:[-1,1]\\rightarrow\\mathbb{R}$ satisfying the following three",
     answer: "(A), (B)",
     steps: [
       String.raw`<strong>Identify all $f\in S$.</strong> By continuity, $f(0)=\lim f(1/n)=0$ (A true). Repeated application of Rolle's theorem on $[1/(n+1),1/n]$ shows $f^{(k)}(0)=0$ for all $k\ge 0$.`,
@@ -8494,7 +8494,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   969: {
-    match: "there exist infinitely many $x\\in[a_{1},A]$ such that $f(x)=M$",
+    match: "Let $\\{a_{n}\\}_{n=1}^{\\infty}$ be a strictly increasing bounded sequence of real numbers such that",
     answer: "(b)",
     steps: [
       String.raw`<strong>Bound the preimages per subinterval.</strong> Strict monotonicity implies $f$ takes any value $M$ at most once on each $[a_i,a_{i+1}]$.`,
@@ -8526,7 +8526,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   973: {
-    match: "Then: (a) $f$ is injective but not surjective",
+    match: "Let $f:\\mathbb{R}\\rightarrow\\mathbb{R}$ be a continuous function such that:\n$|f(x)-f(y)|\\ge \\log(1+|x-y|)$, for",
     answer: "(d)",
     steps: [
       String.raw`<strong>Injectivity.</strong> For $x\neq y$, $|f(x)-f(y)|\ge\log(1+|x-y|)>0$, so $f$ is injective.`,
@@ -8596,7 +8596,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   982: {
-    match: String.raw`f(x) = |\sin^3 x|`,
+    match: "Which of the following functions are uniformly continuous on $\\mathbb{R}$?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li",
     answer: "(A), (B)",
     steps: [
       String.raw`<strong>Verify (A) and (B).</strong> $|\sin^3 x|$ is continuous and $2\pi$-periodic, hence uniformly continuous (A true). $\tan^{-1}x$ has bounded derivative $\frac{1}{1+x^2}\le 1$, hence uniformly continuous (B true).`,
@@ -8901,7 +8901,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1021: {
-    match: String.raw`f(x) = \sin(|x|x)`,
+    match: "Which of the following functions are differentiable at $x = 0$?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li",
     answer: "(A), (B)",
     steps: [
       String.raw`<strong>Verify (A) and (B).</strong> In (A), $\frac{\sin(|x|x)}{x}=\frac{\sin(|x|x)}{|x|x}|x|\to 0$ ($f'(0)=0$). In (B), $\left|\frac{f(x)}{x}\right|\le|x|\to 0$ ($f'(0)=0$).`,
@@ -9090,7 +9090,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1045: {
-    match: "\\sin |x| & \\text{if } x \\text{ is irrational}",
+    match: "Find the points where the following function $f : \\mathbb{R} \\to \\mathbb{R}$ is continuous:\n\\[ f(x) =",
     answer: "$\\{k\\pi : k \\in \\mathbb{Z}\\}$",
     steps: [
       String.raw`<strong>Match rational and irrational branches.</strong> $f$ is continuous at $x\in\mathbb{R}$ iff $\sin|x|=0$.`,
@@ -9105,7 +9105,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1047: {
-    match: "x^2 & \\text{if } x \\in ]0, 2[ \\text{ and } x \\text{ is rational}",
+    match: "Define\n\\[ f(x) = \\begin{cases} x^2 & \\text{if } x \\in ]0, 2[ \\text{ and } x \\text{ is rational,} \\\\ 2x - 1 &",
     answer: "(B), (C)",
     steps: [
       String.raw`<strong>Check continuity.</strong> $f$ is continuous iff $x^2=2x-1\iff x=1$, so $f$ cannot be differentiable at any $x\neq 1$.`,
@@ -9410,7 +9410,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1086: {
-    match: String.raw`\left( \int_0^1 |f(x)|^n dx \right)^{\frac{1}{n}}`,
+    match: "Let $f : [0, 1] \\longrightarrow \\mathbb{R}$ be a continuous function. Show that the sequence$$\\left( \\int_0^1",
     answer: "Proof (converges to $\\|f\\|_\\infty$)",
     steps: [
       String.raw`<strong>Upper bound.</strong> Let $M=\max_{x\in[0,1]}|f(x)|$. If $M=0$, every term is $0$. Otherwise $\left(\int_0^1|f(x)|^n\,dx\right)^{1/n}\le\left(\int_0^1 M^n\,dx\right)^{1/n}=M$.`,
@@ -9490,7 +9490,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1096: {
-    match: String.raw`f(x_1, \dots, x_n) = \max\{|x_i|\}`,
+    match: "The function $f : \\mathbb{R}^n \\to \\mathbb{R}$, defined as $f(x_1, \\dots, x_n) = \\max\\{\\vert{}x_i\\vert{}\\}$, $i =",
     answer: "True",
     steps: [
       String.raw`<strong>Show $1$-Lipschitz continuity.</strong> For $x,y\in\mathbb{R}^n$, $|f(x)-f(y)|=\left|\|x\|_\infty-\|y\|_\infty\right|\le\|x-y\|_\infty\le\|x-y\|_2$.`,
@@ -9546,7 +9546,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1103: {
-    match: "4321 |x - y|",
+    match: "Consider functions $f : \\mathbb{R} \\to \\mathbb{R}$ with the property that $\\vert{}f(x) - f(y)\\vert{} \\le 4321",
     answer: "(C)",
     steps: [
       String.raw`<strong>Verify (C).</strong> The function $f(x)=\sum_{k=1}^{2018}|x-k|$ is $2018$-Lipschitz (hence $4321$-Lipschitz), continuous, non-differentiable at exactly the $2018$ points $1,2,\dots,2018$, and satisfies $\lim_{x\to\pm\infty}\frac{f(x)}{|x|}=2018$.`,
@@ -9618,7 +9618,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1112: {
-    match: "f(-1) = -1$, $f(1) = 1$ and $|f(x) - f(y)| \\le |x - y|^{3/2}",
+    match: "There exists a function $f : \\mathbb{R} \\to \\mathbb{R}$ satisfying $f(-1) = -1$, $f(1) = 1$ and $\\vert{}f(x) -",
     answer: "False",
     steps: [
       String.raw`<strong>Differentiate.</strong> For $x\neq y$, $\left|\frac{f(x)-f(y)}{x-y}\right|\le|x-y|^{1/2}\to 0$ as $y\to x$, so $f'(x)=0$ for all $x\in\mathbb{R}$.`,
@@ -9690,7 +9690,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1121: {
-    match: String.raw`f(x) = \frac{\sin x}{|x| + \cos x}`,
+    match: "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be the function defined by $f(x) = \\frac{\\sin x}{\\vert{}x\\vert{} + \\cos x}$.",
     answer: "(A)",
     steps: [
       String.raw`<strong>Verify denominator never vanishes.</strong> For $|x|<1$, $\cos x>\cos 1>0$; for $|x|\ge 1$, $|x|+\cos x\ge 1-1=0$ with strict inequality since $\cos(\pm 1)>0$. Thus $f$ is smooth on $\mathbb{R}\setminus\{0\}$.`,
@@ -9810,7 +9810,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1136: {
-    match: "for some sequence $x_n \\to +\\infty$",
+    match: "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a continuous function and $A \\subset \\mathbb{R}$ be defined by$$A = \\{y \\in",
     answer: "(A)",
     steps: [
       String.raw`<strong>Connectedness.</strong> If $y_1<c<y_2$ with $y_1,y_2\in A$, then for every $M>0$ there exist $u_M,v_M>M$ with $f(u_M)<c<f(v_M)$; by IVT there exists $w_M>M$ with $f(w_M)=c$, so $c\in A$. Thus $A$ is an interval (connected).`,
@@ -9842,14 +9842,14 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1140: {
-    match: String.raw`|f(x) - f(y)| \ge \frac{1}{2} |x - y|`,
+    match: "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a continuous function such that $\\vert{}f(x) - f(y)\\vert{} \\ge \\frac{1}{2}",
     answer: "(A)",
     steps: [
       String.raw`<strong>Injectivity and surjectivity.</strong> The inequality directly implies $f$ is injective (hence strictly monotone), and $|f(x)-f(0)|\ge\frac{1}{2}|x|\to\infty$ as $|x|\to\infty$ forces $f(\mathbb{R})=\mathbb{R}$ by IVT.`
     ]
   },
   1141: {
-    match: String.raw`\lim_{x \to \infty} f(x) = 0 \text{ if } f \text{ is uniformly continuous}`,
+    match: "Suppose $f : \\mathbb{R} \\to \\mathbb{R}$ is a function such that the improper integral\n$$ \\int_a^\\infty f(x) \\, dx",
     answer: "(C)",
     steps: [
       String.raw`<strong>Verify (C) (Barbalat's Lemma).</strong> If $f(x)\not\to 0$, there exist $\varepsilon>0$ and $x_n\to\infty$ with $|f(x_n)|\ge\varepsilon$. Uniform continuity gives $\delta>0$ such that $|f(x)|\ge\varepsilon/2$ on each $[x_n-\delta,x_n+\delta]$, contradicting Cauchy convergence of $\int_a^\infty f(x)\,dx$.`,
@@ -10831,7 +10831,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1269: {
-    match: String.raw`\int_0^1 f^2(x) \, dx \ge \left(\int_0^1 |f(x)| \, dx\right)^2`,
+    match: "Let $f : [0, 1] \\to \\mathbb{R}$ be a continuous function. Which of the following statements is always true?<ul",
     answer: "(C)",
     steps: [
       String.raw`<strong>Apply Cauchy–Schwarz.</strong> $\left(\int_0^1|f(x)|\cdot 1\,dx\right)^2\le\left(\int_0^1 f^2(x)\,dx\right)\left(\int_0^1 1^2\,dx\right)=\int_0^1 f^2(x)\,dx$.`
@@ -10901,7 +10901,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1278: {
-    match: "f_n(x) = f(x^n). If the sequence of functions $(f_n)$ converges uniformly on $\\mathbb{R}$",
+    match: "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be a continuous function. For each positive integer $n$, let $f_n : \\mathbb{R}",
     answer: "True",
     steps: [
       String.raw`<strong>Identify the uniform limit $g$.</strong> Since $f_n\to g$ uniformly, $g$ is continuous. On $(-1,1)$, $x^n\to 0\implies g(x)=f(0)$, so by continuity $g(1)=f(0)$.`,
@@ -11116,7 +11116,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1306: {
-    match: "f_{n}(x)=xe^{-nx}, where $x\\in[0,1]",
+    match: "For an integer $n$, let $f_{n}(x)=xe^{-nx}$, where $x\\in[0,1]$. Let $S:=\\{f_{n}:n\\ge1\\}$. Consider the metric",
     answer: "(A), (C)",
     steps: [
       String.raw`<strong>Uniform convergence to $0$.</strong> $\max_{x\in[0,1]}f_n(x)=f_n(1/n)=\frac{1}{ne}\to 0$, so $f_n\to 0$ uniformly on $[0,1]$.`,
@@ -11362,7 +11362,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1337: {
-    match: "If $|f_n(t)| \\le e^t$ for all $t \\in \\mathbb{R}$",
+    match: "Let $\\{f_n\\}_{n=1}^{\\infty}$ be a sequence of continuous real valued functions defined on $\\mathbb{R}$ which",
     answer: "(A), (C)",
     steps: [
       String.raw`<strong>Verify (A) and (C).</strong> For (A), $0\le f_n\le f$ with Fatou's lemma gives $\lim\int_{\mathbb{R}}f_n=\int_{\mathbb{R}}f$. For (C), $e^t$ is integrable on every finite interval $[a,b]$, so the Dominated Convergence Theorem gives $\lim\int_a^b f_n=\int_a^b f$.`,
@@ -11669,7 +11669,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1378: {
-    match: "Compute \\[ f(x) = \\lim_{n\\to\\infty} n^2 x(1 - x^2)^n \\]",
+    match: "Compute\n\\[ f(x) = \\lim_{n\\to\\infty} n^2 x(1 - x^2)^n \\]\nwhere $0 \\le x \\le",
     answer: "$f(x) = 0$ for all $x \\in [0, 1]$",
     steps: [
       String.raw`<strong>Pointwise limit on $[0,1]$.</strong> $f_n(0)=f_n(1)=0$, and for $x\in(0,1)$, $n^2 x(1-x^2)^n\to 0$.`
@@ -11999,7 +11999,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1422: {
-    match: "be a function defined by $$f(x, y) = \\begin{cases} \\frac{y}{|x|} \\sqrt{x^2 + y^2}",
+    match: "Let $f : \\mathbb{R}^2 \\to \\mathbb{R}$ be a function defined by\n$$f(x, y) = \\begin{cases} \\frac{y}{|x|} \\sqrt{x^2 +",
     answer: "(A)",
     steps: [
       String.raw`<strong>Discontinuous and directional derivatives fail.</strong> As in Q1419, $f$ is discontinuous at $(0,0)$ and $\frac{f(ta,tb)}{t}$ changes sign with $t$ when $ab\neq 0$, so directional derivatives fail to exist at $(0,0)$.`
@@ -12331,7 +12331,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1465: {
-    match: String.raw`(\sin x+e^x)dx+4x dy+e^z\cos^2z dz`,
+    match: "Let C be the curve of intersection of the cylinder $x^2+y^2=4$ and the plane $z-2=0$ Suppose C is oriented in the",
     answer: "16",
     steps: [
       String.raw`<strong>Apply Green's theorem in the plane $z=2$ ($dz=0$).</strong> $\oint_C(\sin x+e^x)\,dx+4x\,dy=\iint_{x^2+y^2\le 4}(4-0)\,dx\,dy=4(4\pi)=16\pi$, so $\alpha=16$.`
@@ -12726,7 +12726,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1517: {
-    match: String.raw`P(x,y) = \frac{y}{x^2+y^2} \text{ and } Q(x,y) = -\frac{x}{x^2+y^2}`,
+    match: "Consider the subset $S = \\{(x,y) : x^2 + y^2 > 0\\}$ of $\\mathbb{R}^2$. Let $P(x,y) = \\frac{y}{x^2+y^2}$ and",
     answer: "-2",
     steps: [
       String.raw`<strong>Parametrize $C$: $x=\cos t, y=\sin t, t\in[0,2\pi]$.</strong> $P\,dx+Q\,dy=(-\sin^2 t-\cos^2 t)\,dt=-dt$, so $\frac{1}{\pi}\int_0^{2\pi}(-1)\,dt=-2$.`
@@ -12801,7 +12801,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1527: {
-    match: "F(x,y,z):=(e^{y},0,e^{x})",
+    match: "Evaluate the (absolute value of the) surface integral  $\\left|\\int_{S}\\overline{F}\\cdot d\\overline{A}\\right|$ of",
     answer: "$2(e^5 - 1)$",
     steps: [
       String.raw`<strong>Parametrize the quarter cylinder $x=5\cos\theta, y=5\sin\theta, z\in[0,2], \theta\in[0,\pi/2]$.</strong> Outward normal element is $d\vec{A}=(5\cos\theta,5\sin\theta,0)\,d\theta\,dz$.`,
@@ -12866,7 +12866,7 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1536: {
-    match: "|x|^3 + |y|^3 + |z|^3 = 1",
+    match: "Let $a, b, c \\in \\mathbb{R}$. Find the maximum value of $ax + by + cz$ over the set$$\\left\\{ (x, y, z) \\in",
     answer: "$(|a|^{3/2} + |b|^{3/2} + |c|^{3/2})^{2/3}$",
     steps: [
       String.raw`<strong>Apply Hölder's inequality with $p=3, q=3/2$.</strong> $ax+by+cz\le(|a|^{3/2}+|b|^{3/2}+|c|^{3/2})^{2/3}(|x|^3+|y|^3+|z|^3)^{1/3}=(|a|^{3/2}+|b|^{3/2}+|c|^{3/2})^{2/3}$, attained when $|x|^3:|y|^3:|z|^3=|a|^{3/2}:|b|^{3/2}:|c|^{3/2}$.`
@@ -13267,21 +13267,21 @@ const PRACTICE_SOLUTIONS = {
     ]
   },
   1593: {
-    match: "Let $a > 0$ and let \\[S = \\{(x, y, z)",
+    match: "Let $a > 0$ and let\n\\[S = \\{(x, y, z) \\in \\mathbb{R}^3 : x^2 + y^2 + z^2 = a^2\\}.\\]\nEvaluate:\n\\[\\iint_S (x^4 + y^4",
     answer: "$\\frac{12\\pi a^6}{5}$",
     steps: [
       String.raw`<strong>Spherical symmetry.</strong> $3\iint_S z^4\,dS=\frac{12\pi a^6}{5}$.`
     ]
   },
   1594: {
-    match: "Evaluate: \\[\\iint_{\\mathbb{R}^2} e^{-(3x+2y)^2 - (4x+y)^2}",
+    match: "Evaluate:\n\\[\\iint_{\\mathbb{R}^2} e^{-(3x+2y)^2 - (4x+y)^2}",
     answer: "$\\frac{\\pi}{5}$",
     steps: [
       String.raw`<strong>Linear change of variables.</strong> $|\det|=5$, giving $\frac{\pi}{5}$.`
     ]
   },
   1595: {
-    match: "Find all solutions of the equation \\[(x^2 + y^2 + z^2 - 1)^2",
+    match: "Find all solutions of the equation\n\\[(x^2 + y^2 + z^2 - 1)^2 + (x + y + z - 3)^2 =",
     answer: "No real solutions ($\\emptyset$)",
     steps: [
       String.raw`<strong>Cauchy–Schwarz contradiction.</strong> $x^2+y^2+z^2=1\implies x+y+z\le\sqrt{3}<3$.`
@@ -16580,6 +16580,1086 @@ const PRACTICE_SOLUTIONS = {
     steps: [
       String.raw`<strong>Expand on the annulus.</strong> For $1<|z|<2$, partial fractions give $\frac1{z-2}-\frac1{z-1}=-\frac12\sum_{n\ge0}(z/2)^n-\sum_{n\ge1}z^{-n}$.`,
       String.raw`<strong>Read off the coefficient.</strong> Only the first series contributes to $z^3$, giving $a_3=-1/(2\cdot2^3)=-1/16$.`
+    ]
+  },
+  2041: {
+    match: "Let $D$ be the disc in the complex plane centred at the point $\\pi/4$ and of radius $r$. Let $D^{\\prime}$ be the",
+    answer: "$\\frac12$",
+    steps: [
+      String.raw`<strong>Use the local area factor.</strong> Since $f'(\pi/4)\ne0$, the map is locally injective. The area ratio tends to the real Jacobian $|f'(\pi/4)|^2$.`,
+      String.raw`<strong>Evaluate the derivative.</strong> $|\cos(\pi/4)|^2=1/2$.`
+    ]
+  },
+  2042: {
+    match: "Consider the entire function $f(z)=z(z-i)$. Put:\n$$S:=\\left\\{\\frac{1}{|f(z)|}\\mid |z|\\ge2\\right\\}$$\nAt what",
+    answer: "$z=2i$",
+    steps: [
+      String.raw`<strong>Minimize the denominator.</strong> For $|z|\ge2$, $|z||z-i|\ge|z|(|z|-1)\ge2$. Equality requires modulus two and the same direction as $i$. Thus the reciprocal is maximal only at $2i$.`
+    ]
+  },
+  2043: {
+    match: "Find the smallest positive real number $k$ such that, given any finite set $z_{1},...,z_{n}$ of complex numbers,",
+    answer: "$\\sqrt2$",
+    steps: [
+      String.raw`<strong>Sum the coordinates.</strong> For $z_j=x_j+iy_j$ in the first quadrant, $\sqrt2|\sum z_j|\ge\sum(x_j+y_j)\ge\sum|z_j|$.`,
+      String.raw`<strong>Check sharpness.</strong> Take $1+i\varepsilon$ and $\varepsilon+i$. As $\varepsilon\downarrow0$ the sum of their lengths divided by the length of their sum tends to $\sqrt2$.`
+    ]
+  },
+  2044: {
+    match: "Find the real number $a$ such",
+    answer: "$\\frac54$",
+    steps: [
+      String.raw`<strong>Locate the pole.</strong> A nonzero integral requires an enclosed root. Only the upper root $z_+=(1+i\sqrt{4a-1})/2$ can be inside the disc.`,
+      String.raw`<strong>Apply residues.</strong> $2\pi i/(2z_+-1)=2\pi/\sqrt{4a-1}=\pi$, giving $a=5/4$. Then $|z_+-i|=1/2$ as required.`
+    ]
+  },
+  2045: {
+    match: "Let $a$, $b$, and $c$ be three non-collinear points in the complex plane. Let $f(z)$ be the following function",
+    answer: "(a) False, (b) False",
+    steps: [
+      String.raw`<strong>Apply maximum modulus.</strong> The modulus of $(z-a)(z-b)(z-c)$ cannot attain a maximum inside the triangle. The centroid is interior, and in an acute triangle so is the orthocentre.`
+    ]
+  },
+  2046: {
+    match: "Let $a_{0}$ and $a_{1}$ be complex numbers and define $a_{n}=2a_{n-1}+a_{n-2}$ for $n\\ge2$.\n<ul class=\"mt-2.5",
+    answer: "$\\gamma_{1,2}=1\\pm\\sqrt2,\\ \\beta_{1,2}=\\pm1/(2\\sqrt2)$",
+    steps: [
+      String.raw`<strong>Sum the recurrence.</strong> Multiplication by $z^n$ and summation from two gives $(1-2z-z^2)F=a_0+(a_1-2a_0)z$. The denominator is nonzero at zero.`,
+      String.raw`<strong>Expand the factors.</strong> For $a_0=1,a_1=2$, the numerator is one. Factoring the denominator as $(1-\gamma_1z)(1-\gamma_2z)$ and expanding the partial fractions gives $a_n=(\gamma_1^{n+1}-\gamma_2^{n+1})/(2\sqrt2)$.`
+    ]
+  },
+  2047: {
+    match: "Let $f(z)=\\frac{e^{z}-1}{z(z-1)}$ be defined on the extended complex plane $\\mathbb{C}\\cup\\{\\infty\\}$. Which of",
+    answer: "(2), (3), (4)",
+    steps: [
+      String.raw`<strong>Classify finite singularities.</strong> The numerator cancels the zero at zero but equals $e-1$ at one, leaving a simple pole there.`,
+      String.raw`<strong>Inspect infinity.</strong> The essential singularity of the exponential at infinity persists after subtraction of one and division by a polynomial.`
+    ]
+  },
+  2048: {
+    match: "Consider the function defined on the complex plane $\\mathbb{C}$ by $f(z) = e^z$. For a real number $c > 0$ let $A",
+    answer: "Circle and open ray (closest choice 2)",
+    steps: [
+      String.raw`<strong>Separate the coordinates.</strong> For $z=c+iy$, $e^z$ traces the circle of radius $e^c$. For $z=x+ic$, the image is $\{re^{ic}:r>0\}$, an unbounded ray. Option 2 calls this a segment.`
+    ]
+  },
+  2049: {
+    match: "Let $f$ be an entire function which is not a polynomial. If $B$ is any bounded subset of $\\mathbb{C}$, then prove",
+    answer: "Dense in $\\mathbb C$",
+    steps: [
+      String.raw`<strong>Invert at infinity.</strong> Since the entire function is not a polynomial, $g(w)=f(1/w)$ has an essential singularity at zero.`,
+      String.raw`<strong>Apply Casorati–Weierstrass.</strong> Choose $R$ with $B\subset\{|z|<R\}$. The image outside $B$ contains $g(\{0<|w|<1/R\})$, which is dense.`
+    ]
+  },
+  2050: {
+    match: "<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-semibold",
+    answer: "(a) False on $\\mathbb C$, (b) $1$",
+    steps: [
+      String.raw`<strong>Check the domain.</strong> Along the positive real axis $e^x-1$ is unbounded. On $|z|\le1$ the series instead gives $|e^z-1|\le e-1$, attained at one.`,
+      String.raw`<strong>Count the roots.</strong> On the unit circle $e-1<2=|2z|$. Rouché gives the same count as $-2z$, one zero at the origin.`
+    ]
+  },
+  2051: {
+    match: "Let $f(z)=u(x,y)+i v(x,y)$ for $z=x+iy\\in\\mathbb{C}$ where $x$ and $y$ are real numbers, be a non-constant",
+    answer: "(B) for nonaffine functions, (A) for affine functions",
+    steps: [
+      String.raw`<strong>Use Cauchy–Riemann.</strong> $g_1=u_x-iu_y=f'$ is entire and $g_2=v_x+iv_y=i\overline{f'}$ is antiholomorphic. It is also holomorphic exactly when $f'$ is constant. The stated hypotheses allow $f(z)=z$, so both cases occur.`
+    ]
+  },
+  2052: {
+    match: "Let $T(z)=\\frac{az+b}{cz+d}, ad-bc\\ne 0$, be the M\u00f6bius transformation which maps the points $z_{1}=0, z_{2}=-i,",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Map the boundary.</strong> The given images of $0,-i,\infty$ lie on $|w-5|=5$.`,
+      String.raw`<strong>Choose the side.</strong> Traversing the imaginary axis downward keeps the left half-plane on the right. The images run clockwise, so the corresponding side is the interior $|w-5|<5$.`
+    ]
+  },
+  2053: {
+    match: "Let $R=\\{z=x+iy\\in\\mathbb{C}: 0<x<1 \\text{ and } -11\\pi<y<11\\pi\\}$ and $\\Gamma$ be the positively oriented",
+    answer: "$11$",
+    steps: [
+      String.raw`<strong>Use the argument principle.</strong> The integrand is the logarithmic derivative of $e^z-2$. Its zeros are counted at $z=\ln2+2\pi ik$, where $-11\pi<2\pi k<11\pi$ gives $k=-5,\ldots,5$. Each zero is simple.`
+    ]
+  },
+  2054: {
+    match: "Let $D=\\{z\\in\\mathbb{C}:|z|<2\\pi\\}$ and $f:D\\rightarrow\\mathbb{C}$ be the function defined",
+    answer: "$3$",
+    steps: [
+      String.raw`<strong>Divide the series.</strong> $3z^2/(1-\cos z)=6/(1-z^2/12+O(z^4))=6+z^2/2+O(z^4)$. Thus $6a_2=3$.`
+    ]
+  },
+  2055: {
+    match: "The number of zeroes (counting multiplicity) of $P(z)=3z^{5}+2i z^{2}+7i z+1$ in the annular region",
+    answer: "$4$",
+    steps: [
+      String.raw`<strong>Compare the circles.</strong> On radius one, $7>3+2+1$ makes $7iz$ dominant. On radius seven, $3\cdot7^5>2\cdot7^2+49+1$ makes the leading term dominant. Rouché gives $5-1=4$ zeros in the annulus.`
+    ]
+  },
+  2056: {
+    match: "Define $f:\\mathbb{C} \\rightarrow \\mathbb{C}$ by $f(z) = ||z|^{2}-1|^{2}$. Which of the following statements is",
+    answer: "$z=0$ or $|z|=1$ (no exact option)",
+    steps: [
+      String.raw`<strong>Check differentiability.</strong> This real-smooth function is $(z\bar z-1)^2$, with $\partial f/\partial\bar z=2z(|z|^2-1)$. Its zeros are the origin and the entire unit circle, including nonreal points such as $i$.`
+    ]
+  },
+  2057: {
+    match: "Let $f,g$ be entire functions such that $\\lim_{z\\rightarrow\\infty}\\frac{f(z)}{z^{n}} =",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Compare leading coefficients.</strong> The limits give polynomial growth of order $n$. Cauchy's estimates make both functions monic polynomials of degree $n$. The leading terms cancel, leaving degree at most $n-1$ or the zero polynomial.`
+    ]
+  },
+  2058: {
+    match: "A function $f:\\mathbb{C} \\rightarrow \\mathbb{C}$ is said to be analytic at $\\infty$, if the function $g$ defined",
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Invert the coordinate.</strong> $f(1/w)=\exp(w/(1-z_0w))$ is analytic at zero with value one. This proves analyticity at infinity.`
+    ]
+  },
+  2059: {
+    match: "Let $f$ be a holomorphic function on the disc $\\{z \\in \\mathbb{C} : |z| < 2\\}$. Assume that the only zero of $f$",
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Compute the residue.</strong> Since zero is simple, $f(z)=zf'(0)+O(z^2)$. The reciprocal has residue $1/f'(0)$ and the integral is $2\pi i/f'(0)$.`
+    ]
+  },
+  2060: {
+    match: "Let $\\mathbb{D} \\subset \\mathbb{C}$ be the open unit disc. Consider the family $\\mathcal{F}$ of all holomorphic",
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Apply Schwarz–Pick.</strong> $|f'(0)|\le1-|f(0)|^2=3/4$. Equality holds for the disc automorphism $(z+1/2)/(1+z/2)$.`
+    ]
+  },
+  2061: {
+    match: "For $z \\in \\mathbb{C}$ let $\\Re z$ denote its real part. Let $f$ be an entire function satisfying $|f(z)| \\le",
+    answer: "(a), (b), (c)",
+    steps: [
+      String.raw`<strong>Restrict to the imaginary axis.</strong> The bound forces $|f(iy)|\le0$ for every real $y$. The identity theorem gives $f\equiv0$, so both the value and derivative vanish at zero.`
+    ]
+  },
+  2062: {
+    match: "Fix a positive real number $c$. Consider the locus of all points $z \\in \\mathbb{C}$ such that\n$$ \\left|",
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Square the distances.</strong> $x^2+(y-1)^2=c^2(x^2+(y+1)^2)$. For positive $c\ne1$ this is a circle centred on the imaginary axis. For $c=1$ it reduces to $y=0$.`
+    ]
+  },
+  2063: {
+    match: "Let $\\gamma$ be the positively oriented circle in the complex plane given by $\\{z\\in\\mathbb{C}:|z-1|=1/2\\}$. The",
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Locate the sole enclosed pole.</strong> The circle of radius $1/2$ about one excludes zero and $-1$. The residue at one is $e/2$, giving $i\pi e$.`
+    ]
+  },
+  2064: {
+    match: "Let $p$ be a positive integer. Consider the closed curve $\\gamma(t)=e^{it}$, $0\\le t<2\\pi$. Let $f$ be a function",
+    answer: "(a) if $|z_0|<1$",
+    steps: [
+      String.raw`<strong>Factor the zero.</strong> Write $f=(z-z_0)^qh$ with $h$ nonvanishing. Then $z^pf'/f$ has residue $qz_0^p$ at $z_0$.`,
+      String.raw`<strong>Check the contour.</strong> The normalized integral equals this residue inside the unit circle, zero outside, and is undefined in the ordinary sense on the circle. The stated bound $|z_0|<R$ alone does not decide the case.`
+    ]
+  },
+  2065: {
+    match: "For a positive integer $p$, consider the holomorphic function $f(z)=\\frac{\\sin z}{z^{p}}$ for",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Test the residue.</strong> The Laurent powers are $2k+1-p$ for $k\ge0$. A nonzero $z^{-1}$ term occurs exactly for positive even $p$. Thus the period around zero vanishes and a primitive exists precisely for odd $p$.`
+    ]
+  },
+  2066: {
+    match: "Let $\\gamma$ be the positively oriented circle in the complex plane given by $\\{z\\in\\mathbb{C}:|z-1|=1\\}$.",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Count enclosed roots.</strong> The two nonreal cube roots are distance $\sqrt3$ from one. Only one is enclosed, with residue $1/(3\cdot1^2)=1/3$.`
+    ]
+  },
+  2067: {
+    match: "Let $n$ be a positive integer. For a real number $R>1$, let $z(\\theta)=Re^{i\\theta}$, $0\\le\\theta<2\\pi$. The",
+    answer: "(c)",
+    steps: [
+      String.raw`<strong>Square both sides.</strong> Comparing $R^{2n}+2R^n\cos(n\theta)+1$ with $(R^n-1)^2$ gives $\cos(n\theta)=-1$.`
+    ]
+  },
+  2068: {
+    match: "For $z\\ne-i$, let $f(z)=\\exp\\left(\\frac{1}{z+i}\\right)-1$. Which of the following are true?\n<ul class=\"mt-2.5",
+    answer: "(d)",
+    steps: [
+      String.raw`<strong>Solve the exponential equation.</strong> $1/(z+i)=2\pi ik$ gives $z=-i+1/(2\pi ik)$ for nonzero integers $k$. These zeros accumulate at the essential singularity $-i$.`
+    ]
+  },
+  2069: {
+    match: "Let $\\mathbb{D}=\\{z\\in\\mathbb{C}:|z|<1\\}$ be the open unit disc and let $f:\\mathbb{D}\\rightarrow\\mathbb{D}$ be a",
+    answer: "(a), (b)",
+    steps: [
+      String.raw`<strong>Apply Schwarz twice.</strong> First $|f(z)|\le|z|$. The quotient $f(z)/z$ extends with value zero, giving $|f(z)|\le|z|^2$. At $1/2$ the bound is $1/4$, attained with either sign by $\pm z^2$.`
+    ]
+  },
+  2070: {
+    match: "Let $f$ be a holomorphic function on the open unit disc $\\mathbb{D}=\\{z\\in\\mathbb{C}:|z|<1\\}$. Suppose that",
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Invert the function.</strong> $1/f$ has modulus at most one and attains one at zero. Maximum modulus forces $f$ to be constant, so $f(1/2)=i$.`
+    ]
+  },
+  2071: {
+    match: "Let $u$ and $v$ be the real and imaginary parts respectively of the function $f(z)=1/(z^{2}-6z+8)$ of a complex",
+    answer: "$-\\pi$",
+    steps: [
+      String.raw`<strong>Integrate by residues.</strong> The only enclosed pole is two, with residue $1/(2-4)=-1/2$. Hence $\oint_C f\,dz=-\pi i$.`,
+      String.raw`<strong>Take imaginary parts.</strong> Expanding $(u+iv)(dx+i\,dy)$ gives imaginary part $u\,dy+v\,dx$, so the requested integral is $-\pi$.`
+    ]
+  },
+  2072: {
+    match: "Suppose $f:\\mathbb{C}\\rightarrow\\mathbb{C}$ is a holomorphic function such that the real part of",
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Bound the exponential.</strong> Since $\operatorname{Re}f''>0$, $e^{-f''}$ is bounded and entire, hence constant. Differentiation gives $f'''=0$ and $f''\ne0$. Thus $f(z)-az-b$ is quadratic and has at most two distinct zeros.`
+    ]
+  },
+  2073: {
+    match: "Let $B_{r}$ denote the closed disk $\\{z\\in\\mathbb{C}:|z|\\le r\\}$. State whether $\\infty$ is a removable",
+    answer: "(a) P, (b) RS, (c) P or RS, (d) P",
+    steps: [
+      String.raw`<strong>Compare degrees.</strong> A nonconstant polynomial has a pole at infinity. A ratio of equal-degree polynomials tends to the ratio of leading coefficients.`,
+      String.raw`<strong>Use the preimages.</strong> In (c) the function avoids the unit disc near infinity, excluding essentiality. Both $z$ and the constant two qualify. In (d) every bounded disc has bounded preimage, so $|f(z)|\to\infty$, forcing a pole.`
+    ]
+  },
+  2074: {
+    match: "Let $B_{1}:=\\{z\\in\\mathbb{C}:|z|\\le1\\}$, and let $C^{0}(B_{1}, \\mathbb{C})$ be the space of continuous",
+    answer: "(a) No, (b) Yes, (c) No, (d) Yes",
+    steps: [
+      String.raw`<strong>Test uniform limits.</strong> Limits in (a) are analytic inside, excluding $\bar z$. In (b) Stone–Weierstrass applies since the algebra separates points and is closed under conjugation. Boundary vanishing in (c) persists under uniform limits.`,
+      String.raw`<strong>Flatten near the boundary.</strong> Approximate by a polynomial in $z,\bar z$, then compose with a smooth radial map equal to the identity up to $1-\delta$ and constant in radius near one. Uniform continuity makes the error small and the normal derivative vanishes.`
+    ]
+  },
+  2075: {
+    match: "Let $\\{z_{1},z_{2},\\dots,z_{7}\\}$ be a set of seven complex numbers with unit modulus. Assume that they form the",
+    answer: "(a)",
+    steps: [
+      String.raw`<strong>Use Vieta's formula.</strong> The centred heptagon vertices are $c\zeta^k$ with $\zeta=e^{2\pi i/7}$. They solve $z^7-c^7=0$. The pairwise product sum is its $z^5$ coefficient, zero.`
+    ]
+  },
+  2076: {
+    match: "Let $U$ and $V$ be non-empty open connected subsets of $\\mathbb{C}$ and $f:U\\longrightarrow V$ an analytic",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Use local multiplicity.</strong> A vanishing derivative would give local multiplicity at least two, contradicting injectivity. The examples $z^2$ and $e^z$ show why the other implications fail.`
+    ]
+  },
+  2077: {
+    match: "Let $U$ denote the unit open disc centred at 0. Let $f:U\\setminus\\{0\\}\\longrightarrow\\mathbb{C}$ be an analytic",
+    answer: "(A), (D)",
+    steps: [
+      String.raw`<strong>Remove the singularity.</strong> $zf(z)$ extends with value zero and thus factors as $zg(z)$ for analytic $g$. This extends $f$ and gives $\lim|f(z)|=|g(0)|$.`,
+      String.raw`<strong>Check the order.</strong> Taking $f(z)=z$ gives a double zero of $zf(z)$, so a simple zero is not guaranteed.`
+    ]
+  },
+  2078: {
+    match: "Let $f$ be a non-constant entire function with $f(z)\\ne0$ for all $z\\in\\mathbb{C}$. Consider the set $U=\\{z :",
+    answer: "Every component is unbounded",
+    steps: [
+      String.raw`<strong>Assume a bounded component.</strong> Continuity gives $|f|=1$ on its boundary. Since $f$ never vanishes, maximum modulus for $1/f$ gives $|f|\ge1$ inside, contradicting the defining strict inequality.`
+    ]
+  },
+  2079: {
+    match: "Let $a_{1},\\dots,a_{n}$ be distinct complex numbers. Show that the functions $e^{a_{1}z},\\dots,e^{a_{n}z}$ are",
+    answer: "Linearly independent",
+    steps: [
+      String.raw`<strong>Reduce a relation.</strong> Divide $\sum c_ke^{a_kz}=0$ by $e^{a_nz}$ and differentiate. This leaves $\sum_{k<n}c_k(a_k-a_n)e^{(a_k-a_n)z}=0$.`,
+      String.raw`<strong>Induct.</strong> A single exponential never vanishes. By induction the remaining coefficients vanish, and distinct exponents force $c_k=0$ for $k<n$. The original relation then gives $c_n=0$.`
+    ]
+  },
+  2080: {
+    match: "Let $f$ be a function that is known to be analytic in a neighbourhood of the origin in the complex plane.",
+    answer: "$1/e$",
+    steps: [
+      String.raw`<strong>Simplify the coefficients.</strong> Dividing the given derivatives by $n!$ gives $(1+1/n)^{n^2}$. The $n$th root tends to $e$, so Cauchy–Hadamard gives radius $1/e$.`
+    ]
+  },
+  2081: {
+    match: "a. Write down the Laurent series expansion of the function  $$f(z) = \\frac{-1}{(z - 1)(z - 2)}$$in the region $\\{z",
+    answer: "(a) $\\sum_{n\\ge1}z^{-n}+\\frac12\\sum_{n\\ge0}(z/2)^n$, (b) $2\\pi i$",
+    steps: [
+      String.raw`<strong>Expand the fractions.</strong> Write $f=1/(z-1)-1/(z-2)$. On $1<|z|<2$, expand the first term in $1/z$ and the second in $z/2$.`,
+      String.raw`<strong>Integrate.</strong> Only the $z^{-1}$ coefficient contributes. It is one, giving $2\pi i$.`
+    ]
+  },
+  2082: {
+    match: "Which of the following statements are true?<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Exclude the first two.</strong> $e^x$ has nonzero Laplacian. Agreement with $z$ on the unit circle forces agreement everywhere, incompatible with $z^2$ on the second circle.`,
+      String.raw`<strong>Construct the example.</strong> $f(z)=1+(i-1)z/(4i)$ gives both prescribed values. Its Lipschitz constant $\sqrt2/4$ is below $\pi/3$.`
+    ]
+  },
+  2083: {
+    match: "Let $\\Gamma$ denote the circle in the complex plane, centred at zero and of radius 2, described in the",
+    answer: "$-2\\pi i/e$",
+    steps: [
+      String.raw`<strong>Differentiate the numerator.</strong> For $g(z)=e^{-z}$, Cauchy's derivative formula gives $2\pi i g'(1)=-2\pi i/e$.`
+    ]
+  },
+  2084: {
+    match: "Which of the following statements are true?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Prove density.</strong> If a disc about $a$ were missed, $1/(f-a)$ would be bounded and entire. Liouville would force constancy. A function tending to zero at infinity is likewise constant, and a continuous path can pause at zero on an interval.`
+    ]
+  },
+  2085: {
+    match: "Write down the Laurent series expansion of the function$$f(z) = \\frac{-1}{(z - 1)(z - 2)}$$in the annulus $\\{z \\in",
+    answer: "$\\sum_{n\\ge1}z^{-n}+\\frac12\\sum_{n\\ge0}(z/2)^n$",
+    steps: [
+      String.raw`<strong>Separate the poles.</strong> The partial fractions are $z^{-1}/(1-z^{-1})+(1/2)/(1-z/2)$. Both geometric series converge for $1<|z|<2$.`
+    ]
+  },
+  2086: {
+    match: "Which of the following statements are true?<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Bound both axes.</strong> For real or purely imaginary $z$, $z^4\ge0$, so the nonconstant entire function $e^{-z^4}$ is bounded on both axes.`,
+      String.raw`<strong>Use the identity theorem.</strong> If a product vanishes identically and one factor is nonzero on an open set, the other vanishes everywhere on the disc. Global boundedness in (C) forces constancy.`
+    ]
+  },
+  2087: {
+    match: "Let $n \\in \\mathbb{N}, n \\ge 3$. Find the area of the polygon with one vertex at $z = 1$ and whose other vertices",
+    answer: "$\\frac n2\\sin(2\\pi/n)$",
+    steps: [
+      String.raw`<strong>Identify the vertices.</strong> Multiplying by $z-1$ gives $z^n-1$. Including one gives all $n$ roots. The central triangles each have area $\sin(2\pi/n)/2$.`
+    ]
+  },
+  2088: {
+    match: "Give an example of an analytic function $f : \\mathbb{C} \\to \\mathbb{C}$ such that $f(P) = H$, where $P = \\{z \\in",
+    answer: "$f(z)=z^2$",
+    steps: [
+      String.raw`<strong>Double the angle.</strong> Arguments in $[0,\pi/2]$ become $[0,\pi]$ and squared radii cover all nonnegative values. This gives the closed upper half-plane.`
+    ]
+  },
+  2089: {
+    match: "Which of the following statements are true?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Check the examples.</strong> $e^x$ is not harmonic. The entire function $e^{-z^4}$ has modulus at most one on both axes. Global boundedness in (C) contradicts nonconstancy by Liouville.`
+    ]
+  },
+  2090: {
+    match: "Find the radius of convergence of the series:$$\\sum_{n=1}^{\\infty} \\frac{n^3",
+    answer: "$3$",
+    steps: [
+      String.raw`<strong>Take coefficient roots.</strong> $(n^3/3^n)^{1/n}=n^{3/n}/3\to1/3$. The reciprocal gives the radius.`
+    ]
+  },
+  2091: {
+    match: "Let $\\Gamma$ be a simple closed curve in the complex plane (described in the positive sense) and let $z_0$ be a",
+    answer: "$6\\pi i z_0$",
+    steps: [
+      String.raw`<strong>Use Cauchy's derivative formula.</strong> For $g(z)=z^3+2z$, $g''(z_0)=6z_0$. The third-power denominator gives $(2\pi i/2!)g''(z_0)=6\pi i z_0$.`
+    ]
+  },
+  2092: {
+    match: "Let $\\Gamma$ stand for the unit circle $\\{z = e^{i\\theta} : -\\pi \\le \\theta \\le \\pi\\}$ in the complex plane. Let",
+    answer: "(A) $2\\pi i$, (B) $\\pi$",
+    steps: [
+      String.raw`<strong>Apply Cauchy's formula.</strong> The residue of $e^{kz}/z$ is one. Thus the contour integral is $2\pi i$.`,
+      String.raw`<strong>Parametrize the circle.</strong> Set $z=e^{i\theta}$ and divide by $i$. The real part integrates to $2\pi$ on $[-\pi,\pi]$. Evenness halves this to $\pi$ on $[0,\pi]$.`
+    ]
+  },
+  2093: {
+    match: "Which of the following statements are true?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Give three examples.</strong> On the upper half-plane $|e^{iz}|=e^{-y}\le1$. On the imaginary axis $z^2=-y^2$ is real and $|e^z|=1$. All three functions are nonconstant and entire.`
+    ]
+  },
+  2094: {
+    match: "Write down all possible values of",
+    answer: "$e^{(4k+1)\\pi},\\ k\\in\\mathbb Z$",
+    steps: [
+      String.raw`<strong>Include every logarithm.</strong> The logarithms of $i$ are $i(\pi/2+2k\pi)$. Multiply by $-2i$ and exponentiate to obtain every value.`
+    ]
+  },
+  2095: {
+    match: "What is the image of the set $\\{z \\in \\mathbb{C} : z = x + iy, x \\ge 0, y \\ge 0\\}$ under the mapping $z \\mapsto",
+    answer: "$\\{w:\\operatorname{Im}w\\ge0\\}$",
+    steps: [
+      String.raw`<strong>Use polar coordinates.</strong> Squaring doubles the angle from $[0,\pi/2]$ to $[0,\pi]$. Every point in the closed upper half-plane has a square root in the first quadrant.`
+    ]
+  },
+  2096: {
+    match: "Write down the power series expansion of the function $f(z) = 1/z^{2}$ about the point $z =",
+    answer: "$\\sum_{n\\ge0}\\frac{(-1)^n(n+1)}{2^{n+2}}(z-2)^n$",
+    steps: [
+      String.raw`<strong>Expand about two.</strong> Write $1/z^2=\frac14(1+(z-2)/2)^{-2}$. Differentiating the geometric series gives coefficients $(-1)^n(n+1)$ in the variable $(z-2)/2$, valid for $|z-2|<2$.`
+    ]
+  },
+  2097: {
+    match: "Let $C$ be the circle $|z + 2| = 3$ described in the anti-clockwise (i.e. positive) sense in the complex plane.",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Include both poles.</strong> Zero and $-4$ are each distance two from the centre. The integrand is $O(z^{-4})$ at infinity, so the residue there is zero. The enclosed residues sum to zero as well.`
+    ]
+  },
+  2098: {
+    match: "Which of the following statements are true?\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Inspect accumulation points.</strong> The points $n+1/n$ escape to infinity, so Weierstrass factorization supplies a nonzero entire function with those zeros. Zeros at $1/n$ would instead force the zero function. A real-valued entire function must be constant.`
+    ]
+  },
+  2099: {
+    match: "Let $f : \\mathbb{C} \\to \\mathbb{C}$ be analytic. Pick out the cases when $f$ is not necessarily a constant.\n<ul",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Construct examples.</strong> $iz$ has derivative with positive imaginary part. The function $3+\sin(\pi z)$ equals three at every integer.`,
+      String.raw`<strong>Check the last bound.</strong> A bounded entire derivative is constant. Its value zero at the origin then forces $f$ constant.`
+    ]
+  },
+  2100: {
+    match: "Let $f : \\mathbb{C} \\to \\mathbb{C}$ be analytic. Write $z = x + iy$ and $f = u + iv$, where $u$ and $v$ are real",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Use analyticity.</strong> Differentiation along real increments gives $f'=u_x+iv_x$ and the real part is harmonic. For the second derivative Cauchy's formula requires the factor $2!$, missing in (C).`
+    ]
+  },
+  2101: {
+    match: "Find the square roots of $1 +",
+    answer: "$\\pm(\\sqrt{3/2}+i/\\sqrt2)$",
+    steps: [
+      String.raw`<strong>Halve the argument.</strong> $1+i\sqrt3=2e^{i\pi/3}$. The roots are $\pm\sqrt2e^{i\pi/6}$, giving the stated Cartesian forms.`
+    ]
+  },
+  2102: {
+    match: "Evaluate:\n\\[\\int_{\\Gamma} \\frac{dz}{(z^{2} + 4)^{2}}\\]\nwhere $\\Gamma = \\{z \\in \\mathbb{C} \\mid |z-i| = 2\\}$,",
+    answer: "$\\pi/16$",
+    steps: [
+      String.raw`<strong>Identify the double pole.</strong> Only $2i$ lies inside $|z-i|=2$. Its residue is the derivative of $(z+2i)^{-2}$ at $2i$, namely $-2/(4i)^3=1/(32i)$. Multiply by $2\pi i$.`
+    ]
+  },
+  2103: {
+    match: "Find the residue at $z = 1$ of the function:\n\\[f(z) = \\frac{5z - 2}{z(z -",
+    answer: "$3$",
+    steps: [
+      String.raw`<strong>Cancel the simple pole.</strong> The residue at one is $\lim_{z\to1}(z-1)f(z)=(5-2)/1=3$.`
+    ]
+  },
+  2104: {
+    match: "Let $f : \\mathbb{C} \\to \\mathbb{C}$ be analytic. Which of the following conditions imply that $f$ is a constant",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Apply Liouville and connectedness.</strong> In (A), $e^{-f}$ is bounded, so differentiation gives $f'=0$. In (B), the continuous integer-valued modulus is constant, forcing $f$ constant.`,
+      String.raw`<strong>Use the identity theorem.</strong> In (C), the prescribed points accumulate at $1+i$, so $f\equiv i$.`
+    ]
+  },
+  2105: {
+    match: "Let $z = x + iy$ be a complex number, where $x$ and $y \\in \\mathbb{R}$, and let $f(z) = u(x, y) + iv(x, y)$, where",
+    answer: "$f'=u_x+iv_x=v_y-iu_y$",
+    steps: [
+      String.raw`<strong>Compare directions.</strong> Real increments yield $u_x+iv_x$. Imaginary increments give $(u_y+iv_y)/i=v_y-iu_y$. Analyticity makes them equal.`
+    ]
+  },
+  2106: {
+    match: "Let $z \\in \\mathbb{C}$ be as in the previous question. Find the image of the set $S = \\{z : x > 0, 0 < y < 2\\}$",
+    answer: "$\\{u+iv:-1<u<1,\\ v>0\\}$",
+    steps: [
+      String.raw`<strong>Read the components.</strong> $iz+1=1-y+ix$. Thus $0<y<2$ gives $-1<u<1$ and $x>0$ gives $v>0$. Conversely $x=v,y=1-u$ realizes every such point.`
+    ]
+  },
+  2107: {
+    match: "Find the residue at $z = 0$ for the function\n\\[f(z) = \\frac{1 + 2z}{z^{2} +",
+    answer: "$1$",
+    steps: [
+      String.raw`<strong>Extract the Laurent coefficient.</strong> $(1+2z)/(z^2(1+z))=z^{-2}(1+2z)(1-z+O(z^2))=z^{-2}+z^{-1}+O(1)$. The residue is one.`
+    ]
+  },
+  2108: {
+    match: "Evaluate:\n\\[\\left(\\frac{-1 + i\\sqrt{3}}{\\sqrt{2} +",
+    answer: "$\\frac{1+i\\sqrt3}{2}$",
+    steps: [
+      String.raw`<strong>Subtract the arguments.</strong> Both moduli equal two. The quotient has angle $2\pi/3-\pi/4=5\pi/12$.`,
+      String.raw`<strong>Raise to the twentieth power.</strong> The angle becomes $25\pi/3=8\pi+\pi/3$. Thus the value is $e^{i\pi/3}$.`
+    ]
+  },
+  2109: {
+    match: "Find the square roots of the complex number $1 +",
+    answer: "$\\pm\\left(\\sqrt{\\frac{\\sqrt5+1}2}+i\\sqrt{\\frac{\\sqrt5-1}2}\\right)$",
+    steps: [
+      String.raw`<strong>Compare real parts and moduli.</strong> If $(a+ib)^2=1+2i$, then $a^2-b^2=1$ and $a^2+b^2=\sqrt5$. Add and subtract to find the squares. Since $ab=1$, the signs agree.`
+    ]
+  },
+  2110: {
+    match: "Evaluate:\n\\[\\int_{|z|=1} \\frac{4 + z}{(2 - z)z} \\,dz\\]\nthe circle $\\{|z| = 1\\}$ being described in the",
+    answer: "$4\\pi i$",
+    steps: [
+      String.raw`<strong>Evaluate the residue.</strong> The pole at two lies outside. At zero the residue is $4/2=2$, giving integral $2\pi i\cdot2$.`
+    ]
+  },
+  2111: {
+    match: "Pick out the true statements:\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "None",
+    steps: [
+      String.raw`<strong>Test each claim.</strong> Liouville excludes (A). In (B) the zeros at $1/(2n)$ accumulate at zero and force the function to vanish identically, contradicting the prescribed ones. In (C), $\Delta(x^2+y^2)=4$ excludes harmonicity.`
+    ]
+  },
+  2112: {
+    match: "Find the area of the pentagon formed in the plane with the fifth roots of unity as its",
+    answer: "$\\frac52\\sin(2\\pi/5)$",
+    steps: [
+      String.raw`<strong>Triangulate the pentagon.</strong> The five central triangles have unit radial sides and included angle $2\pi/5$. Multiply the area of one triangle by five.`
+    ]
+  },
+  2113: {
+    match: "Let $p$ be a prime and consider the field $\\mathbb{Z}_p$. List the primes for which the following system of linear",
+    answer: "$p=3$ only",
+    steps: [
+      String.raw`<strong>Find the exceptional primes.</strong> The determinant is $30-9=21$, so only three and seven can give a singular system.`,
+      String.raw`<strong>Check consistency.</strong> Modulo three the second equation reads $0=1$. Modulo seven both reduce to $x+2y=5$, giving seven solutions, one for each $y$.`
+    ]
+  },
+  2114: {
+    match: "Let $A$ be a $227 \\times 227$ matrix with entries in $\\mathbb{Z}_{227}$, such that all its eigenvalues are",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Sum the eigenvalues.</strong> The distinct eigenvalues exhaust $\mathbb Z_{227}$. Their sum is $226\cdot227/2$, zero modulo $227$, and this is the trace.`
+    ]
+  },
+  2115: {
+    match: "Let $B$ be a nilpotent $n \\times n$ matrix with complex entries. Set $A = B - I$. Write down the determinant of",
+    answer: "$(-1)^n$",
+    steps: [
+      String.raw`<strong>Shift the spectrum.</strong> Nilpotence forces every eigenvalue of $B$ to be zero. Subtracting the identity shifts each to $-1$. Their product is $(-1)^n$.`
+    ]
+  },
+  2116: {
+    match: "Let $x$ and $y$ be two non-zero $n \\times 1$ vectors. If $y^T$ denotes the transpose of $y$, what are the",
+    answer: "$\\lambda^{n-1}(\\lambda-y^Tx)=0$",
+    steps: [
+      String.raw`<strong>Use rank one.</strong> The matrix annihilates the hyperplane $\ker y^T$. The remaining eigenvalue equals the trace $y^Tx$. If $y^Tx=0$, all $n$ eigenvalues are zero counting multiplicity.`
+    ]
+  },
+  2117: {
+    match: "Let $A$ be a real symmetric $n \\times n$ matrix whose only eigenvalues are $0$ and $1$. Let the dimension of the",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Diagonalize orthogonally.</strong> The diagonal has $m$ ones and $n-m$ zeros. Thus all positive powers equal $A$, its rank is $m$, and its characteristic polynomial is $(\lambda-1)^m\lambda^{n-m}$.`
+    ]
+  },
+  2118: {
+    match: "What is the dimension of the space of all $n \\times n$ matrices with real entries which are such that the sum of",
+    answer: "$n^2-2$ for $n\\ge2$, zero for $n=1$",
+    steps: [
+      String.raw`<strong>Count constraints.</strong> The first-row sum and trace are independent for $n\ge2$ since $a_{12}$ occurs only in the first and $a_{22}$ only in the second. At size one both force the single entry to vanish.`
+    ]
+  },
+  2119: {
+    match: "Let $A, B, C, D$ and $E$ be five points marked, in clockwise order, on the unit circle in the plane (with centre",
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Separate the arcs.</strong> The line $f=10$ cuts the circle at $A,D$. On the open arc through $B,C$ the values are below ten. The opposite arc contains $E$, so $f(E)>10$. All three proposed values are impossible.`
+    ]
+  },
+  2120: {
+    match: "Let $C$ be the circle defined by $|z| = 3$ in the complex plane, described in the anticlockwise direction.",
+    answer: "$8\\pi i$",
+    steps: [
+      String.raw`<strong>Apply Cauchy's formula.</strong> The enclosed pole is two. The numerator there is $2(2)^2-2-2=4$, giving $2\pi i\cdot4$.`
+    ]
+  },
+  2121: {
+    match: "Pick out the true statements:\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Use the analytic hypotheses.</strong> Agreement on an interval forces equality by the identity theorem. Every nonconstant complex polynomial splits by the fundamental theorem of algebra. Open mapping excludes (C).`
+    ]
+  },
+  2122: {
+    match: "Let $\\Omega \\subset \\mathbb{C}$ be an open and connected set and let $f : \\Omega \\to \\mathbb{C}$ be an analytic",
+    answer: "None",
+    steps: [
+      String.raw`<strong>Test both implications.</strong> The function $1/(1-z)$ is unbounded on the bounded unit disc. A constant function is bounded on the unbounded plane. Thus neither implication nor their equivalence holds.`
+    ]
+  },
+  2123: {
+    match: "Find the area of the polygon whose vertices are the $n$-th roots of unity in the complex plane, when $n \\ge",
+    answer: "$\\frac n2\\sin(2\\pi/n)$",
+    steps: [
+      String.raw`<strong>Divide into triangles.</strong> Consecutive roots make angle $2\pi/n$ at the origin. Each central triangle has area $\sin(2\pi/n)/2$. Sum all $n$ areas.`
+    ]
+  },
+  2124: {
+    match: "Let $k$ be a fixed positive integer. Find $R_k$, the radius of convergence of the power series $\\sum",
+    answer: "$e^{-1/k}$",
+    steps: [
+      String.raw`<strong>Apply the root test.</strong> The $n$th root of the term modulus is $(1+1/n)^n|z|^k\to e|z|^k$. The radius solves $eR^k=1$.`
+    ]
+  },
+  2125: {
+    match: "let $\\gamma$ be a closed and continuously differentiable path in the upper half plane\n\\[\\{z \\in \\mathbb{C} : z = x",
+    answer: "$\\mathbb Z$",
+    steps: [
+      String.raw`<strong>Use winding numbers.</strong> The residues at $i,-i$ are one and minus one. A closed curve in the upper half-plane has index zero about $-i$. Its index about $i$ can be any integer by traversing a small circle in either direction or avoiding both points.`
+    ]
+  },
+  2126: {
+    match: "Let $k$ be a fixed positive integer. Find $R_k$, the radius of convergence of the power series $\\sum",
+    answer: "$e^{-1/k}$",
+    steps: [
+      String.raw`<strong>Test the term size.</strong> Taking $n$th roots gives $(1+1/n)^n|z|^k\to e|z|^k$. This is below one exactly when $|z|<e^{-1/k}$.`
+    ]
+  },
+  2127: {
+    match: "let $\\gamma$ be a closed and continuously differentiable path in the upper half plane\n\\[\\{z \\in \\mathbb{C} : z = x",
+    answer: "$\\mathbb Z$",
+    steps: [
+      String.raw`<strong>Split the integrand.</strong> $2i/(z^2+1)=1/(z-i)-1/(z+i)$. Only the index around $i$ contributes. Small loops with either orientation realize any integer, and a loop missing both poles realizes zero.`
+    ]
+  },
+  2128: {
+    match: "Evaluate:\n\\[\\int_\\Gamma \\frac{dz}{z^2 + z}\\]\nwhere $\\Gamma$ is the circle $|z| = \\frac{1}{2}$ described in the",
+    answer: "$2\\pi i$",
+    steps: [
+      String.raw`<strong>Locate the poles.</strong> Of $0,-1$ only zero is inside the circle of radius $1/2$. The residue of $1/(z(z+1))$ there is one.`
+    ]
+  },
+  2129: {
+    match: "Let $C$ be the circle defined by $|z| = 3$ in the complex plane, described in the anticlockwise direction.",
+    answer: "$8\\pi i$",
+    steps: [
+      String.raw`<strong>Use Cauchy's formula.</strong> The point two lies inside radius three. Evaluating $2z^2-z-2$ at two gives four, so the positively oriented integral is $8\pi i$.`
+    ]
+  },
+  2130: {
+    match: "Pick out the true statements:\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Apply the standard theorems.</strong> The difference vanishes on an interval inside the disc, so the identity theorem gives (A). Complex factorization gives (B), while a nonconstant analytic function must have open image, excluding (C).`
+    ]
+  },
+  2131: {
+    match: "Let $\\Omega \\subset \\mathbb{C}$ be an open and connected set and let $f : \\Omega \\to \\mathbb{C}$ be an analytic",
+    answer: "None",
+    steps: [
+      String.raw`<strong>Separate the two conditions.</strong> On the unit disc $1/(1-z)$ is unbounded as $z\to1$. On the entire plane $f=1$ is bounded. Neither domain boundedness nor function boundedness implies the other.`
+    ]
+  },
+  2132: {
+    match: "Given that $f(x, y) = u(x, y) + i v(x, y)$ is an entire function of $z = x + iy$ such that $f(0) = -1$, $\\partial",
+    answer: "$\\sqrt3-1$",
+    steps: [
+      String.raw`<strong>Recover the derivative.</strong> Along the real line $f'(x)=u_x-iu_y=2\cos x$. The identity theorem gives $f'(z)=2\cos z$. Since $f(0)=-1$, $f(\pi/3)=2\sin(\pi/3)-1$.`
+    ]
+  },
+  2133: {
+    match: "For $r$ a positive real number let $f(r) := \\int_{C_r} \\frac{\\sin z}{z} \\,dz$, where $C_r$ is the contour",
+    answer: "$-2$",
+    steps: [
+      String.raw`<strong>Expand near zero.</strong> On the semicircle $\sin z/z=1+O(r^2)$. The constant integrates to $-r-r=-2r$ and the error is $O(r^3)$ by the arc length. Divide by $r$ and take the limit.`
+    ]
+  },
+  2134: {
+    match: "Consider the function $f(z) = z + 2z^2 + 3z^3 + \\dots = \\sum_{n \\ge 0} n z^n$ defined on the open disk $\\{z \\mid",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Sum the series.</strong> Differentiating the geometric series gives $f=z/(1-z)^2$. Then $1+4f=((1+z)/(1-z))^2$. The Cayley map covers the right half-plane, whose square omits the nonpositive real axis. Hence the image omits $(-\infty,-1/4]$.`
+    ]
+  },
+  2135: {
+    match: "Evaluate:\n$(\\sqrt{3} + i)^{14} + (\\sqrt{3} -",
+    answer: "$16384$",
+    steps: [
+      String.raw`<strong>Add conjugate powers.</strong> Write $\sqrt3\pm i=2e^{\pm i\pi/6}$. The sum is $2^{15}\cos(7\pi/3)=2^{14}=16384$.`
+    ]
+  },
+  2136: {
+    match: "Let $f(z) = \\frac{1}{7-z}$ for $z \\in \\mathbb{C}$, $z \\neq 7$. Write down the Taylor expansion of $f$ in a",
+    answer: "$\\sum_{n\\ge0}(z-5)^n/2^{n+1}$",
+    steps: [
+      String.raw`<strong>Expand about five.</strong> $1/(7-z)=\frac12(1-(z-5)/2)^{-1}$. The geometric expansion converges for $|z-5|<2$.`
+    ]
+  },
+  2137: {
+    match: "Let $C$ be the contour in the complex plane consisting of two straight line segments, one from $z = 0$ to $z = i$",
+    answer: "$(1-i)/2$",
+    steps: [
+      String.raw`<strong>Integrate vertically.</strong> On $z=iy$, the contribution is $\int_0^1iy\,dy=i/2$.`,
+      String.raw`<strong>Integrate horizontally.</strong> On $z=x+i$, $\int_0^1(1-x-3ix^2)\,dx=1/2-i$. Adding gives $(1-i)/2$.`
+    ]
+  },
+  2138: {
+    match: "Find the radius of convergence of the series\n\\[\\sum_{n=1}^\\infty \\frac{n^3}{3^n} z^n, \\quad z \\in",
+    answer: "$3$",
+    steps: [
+      String.raw`<strong>Apply Cauchy–Hadamard.</strong> The coefficient roots $n^{3/n}/3$ tend to $1/3$. Taking the reciprocal gives three.`
+    ]
+  },
+  2139: {
+    match: "Write down the power series expansion of the function $f(z) = \\frac{1}{z^2}$ in a neighbourhood of $z =",
+    answer: "$\\sum_{n\\ge0}(n+1)(z+1)^n$",
+    steps: [
+      String.raw`<strong>Shift the geometric series.</strong> Set $w=z+1$. Then $1/z^2=(1-w)^{-2}$. Differentiate $\sum_{n\ge0}w^n$ for $|w|<1$ to obtain the coefficients.`
+    ]
+  },
+  2140: {
+    match: "Let $z = x + iy$. Which of the following functions are analytic in $\\mathbb{C}$?\n<ul class=\"mt-2.5 space-y-1.5",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Identify the exponentials.</strong> The three functions are $\bar z$, $e^{\bar z}$ and $e^{-z}$. Only the third is entire, since the first two have nonzero derivatives with respect to $\bar z$.`
+    ]
+  },
+  2141: {
+    match: "Let $\\Gamma$ be the boundary of the square in the complex plane with vertices at the points $0, 1, 1+i$ and $i$,",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Use a primitive.</strong> The integrand is the derivative of $e^{\pi z}$ everywhere. Its integral around the closed square vanishes.`
+    ]
+  },
+  2142: {
+    match: "Find the area of the triangle in the complex plane whose vertices are the points representing the numbers $1,",
+    answer: "$\\frac{3\\sqrt3}{4}$",
+    steps: [
+      String.raw`<strong>Split the triangle.</strong> Each pair of consecutive cube roots subtends $2\pi/3$ at zero. The total area is $3\sin(2\pi/3)/2=3\sqrt3/4$.`
+    ]
+  },
+  2143: {
+    match: "Find the area of the polygon whose vertices are represented in the complex plane by the eighth roots of",
+    answer: "$2\\sqrt2$",
+    steps: [
+      String.raw`<strong>Use equal sectors.</strong> The octagon consists of eight central triangles, each of area $\sin(\pi/4)/2$. Their areas sum to $2\sqrt2$.`
+    ]
+  },
+  2144: {
+    match: "Find all the square roots of the complex number",
+    answer: "$\\pm(1+i)$",
+    steps: [
+      String.raw`<strong>Square directly.</strong> $(1+i)^2=1+2i-1=2i$. Its negative has the same square, giving both roots.`
+    ]
+  },
+  2145: {
+    match: "Determine the points where $f'(z)$ exists and write down its value at those points in the following cases:\n<ul",
+    answer: "(A) $f'(0)=0$, (B) $f'(x+ix)=2x$",
+    steps: [
+      String.raw`<strong>Test (A).</strong> For $u=xy,v=y^2$, Cauchy–Riemann gives $y=2y$ and $x=0$, so only the origin qualifies.`,
+      String.raw`<strong>Test (B).</strong> For $u=x^2,v=y^2$, the equations reduce to $2x=2y$. Along this line the derivative is $u_x+iv_x=2x$.`
+    ]
+  },
+  2146: {
+    match: "Find the area of the pentagon whose vertices are the fifth roots of unity in the complex",
+    answer: "$\\frac52\\sin(2\\pi/5)$",
+    steps: [
+      String.raw`<strong>Join the vertices to zero.</strong> Each triangle has unit radial sides with angle $2\pi/5$ between them. Multiply the half-sine area by five.`
+    ]
+  },
+  2147: {
+    match: "Find the cube roots of",
+    answer: "$i,\\ (\\sqrt3-i)/2,\\ (-\\sqrt3-i)/2$",
+    steps: [
+      String.raw`<strong>Divide the arguments.</strong> Write $-i=e^{i(3\pi/2+2k\pi)}$. The three roots are $e^{i(\pi/2+2k\pi/3)}$ for $k=0,1,2$.`
+    ]
+  },
+  2148: {
+    match: "Evaluate:\n\\[ \\int_{\\Gamma} \\frac{z + 2}{z} \\,dz \\]\nwhere $\\Gamma$ is the semi-circle $z = 2e^{i\\theta}$, $\\theta$",
+    answer: "$-4+2\\pi i$",
+    steps: [
+      String.raw`<strong>Split the integrand.</strong> The integral of one from two to $-2$ gives $-4$. Along $z=2e^{i\theta}$, $2\,dz/z=2i\,d\theta$. Integrating from zero to $\pi$ adds $2\pi i$.`
+    ]
+  },
+  2149: {
+    match: "Find the points $z$ in the complex plane where $f'(z)$ exists and evaluate it at those points:\n<ul class=\"mt-2.5",
+    answer: "(A) $f'(x+ix)=2x$, (B) $f'(0)=0$",
+    steps: [
+      String.raw`<strong>Apply Cauchy–Riemann to (A).</strong> For $x^2+iy^2$, the equations hold exactly when $x=y$, with derivative $2x$.`,
+      String.raw`<strong>Apply them to (B).</strong> For $xy+iy^2$, one needs $y=2y$ and $x=0$. Only zero qualifies, with derivative zero.`
+    ]
+  },
+  2150: {
+    match: "Let $C$ be the semicircle $z = 2e^{i\\theta}$ where $\\theta$ varies from $0$ to $\\pi$, in the complex plane.",
+    answer: "$-4+2\\pi i$",
+    steps: [
+      String.raw`<strong>Parametrize the semicircle.</strong> For $z=2e^{i\theta}$ the integral of $1+2/z$ equals the endpoint change $-2-2$ plus $\int_0^\pi2i\,d\theta$.`
+    ]
+  },
+  2151: {
+    match: "Find the order of the pole and its residue at $z = 0$ of the function\n\\[ f(z) = \\frac{\\sinh z}{z^4}.",
+    answer: "Pole of order $3$, residue $1/6$",
+    steps: [
+      String.raw`<strong>Divide the series.</strong> $\sinh z=z+z^3/6+O(z^5)$ gives $z^{-3}+1/(6z)+O(z)$ after division by $z^4$. The leading negative power gives the order and the $z^{-1}$ coefficient gives the residue.`
+    ]
+  },
+  2152: {
+    match: "Let $C$ denote the circle $|z| = 3$ in the complex plane, described in the positive (i.e. anti-clockwise) sense.",
+    answer: "$8\\pi i$",
+    steps: [
+      String.raw`<strong>Apply Cauchy's formula.</strong> The pole at two lies inside radius three. The numerator takes the value $8-2-2=4$ there. Multiply by $2\pi i$.`
+    ]
+  },
+  2153: {
+    match: "Write down an equation of degree four satisfied by all the complex fifth roots of",
+    answer: "$z^4+z^3+z^2+z+1=0$ for the four nonreal roots",
+    steps: [
+      String.raw`<strong>Factor the polynomial.</strong> $z^5-1=(z-1)(z^4+z^3+z^2+z+1)$. Removing the real root one gives the quartic. If all five roots including one are intended, a degree-four polynomial cannot have five distinct roots.`
+    ]
+  },
+  2154: {
+    match: "Evaluate:\n\\[ 2 \\sin\\left(\\frac{\\pi}{2} + i\\right).",
+    answer: "$e+e^{-1}$",
+    steps: [
+      String.raw`<strong>Use the complementary angle.</strong> $\sin(\pi/2+i)=\cos i=\cosh1$. Doubling the exponential form gives the result.`
+    ]
+  },
+  2155: {
+    match: "Let $\\Gamma$ be a simple closed contour in the complex plane described in the positive sense. Evaluate\n\\[",
+    answer: "(A) $6\\pi i z_0$, (B) $0$",
+    steps: [
+      String.raw`<strong>Check the location.</strong> Inside the contour Cauchy's second derivative formula gives $(2\pi i/2!)6z_0$. Outside, the integrand is analytic throughout the enclosed region, so the integral vanishes.`
+    ]
+  },
+  2156: {
+    match: "Compute $(\\sqrt{3} + i)^{14} + (\\sqrt{3} - i)^{14}$ (Hint: Use De Moivre's",
+    answer: "$2^{14}=16384$",
+    steps: [
+      String.raw`<strong>Use polar form.</strong> The two bases are conjugates of modulus two with angles $\pm\pi/6$. Adding the powers gives $2^{15}\cos(14\pi/6)=2^{14}$.`
+    ]
+  },
+  2157: {
+    match: "Let $\\omega_i, 1 \\le i \\le 7$ denote the seventh roots of unity. Evaluate:\n\\[ \\prod_{i=1}^7 \\omega_i",
+    answer: "$1$",
+    steps: [
+      String.raw`<strong>Use Vieta's formula.</strong> The monic polynomial $z^7-1$ has constant term $-1$, so the product of its seven roots is $(-1)^7(-1)=1$.`
+    ]
+  },
+  2158: {
+    match: "Pick out the true statements:\n<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Extend the identities.</strong> Each side of the real trigonometric identities is entire. Agreement on the real line gives agreement everywhere by the identity theorem. The bound in (A) fails since $\sin(iy)=i\sinh y$ is unbounded.`
+    ]
+  },
+  2159: {
+    match: "Evaluate:\n\\[ \\int_{\\{|z|=2\\}} \\frac{dz}{(z - 1)^3}",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Find a primitive.</strong> The function $-1/(2(z-1)^2)$ differentiates to the integrand off one. It is single-valued along the closed circle, so the integral is zero.`
+    ]
+  },
+  2160: {
+    match: "Let $u$ and $v$ be two twice continuously differentiable functions on $\\mathbb{R}^2$ satisfying the Cauchy-Riemann",
+    answer: "$f'(z)=u_x+iv_x=v_y-iu_y$",
+    steps: [
+      String.raw`<strong>Compare difference quotients.</strong> Real increments give $u_x+iv_x$. The Cauchy–Riemann equations $u_x=v_y$ and $v_x=-u_y$ yield the other expression.`
+    ]
+  },
+  2161: {
+    match: "The power series$$\\sum_{n=1}^{\\infty} \\frac{n^2 x^n}{n!}$$equals<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Differentiate twice with weights.</strong> Applying $x\,d/dx$ to $e^x$ multiplies each coefficient by its index. Applying it again gives $x(d/dx)(xe^x)=(x^2+x)e^x$.`
+    ]
+  },
+  2162: {
+    match: "Let $f(z)$ be a power-series (with complex coefficients) centred at $0 \\in \\mathbb{C}$ and with a radius of",
+    answer: "(C), (D)",
+    steps: [
+      String.raw`<strong>Apply open mapping.</strong> A nonconstant analytic function taking zero has a neighbourhood of zero in its image. Each derivative is analytic throughout the radius-two disc, so its integral around the unit circle vanishes.`,
+      String.raw`<strong>Test uniqueness.</strong> The function $z(z-1)/(2-z)$ has Taylor radius exactly two and two zeros inside, disproving (A) and (B).`
+    ]
+  },
+  2163: {
+    match: "Let $z$ be a complex variable, and write $x = \\text{Re}(z)$ and $y = \\text{Im}(z)$ for the real and the imaginary",
+    answer: "$-iR\\operatorname{Im}f'(0)$",
+    steps: [
+      String.raw`<strong>Select the linear coefficient.</strong> Write $f=\sum c_kz^k$. On the circle $\bar z=R^2/z$, so $\oint\overline{f(z)}\,dz=2\pi iR^2\bar c_1$.`,
+      String.raw`<strong>Normalize the real part.</strong> The real part of $\bar f\,dz$ is $u\,dx+v\,dy$. The integral is therefore $2\pi R^2\operatorname{Im}c_1$. Dividing by $2\pi iR$ gives the result since $c_1=f'(0)$.`
+    ]
+  },
+  2164: {
+    match: "Let $a_n, n \\ge 0$ be complex numbers such that $\\lim_n a_n = 0$.<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li",
+    answer: "Holomorphic in the disc, no pole at one",
+    steps: [
+      String.raw`<strong>Bound the coefficients.</strong> Since $a_n\to0$, the sequence is bounded. Comparison with a geometric series gives local uniform convergence inside the unit disc.`,
+      String.raw`<strong>Approach one radially.</strong> For $0<r<1$, $|(1-r)F(r)|\le(1-r)\sum_{n=0}^N|a_n|+\sup_{n>N}|a_n|$. Let $r\uparrow1$ and then $N\to\infty$. The limit zero is impossible for a function with a pole at one.`
+    ]
+  },
+  2165: {
+    match: "Let $f : \\mathbb{C} \\longrightarrow \\mathbb{C}$ be a holomorphic function. Choose the correct statement(s) from",
+    answer: "(C), (D)",
+    steps: [
+      String.raw`<strong>Use composition and open mapping.</strong> $e^f$ is entire. A real-valued entire function is constant, so every image is empty or a singleton and hence closed.`,
+      String.raw`<strong>Give counterexamples.</strong> For $f(z)=z$ the conjugate is not holomorphic. For $f(z)=z^2$ the real image $[0,\infty)$ is not open in $\mathbb R$.`
+    ]
+  },
+  2166: {
+    match: "Let $N$ be a positive integer and $a_n$ be a complex number for every $-N \\le n \\le N$. Consider the holomorphic",
+    answer: "$\\sum_{n=0}^N a_nz^n$",
+    steps: [
+      String.raw`<strong>Expand the Cauchy kernel.</strong> On the contour $1/(\xi-z)=\sum_{k\ge0}z^k/\xi^{k+1}$. Multiplication by $\xi^n$ gives exponent $-1$ exactly for $k=n\ge0$. Integration keeps only those coefficients.`
+    ]
+  },
+  2167: {
+    match: "<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex gap-2\"><span class=\"font-semibold shrink-0\">(A)</span><div>Let",
+    answer: "(A) $f(z)=cz$, (B) $(i-1)S$ for signed area $S$",
+    steps: [
+      String.raw`<strong>Bound the quotient.</strong> The estimate gives $f(0)=0$. The quotient $f(z)/z$ extends to a bounded entire function, hence a constant of modulus at most one.`,
+      String.raw`<strong>Separate the contour terms.</strong> $A=\oint z\,dz=0$ for every closed contour. Since $x+y=((1-i)z+(1+i)\bar z)/2$ and $\oint\bar z\,dz=2iS$, the requested integral is $(i-1)S$. It cannot be determined from $A$ alone.`
+    ]
+  },
+  2168: {
+    match: "Prove that for every $z \\in \\mathbb{C}$, the series $\\sum_{n=1}^{\\infty} \\frac{\\sin(z/n)}{n}$ converges. For $z",
+    answer: "Entire",
+    steps: [
+      String.raw`<strong>Bound on compact discs.</strong> Since $\sin w/w$ extends across zero, its modulus is bounded by $C_R$ on $|w|\le R$. Thus $|\sin(z/n)/n|\le C_RR/n^2$ for $|z|\le R$.`,
+      String.raw`<strong>Apply the M-test.</strong> The bound is summable, so the entire summands converge locally uniformly and their sum is entire.`
+    ]
+  },
+  2169: {
+    match: "Let $f : \\mathbb{C} \\longrightarrow \\mathbb{C}$ be an entire function such that $f(z + 1) = f(z + i) = f(z)$ for",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Use the periods.</strong> Translate every point by integer multiples of one and $i$ into a compact unit square. Its maximum modulus bounds the entire plane. Liouville forces constancy, with no prescribed constant.`
+    ]
+  },
+  2170: {
+    match: "Let $f : \\mathbb{C} \\longrightarrow \\mathbb{C}$ be an entire function. Suppose that $f(z) \\in \\mathbb{R}$ if $z$",
+    answer: "$f'(0)=0$",
+    steps: [
+      String.raw`<strong>Compare both axes.</strong> Along real increments the difference quotient is real. Along purely imaginary increments it is purely imaginary because the numerator is real. The common limit belongs to $\mathbb R\cap i\mathbb R=\{0\}$.`
+    ]
+  },
+  2171: {
+    match: "Consider $f : \\{z \\in \\mathbb{C} : \\vert{}z\\vert{} > 1\\} \\longrightarrow \\mathbb{C}$, $f(z) = \\frac{1}{z}$. Choose",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Assume an entire extension.</strong> Then $zg(z)-1$ vanishes for $|z|>1$. The identity theorem forces it to vanish everywhere, but at zero it equals $-1$. This contradiction excludes the extension.`
+    ]
+  },
+  2172: {
+    match: "Let $\\omega \\in \\mathbb{C}$ be a primitive third root of unity. How many distinct possible images of $\\omega$ are",
+    answer: "$2$",
+    steps: [
+      String.raw`<strong>Choose the image of the generator.</strong> A field homomorphism fixes the rationals and sends $\omega$ to a root of $x^2+x+1$. Both $\omega$ and $\omega^2$ occur, via identity and conjugation.`
+    ]
+  },
+  2173: {
+    match: "Let $C := \\{z \\in \\mathbb{C} : \\vert{}z\\vert{} = 5\\}$. What is value of $M$ such that$$ 2\\pi i M = \\int_C",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Sum the residues.</strong> The denominator factors as $(z-2)(z-3)$. Both poles are inside radius five, with residues $-1$ and $1$. Their sum gives $M=0$.`
+    ]
+  },
+  2174: {
+    match: "Let $f$ be a non-constant entire function satisfying the following conditions:<ul class=\"mt-2.5 space-y-1.5",
+    answer: "$f(z)=cz^n$",
+    steps: [
+      String.raw`<strong>Trap a sublevel set.</strong> Let $n$ be the order at zero. Choose a small radius $r$ enclosing no other zero, with $m=\min_{|z|=r}|f(z)|>0$. The connected set $\{|f|<m\}$ contains zero and misses the circle, so it lies entirely inside. Thus $|f|\ge m$ outside and zero is the only root.`,
+      String.raw`<strong>Bound the reciprocal factor.</strong> The function $z^n/f(z)$ extends across zero and grows at most as $|z|^n/m$ outside. Cauchy's estimates make it a polynomial. It has no zeros, so it is constant by the fundamental theorem of algebra.`
+    ]
+  },
+  2175: {
+    match: "Let $f : \\mathbb{C} \\to \\mathbb{C}$ be a function. Which of the following statement(s) is/are true?<ul",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Apply Liouville.</strong> A bounded entire function is constant. Positive imaginary part also makes $|e^{if}|<1$, so differentiation of this constant exponential gives $f'=0$. The conjugation map shows why real smoothness alone is insufficient in (A).`
+    ]
+  },
+  2176: {
+    match: "Let $f : \\mathbb{C} \\to \\mathbb{C}$ be an entire function.<ul class=\"mt-2.5 space-y-1.5 pl-1\"><li class=\"flex",
+    answer: "(A) $2\\pi in$, (B) Requires nonconstant $f$",
+    steps: [
+      String.raw`<strong>Choose a sequence.</strong> Set $z_n=2\pi in$. Its modulus tends to infinity and $e^{z_n}=1$.`,
+      String.raw`<strong>Use periodicity.</strong> The function $g(z)=f(e^z)$ takes $g(0)$ at every $z_n$. A polynomial doing so would be constant, forcing $f$ constant on the punctured plane and hence everywhere. Constant $f$ is an exception to (B) as printed.`
+    ]
+  },
+  2177: {
+    match: "Let $\\Omega$ be a region in $\\mathbb{C}$. Let $\\{a_n\\}$ be a sequence of nonzero elements in $\\Omega$ such that",
+    answer: "$b_n=0$ for all $n$",
+    steps: [
+      String.raw`<strong>Test a first Taylor term.</strong> Since $f$ is entire, if it were nonzero its first nonzero term at zero would be $cz^k$. Then $b_n/a_n^k\to c\ne0$, contrary to the hypothesis. Thus $f$ vanishes identically.`
+    ]
+  },
+  2178: {
+    match: "Let $h : \\mathbb{C} \\to \\mathbb{C}$ be an analytic function such that $h(0) = 0$; $h(\\frac{1}{2}) = 5$, and",
+    answer: "(C), (D)",
+    steps: [
+      String.raw`<strong>Use Schwarz equality.</strong> The disc map $h/10$ fixes zero and $1/2$, so it is the identity. Analytic continuation yields $h(z)=10z$ everywhere. Thus $h(1)=10$, $h''=0$, the level set $|h|=5$ is bounded and $|h'|=10$.`
+    ]
+  },
+  2179: {
+    match: "Suppose that $f(z)$ is analytic, and satisfies the condition $\\vert{}f(z)^2 - 1\\vert{} = \\vert{}f(z) - 1\\vert{}",
+    answer: "(C), (D)",
+    steps: [
+      String.raw`<strong>Exclude imaginary values.</strong> If $f(z)=iy$, then $|f(z)^2-1|=1+y^2\ge1$, impossible. The real part therefore never vanishes.`,
+      String.raw`<strong>Use connectedness.</strong> Continuity forces a fixed sign. Nonconstant examples of either sign are $\pm(1+z/10)$ on the disc.`
+    ]
+  },
+  2180: {
+    match: "Compute the integral$$\\int_{-\\infty}^{\\infty} \\frac{x}{(x^2 + 2x + 2)(x^2 + 4)}",
+    answer: "$-\\pi/10$",
+    steps: [
+      String.raw`<strong>Close above the real line.</strong> The integrand is $O(|z|^{-3})$, so the semicircle contribution vanishes. The enclosed poles are $-1+i$ and $2i$.`,
+      String.raw`<strong>Sum the residues.</strong> Their residues are $(-1+i)/(4(1+2i))$ and $1/(4(-1+2i))$. The sum is $i/20$, giving $2\pi i(i/20)=-\pi/10$.`
+    ]
+  },
+  2181: {
+    match: "Show that there does not exists an analytic function $f$ defined in open unit disk for which $f(\\frac{1}{n})$ is",
+    answer: "No such analytic function",
+    steps: [
+      String.raw`<strong>Compare Taylor orders.</strong> For every $k\ge0$, $f(1/n)/(1/n)^k=n^k2^{-n}\to0$. A first nonzero Taylor coefficient of order $k$ would give a nonzero limit. Hence the function vanishes identically, contradicting the positive prescribed values.`
+    ]
+  },
+  2182: {
+    match: "Let $f, g : \\mathbb{C} \\longrightarrow \\mathbb{C}$ be complex analytic, and let $h : [0, 1] \\longrightarrow",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Find an accumulation point.</strong> A nonconstant continuous image of $[0,1]$ is compact, connected and contains more than one point. It is infinite and has an accumulation point in the image. The identity theorem applied to $f-g$ gives equality.`
+    ]
+  },
+  2183: {
+    match: "Show that a power series $\\sum_{n \\ge 0} a_n z^n$ where $a_n \\to 0$ as $n \\to \\infty$ cannot have a pole on the",
+    answer: "No pole for $a_n\\to0$, boundedness alone is insufficient",
+    steps: [
+      String.raw`<strong>Approach any boundary point.</strong> For $|\zeta|=1$, split $(1-r)F(r\zeta)$ at index $N$. The finite part tends to zero as $r\uparrow1$ and the tail is bounded by $\sup_{n>N}|a_n|$. Thus the product tends to zero, excluding a pole.`,
+      String.raw`<strong>Test bounded coefficients.</strong> The constant coefficients one give $1/(1-z)$, with a simple pole at one.`
+    ]
+  },
+  2184: {
+    match: "Show that a biholomorphic map of the unit ball onto itself which fixes the origin is necessarily a",
+    answer: "$f(z)=e^{i\\theta}z$",
+    steps: [
+      String.raw`<strong>Apply Schwarz in both directions.</strong> $|f(z)|\le|z|$ and $|z|=|f^{-1}(f(z))|\le|f(z)|$. Equality at any nonzero point forces a rotation.`
+    ]
+  },
+  2185: {
+    match: "$f : \\mathbb{C} \\to \\mathbb{C}$ is an entire function such that the function $g(z)$ given by $g(z) =",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Interpret the pole at infinity.</strong> A pole of $f(1/z)$ at zero makes the entire function $f$ a nonconstant polynomial. For each complex $w$, the polynomial $f-w$ has a root, proving surjectivity.`
+    ]
+  },
+  2186: {
+    match: "Let $\\alpha, \\beta$ be two complex numbers with $\\beta \\neq 0$, and $f(z)$ a polynomial function on $\\mathbb{C}$",
+    answer: "$f\\equiv\\alpha$ or $\\deg f\\ge5$",
+    steps: [
+      String.raw`<strong>Factor the difference.</strong> Since $\beta\ne0$, the polynomial $z^5-\beta$ has five distinct roots. Each is a root of $f-\alpha$. Thus $z^5-\beta$ divides $f-\alpha$, giving the stated alternatives.`
+    ]
+  },
+  2187: {
+    match: "Let $\\{a_n\\}$ and $\\{b_n\\}$ be sequences of complex numbers such that each $a_n$ is non-zero, $\\lim_{n\\to\\infty}",
+    answer: "$b_n=0$ for every $n$",
+    steps: [
+      String.raw`<strong>Use the order of vanishing.</strong> Continuity gives $f(0)=0$. If the zero had finite order $k$, then $f(z)/z^k$ would tend to a nonzero constant. Along $a_n$ this ratio tends to zero. The identity theorem therefore gives $f=0$ throughout the connected domain.`
+    ]
+  },
+  2188: {
+    match: "Let $\\alpha, \\beta$ be complex numbers with non-positive real parts. Then $\\vert{}e^\\alpha - e^\\beta\\vert{} \\le",
+    answer: "True",
+    steps: [
+      String.raw`<strong>Integrate along the segment.</strong> The left half-plane is convex, so every point between $\beta$ and $\alpha$ satisfies $|e^z|\le1$. The integral estimate gives $|e^\alpha-e^\beta|=|\int_\beta^\alpha e^z\,dz|\le|\alpha-\beta|$.`
+    ]
+  },
+  2189: {
+    match: "Let $f : \\mathbb{C} \\to \\mathbb{C}$ (the set of all complex numbers) be defined by$$f(x+iy) = (x^3 - 3xy^2) +",
+    answer: "(C), (D) as printed",
+    steps: [
+      String.raw`<strong>Check the derivatives.</strong> $u_y=-6xy=-v_x$ everywhere. The other equation $3x^2-3y^2=3x^2+3y^2$ holds exactly for $y=0$.`,
+      String.raw`<strong>Read the choices.</strong> The partial derivatives are continuous, so complex differentiability holds exactly on the real axis. Thus it holds at one and fails at $i$. Both listed statements are true, and there is no open region of analyticity.`
     ]
   },
 
