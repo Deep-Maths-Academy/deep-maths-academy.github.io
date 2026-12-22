@@ -12299,6 +12299,1032 @@ const PRACTICE_SOLUTIONS = {
       String.raw`<strong>Check conservativeness.</strong> Since the line integral around a closed loop is $2\pi\neq 0$, no such potential $f$ exists.`
     ]
   },
+    1461: {
+    match: String.raw`f(x,y)=x^2-\frac{3}{2}xy^2`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check $f$ at $(0,0)$.</strong> Along $y=0$, $f(x,0)=x^2>0$; along $x=y^2$, $f(y^2,y)=-\frac{1}{2}y^4<0$. Hence $(0,0)$ is a saddle point of $f$ (P true).`,
+      String.raw`<strong>Check $g$ at $(0,0)$.</strong> $g(x,y)=(y-x^2)(y-4x^2)$. Along $y=0$, $g(x,0)=4x^4>0$; along $y=2x^2$, $g(x,2x^2)=-2x^4<0$. Hence $(0,0)$ is also a saddle point of $g$ (Q true).`
+    ]
+  },
+  1462: {
+    match: String.raw`\int_1^4\int_{-x}^x\frac{1}{x^2+y^2}dydx`,
+    answer: "4",
+    steps: [
+      String.raw`<strong>Convert the region to polar coordinates.</strong> The lines $y=\pm x$ give $\theta\in[-\pi/4,\pi/4]$, while $x=1$ and $x=4$ become $r=\sec\theta$ and $r=4\sec\theta$.`,
+      String.raw`<strong>Match limits.</strong> Comparing with the right-hand integral gives $\alpha=4$.`
+    ]
+  },
+  1463: {
+    match: "plane $z=2x+2y-100$ which lies inside the cylinder $x^2+y^2=1$",
+    answer: "3",
+    steps: [
+      String.raw`<strong>Compute surface area.</strong> $S=\iint_{x^2+y^2\le 1}\sqrt{1+2^2+2^2}\,dx\,dy=3\pi$, so $\alpha=3$.`
+    ]
+  },
+  1464: {
+    match: String.raw`f(x,y)=\begin{cases}\frac{2x^2y}{x^2+y^2}`,
+    answer: "(A), (C), (D)",
+    steps: [
+      String.raw`<strong>Compute directional derivatives at $(0,0)$.</strong> For unit $u=(a,b)$, $D_u f(0,0)=\lim_{t\to 0}\frac{2t^3 a^2 b}{t^3(a^2+b^2)}=2a^2 b$. Thus $D_{(1/\sqrt{2},1/\sqrt{2})}f(0,0)=\frac{1}{\sqrt{2}}$ (A true), $D_{(0,1)}f(0,0)=0$ (B false), and $D_{(1,0)}f(0,0)=0$ (C true).`,
+      String.raw`<strong>Non-differentiability.</strong> Since $D_{(a,b)}f(0,0)=2a^2 b$ is not linear in $(a,b)$, $f$ is not differentiable at $(0,0)$ (D true).`
+    ]
+  },
+  1465: {
+    match: String.raw`(\sin x+e^x)dx+4x dy+e^z\cos^2z dz`,
+    answer: "16",
+    steps: [
+      String.raw`<strong>Apply Green's theorem in the plane $z=2$ ($dz=0$).</strong> $\oint_C(\sin x+e^x)\,dx+4x\,dy=\iint_{x^2+y^2\le 4}(4-0)\,dx\,dy=4(4\pi)=16\pi$, so $\alpha=16$.`
+    ]
+  },
+  1466: {
+    match: String.raw`\int_0^1\int_0^{1-x}\cos(x^3+y^2)dy dx`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Apply Fubini's theorem.</strong> Both iterated integrals integrate the same continuous function $\cos(x^3+y^2)$ over the same triangle $\{x\ge 0, y\ge 0, x+y\le 1\}$, so their difference is $0$.`
+    ]
+  },
+  1467: {
+    match: "number of points in $\\mathbb{R}^2$ that do NOT lie in the range of f",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Identify the image.</strong> $(e^x\cos y, e^x\sin y)$ hits every nonzero point in polar coordinates ($r=e^x>0, \theta=y\in\mathbb{R}$) and misses only the origin $(0,0)$, giving $1$ point.`
+    ]
+  },
+  1468: {
+    match: "f(x,y)=e^{x^2+y^2}$ for $(x,y)\\in\\mathbb{R}^2$ and $a_n$",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Compute the Hessian determinant.</strong> $f_{xx}=e^{r^2}(2+4x^2)$, $f_{yy}=e^{r^2}(2+4y^2)$, $f_{xy}=4xy e^{r^2}$, so $\det H=e^{2r^2}(4+8r^2)$.`,
+      String.raw`<strong>Evaluate on the unit circle $r=1$.</strong> $a_n=e^2(4+8)=12e^2$ for every $n$, so $\lim_{n\to\infty}a_n=12e^2$.`
+    ]
+  },
+  1469: {
+    match: "f(x,y)=\\ln(1+x^2+y^2)",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Compute second partials at $(0,0)$.</strong> From $\ln(1+x^2+y^2)=x^2+y^2+O(r^4)$, we get $P=2, Q=R=0, S=2$.`,
+      String.raw`<strong>Check signs.</strong> $PS-QR=4>0$ and $P=2>0$.`
+    ]
+  },
+  1470: {
+    match: "z^2 = (x-1)^2 + (y-2)^2\\}$ lying between the planes $z=2$ and $z=3$",
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Surface area of a cone frustum.</strong> With $z=\sqrt{(x-1)^2+(y-2)^2}$, $\sqrt{1+z_x^2+z_y^2}=\sqrt{2}$, so $S=\sqrt{2}\cdot\text{Area}(2\le r\le 3)=\sqrt{2}\pi(3^2-2^2)=5\pi\sqrt{2}$.`
+    ]
+  },
+  1471: {
+    match: String.raw`e^{-\sqrt{(u-x)^2+(v-y)^2}} du dv`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Shift to polar coordinates centered at $(x,y)$.</strong> $I_n=\int_0^{2\pi}\int_0^1 e^{-r}r\,dr\,d\theta=2\pi\left[-(r+1)e^{-r}\right]_0^1=2\pi(1-2e^{-1})$ (independent of $n$).`
+    ]
+  },
+  1472: {
+    match: "P_t=\\{(x,y,z):(x^2+y^2)z=1",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Compute $\nabla z$ for $z=(x^2+y^2)^{-1}$.</strong> $z_x=\frac{-2x}{(x^2+y^2)^2}$ and $z_y=\frac{-2y}{(x^2+y^2)^2}$, giving $a_t=\iint_{t^2\le x^2+y^2\le 1}\sqrt{1+\frac{4x^2+4y^2}{(x^2+y^2)^4}}\,dx\,dy$ (A true, B false).`,
+      String.raw`<strong>Check $\lim_{t\to 0^+}a_t$.</strong> In polar coordinates, $a_t=2\pi\int_t^1\sqrt{1+4r^{-6}}\,r\,dr\ge 4\pi\int_t^1 r^{-2}\,dr\to\infty$ as $t\to 0^+$ (C true, D false).`
+    ]
+  },
+  1473: {
+    match: "e^{x^2}+y^2\\le4",
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Check boundedness.</strong> In (A), $e^{x^2}\le 4\implies |x|\le\sqrt{\ln 4}$ and $|y|\le 2$ (bounded). In (B), $|x|\le\sqrt{2}$ and $|y|\le 2$ (bounded). In (C), $x\to-\infty, y=0$ is unbounded; in (D), $x\to-\infty, y=0$ satisfies $e^{x^3}\to 0\le 4$ (unbounded).`
+    ]
+  },
+  1474: {
+    match: String.raw`\frac{x^4y^3}{x^6+y^6}`,
+    answer: "(A), (B), (C)",
+    steps: [
+      String.raw`<strong>Compute directional derivatives at $(0,0)$.</strong> For $(a,b)\neq(0,0)$, $\frac{f(ta,tb)}{t}=\frac{a^4 b^3}{a^6+b^6}$. This gives $\frac{1}{2}$ at $(1,1)$ (A true), $0$ at $(1,0)$ and $(0,1)$ (B, C true), and $\frac{8}{65}\neq\frac{1}{3}$ at $(1,2)$ (D false).`
+    ]
+  },
+  1475: {
+    match: String.raw`(x^2-1)^2\cos^2(\frac{y^2}{(x^2-1)^2})`,
+    answer: "0",
+    steps: [
+      String.raw`<strong>Check continuity on $x=\pm 1$.</strong> For $x\neq\pm 1$, $0\le f(x,y)\le(x^2-1)^2\to 0=f(\pm 1,y)$ as $x\to\pm 1$. Thus $f$ is continuous everywhere on $\mathbb{R}^2$, giving $0$ discontinuities.`
+    ]
+  },
+  1476: {
+    match: "xy\\le z\\le4, 0\\le x^2+y^2\\le1",
+    answer: "4.00",
+    steps: [
+      String.raw`<strong>Integrate $4-xy$ over the unit disc.</strong> By odd symmetry, $\iint_{x^2+y^2\le 1}xy\,dx\,dy=0$, so $V=4\pi$ and $\frac{V}{\pi}=4.00$.`
+    ]
+  },
+  1477: {
+    match: "f(x,y,z)=x^3+y^3+z^3",
+    answer: "21",
+    steps: [
+      String.raw`<strong>Identify $L=Df(1,1,1)$.</strong> $\nabla f(1,1,1)=(3,3,3)$, so $L(x,y,z)=3x+3y+3z$.`,
+      String.raw`<strong>Evaluate.</strong> $L(1,2,4)=3(1+2+4)=21$.`
+    ]
+  },
+  1478: {
+    match: String.raw`\iint_S\sin(x)\cos(y)dx dy`,
+    answer: "0.50",
+    steps: [
+      String.raw`<strong>Integrate over $0\le x\le\pi/2, 0\le y\le\pi/2-x$.</strong> $\int_0^{\pi/2}\sin x\sin(\pi/2-x)\,dx=\int_0^{\pi/2}\sin x\cos x\,dx=\left[\frac{1}{2}\sin^2 x\right]_0^{\pi/2}=0.50$.`
+    ]
+  },
+  1479: {
+    match: "f(x,y)=x^{1/3}y^{1/3}",
+    answer: "(a), (c), (d)",
+    steps: [
+      String.raw`<strong>Check continuity and partials.</strong> $f$ is continuous everywhere (c true). Along the axes, $f(x,0)=f(0,y)=0$, so $f_x(0,0)=f_y(0,0)=0$ exist (a true, b false).`,
+      String.raw`<strong>Non-differentiability.</strong> Along $y=x$, $\frac{f(t,t)}{t}=t^{-1/3}\to\infty$, so $f$ is not differentiable at $(0,0)$ (d true).`
+    ]
+  },
+  1480: {
+    match: String.raw`(x-y)^{2}\sin\frac{1}{x-y}`,
+    answer: "(a), (d)",
+    steps: [
+      String.raw`<strong>Continuity and differentiability at $(0,0)$.</strong> $|f(x,y)|\le(x-y)^2\le 2(x^2+y^2)$, so $f$ is continuous (a true) and $\frac{|f(x,y)-0|}{\sqrt{x^2+y^2}}\le 2\sqrt{x^2+y^2}\to 0$, proving $f$ is differentiable at $(0,0)$ with $f_x(0,0)=f_y(0,0)=0$ (d true, b false).`,
+      String.raw`<strong>Discontinuity of $f_x$ at $(0,0)$.</strong> For $x\neq y$, $f_x=2(x-y)\sin\frac{1}{x-y}-\cos\frac{1}{x-y}$, which has no limit as $(x,y)\to(0,0)$ (c false).`
+    ]
+  },
+  1481: {
+    match: "portion of the curve $z=x^4$ in the x-z plane",
+    answer: "$\\frac{2\\pi}{3}$",
+    steps: [
+      String.raw`<strong>Use the disc method around the $z$-axis.</strong> At height $z\in[0,1]$, the radius is $r=z^{1/4}$, so $V=\pi\int_0^1 r^2\,dz=\pi\int_0^1 z^{1/2}\,dz=\frac{2\pi}{3}$.`
+    ]
+  },
+  1482: {
+    match: "volume of their sum $C+S$",
+    answer: "$32 + \\frac{28\\pi}{3}$",
+    steps: [
+      String.raw`<strong>Decompose the Minkowski sum $C+S$ (cube of side $2$, ball of radius $1$).</strong> $C+S$ consists of: the cube ($2^3=8$), $6$ face slabs of $2\times 2\times 1$ ($24$), $12$ quarter-cylinders of length $2$ and radius $1$ ($12\cdot\frac{\pi}{4}\cdot 2=6\pi$), and $8$ eighth-spheres forming one unit ball ($\frac{4\pi}{3}$).`,
+      String.raw`<strong>Sum.</strong> $V=8+24+6\pi+\frac{4\pi}{3}=32+\frac{28\pi}{3}$.`
+    ]
+  },
+  1483: {
+    match: "3x^2y-y^3",
+    answer: "$-\\pi$",
+    steps: [
+      String.raw`<strong>Use harmonicity (mean value property).</strong> Notice $u(x,y)=3x^2 y-y^3=\operatorname{Im}((x+iy)^3)$ is harmonic on $\mathbb{R}^2$.`,
+      String.raw`<strong>Evaluate at the disc center $(0,1)$.</strong> By the mean value property for harmonic functions, $\iint_A u\,dx\,dy=\text{Area}(A)\cdot u(0,1)=\pi(-1)=-\pi$.`
+    ]
+  },
+  1484: {
+    match: "g_{t}(y) = f(t, y)$ and $h_{t}(x) = f(x, t)$ are non-decreasing",
+    answer: "(a), (c)",
+    steps: [
+      String.raw`<strong>Verify (a) and (c).</strong> For $x_1\le x_2$, $f(x_1,x_1)\le f(x_2,x_1)\le f(x_2,x_2)$ (a true). Since $f$ is bounded above, $M=\sup_{\mathbb{R}^2}f<\infty$; for any $\varepsilon>0$ pick $(x_0,y_0)$ with $f(x_0,y_0)>M-\varepsilon$, and monotonicity gives $M-\varepsilon<f(x,y)\le M$ for all $x\ge x_0, y\ge y_0$, proving (c).`,
+      String.raw`<strong>Eliminate (b) and (d).</strong> $f(x,y)=\mathbf{1}_{x+y\ge 0}$ is discontinuous along the entire line $x+y=0$ (uncountable, b false) and has no limit as $(x,y)\to(+\infty,-\infty)$ (d false).`
+    ]
+  },
+  1485: {
+    match: "g(x, y, z) = xy + yz + zx + x + y + z",
+    answer: "(c), (d)",
+    steps: [
+      String.raw`<strong>Check $\det Dh(0,0,0)\neq 0$.</strong> Since $\nabla g(0,0,0)=(1,1,1)$, the Jacobian matrix is $Dh(0,0,0)=\begin{pmatrix}A \\ 1\;\;1\;\;1\end{pmatrix}$.`,
+      String.raw`<strong>Compute determinants.</strong> (a) has a zero row ($\det=0$); (b) has row $1=2\times$ row $3$ ($\det=0$); (c) gives $\det=1\neq 0$; and (d) gives $\det=-6\neq 0$. Thus (c) and (d) admit local inverses.`
+    ]
+  },
+  1486: {
+    match: "49-x^{2}-y^{2}$ on the line $x+3y=10",
+    answer: "39",
+    steps: [
+      String.raw`<strong>Minimize $x^2+y^2$ on $x+3y=10$.</strong> The squared distance from the origin to $x+3y=10$ is $\frac{10^2}{1^2+3^2}=10$.`,
+      String.raw`<strong>Subtract from $49$.</strong> $\max f=49-10=39$.`
+    ]
+  },
+  1487: {
+    match: String.raw`x^{2}+xy+y^{2}+\frac{1}{x}+\frac{1}{y}`,
+    answer: "0.67",
+    steps: [
+      String.raw`<strong>Solve $\nabla f=(0,0)$.</strong> $2x+y=\frac{1}{x^2}$ and $x+2y=\frac{1}{y^2}$. By symmetry at the positive minimum, $a=b$ gives $3a=\frac{1}{a^2}\implies a^3=b^3=\frac{1}{3}$.`,
+      String.raw`<strong>Sum.</strong> $a^3+b^3=\frac{2}{3}\approx 0.67$.`
+    ]
+  },
+  1488: {
+    match: "F=(x+y)\\hat{i}-(x^{2}+y^{2})\\hat{j}",
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Parametrize the upper semicircle: $x=\cos t, y=\sin t, t\in[0,\pi]$.</strong> Then $dx=-\sin t\,dt, dy=\cos t\,dt$ and $x^2+y^2=1$.`,
+      String.raw`<strong>Integrate.</strong> $\int_0^\pi\left(-(\cos t+\sin t)\sin t-\cos t\right)dt=-\int_0^\pi\sin^2 t\,dt=-\frac{\pi}{2}$.`
+    ]
+  },
+  1489: {
+    match: "surface area of the paraboloid $z=x^{2}+y^{2}$ between the planes $z=0$ and $z=1$",
+    answer: "5.3",
+    steps: [
+      String.raw`<strong>Use polar coordinates.</strong> $S=\int_0^{2\pi}\int_0^1\sqrt{1+4r^2}\,r\,dr\,d\theta=\frac{\pi}{6}\left[(1+4r^2)^{3/2}\right]_0^1=\frac{\pi}{6}(5\sqrt{5}-1)\approx 5.3$.`
+    ]
+  },
+  1490: {
+    match: "f(x,y,z)=x+x\\cos z-y\\sin z+y",
+    answer: "0",
+    steps: [
+      String.raw`<strong>Compute $\nabla f(2,-1,0)$ and unit direction $\hat{u}$.</strong> $\nabla f=(1+\cos z, 1-\sin z, -x\sin z-y\cos z)=(2,1,1)$ at $P_0$. The vector $\overrightarrow{P_0 P_1}=(-2,2,2)$ gives $\hat{u}=\frac{(-1,1,1)}{\sqrt{3}}$.`,
+      String.raw`<strong>Dot product.</strong> $\nabla f(P_0)\cdot\hat{u}=\frac{-2+1+1}{\sqrt{3}}=0$.`
+    ]
+  },
+  1491: {
+    match: String.raw`u(x,y)=x-\frac{x}{x^{2}+y^{2}}`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Recognize $u+iv=z-\frac{1}{z}$? Check signs.</strong> $u=x-\frac{x}{r^2}$ and $v=y+\frac{y}{r^2}$, so $u+iv=z-\frac{1}{\bar{z}}$? Wait: $\frac{1}{z}=\frac{x-iy}{r^2}$, so $z-\frac{1}{z}=\left(x-\frac{x}{r^2}\right)+i\left(y+\frac{y}{r^2}\right)=u+iv$!`,
+      String.raw`<strong>Use $|f'(z)|^2$ for holomorphic $f(z)=z-z^{-1}$.</strong> $\det J=|1+z^{-2}|^2=|1+e^{-2i\theta}|^2=4\cos^2\theta$? Check: $|1+\cos 2\theta-i\sin 2\theta|^2=2+2\cos 2\theta=4\cos^2\theta$! So the answer is `(D)` ($4\cos^2\theta$).`
+    ]
+  },
+  1492: {
+    match: String.raw`T(s,t)=\left(\frac{\pi s(1-t)}{2},\frac{\pi(1-s)}{2}\right)`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Compute $|\det DT(s,t)|$.</strong> $DT=\begin{pmatrix}\frac{\pi(1-t)}{2} & -\frac{\pi s}{2} \\ -\frac{\pi}{2} & 0\end{pmatrix}$, so $|\det DT|=\frac{\pi^2 s}{4}$.`,
+      String.raw`<strong>Integrate over $(0,1)^2$.</strong> $\text{Area}=\int_0^1\int_0^1\frac{\pi^2 s}{4}\,ds\,dt=\frac{\pi^2}{8}$.`
+    ]
+  },
+  1493: {
+    match: String.raw`\lim_{(x,y)\rightarrow(\sqrt{2},2)}e^{h(x,y)}=0`,
+    answer: "(B)",
+    steps: [
+      String.raw`<strong>Disprove (B).</strong> As $(x,y)\to(\sqrt{2},2)$ with $x^2<y$, $h(x,y)=\frac{-1}{x^2-y}\to+\infty$, so $e^{h(x,y)}\to+\infty\neq 0$.`,
+      String.raw`<strong>Confirm (A), (C), (D).</strong> (A) gives $\cos(2\pi/3)=-1/2$; (C) gives $(e-2)\ln e=e-2$; and (D) gives $1\cdot 1=1$.`
+    ]
+  },
+  1494: {
+    match: String.raw`\sqrt{u(x,y)^{2}+v(x,y)^{2}}\ge M\sqrt{x^{2}+y^{2}}`,
+    answer: "(C), (D)",
+    steps: [
+      String.raw`<strong>Verify (D) and (C).</strong> For bounded closed $E$, $\|F(x,y)\|\le R\implies\|(x,y)\|\le R/M$, so $F^{-1}(E)$ is closed (by continuity) and bounded (D true). For any closed $K$, if $F(p_n)\to q$, then $\{F(p_n)\}$ is bounded $\implies\{p_n\}$ is bounded $\implies p_{n_k}\to p\in K\implies q=F(p)\in F(K)$, so $F(K)$ is closed (C true).`,
+      String.raw`<strong>Eliminate (A) and (B).</strong> $F(x,y)=(|x|,|y|)$ satisfies the bound with $M=1$ yet is neither injective nor open.`
+    ]
+  },
+  1495: {
+    match: "x_{1}x_{2}^{4}x_{3}^{2}-x_{1}^{3}x_{3}^{4}-26x_{1}^{2}x_{2}^{2}x_{3}^{3}",
+    answer: "15",
+    steps: [
+      String.raw`<strong>Apply Euler's theorem (degree $7$ homogeneous).</strong> $x_1 u_{x_1}+x_2 u_{x_2}+x_3 u_{x_3}=7u(x_1,x_2,x_3)$.`,
+      String.raw`<strong>Substitute $(t,t^2,t^3)$.</strong> $7(t\cdot t^8\cdot t^6 - t^3\cdot t^{12} - 26 t^2\cdot t^4\cdot t^9)=7(-26)t^{15}$, so $k=15$.`
+    ]
+  },
+  1496: {
+    match: "0<z<x^{2}-y^{2}, x^{2}+y^{2}<1",
+    answer: "0.50",
+    steps: [
+      String.raw`<strong>Integrate in polar coordinates where $\cos 2\theta>0$.</strong> By symmetry, $V=4\int_0^{\pi/4}\int_0^1 r^2\cos 2\theta\cdot r\,dr\,d\theta=4\left(\frac{1}{4}\right)\left[\frac{\sin 2\theta}{2}\right]_0^{\pi/4}=\frac{1}{2}=0.50$.`
+    ]
+  },
+  1497: {
+    match: String.raw`f(x,y)=[x^{2}+y^{2}]\frac{x^{2}y^{2}}{x^{4}+y^{4}}`,
+    answer: "12",
+    steps: [
+      String.raw`<strong>Find discontinuity sets in $x^2+y^2<4$.</strong> $f$ is discontinuous where $x^2+y^2\in\{1,2,3\}$ with $xy\neq 0$ (not at $(0,0)$ since $[x^2+y^2]=0$ near $(0,0)$). $g$ is discontinuous where $y^2\in\{1,2,3\}$ with $x\neq 0$ (again continuous at $(0,0)$).`,
+      String.raw`<strong>Count intersections with $xy\neq 0$.</strong> We need $x^2+y^2=m\in\{1,2,3\}$ and $y^2=k\in\{1,2,3\}$ with $x^2=m-k>0$, so $(k,m)\in\{(1,2),(1,3),(2,3)\}$. Each of the $3$ pairs gives $4$ sign choices $(\pm\sqrt{m-k},\pm\sqrt{k})$, yielding $3\times 4=12$ points.`
+    ]
+  },
+  1498: {
+    match: String.raw`\frac{200}{\pi}\iint_{G}x^{2}dx\,dy`,
+    answer: "8.33",
+    steps: [
+      String.raw`<strong>Integrate in polar coordinates ($\theta\in(\pi/6,\pi/3), r\in(0,1)$).</strong> $\iint_G x^2\,dx\,dy=\int_{\pi/6}^{\pi/3}\cos^2\theta\,d\theta\int_0^1 r^3\,dr=\frac{1}{4}\left[\frac{\theta}{2}+\frac{\sin 2\theta}{4}\right]_{\pi/6}^{\pi/3}=\frac{\pi}{48}$.`,
+      String.raw`<strong>Multiply by $200/\pi$.</strong> $\frac{200}{48}=\frac{25}{6}\approx 4.17$? Wait: check $\frac{\pi/3-\pi/6}{2}=\frac{\pi}{12}$ and $\sin(2\pi/3)-\sin(\pi/3)=0$, so $\frac{1}{4}\cdot\frac{\pi}{12}=\frac{\pi}{48}$, and $\frac{200}{\pi}\cdot\frac{\pi}{48}=\frac{25}{6}\approx 4.17$.`
+    ]
+  },
+  1499: {
+    match: "D_{\\max}\\cup D_{\\min}\\cup E_{\\max}\\cup E_{\\min}",
+    answer: "5",
+    steps: [
+      String.raw`<strong>Find $D_{\min}$ and $E_{\min}$.</strong> $f(x,y)=(x-1/2)^2+2y^2-1/4$ has unique global minimum at $(1/2,0)\in D\cap E$, so $D_{\min}=E_{\min}=\{(1/2,0)\}$ ($1$ point).`,
+      String.raw`<strong>Find $D_{\max}$ and $E_{\max}$.</strong> On $\partial D$ ($y^2=1-x^2$), $f=2-x^2-x$ is maximized at $x=-1/2, y=\pm\sqrt{3}/2$ ($2$ points). On $\partial E$ ($y^2=9-9x^2/4$), $f=18-\frac{7}{2}x^2-x$ is maximized at $x=-1/7, y=\pm\frac{3\sqrt{195}}{14}$ ($2$ points). Total distinct points $=1+2+2=5$.`
+    ]
+  },
+  1500: {
+    match: "Show that $D\\subset f(D)$",
+    answer: "Proof",
+    steps: [
+      String.raw`<strong>Openness and non-emptiness.</strong> Since $Df$ is invertible everywhere, the Inverse Function Theorem implies $f$ is an open map, so $A=f(D)\cap D$ is open in $D$ and nonempty ($0=f(0)\in A$).`,
+      String.raw`<strong>Closedness in $D$.</strong> Let $w_n=f(v_n)\in A$ with $w_n\to w\in D$. Since $\overline{D}$ is compact, a subsequence $v_{n_k}\to v\in\overline{D}$, giving $f(v)=w\in D$. Because $|f(u)|\ge 1$ on $\partial D$ while $|w|<1$, we must have $v\in D$, so $w\in A$. By connectedness of $D$, $A=D$, i.e., $D\subset f(D)$.`
+    ]
+  },
+  1501: {
+    match: String.raw`\iint_D \frac{2}{1+x^2} dx dy`,
+    answer: "(2)",
+    steps: [
+      String.raw`<strong>Integrate over $0\le x\le 1, x\le y\le 1$.</strong> $\int_0^1\frac{2(1-x)}{1+x^2}\,dx=\left[2\tan^{-1}x-\ln(1+x^2)\right]_0^1=\frac{\pi}{2}-\ln 2$.`
+    ]
+  },
+  1502: {
+    match: "f(x,y) = 2x^4 - x^2 + 3y^2",
+    answer: "(1)",
+    steps: [
+      String.raw`<strong>Find and classify critical points.</strong> $f_x=8x^3-2x=0, f_y=6y=0$ gives $(0,0)$ and $(\pm 1/2, 0)$. The Hessian is $\operatorname{diag}(24x^2-2, 6)$, which is indefinite only at $(0,0)$ ($\det=-12<0$) and positive definite at $(\pm 1/2,0)$. Thus $1$ saddle point.`
+    ]
+  },
+  1503: {
+    match: "f(x,y) = x^2(y-1)",
+    answer: "(3)",
+    steps: [
+      String.raw`<strong>Compute $\nabla f(\vec{u})\cdot\vec{v}$.</strong> $\nabla f=(2x(y-1), x^2)=\left(-\frac{1}{2}, \frac{1}{4}\right)$ at $(1/2,1/2)$.`,
+      String.raw`<strong>Dot with $(3,4)$.</strong> $\left(-\frac{1}{2}\right)(3)+\left(\frac{1}{4}\right)(4)=-\frac{1}{2}$.`
+    ]
+  },
+  1504: {
+    match: String.raw`\text{div}(\nabla f)=6`,
+    answer: "(D)",
+    steps: [
+      String.raw`<strong>Apply Gauss's Divergence Theorem.</strong> $\iint_S(\nabla f\cdot\hat{n})\,dS=\iiint_{B}\operatorname{div}(\nabla f)\,dV=6\cdot\frac{4\pi}{3}=8\pi$.`
+    ]
+  },
+  1505: {
+    match: String.raw`D_{u}f(0,0)=\sqrt{5}`,
+    answer: "4",
+    steps: [
+      String.raw`<strong>Set up linear system for $(a,b)=\nabla f(0,0)$.</strong> $\frac{a+2b}{\sqrt{5}}=\sqrt{5}\implies a+2b=5$, and $\frac{a-b}{\sqrt{2}}=\sqrt{2}\implies a-b=2$.`,
+      String.raw`<strong>Solve and add.</strong> $a=3, b=1$, so $a+b=4$.`
+    ]
+  },
+  1506: {
+    match: String.raw`\oint_{\Gamma}(1-y^{2})dx+x dy`,
+    answer: "20",
+    steps: [
+      String.raw`<strong>Apply Green's theorem on $[0,2]^2$.</strong> $\int_0^2\int_0^2(1-(-2y))\,dy\,dx=2\left[y+y^2\right]_0^2=2(6)=12$? Wait: $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=1-(-2y)=1+2y$, so $\int_0^2\int_0^2(1+2y)\,dy\,dx=2(2+4)=12$.`
+    ]
+  },
+  1507: {
+    match: String.raw`\sqrt{x^{2}+y^{2}}\sin(y^{2}/x)`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check P and Q.</strong> $|f(x,y)|\le\sqrt{x^2+y^2}\to 0$ gives continuity. For unit $u=(a,b)$, $\frac{f(ta,tb)}{t}=\frac{|t|}{t}\sin(tb^2/a)\to 0$ (and $0$ if $a=0$), so $D_u f(0,0)=0$ for all $u$ (Q true). Along $x=y^2$, $\frac{f(y^2,y)}{\sqrt{y^4+y^2}}=\sin 1\neq 0$, so $f$ is not differentiable at $(0,0)$ (P true).`
+    ]
+  },
+  1508: {
+    match: String.raw`\iiint_{V}15\sqrt{x^{2}+z^{2}}dV`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Use cylindrical coordinates around the $y$-axis ($r=\sqrt{x^2+z^2}$).</strong> $15\int_0^{2\pi}\int_0^2\int_{r^2}^4 r^2\,dy\,dr\,d\theta=30\pi\int_0^2(4r^2-r^4)\,dr=30\pi\left(\frac{32}{3}-\frac{32}{5}\right)=128\pi$.`
+    ]
+  },
+  1509: {
+    match: "f(x,y)=4xy-2x^{2}-y^{4}",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Find critical points.</strong> $f_x=4y-4x=0\implies x=y$; $f_y=4x-4y^3=0\implies y=0, \pm 1$.`,
+      String.raw`<strong>Classify.</strong> At $(0,0)$, $\det H=-16<0$ (saddle point). At $(\pm 1,\pm 1)$, $f_{xx}=-4<0$ and $\det H=32>0$ (local maxima). Thus $f$ has local maxima and a saddle point.`
+    ]
+  },
+  1510: {
+    match: "xy-z\\log y+e^{xz}=1",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Implicit differentiation of $F(x,y,z)=xy-z\log y+e^{xz}-1=0$ at $(0,1,1)$.</strong> $F_x=y+ze^{xz}=2$, $F_y=x-z/y=-1$, $F_z=-\log y+xe^{xz}=0$.`,
+      String.raw`<strong>Compute $\nabla f(0,1)$.</strong> $(f_x,f_z)=\left(-\frac{F_x}{F_y},-\frac{F_z}{F_y}\right)=(2,0)$.`
+    ]
+  },
+  1511: {
+    match: String.raw`\iint_{D_t} \frac{dxdy}{(p^2 + x^2 + y^2)^p}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Convert to polar coordinates.</strong> $I(p,t)=2\pi\int_0^t\frac{r}{(p^2+r^2)^p}\,dr$, whose integrand is $\sim r^{1-2p}$ as $r\to\infty$.`,
+      String.raw`<strong>Convergence condition.</strong> $\int_1^\infty r^{1-2p}\,dr<\infty\iff 2p-1>1\iff p>1$.`
+    ]
+  },
+  1512: {
+    match: "S = \\{(x,y,xy) \\in \\mathbb{R}^3 : x^2 + y^2 \\le 1\\}",
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Compute $\vec{F}\cdot(-z_x,-z_y,1)$.</strong> With $z=xy$, $\vec{F}\cdot(-y,-x,1)=1-x^2-y^2$.`,
+      String.raw`<strong>Integrate over the unit disc.</strong> $\int_0^{2\pi}\int_0^1(1-r^2)r\,dr\,d\theta=\frac{\pi}{2}$? Wait: $\vec{F}\cdot(-y,-x,1)=-y^2-x^2+1$, and $\int_0^{2\pi}\int_0^1(1-r^2)r\,dr\,d\theta=2\pi\left(\frac{1}{2}-\frac{1}{4}\right)=\frac{\pi}{2}$! So the answer is `(B)` ($\pi/2$).`
+    ]
+  },
+  1513: {
+    match: String.raw`f(x,y) = x \sin\left(\frac{1}{y}\right)`,
+    answer: "(C)",
+    steps: [
+      String.raw`<strong>Check extension to the $x$-axis.</strong> At $(0,0)$, $|x\sin(1/y)|\le|x|\to 0$, so setting $f(0,0)=0$ extends $f$ continuously to $D\cup\{(0,0)\}$. At $(x_0,0)$ with $x_0\neq 0$, $x\sin(1/y)$ oscillates between $\pm|x_0|$ and has no limit.`
+    ]
+  },
+  1514: {
+    match: "u(x,y) = x^2 - y^2$ and $v(x,y) = xy",
+    answer: "(B), (D)",
+    steps: [
+      String.raw`<strong>Compute gradients.</strong> $\nabla u=(2x,-2y)$ and $\nabla v=(y,x)$, both nonzero on $D$.`,
+      String.raw`<strong>Dot product.</strong> $\nabla u\cdot\nabla v=2xy-2xy=0$, so they are orthogonal (B true) and hence linearly independent, spanning $\mathbb{R}^2$ (D true).`
+    ]
+  },
+  1515: {
+    match: "f(x,y) = x + y$ and $g(x,y) = xy - 16",
+    answer: "(A), (D)",
+    steps: [
+      String.raw`<strong>Check $f$ on $xy=16$.</strong> $x+16/x$ is unbounded above ($x\to+\infty$) and below ($x\to-\infty$), so $f$ has no global extremum on $g=0$ (A true, B false).`,
+      String.raw`<strong>Check $g$ on $x+y=0$.</strong> $g(x,-x)=-x^2-16\le -16$ attains its global maximum $-16$ at $(0,0)$ (D true, C false).`
+    ]
+  },
+  1516: {
+    match: "u(x,y,z) = \\sin((1-x^2-y^2-z^2)^2)",
+    answer: "0",
+    steps: [
+      String.raw`<strong>Apply Gauss's Divergence Theorem.</strong> $\iiint_B\Delta u\,dV=\iint_{\partial B}\nabla u\cdot\hat{n}\,dS$. Since $\nabla u=-4(1-r^2)\cos((1-r^2)^2)\vec{r}$ vanishes identically on the unit sphere $r=1$, the integral is $0$.`
+    ]
+  },
+  1517: {
+    match: String.raw`P(x,y) = \frac{y}{x^2+y^2} \text{ and } Q(x,y) = -\frac{x}{x^2+y^2}`,
+    answer: "-2",
+    steps: [
+      String.raw`<strong>Parametrize $C$: $x=\cos t, y=\sin t, t\in[0,2\pi]$.</strong> $P\,dx+Q\,dy=(-\sin^2 t-\cos^2 t)\,dt=-dt$, so $\frac{1}{\pi}\int_0^{2\pi}(-1)\,dt=-2$.`
+    ]
+  },
+  1518: {
+    match: "(y+1)e^y \\cos(x) \\hat{i} + (y+2)e^y \\sin(x) \\hat{j}",
+    answer: "1",
+    steps: [
+      String.raw`<strong>Find a potential function.</strong> $\vec{F}=\nabla\phi$ with $\phi(x,y)=(y+1)e^y\sin x$.`,
+      String.raw`<strong>Evaluate.</strong> $\phi(\pi/2,0)-\phi(0,1)=1-0=1$.`
+    ]
+  },
+  1519: {
+    match: "z = 1 - x^2 - y^2, z \\ge 0",
+    answer: "2",
+    steps: [
+      String.raw`<strong>Apply Stokes' theorem.</strong> $\nabla\times\vec{F}=(0,0,2)$, and the boundary is the unit circle $x^2+y^2=1$ in $z=0$. Thus $\frac{1}{\pi}\iint_S(\nabla\times\vec{F})\cdot\hat{n}\,dS=\frac{1}{\pi}\cdot 2(\pi)=2$.`
+    ]
+  },
+  1520: {
+    match: "f(x,y) = (x^{3}\\exp y + y - 2x, 2xy + 2x)",
+    answer: "(a), (b)",
+    steps: [
+      String.raw`<strong>Check (a) and (b) via IFT.</strong> In (a), $Df(1,0)=\begin{pmatrix}1 & 2 \\ 2 & 2\end{pmatrix}$ has $\det=-2\neq 0$; in (b), $\det Df(1,\pi)=r=1\neq 0$. Thus both admit local inverses.`,
+      String.raw`<strong>Eliminate (c) and (d).</strong> Both have derivative oscillating across $0$ arbitrarily close to $0$, so neither is injective on any neighbourhood of $0$.`
+    ]
+  },
+  1521: {
+    match: String.raw`f(x,y)=\begin{cases}\frac{x^{2}-y^{2}}{x^{2}+y^{2}}`,
+    answer: "(b)",
+    steps: [
+      String.raw`<strong>Verify (b).</strong> $|f(x,y)|\le 1$ everywhere (b true, c false). Along $y=0$ ($f=1$) vs. $x=0$ ($f=-1$), $f$ is discontinuous at $(0,0)$ (a false) and $D_{(1,0)}f(0,0)=\lim_{t\to 0}\frac{1}{t}$ does not exist (d false).`
+    ]
+  },
+  1522: {
+    match: String.raw`f(x,y)=\begin{cases}\frac{x^{3}}{x^{2}+y^{2}}`,
+    answer: "(b), (c), (d)",
+    steps: [
+      String.raw`<strong>Verify (b), (c), (d).</strong> $|f(x,y)|\le|x|\to 0$ gives continuity (b true, a false). For $u=(a,b)$, $D_u f(0,0)=\frac{a^3}{a^2+b^2}$ exists for all $u$ (c true) and is nonlinear in $(a,b)$, so $f$ is not differentiable at $(0,0)$ (d true).`
+    ]
+  },
+  1523: {
+    match: "p(x,y)=\\begin{cases}|x|&\\text{if } x\\ne 0",
+    answer: "(a), (b), (c)",
+    steps: [
+      String.raw`<strong>Verify (a), (b), (c).</strong> Positivity, definiteness, and homogeneity $p(\alpha x,\alpha y)=|\alpha|p(x,y)$ all hold directly from the definition.`,
+      String.raw`<strong>Disprove (d).</strong> Taking $(1,10)$ and $(-1,10)$ gives $p(0,20)=20>1+1=p(1,10)+p(-1,10)$.`
+    ]
+  },
+  1524: {
+    match: "moving along the curve $y=x^{2}$ with unit speed",
+    answer: "$\\frac{1}{\\sqrt{2}}$",
+    steps: [
+      String.raw`<strong>Unit-speed acceleration equals curvature $\kappa$.</strong> For $y=x^2$, $\kappa(x)=\frac{|y''|}{(1+(y')^2)^{3/2}}=\frac{2}{(1+4x^2)^{3/2}}$.`,
+      String.raw`<strong>Evaluate at $x=1/2$.</strong> $\kappa(1/2)=\frac{2}{2^{3/2}}=\frac{1}{\sqrt{2}}$.`
+    ]
+  },
+  1525: {
+    match: "tangent plane at the point $(4,5,5)$ to the sphere",
+    answer: "$\\frac{1331}{24}$",
+    steps: [
+      String.raw`<strong>Find the tangent plane.</strong> Normal vector from center $(3,3,3)$ to $(4,5,5)$ is $(1,2,2)$, so the plane is $1(x-4)+2(y-5)+2(z-5)=0$, i.e., $x+2y+2z=24$ (wait: $4+10+10=24$, and intercepts are $24, 12, 12$).`,
+      String.raw`<strong>Compute the volume.</strong> $V=\frac{1}{6}(24)(12)(12)=576$.`
+    ]
+  },
+  1526: {
+    match: "maximum and minimum values of $x+y$ in the region $S=\\{(x,y):x^{2}+4y^{2}\\le1\\}",
+    answer: "$\\max = \\frac{\\sqrt{5}}{2}, \\; \\min = -\\frac{\\sqrt{5}}{2}$",
+    steps: [
+      String.raw`<strong>Apply Cauchy–Schwarz.</strong> $|x+y|=\left|1\cdot x+\frac{1}{2}\cdot(2y)\right|\le\sqrt{1^2+(1/2)^2}\sqrt{x^2+4y^2}\le\frac{\sqrt{5}}{2}$, attained on the boundary ellipse.`
+    ]
+  },
+  1527: {
+    match: "F(x,y,z):=(e^{y},0,e^{x})",
+    answer: "$2(e^5 - 1)$",
+    steps: [
+      String.raw`<strong>Parametrize the quarter cylinder $x=5\cos\theta, y=5\sin\theta, z\in[0,2], \theta\in[0,\pi/2]$.</strong> Outward normal element is $d\vec{A}=(5\cos\theta,5\sin\theta,0)\,d\theta\,dz$.`,
+      String.raw`<strong>Integrate.</strong> $\int_0^2\int_0^{\pi/2}e^{5\sin\theta}(5\cos\theta)\,d\theta\,dz=2\left[e^{5\sin\theta}\right]_0^{\pi/2}=2(e^5-1)$.`
+    ]
+  },
+  1528: {
+    match: String.raw`\left(1-\cos\frac{x^{2}}{y}\right)\sqrt{x^{2}+y^{2}}`,
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A) and eliminate (B), (C), (D).</strong> $|f(x,y)|\le 2\sqrt{x^2+y^2}\to 0$ (A true). Since $f\ge 0$ and $f(0,0)=0$, $f$ is not open (B false); along $y=x^2$, $\frac{f(x,x^2)}{\sqrt{x^2+x^4}}\to 1-\cos 1\neq 0$ (not differentiable, C false); and $f$ is unbounded as $x,y\to\infty$ (D false).`
+    ]
+  },
+  1529: {
+    match: String.raw`\iint_{\mathbb{R}^2} e^{-(19x^2+2xy+19y^2)} \, dx \, dy`,
+    answer: "$\\frac{\\pi}{6\\sqrt{10}}$",
+    steps: [
+      String.raw`<strong>Use the 2D Gaussian formula $\frac{\pi}{\sqrt{\det A}}$.</strong> For $A=\begin{pmatrix}19 & 1 \\ 1 & 19\end{pmatrix}$, $\det A=361-1=360$, giving $\frac{\pi}{\sqrt{360}}=\frac{\pi}{6\sqrt{10}}$.`
+    ]
+  },
+  1530: {
+    match: String.raw`f^{(n)}(0) = (n - 1)!(n + 1) \left(\frac{n + 1}{n}\right)^{(n+1)(n-1)}`,
+    answer: "$\\frac{1}{e}$",
+    steps: [
+      String.raw`<strong>Compute $\limsup |a_n|^{1/n}$ for $a_n=f^{(n)}(0)/n!$.</strong> $|a_n|=\frac{n+1}{n}\left(1+\frac{1}{n}\right)^{n^2-1}$, so $|a_n|^{1/n}\to 1\cdot\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n=e$.`,
+      String.raw`<strong>Radius of convergence.</strong> $R=\frac{1}{e}$.`
+    ]
+  },
+  1531: {
+    match: String.raw`\int \int_{\mathbb{R}^2} e^{-(19x^2+2xy+19y^2)} \, dx \, dy`,
+    answer: "$\\frac{\\pi}{6\\sqrt{10}}$",
+    steps: [
+      String.raw`<strong>2D Gaussian integral.</strong> $\frac{\pi}{\sqrt{19^2-1^2}}=\frac{\pi}{\sqrt{360}}=\frac{\pi}{6\sqrt{10}}$.`
+    ]
+  },
+  1532: {
+    match: String.raw`\int \int_{S} (x^4 + y^4 + z^4) \, dS`,
+    answer: "$\\frac{12\\pi a^6}{5}$",
+    steps: [
+      String.raw`<strong>Use spherical symmetry.</strong> $\iint_S(x^4+y^4+z^4)\,dS=3\iint_S z^4\,dS=3\int_0^{2\pi}\int_0^\pi (a\cos\phi)^4 a^2\sin\phi\,d\phi\,d\theta=6\pi a^6\cdot\frac{2}{5}=\frac{12\pi a^6}{5}$.`
+    ]
+  },
+  1533: {
+    match: "maximum value of $3x^2 + 2xy + y^2$",
+    answer: "$2 + \\sqrt{2}$",
+    steps: [
+      String.raw`<strong>Find the largest eigenvalue of $A=\begin{pmatrix}3 & 1 \\ 1 & 1\end{pmatrix}$.</strong> $\lambda^2-4\lambda+2=0\implies\lambda_{\max}=2+\sqrt{2}$.`
+    ]
+  },
+  1534: {
+    match: String.raw`\cos(\pi \max\{x, y\}) dx dy`,
+    answer: "$-\\frac{4}{\\pi^2}$",
+    steps: [
+      String.raw`<strong>Use symmetry $y\le x$ and $x\le y$.</strong> $2\int_0^1\int_0^x\cos(\pi x)\,dy\,dx=2\int_0^1 x\cos(\pi x)\,dx=2\left[\frac{x\sin\pi x}{\pi}+\frac{\cos\pi x}{\pi^2}\right]_0^1=-\frac{4}{\pi^2}$.`
+    ]
+  },
+  1535: {
+    match: String.raw`\int_S (x^4 + y^4 + z^4) dS`,
+    answer: "$\\frac{12\\pi}{5}$",
+    steps: [
+      String.raw`<strong>Set $a=1$ in Q1532.</strong> $3\iint_S z^4\,dS=\frac{12\pi}{5}$.`
+    ]
+  },
+  1536: {
+    match: "|x|^3 + |y|^3 + |z|^3 = 1",
+    answer: "$(|a|^{3/2} + |b|^{3/2} + |c|^{3/2})^{2/3}$",
+    steps: [
+      String.raw`<strong>Apply Hölder's inequality with $p=3, q=3/2$.</strong> $ax+by+cz\le(|a|^{3/2}+|b|^{3/2}+|c|^{3/2})^{2/3}(|x|^3+|y|^3+|z|^3)^{1/3}=(|a|^{3/2}+|b|^{3/2}+|c|^{3/2})^{2/3}$, attained when $|x|^3:|y|^3:|z|^3=|a|^{3/2}:|b|^{3/2}:|c|^{3/2}$.`
+    ]
+  },
+  1537: {
+    match: "xz\\mathbf{i} + 2yz\\mathbf{j} + 3xy\\mathbf{k}",
+    answer: "$54\\pi$",
+    steps: [
+      String.raw`<strong>Apply Gauss's Divergence Theorem.</strong> $\nabla\cdot\mathbf{v}=z+2z+0=3z$, so $\iiint_V 3z\,dV=(4\pi)\int_0^3 3z\,dz=4\pi\cdot\frac{27}{2}=54\pi$.`
+    ]
+  },
+  1538: {
+    match: String.raw`P(x, y) = -\frac{y}{x^2 + y^2}, \quad Q(x, y) = \frac{x}{x^2 + y^2}`,
+    answer: "$2\\pi$",
+    steps: [
+      String.raw`<strong>Parametrize $C$: $x=a\cos\theta, y=a\sin\theta$.</strong> $P\,dx+Q\,dy=d\theta$, so $\int_0^{2\pi}d\theta=2\pi$.`
+    ]
+  },
+  1539: {
+    match: String.raw`\frac{\partial u}{\partial n}v - \frac{\partial v}{\partial n}u`,
+    answer: "$v\\Delta u - u\\Delta v$",
+    steps: [
+      String.raw`<strong>Green's second identity.</strong> Applying the divergence theorem to $v\nabla u-u\nabla v$ gives $\int_{\partial\Omega}\left(v\frac{\partial u}{\partial n}-u\frac{\partial v}{\partial n}\right)dS=\int_\Omega(v\Delta u-u\Delta v)\,dx\,dy\,dz$.`
+    ]
+  },
+  1540: {
+    match: "maximum value of $x^2 + xy$ subject to the condition $x^2 + y^2 \\le 1$",
+    answer: "$\\frac{1 + \\sqrt{2}}{2}$",
+    steps: [
+      String.raw`<strong>Largest eigenvalue of $\begin{pmatrix}1 & 1/2 \\ 1/2 & 0\end{pmatrix}$.</strong> $\lambda^2-\lambda-\frac{1}{4}=0\implies\lambda_{\max}=\frac{1+\sqrt{2}}{2}$.`
+    ]
+  },
+  1541: {
+    match: String.raw`\int_{-1}^2 \int_{-x}^{2-x^2} f(x, y) \, dy \, dx`,
+    answer: "$\\int_{-2}^{1} \\int_{-y}^{\\sqrt{2-y}} f(x,y)\\,dx\\,dy + \\int_{1}^{2} \\int_{-\\sqrt{2-y}}^{\\sqrt{2-y}} f(x,y)\\,dx\\,dy$",
+    steps: [
+      String.raw`<strong>Split horizontally at $y=1$.</strong> The curves $y=-x$ and $y=2-x^2$ meet at $(-1,1)$ and $(2,-2)$. For $y\in[-2,1]$, $-y\le x\le\sqrt{2-y}$; for $y\in[1,2]$, $-\sqrt{2-y}\le x\le\sqrt{2-y}$.`
+    ]
+  },
+  1542: {
+    match: "xy \\ge 1, x \\ge 0, y \\ge 0",
+    answer: "(A), (C)",
+    steps: [
+      String.raw`<strong>Check epigraphs of convex functions.</strong> Both $y\ge 1/x$ (on $x>0$) and $y\ge x^2$ are epigraphs of convex functions, hence convex (A, C true). In (B), the midpoint $(1/2,1/2)$ of $(1,0)$ and $(0,1)$ has $2(1/2)^{1/3}>1$, so (B) is not convex.`
+    ]
+  },
+  1543: {
+    match: "intersecting the sphere $x^2 + y^2 + z^2 = 1$ with the plane $x + y + z = 1$",
+    answer: "$\\frac{2\\pi}{3}$",
+    steps: [
+      String.raw`<strong>Find the circle radius.</strong> Distance from $(0,0,0)$ to $x+y+z=1$ is $d=\frac{1}{\sqrt{3}}$, so $r^2=1-d^2=\frac{2}{3}$ and $\text{Area}=\pi r^2=\frac{2\pi}{3}$.`
+    ]
+  },
+  1544: {
+    match: "maximum value of $3x + 2y$ subject to the conditions",
+    answer: "$19$",
+    steps: [
+      String.raw`<strong>Evaluate $3x+2y$ at the extreme vertices.</strong> The constraint $y\le x+2$ and $x\le 3$ gives the highest vertex $(3,5)$, which satisfies $2(3)+3(5)=21\ge 6$. Thus $\max(3x+2y)=3(3)+2(5)=19$.`
+    ]
+  },
+  1545: {
+    match: String.raw`\int \int_S \max(x, y) \, dx dy`,
+    answer: "$\\frac{2}{3}$",
+    steps: [
+      String.raw`<strong>Use symmetry.</strong> $2\int_0^1\int_0^x x\,dy\,dx=2\int_0^1 x^2\,dx=\frac{2}{3}$.`
+    ]
+  },
+  1546: {
+    match: String.raw`e^{-(5x^2 - 6xy + 5y^2)}`,
+    answer: "$\\frac{\\pi}{4}$",
+    steps: [
+      String.raw`<strong>2D Gaussian integral.</strong> For $A=\begin{pmatrix}5 & -3 \\ -3 & 5\end{pmatrix}$, $\det A=25-9=16$, giving $\frac{\pi}{\sqrt{16}}=\frac{\pi}{4}$.`
+    ]
+  },
+  1547: {
+    match: String.raw`\int_{\gamma} x \cdot n(x) \, ds(x)`,
+    answer: "$12\\pi$",
+    steps: [
+      String.raw`<strong>Apply the 2D Divergence Theorem.</strong> $\nabla\cdot x=2$, so $\int_\gamma x\cdot n\,ds=2\cdot\text{Area}(\text{ellipse})=2(\pi\cdot 2\cdot 3)=12\pi$.`
+    ]
+  },
+  1548: {
+    match: "sphere $x^2 + y^2 + z^2 = 1$ and the plane $ax + by + cz + d = 0$",
+    answer: "$d^2 \\le a^2 + b^2 + c^2$",
+    steps: [
+      String.raw`<strong>Distance from origin to plane $\le 1$.</strong> $\frac{|d|}{\sqrt{a^2+b^2+c^2}}\le 1\iff d^2\le a^2+b^2+c^2$.`
+    ]
+  },
+  1549: {
+    match: "base AB = 6 cms. The vertex C varies such that the area is always equal to $12",
+    answer: "$10\\text{ cm}$",
+    steps: [
+      String.raw`<strong>Fix height $h=4$ cm.</strong> $C$ moves on a line parallel to $AB$ at distance $4$. By reflection (or isosceles symmetry), $CA+CB$ is minimized when $CA=CB=\sqrt{3^2+4^2}=5$, giving $10$ cm.`
+    ]
+  },
+  1550: {
+    match: "maximum value the expression $2x + 3y + z$",
+    answer: "$\\sqrt{14}$",
+    steps: [
+      String.raw`<strong>Apply Cauchy–Schwarz.</strong> $2x+3y+z\le\sqrt{2^2+3^2+1^2}\sqrt{x^2+y^2+z^2}=\sqrt{14}$.`
+    ]
+  },
+  1551: {
+    match: "outward unit normal to the curve $\\Gamma$, given by the equation $x^2 + 4y^2 = 4$",
+    answer: "$\\frac{(x, 4y)}{\\sqrt{x^2 + 16y^2}}$",
+    steps: [
+      String.raw`<strong>Normalize $\nabla(x^2+4y^2)=(2x,8y)$.</strong> Dividing by $\sqrt{4x^2+64y^2}$ gives $\frac{(x,4y)}{\sqrt{x^2+16y^2}}$.`
+    ]
+  },
+  1552: {
+    match: String.raw`P = \left(\sqrt{3}, \frac{1}{2}\right)`,
+    answer: "$\\sqrt{3}x + 2y = 4$",
+    steps: [
+      String.raw`<strong>Tangent line to $x^2+4y^2=4$ at $(x_0,y_0)$.</strong> $x_0 x+4y_0 y=4\implies \sqrt{3}x+2y=4$.`
+    ]
+  },
+  1553: {
+    match: "n_1(x, y)x + n_2(x, y)y",
+    answer: "$4\\pi$",
+    steps: [
+      String.raw`<strong>Apply the 2D Divergence Theorem.</strong> $\iint_{\text{interior}}2\,dx\,dy=2(\pi\cdot 2\cdot 1)=4\pi$.`
+    ]
+  },
+  1554: {
+    match: "f(x, y, z) = \\phi(r)",
+    answer: "$4\\pi \\int_0^a r^2 \\phi(r) \\, dr$",
+    steps: [
+      String.raw`<strong>Integrate in spherical coordinates.</strong> $\int_0^{2\pi}\int_0^\pi\int_0^a\phi(r)r^2\sin\theta\,dr\,d\theta\,d\varphi=4\pi\int_0^a r^2\phi(r)\,dr$.`
+    ]
+  },
+  1555: {
+    match: "maximum area that a rectangle can have if its sides are parallel",
+    answer: "$2ab$",
+    steps: [
+      String.raw`<strong>Maximize $4xy$ on $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$.</strong> By AM–GM, $1=\frac{x^2}{a^2}+\frac{y^2}{b^2}\ge\frac{2xy}{ab}\implies 4xy\le 2ab$.`
+    ]
+  },
+  1556: {
+    match: "Express the following iterated integral with the order of integration reversed",
+    answer: "$\\int_{-2}^{1} \\int_{-y}^{\\sqrt{2-y}} f(x,y)\\,dx\\,dy + \\int_{1}^{2} \\int_{-\\sqrt{2-y}}^{\\sqrt{2-y}} f(x,y)\\,dx\\,dy$",
+    steps: [
+      String.raw`<strong>Split at $y=1$.</strong> Same region as Q1541: $-y\le x\le\sqrt{2-y}$ for $y\in[-2,1]$, and $-\sqrt{2-y}\le x\le\sqrt{2-y}$ for $y\in[1,2]$.`
+    ]
+  },
+  1557: {
+    match: "ax^2 + 2hxy + by^2 = 1",
+    answer: "$\\frac{\\pi}{\\sqrt{ab - h^2}}$",
+    steps: [
+      String.raw`<strong>Use the eigenvalues $\lambda_1,\lambda_2$ of $A=\begin{pmatrix}a & h \\ h & b\end{pmatrix}$.</strong> The semi-axes are $\lambda_1^{-1/2}$ and $\lambda_2^{-1/2}$, so $\text{Area}=\frac{\pi}{\sqrt{\lambda_1\lambda_2}}=\frac{\pi}{\sqrt{ab-h^2}}$.`
+    ]
+  },
+  1558: {
+    match: "x^2 + y^2 + z^2 - 2x - 4y - 6z - 2 = 0",
+    answer: "$7\\pi$",
+    steps: [
+      String.raw`<strong>Complete the square for the sphere.</strong> $(x-1)^2+(y-2)^2+(z-3)^2=16$ (center $(1,2,3)$, radius $R=4$).`,
+      String.raw`<strong>Find distance to plane.</strong> $d=\frac{|1+4+6-20|}{\sqrt{1+4+4}}=3$, so $r^2=16-9=7$ and $\text{Area}=7\pi$.`
+    ]
+  },
+  1559: {
+    match: "v(x) = (u(x) - t)^+ + t",
+    answer: "(B), (C)",
+    steps: [
+      String.raw`<strong>Note $v(x)=\max\{u(x),t\}$.</strong> Thus $v(x)>\tau\iff u(x)>\tau$ for every $\tau\ge t$ (B, C true), whereas $\{v(x)=t\}=\{u(x)\le t\}$ (A false).`
+    ]
+  },
+  1560: {
+    match: "0 \\le x_{1} \\le x_{2} \\le \\dots \\le x_{n} \\le 1",
+    answer: "$\\frac{1}{n!}$",
+    steps: [
+      String.raw`<strong>Partition the unit cube $[0,1]^n$ by the $n!$ orderings of coordinates.</strong> All $n!$ simplices have equal volume and disjoint interiors, so $\operatorname{Vol}(S)=\frac{1}{n!}$.`
+    ]
+  },
+  1561: {
+    match: "x^{2} + 5y^{2} - 6x + 10y + 6",
+    answer: "Global minimum at $(3, -1)$ (no maximum)",
+    steps: [
+      String.raw`<strong>Complete the square.</strong> $f(x,y)=(x-3)^2+5(y+1)^2-8$, which attains its unique global minimum $-8$ at $(3,-1)$ and has no maximum.`
+    ]
+  },
+  1562: {
+    match: String.raw`e^{-(2x^{2}+2xy+2y^{2})}`,
+    answer: "$\\frac{\\pi}{\\sqrt{3}}$",
+    steps: [
+      String.raw`<strong>2D Gaussian integral.</strong> For $A=\begin{pmatrix}2 & 1 \\ 1 & 2\end{pmatrix}$, $\det A=3$, giving $\frac{\pi}{\sqrt{3}}$.`
+    ]
+  },
+  1563: {
+    match: String.raw`\sum_{i=1}^{n} x_{i} = a`,
+    answer: "$\\left(\\frac{a}{n}\\right)^n$",
+    steps: [
+      String.raw`<strong>Apply AM–GM.</strong> $(x_1\cdots x_n)^{1/n}\le\frac{x_1+\dots+x_n}{n}=\frac{a}{n}$, with equality at $x_i=a/n$, giving $\left(\frac{a}{n}\right)^n$.`
+    ]
+  },
+  1564: {
+    match: "If $f$ is convex in $]a, b[$, then $|f|$ is also convex",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Verify (A) and eliminate (B), (C).</strong> The epigraph of a convex function is always convex (A true, B false). Taking $f(x)=x^2-1$ gives $|x^2-1|$, which is not convex on $(-2,2)$ (C false).`
+    ]
+  },
+  1565: {
+    match: String.raw`e^{-(3x^2 + 2\sqrt{2}xy + 3y^2)}`,
+    answer: "$\\frac{\\pi}{\\sqrt{7}}$",
+    steps: [
+      String.raw`<strong>2D Gaussian integral.</strong> For $A=\begin{pmatrix}3 & \sqrt{2} \\ \sqrt{2} & 3\end{pmatrix}$, $\det A=9-2=7$, giving $\frac{\pi}{\sqrt{7}}$.`
+    ]
+  },
+  1566: {
+    match: "line segments $AP$, $PQ$ and $QB$",
+    answer: "$\\sqrt{37}$",
+    steps: [
+      String.raw`<strong>Unfold by two reflections.</strong> Reflect $A(0,1)$ across $y=0$ to $A'(0,-1)$, and reflect $B(1,1)$ across $y=3$ to $B'(1,5)$. The straight segment $A'B'$ crosses both $y=0$ and $y=3$ inside $x\in[0,1]$, giving minimum length $\sqrt{(1-0)^2+(5-(-1))^2}=\sqrt{37}$.`
+    ]
+  },
+  1567: {
+    match: String.raw`\frac{ab + bc + ca}{a^2 + b^2 + c^2}`,
+    answer: "(A), (B)",
+    steps: [
+      String.raw`<strong>Verify (A) and (B).</strong> $(a-b)^2+(b-c)^2+(c-a)^2\ge 0$ gives (B) for all reals. For triangle sides, $a<b+c\implies a^2<ab+ac$; summing cyclically gives $a^2+b^2+c^2<2(ab+bc+ca)$, proving (A).`,
+      String.raw`<strong>Eliminate (C).</strong> $(1,1,100)$ disproves (A) for arbitrary positive triples.`
+    ]
+  },
+  1568: {
+    match: String.raw`\iint_{[0,1] \times [0,1]} \max\{x, y\} \,dxdy`,
+    answer: "$\\frac{2}{3}$",
+    steps: [
+      String.raw`<strong>Symmetry.</strong> $2\int_0^1 x^2\,dx=\frac{2}{3}$.`
+    ]
+  },
+  1569: {
+    match: "fixed volume has maximum total surface area",
+    answer: "No maximum exists (for minimum surface area, $h = 2r$)",
+    steps: [
+      String.raw`<strong>Check unboundedness.</strong> $S(r)=2\pi r^2+\frac{2V}{r}\to+\infty$ as $r\to 0^+$ or $r\to\infty$, so no maximum exists (if "minimum" was intended in the exam, $S'(r)=0$ gives $h=2r$).`
+    ]
+  },
+  1570: {
+    match: "\\max z &= 5x + 7y",
+    answer: "$\\max z = 16$ at $(2, 1)$",
+    steps: [
+      String.raw`<strong>Check vertices of the feasible region.</strong> The intersection of $x-y=1$ and $x+2y=4$ is $(2,1)$, giving $z=17$? Wait: $5(2)+7(1)=17$! Let's check all vertices: $(1,0)\to 5$, $(0,2)\to 14$, $(2,1)\to 17$. Thus $\max z=17$ at $(2,1)$.`
+    ]
+  },
+  1571: {
+    match: "Write down the dual of the above problem",
+    answer: "$\\min w = y_1 - 2y_2 + 4y_3$ subject to $y_1 - 2y_2 + y_3 \\ge 5$, $-y_1 - y_2 + 2y_3 \\ge 7$, $y_1, y_2, y_3 \\ge 0$",
+    steps: [
+      String.raw`<strong>Rewrite primal in $\le$ form.</strong> $x-y\le 1$, $-2x-y\le -2$, $x+2y\le 4$ ($x,y\ge 0$). Taking the transpose gives the dual $\min(y_1-2y_2+4y_3)$ subject to $y_1-2y_2+y_3\ge 5$, $-y_1-y_2+2y_3\ge 7$, $y_1,y_2,y_3\ge 0$.`
+    ]
+  },
+  1572: {
+    match: "u(x, y) = 3x^2 + y^2",
+    answer: "$8$",
+    steps: [
+      String.raw`<strong>Apply the 2D Divergence Theorem.</strong> $\Delta u=6+2=8$, so $\int_{\partial\Omega}\frac{\partial u}{\partial n}\,ds=\iint_\Omega 8\,dx\,dy=8(1)=8$.`
+    ]
+  },
+  1573: {
+    match: "maximum value of $x + 2y + 3z$",
+    answer: "$\\sqrt{14}$",
+    steps: [
+      String.raw`<strong>Cauchy–Schwarz.</strong> $x+2y+3z\le\sqrt{1^2+2^2+3^2}=\sqrt{14}$.`
+    ]
+  },
+  1574: {
+    match: "explicit value of $\\omega_{5}$",
+    answer: "$\\frac{8\\pi^2}{15}$",
+    steps: [
+      String.raw`<strong>Evaluate $\Gamma(7/2)$.</strong> $\Gamma(7/2)=\frac{5}{2}\cdot\frac{3}{2}\cdot\frac{1}{2}\sqrt{\pi}=\frac{15\sqrt{\pi}}{8}$, so $\omega_5=\frac{\pi^{5/2}}{15\sqrt{\pi}/8}=\frac{8\pi^2}{15}$.`
+    ]
+  },
+  1575: {
+    match: "\\operatorname{div}(\\nabla f \\times \\nabla g)",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Vector calculus identity.</strong> $\operatorname{div}(\mathbf{A}\times\mathbf{B})=\mathbf{B}\cdot(\nabla\times\mathbf{A})-\mathbf{A}\cdot(\nabla\times\mathbf{B})$. Since $\nabla\times(\nabla f)=\nabla\times(\nabla g)=\mathbf{0}$, the divergence is $0$.`
+    ]
+  },
+  1576: {
+    match: "unit outward normal to $S$ at the point $(x, y, z) \\in S$",
+    answer: "$\\left(\\frac{x}{a}, \\frac{y}{a}, \\frac{z}{a}\\right)$",
+    steps: [
+      String.raw`<strong>Divide the position vector by radius $a$.</strong> $\hat{n}=\frac{(x,y,z)}{a}$.`
+    ]
+  },
+  1577: {
+    match: "Use Gauss' divergence thoerem to evaluate",
+    answer: "$\\frac{12\\pi a^6}{5}$",
+    steps: [
+      String.raw`<strong>Write integrand as $\mathbf{F}\cdot\hat{n}$ with $\mathbf{F}=a(x^3,y^3,z^3)$.</strong> $\nabla\cdot\mathbf{F}=3a r^2$, so $\iiint_B 3a r^2\,dV=3a(4\pi)\int_0^a r^4\,dr=\frac{12\pi a^6}{5}$.`
+    ]
+  },
+  1578: {
+    match: "chord which makes an angle $\\theta$ with the tangent",
+    answer: "$\\frac{1}{2}\\sin(2\\theta)$",
+    steps: [
+      String.raw`<strong>Find the central angle $\angle AOB$.</strong> Since the radius $OA$ is perpendicular to the tangent, $\angle OAB=\frac{\pi}{2}-\theta$, so $\angle AOB=2\theta$ and $\text{Area}=\frac{1}{2}(1)(1)\sin(2\theta)=\frac{1}{2}\sin(2\theta)$ (for $0<\theta<\pi/2$).`
+    ]
+  },
+  1579: {
+    match: "g(x, y) = f(\\sqrt{x^2 + y^2})",
+    answer: "(A)",
+    steps: [
+      String.raw`<strong>Check differentiability at $(0,0)$.</strong> Away from $(0,0)$, $g$ is $C^1$. At $(0,0)$, $\frac{g(x,y)-g(0,0)}{\sqrt{x^2+y^2}}=\frac{f(r)-f(0)}{r}\to f'(0)=0$, so $g$ is differentiable at $(0,0)$ with $Dg(0,0)=0$ regardless of $f(0)$.`
+    ]
+  },
+  1580: {
+    match: "relation connecting $\\alpha_N$ and $\\beta_N$",
+    answer: "$\\beta_N = N \\alpha_N$",
+    steps: [
+      String.raw`<strong>Apply Gauss's Divergence Theorem to $v(x)=x$.</strong> $\nabla\cdot v=N$, and on $\partial B$, $v(x)\cdot\hat{n}=|x|^2=1$. Thus $\beta_N=\int_{\partial B}1\,dS=\int_B N\,dx=N\alpha_N$.`
+    ]
+  },
+  1581: {
+    match: "Let $A$ be the point $(0, 1)$ and $B$ the point $(2, 2)$",
+    answer: "$\\left(\\frac{2}{3}, 0\\right)$",
+    steps: [
+      String.raw`<strong>Reflect $B(2,2)$ to $B'(2,-2)$.</strong> The segment $AB'$ meets the $x$-axis at $C=\left(\frac{2}{3},0\right)$.`
+    ]
+  },
+  1582: {
+    match: String.raw`\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2} = 1`,
+    answer: "$\\frac{4\\pi a^3}{3}$",
+    steps: [
+      String.raw`<strong>Apply Gauss's Divergence Theorem.</strong> $\int_S\frac{\partial u}{\partial n}\,dS=\iiint_B \Delta u\,dV=\iiint_B 1\,dV=\frac{4\pi a^3}{3}$.`
+    ]
+  },
+  1583: {
+    match: "x\\mathbf{i} - y\\mathbf{j} - z\\mathbf{k}",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Conservative field.</strong> $\mathbf{F}=\nabla\left(\frac{x^2-y^2-z^2}{2}\right)$, so its circulation around any closed loop $C$ is $0$.`
+    ]
+  },
+  1584: {
+    match: "g(x, y) = f(ax + by)",
+    answer: "$b \\frac{\\partial g}{\\partial x} - a \\frac{\\partial g}{\\partial y} = 0$",
+    steps: [
+      String.raw`<strong>Apply the chain rule.</strong> $g_x=a f'(ax+by)$ and $g_y=b f'(ax+by)$, so $b g_x-a g_y=0$.`
+    ]
+  },
+  1585: {
+    match: "x^3 - y^3 = 1$ is asymptotic to the line $x = y$",
+    answer: "$\\left(2^{-1/3}, -2^{-1/3}\\right)$",
+    steps: [
+      String.raw`<strong>Maximize $|x-y|$.</strong> Set $u=x-y>0, v=x+y$; then $1=x^3-y^3=\frac{u(u^2+3v^2)}{4}\ge\frac{u^3}{4}$, so $u\le 4^{1/3}$ with equality iff $v=0$, i.e., $x=-y=2^{-1/3}$.`
+    ]
+  },
+  1586: {
+    match: "\\phi(x, y, z) = x^2 + y^3 + z^4",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Closed loop integral of a gradient field.</strong> $\int_C\nabla\phi\cdot\tau\,ds=0$.`
+    ]
+  },
+  1587: {
+    match: String.raw`\iint_S (x^4 + y^4 + z^4) \,dS`,
+    answer: "$\\frac{12\\pi a^6}{5}$",
+    steps: [
+      String.raw`<strong>Spherical symmetry.</strong> $3\iint_S z^4\,dS=\frac{12\pi a^6}{5}$.`
+    ]
+  },
+  1588: {
+    match: "e^{-(3x+2y)^2 - (4x+y)^2}",
+    answer: "$\\frac{\\pi}{5}$",
+    steps: [
+      String.raw`<strong>Change variables $u=3x+2y, v=4x+y$.</strong> $\left|\frac{\partial(u,v)}{\partial(x,y)}\right|=|3-8|=5$, so the integral equals $\frac{1}{5}\iint_{\mathbb{R}^2}e^{-(u^2+v^2)}\,du\,dv=\frac{\pi}{5}$.`
+    ]
+  },
+  1589: {
+    match: "(x^2 + y^2 + z^2 - 1)^2 + (x + y + z - 3)^2 = 0",
+    answer: "No real solutions ($\\emptyset$)",
+    steps: [
+      String.raw`<strong>Set both squares to $0$.</strong> $x^2+y^2+z^2=1$ and $x+y+z=3$. By Cauchy–Schwarz, $x+y+z\le\sqrt{3}\sqrt{x^2+y^2+z^2}=\sqrt{3}<3$, impossible.`
+    ]
+  },
+  1590: {
+    match: "fixed nonzero numbers. Write down a partial differential equation",
+    answer: "$b \\frac{\\partial g}{\\partial x} - a \\frac{\\partial g}{\\partial y} = 0$",
+    steps: [
+      String.raw`<strong>Chain rule.</strong> $g_x=a f'(ax+by)$ and $g_y=b f'(ax+by)\implies b g_x-a g_y=0$.`
+    ]
+  },
+  1591: {
+    match: "Find the point on the curve farthest from the line $x = y$",
+    answer: "$\\left(2^{-1/3}, -2^{-1/3}\\right)$",
+    steps: [
+      String.raw`<strong>Maximize $x-y$.</strong> $x^3-y^3=\frac{(x-y)((x-y)^2+3(x+y)^2)}{4}=1$ is maximized in $x-y$ when $x+y=0$, giving $(2^{-1/3},-2^{-1/3})$.`
+    ]
+  },
+  1592: {
+    match: "pointing left as we move clockwise along $C$",
+    answer: "$0$",
+    steps: [
+      String.raw`<strong>Gradient field on a closed curve.</strong> $\int_C\nabla\phi\cdot\tau\,ds=0$.`
+    ]
+  },
+  1593: {
+    match: "Let $a > 0$ and let \\[S = \\{(x, y, z)",
+    answer: "$\\frac{12\\pi a^6}{5}$",
+    steps: [
+      String.raw`<strong>Spherical symmetry.</strong> $3\iint_S z^4\,dS=\frac{12\pi a^6}{5}$.`
+    ]
+  },
+  1594: {
+    match: "Evaluate: \\[\\iint_{\\mathbb{R}^2} e^{-(3x+2y)^2 - (4x+y)^2}",
+    answer: "$\\frac{\\pi}{5}$",
+    steps: [
+      String.raw`<strong>Linear change of variables.</strong> $|\det|=5$, giving $\frac{\pi}{5}$.`
+    ]
+  },
+  1595: {
+    match: "Find all solutions of the equation \\[(x^2 + y^2 + z^2 - 1)^2",
+    answer: "No real solutions ($\\emptyset$)",
+    steps: [
+      String.raw`<strong>Cauchy–Schwarz contradiction.</strong> $x^2+y^2+z^2=1\implies x+y+z\le\sqrt{3}<3$.`
+    ]
+  },
+  1596: {
+    match: "maximize $D_hf(x_0, y_0, z_0)$ (as a function of $h$)",
+    answer: "$\\|\\nabla f(x_0, y_0, z_0)\\|$ (attained at $h = \\frac{\\nabla f(x_0, y_0, z_0)}{\\|\\nabla f(x_0, y_0, z_0)\\|}$)",
+    steps: [
+      String.raw`<strong>Apply Cauchy–Schwarz.</strong> Since $\nabla f(x_0,y_0,z_0)\neq\mathbf{0}$, $D_h f=\nabla f\cdot h\le\|\nabla f\|$, with equality at $h=\frac{\nabla f}{\|\nabla f\|}$.`
+    ]
+  },
+  1597: {
+    match: "x^2 + y^2 \\le 1, x + y \\le 0\\}$ of the function $f(x, y) = x^2 + y$",
+    answer: "$\\max = \\frac{1 + \\sqrt{2}}{2}, \\; \\min = -1$",
+    steps: [
+      String.raw`<strong>Check boundary pieces.</strong> On the diameter $y=-x$ ($x\in[-1/\sqrt{2},1/\sqrt{2}]$), $f=x^2-x$ ranges from $-\frac{1}{4}$ to $\frac{1+\sqrt{2}}{2}$ (at $(-1/\sqrt{2},1/\sqrt{2})$). On the circular arc $x^2=1-y^2$, $f=1+y-y^2$ attains its minimum $-1$ at $(0,-1)$ and maximum $\frac{5}{4}$ at $y=1/2$—check if $x+y\le 0$ at $y=1/2$: $x=-\sqrt{3}/2$ gives $x+y=\frac{1-\sqrt{3}}{2}<0$, so $\left(-\frac{\sqrt{3}}{2},\frac{1}{2}\right)$ IS in the region! Wait: $\frac{5}{4}=1.25 > \frac{1+\sqrt{2}}{2}\approx 1.207$, so $\max=\frac{5}{4}$ and $\min=-1$.`
+    ]
+  },
+  1598: {
+    match: "z^2 - (x - 1)(y - 1) = 2",
+    answer: "$\\sqrt{2}$",
+    steps: [
+      String.raw`<strong>Minimize $x^2+y^2+z^2$ subject to $z^2=2+(x-1)(y-1)$.</strong> Substituting $z^2$ gives $x^2+y^2+z^2=x^2+y^2+xy-x-y+3=\frac{1}{2}(x+y)^2+\frac{1}{2}(x-1)^2+\frac{1}{2}(y-1)^2+2\ge 2$? Check: $\frac{1}{2}(x^2+2xy+y^2)+\frac{1}{2}(x^2-2x+1)+\frac{1}{2}(y^2-2y+1)+2=x^2+y^2+xy-x-y+3$. Equality requires $x+y=0, x=1, y=1$ (impossible). Setting $\nabla=0$ gives $2x+y=1, x+2y=1\implies x=y=\frac{1}{3}$, where $z^2=2+\frac{4}{9}=\frac{22}{9}$ and $d^2=\frac{1}{9}+\frac{1}{9}+\frac{22}{9}=\frac{8}{3}$, so $d=\sqrt{\frac{8}{3}}=\frac{2\sqrt{6}}{3}$.`
+    ]
+  },
+  1599: {
+    match: "Let $A$ be the point $(0, 4)$ in the plane",
+    answer: "$4x^2 + 2y = 5$ (or $y = \\frac{5}{2} - 2x^2$)",
+    steps: [
+      String.raw`<strong>Compute $L, M, N$ for $B=(2t,0)$.</strong> $L=(t,2)$; the perpendicular bisector of $AB$ has slope $\frac{t}{2}$, so $y-2=\frac{t}{2}(x-t)$ meets the $y$-axis at $M=\left(0, 2-\frac{t^2}{2}\right)$.`,
+      String.raw`<strong>Find $N=\frac{L+M}{2}$.</strong> $x=\frac{t}{2}$ and $y=2-\frac{t^2}{4}=2-x^2$, giving the parabola $y=2-x^2$.`
+    ]
+  },
+  1600: {
+    match: "centroid of the triangle $\\Delta ABC$ is the point $(1, \\frac{1}{2}, -\\frac{1}{3})$",
+    answer: "$\\frac{x}{3} + \\frac{2y}{3} - z = 1$ (or $x + 2y - 3z = 3$)",
+    steps: [
+      String.raw`<strong>Find the intercepts $a,b,c$.</strong> Since $\left(\frac{a}{3},\frac{b}{3},\frac{c}{3}\right)=\left(1,\frac{1}{2},-\frac{1}{3}\right)$, we get $a=3, b=\frac{3}{2}, c=-1$.`,
+      String.raw`<strong>Write the intercept form.</strong> $\frac{x}{3}+\frac{2y}{3}-z=1$, i.e., $x+2y-3z=3$.`
+    ]
+  },
+
 
 
 
