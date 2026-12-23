@@ -17,6 +17,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="concepts.css" />
+
   <!-- KATEX FOR CRISP LATEX MATH RENDERING -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -258,7 +260,7 @@
        ===================================================================== -->
   <nav class="sticky top-0 z-30 bg-white/95 dark:bg-obsidian-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div id="main-tabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-2.5">
+      <div id="main-tabs" class="relative flex items-center gap-1 overflow-x-auto no-scrollbar py-2.5">
         <button type="button" data-tab-btn="lecture-notes" onclick="switchTab('lecture-notes')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
           Lecture Notes
         </button>
@@ -270,6 +272,9 @@
         </button>
         <button type="button" data-tab-btn="practice" onclick="switchTab('practice')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
           Chapter-Wise Questions
+        </button>
+        <button type="button" data-tab-btn="concepts" onclick="switchTab('concepts')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
+          Most Asked Concepts
         </button>
         <button type="button" data-tab-btn="solution-pdfs" onclick="switchTab('solution-pdfs')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
           Solution PDF
@@ -285,6 +290,10 @@
        MAIN CONTENT AREA (TAB PANELS)
        ===================================================================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <section id="tab-concepts" class="tab-panel hidden" aria-label="Most Asked Concepts">
+      <p role="status">Loading exam analytics…</p>
+    </section>
 
     <!-- TAB 1: LECTURE NOTES -->
     <section id="tab-lecture-notes" class="tab-panel hidden space-y-6">
@@ -331,6 +340,9 @@
       <div>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Previous Year Question Papers (PYQs)</h2>
         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Select an examination below and click any paper to open or download the PDF.</p>
+        <button type="button" onclick="switchTab('concepts')" class="lg:hidden text-sm font-semibold text-teal-800 dark:text-teal-300 mt-2 py-1">
+          Explore Most Asked Concepts →
+        </button>
       </div>
 
       <!-- Exam Name Select Dropdown + Search Bar -->
@@ -652,6 +664,19 @@
           ? "tab-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 shadow-sm"
           : "tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-obsidian-800";
       });
+      const tabs = document.getElementById("main-tabs");
+      const current = tabs.querySelector('[data-tab-btn="' + tabId + '"]');
+      if (current) tabs.scrollLeft = current.offsetLeft - (tabs.clientWidth - current.offsetWidth) / 2;
+      if (tabId === "concepts" && !document.getElementById("concept-script")) {
+        const script = document.createElement("script");
+        script.id = "concept-script";
+        script.src = "concepts.js";
+        script.onerror = () => {
+          script.remove();
+          document.getElementById("tab-concepts").textContent = "Analytics could not load. Check your connection and select this tab to retry.";
+        };
+        document.head.append(script);
+      }
       history.replaceState(null, "", `#${tabId}`);
       if (tabId === "practice") {
         renderPracticeQuestions();
@@ -744,6 +769,13 @@
       renderPracticeQuestions();
     }
 
+    function matchedSolution(q, solutionBank) {
+      const entry = solutionBank?.[q.id];
+      return entry && typeof entry.match === "string" && entry.match && q.html.includes(entry.match)
+        && typeof entry.answer === "string" && Array.isArray(entry.steps) && entry.steps.length
+        ? entry : null;
+    }
+
     function renderPracticeQuestions() {
       const container = document.getElementById("practice-questions-container");
       const summary = document.getElementById("practice-summary");
@@ -785,12 +817,7 @@
       } catch (error) {
         console.warn("Solutions unavailable. Showing questions only.", error);
       }
-      const solutions = shown.map(q => {
-        const entry = solutionBank?.[q.id];
-        return entry && typeof entry.match === "string" && entry.match && q.html.includes(entry.match)
-          && typeof entry.answer === "string" && Array.isArray(entry.steps) && entry.steps.length
-          ? entry : null;
-      });
+      const solutions = shown.map(q => matchedSolution(q, solutionBank));
       if (!solutionBank) {
         summary.textContent += " | Solutions failed to load. Refresh the page to try again.";
       } else {
@@ -960,7 +987,7 @@
       initPracticeFilters();
 
       const initialHash = (window.location.hash || "").replace("#", "");
-      const validTabs = ["lecture-notes", "updates", "pyqs", "practice", "solution-pdfs", "founder"];
+      const validTabs = ["lecture-notes", "updates", "pyqs", "practice", "concepts", "solution-pdfs", "founder"];
       switchTab(validTabs.includes(initialHash) ? initialHash : "pyqs");
     });
 
