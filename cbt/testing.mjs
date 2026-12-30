@@ -1,3 +1,4 @@
+import {studentAccount,authUnavailable} from './auth.mjs'
 import {openExam} from './session.mjs?v=3'
 const $ = id => document.getElementById(id)
 const add = (parent, tag, text='') => {
@@ -51,15 +52,20 @@ function instructions(title,count,start,{test,resume=false}={}){
   window.MathJax?.typesetPromise?.([$('rules')])
   scrollTo(0,0)
 }
-async function catalog(){
-  if(!window.supabase) throw Error('Academy exams could not load. Refresh to retry.')
-  db=supabase.createClient('https://tyhnphpeodasjfbpnxuc.supabase.co','sb_publishable_FxltF6XBf4_zRHdlW5wBwg_wrAhW_46',
-    {auth:{storageKey:'dma-student'}})
-  const {data:{session}}=await db.auth.getSession()
-  $('account').append($('login'),$('logout'))
-  await builder(session)
-  $('login').hidden=!!session
-  $('logout').hidden=!session
+const tabStore={
+  getItem(key){try{return sessionStorage.getItem(key)}catch{return null}},
+  setItem(key,value){try{sessionStorage.setItem(key,value)}catch{}},
+  removeItem(key){try{sessionStorage.removeItem(key)}catch{}}
+}
+let generation=0
+function ready(session){
+  const version=++generation
+  $('begin').disabled=true
+  $('sizes').replaceChildren()
+  builder(session,version).catch(e=>{$('chapters').textContent=e.message})
+  catalog(session).catch(e=>{$('catalog').textContent=e.message})
+}
+async function catalog(session){
   if(!session){
     $("catalog").textContent="Sign in to see published academy exams."
     return
@@ -78,19 +84,14 @@ async function catalog(){
     },{test:t})
   }
 }
-document.addEventListener('DOMContentLoaded',()=>catalog().catch(e=>{
-  $('catalog').textContent=e.message
-}))
-$('login').onsubmit=async e=>{
-  e.preventDefault()
-  const [email,password]=e.target.elements
-  const method=e.submitter?.value==='new'?'signUp':'signInWithPassword'
-  const {data,error:failure}=await db.auth[method]({email:email.value,password:password.value})
-  if(failure) error(failure)
-  else if(data.session) location.reload()
-  else $('message').textContent='Check your email to confirm your account, then sign in here.'
+async function connect(){
+  const callback=new URLSearchParams(location.hash.slice(1))
+  if(!window.supabase)throw Error('Student sign-in could not load. Please open this page in Chrome or Safari and reload.')
+  db=supabase.createClient('https://tyhnphpeodasjfbpnxuc.supabase.co','sb_publishable_FxltF6XBf4_zRHdlW5wBwg_wrAhW_46',
+    {auth:{storageKey:'dma-student'}})
+  await studentAccount(db,callback,ready)
 }
-$('logout').onclick=async()=>{await db.auth.signOut({scope:'local'});location.reload()}
+connect().catch(authUnavailable)
 
 function updated(update){
   if(update.error){
@@ -103,7 +104,7 @@ function updated(update){
   }
   clearInterval(interval)
   exam.close?.()
-  sessionStorage.removeItem('paper-'+exam.id)
+  tabStore.removeItem('paper-'+exam.id)
   $('paper').hidden=true
   $('questions').replaceChildren()
   $('result').hidden=false
@@ -122,7 +123,7 @@ function show(title,session){
   if(exam.state.submitted) return updated(exam.state)
   $('paper').hidden=false
   $('save').textContent= 'Autosave on'
-  const saved=JSON.parse(sessionStorage.getItem('paper-'+exam.id)||'null')
+  const saved=JSON.parse(tabStore.getItem('paper-'+exam.id)||'null')
   if(saved){
     for(const n of saved.marked) marked.add(n)
     for(const n of saved.visited) visited.add(n)
@@ -215,8 +216,9 @@ $('finish').onclick=async()=>{
 
 let current=0
 const marked=new Set(), visited=new Set()
-async function builder(session){
+async function builder(session,version){
   const {data,error:failure}=await db.rpc('cbt_chapters')
+  if(version!==generation)return
   if(failure){$('chapters').textContent=failure.message;return}
   $('chapters').replaceChildren()
   const selected=new Map()
@@ -224,6 +226,7 @@ async function builder(session){
   const begin=$('begin')
   const resume=session && (await db.from('cbt_attempts').select('id')
     .eq('user_id',session.user.id).is('test_id',null).is('submitted_at',null).maybeSingle()).data
+  if(version!==generation)return
   for(const {chapter,available} of data){
     const label=add($('chapters'),'label')
     const box=add(label,'input')
@@ -238,10 +241,11 @@ async function builder(session){
     }
   }
   for(const n of [10,20,30]){
-    add($('sizes'),'button',String(n)).onclick=()=>{count.value=n;refresh()}
+    add($('sizes'),'button',String(n)).onclick=()=>{count.value=n;refresh();remember()}
   }
   $('reset').onclick=()=>{
     selected.clear()
+    tabStore.removeItem('practiceChoices')
     for(const box of $('chapters').querySelectorAll('input')) box.checked=false
     refresh()
   }
@@ -261,8 +265,12 @@ async function builder(session){
     $('details').textContent=valid?3*count.value+' minutes · Choice +4 / −0.5 · NAT +2 / 0':
       total?'Enter '+count.min+' to '+max+' questions.':'Chapters marked — have no eligible solved questions yet.'
   }
-  count.oninput=()=>refresh()
-  const saved=JSON.parse(sessionStorage.getItem('practiceChoices')||'null')
+  function remember(){
+    tabStore.setItem('practiceChoices',JSON.stringify({chapters:[...selected.keys()],count:count.value}))
+  }
+  $('builder').onchange=remember
+  count.oninput=()=>{refresh();remember()}
+  const saved=JSON.parse(tabStore.getItem('practiceChoices')||'null')
   if(saved && !resume){
     for(const box of $('chapters').querySelectorAll('input')){
       if(saved.chapters.includes(box.nextSibling.textContent)) box.click()
@@ -272,8 +280,8 @@ async function builder(session){
   refresh(true)
   begin.onclick=async()=>{
     const chapters=[...selected.keys()]
-    sessionStorage.setItem('practiceChoices',JSON.stringify({chapters,count:count.value}))
-    if(!session){$('login').elements[0].focus();return}
+    tabStore.setItem('practiceChoices',JSON.stringify({chapters,count:count.value}))
+    if(!session){$('account').scrollIntoView();$('email').focus();return}
     instructions('Chapter practice',+count.value,async minutes=>{
       const params=resume?{resume:resume.id}:{p_chapters:chapters,p_count:+count.value,p_minutes:minutes}
       show('Chapter practice',await openExam(db,params,updated))
@@ -325,7 +333,7 @@ function navigate(i){
   current=i
   const q=items[i]
   visited.add(q.position)
-  sessionStorage.setItem('paper-'+exam.id,JSON.stringify({
+  tabStore.setItem('paper-'+exam.id,JSON.stringify({
     current,marked:[...marked],visited:[...visited]
   }))
   $('progress').textContent=i+1+' / '+items.length

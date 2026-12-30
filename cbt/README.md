@@ -63,3 +63,15 @@ Student practice durations accept 1–600 minutes before starting.
 
 Run test.mjs with PGlite for the isolated mixed-paper and scoring tests. The
 rollback script verify-practice.sql additionally checks student denial and timing.
+
+## Student sign-in
+
+Keep email confirmation enabled. In Supabase Auth URL Configuration, allow
+https://deep-maths-academy.github.io/cbt/ for signup and recovery links.
+Email delivery and provider quotas are independent of the website. Check Auth
+logs for over_email_send_rate_limit before requesting more confirmation emails.
+Student sessions use dma-student, separate from the Admin session.
+
+Run python tests/student-login.py http://localhost:8090/cbt/ from this directory
+against a local site server with Python Playwright and Chromium installed.
+The test intercepts authentication and data requests, including password reset.
