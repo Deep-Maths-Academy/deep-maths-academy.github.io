@@ -338,15 +338,16 @@ function navigate(i){
   }))
   $('progress').textContent=i+1+' / '+items.length
   $('prev').disabled=!i
-  $('mark').textContent=marked.has(q.position)?'Unmark & Next':'Mark for Review & Next'
-  $('next').textContent=i===items.length-1?'Save & First':'Save & Next'
+  const last=i===items.length-1
+  $('mark').textContent=(marked.has(q.position)?'Unmark':'Mark for Review')+(last?'':' & Next')
+  $('next').textContent=last?'Submit test':'Save & Next'
   $('prev').onclick=()=>navigate(i-1)
-  $('next').onclick=()=>navigate((i+1)%items.length)
+  $('next').onclick=()=>last?$('finish').click():navigate(i+1)
   $('mark').onclick=()=>{
     if(invalidField()) return
     if(marked.has(q.position)) marked.delete(q.position)
     else marked.add(q.position)
-    $('next').click()
+    navigate(last?i:i+1)
   }
   function invalidField(){
     const field=$('questions').querySelector('input:invalid')
