@@ -623,6 +623,7 @@
   <script src="pyqs.js"></script>
   <script src="updates.js"></script>
   <script src="notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script src="questions.js"></script>
   <script src="solutions.js?v=0360c3713041"></script>
 
@@ -630,6 +631,33 @@
   <script>
     let activeUpdateCategory = "All";
     let practiceOrder = [];
+    let cmsRows = null, cmsState = "loading";
+    const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const clean = v => window.DOMPurify ? DOMPurify.sanitize(String(v ?? ""),{FORBID_TAGS:["iframe","form","style"]}) : esc(v);
+    function cmsImage(url) {
+      if(typeof url !== "string" || !/^https:\/\/tyhnphpeodasjfbpnxuc\.supabase\.co\/storage\/v1\/object\/public\/cms-media\/[A-Za-z0-9._-]+$/.test(url)) return "";
+      return '<img loading="lazy" class="max-w-full h-auto my-3 rounded-lg" alt="Question or solution image" src="'+esc(url)+'">';
+    }
+    function cmsVideo(url) {
+      const m = /^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})$/.exec(url||"");
+      return m ? '<div class="my-3"><iframe loading="lazy" title="YouTube video solution" style="width:100%;max-width:640px;aspect-ratio:16/9;border:0" src="https://www.youtube-nocookie.com/embed/'+m[1]+'" allowfullscreen></iframe><a class="underline" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">Watch on YouTube</a></div>' : "";
+    }
+    async function loadCmsPractice(){
+      try {
+        const rows=[];let last=0;
+        for(;;){
+          const u=new URL("https://tyhnphpeodasjfbpnxuc.supabase.co/rest/v1/cms_questions");
+          u.searchParams.set("select","id,chapter,exam,year,tag,html,answer,legacy_solution,question_image,options,solution_html,solution_images,youtube_url");
+          u.searchParams.set("published","eq.true");u.searchParams.set("id","gt."+last);u.searchParams.set("order","id.asc");u.searchParams.set("limit","250");
+          const response=await fetch(u,{headers:{apikey:"sb_publishable_FxltF6XBf4_zRHdlW5wBwg_wrAhW_46"},cache:"no-store",signal:AbortSignal.timeout(20000)});
+          if(!response.ok)throw Error("Database request failed");
+          const batch=await response.json();if(!Array.isArray(batch))throw Error("Invalid database response");
+          rows.push(...batch);if(batch.length<250)break;last=batch[batch.length-1].id;
+        }
+        cmsRows=rows;cmsState="online";
+      }catch(e){cmsState="offline";console.warn("Practice database unavailable",e)}
+      initPracticeFilters();renderPracticeQuestions();
+    }
 
     if (localStorage.getItem("dma_theme") === "dark" || (!localStorage.getItem("dma_theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
       document.documentElement.classList.add("dark");
@@ -735,7 +763,7 @@
 
     /* ---------------------- CHAPTER-WISE QUESTIONS ---------------------- */
     function initPracticeFilters() {
-      const qs = typeof PRACTICE_QUESTIONS !== "undefined" ? PRACTICE_QUESTIONS : [];
+      const qs = cmsRows ?? (typeof PRACTICE_QUESTIONS !== "undefined" ? PRACTICE_QUESTIONS : []);
       practiceOrder = [...qs];
 
       const chapSelect = document.getElementById("practice-chapter-select");
@@ -743,15 +771,15 @@
       chapSelect.innerHTML = `<option value="All">All Chapters (${qs.length})</option>` +
         chapters.map(c => {
           const count = qs.filter(q => q.chapter === c).length;
-          return `<option value="${c}">${c} (${count})</option>`;
+          return `<option value="${esc(c)}">${esc(c)} (${count})</option>`;
         }).join("");
 
       const exams = [...new Set(qs.map(q => q.exam))].sort();
       const box = document.getElementById("practice-exam-checkboxes");
       box.innerHTML = exams.map(ex => `
         <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-ivory-50 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer hover:border-gold-500/60 select-none">
-          <input type="checkbox" value="${ex}" checked onchange="renderPracticeQuestions()" class="practice-exam-cb accent-amber-600 rounded" />
-          <span>${ex}</span>
+          <input type="checkbox" value="${esc(ex)}" checked onchange="renderPracticeQuestions()" class="practice-exam-cb accent-amber-600 rounded" />
+          <span>${esc(ex)}</span>
         </label>
       `).join("");
     }
@@ -770,6 +798,13 @@
     }
 
     function matchedSolution(q, solutionBank) {
+      if(cmsRows !== null){
+        const old=q.legacy_solution;
+        const valid=old && typeof old.match==="string" && q.html.replace(/\s+/g," ").includes(old.match.replace(/\s+/g," "));
+        const steps=q.solution_html ? [q.solution_html] : valid && Array.isArray(old.steps) ? old.steps : [];
+        const images=Array.isArray(q.solution_images)?q.solution_images:[];
+        return steps.length||images.length||q.youtube_url||q.answer ? {steps,images,video:q.youtube_url,answer:q.answer,questionHtml:valid?old.questionHtml:null}:null;
+      }
       const entry = solutionBank?.[q.id];
       return entry && typeof entry.match === "string" && entry.match && q.html.includes(entry.match)
         && typeof entry.answer === "string" && Array.isArray(entry.steps) && entry.steps.length
@@ -781,6 +816,7 @@
       const summary = document.getElementById("practice-summary");
       const printMeta = document.getElementById("print-paper-meta");
 
+      if (!practiceOrder.length && cmsRows !== null) { summary.textContent = "No published questions."; container.innerHTML = renderEmptyState("No Published Questions","Check again later."); return; }
       if (!practiceOrder.length) {
         summary.textContent = "Database not loaded yet.";
         container.innerHTML = renderEmptyState(
@@ -818,16 +854,17 @@
         console.warn("Solutions unavailable. Showing questions only.", error);
       }
       const solutions = shown.map(q => matchedSolution(q, solutionBank));
-      if (!solutionBank) {
+      if (!solutionBank && cmsRows === null) {
         summary.textContent += " | Solutions failed to load. Refresh the page to try again.";
       } else {
         summary.textContent += " | Solutions available: " + solutions.filter(Boolean).length + " of " + shown.length;
       }
-      const key = solutions.every(Boolean) ? `
+      if(cmsState==="offline") summary.textContent += " | Offline backup: recent edits may not appear."; else if(cmsState==="loading") summary.textContent += " | Loading latest database…";
+      const key = solutions.every(x=>x?.answer) ? `
         <section class="print-only hidden practice-card">
           <h2 class="font-bold mb-2">Answer key</h2>
           <div class="flex flex-wrap gap-4">
-            ${solutions.map((s, i) => `<span>Q${i + 1}. ${s.answer}</span>`).join("")}
+            ${solutions.map((s, i) => `<span>Q${i + 1}. ${esc(s.answer)}</span>`).join("")}
           </div>
         </section>` : "";
 
@@ -836,21 +873,21 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span class="font-serif font-bold text-base text-obsidian-900 dark:text-gold-300">Question ${idx + 1}</span>
             <div class="flex items-center gap-2">
-              <span class="no-print text-[11px] font-mono text-slate-500 dark:text-slate-400">${q.chapter}</span>
-              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-gold-500/15 text-gold-800 dark:text-gold-300 border border-gold-500/30">${q.tag}</span>
+              <span class="no-print text-[11px] font-mono text-slate-500 dark:text-slate-400">${esc(q.chapter)}</span>
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-gold-500/15 text-gold-800 dark:text-gold-300 border border-gold-500/30">${esc(q.tag)}</span>
             </div>
           </div>
           <div class="text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 overflow-x-auto">
-            ${solutions[idx]?.questionHtml ?? q.html}
+            ${clean(solutions[idx]?.questionHtml ?? q.html)}${cmsImage(q.question_image)}${(Array.isArray(q.options)?q.options:[]).map((o,i)=>`<div class="my-2">${String.fromCharCode(65+i)}. ${clean(o.text)}${cmsImage(o.image)}</div>`).join("")}
           </div>
           ${solutions[idx] ? `
             <details class="no-print mt-4">
               <summary class="cursor-pointer w-fit rounded-lg bg-obsidian-900 text-white dark:bg-gold-500 dark:text-obsidian-950 px-4 py-2 text-sm font-semibold">Solution</summary>
               <div class="mt-3 border-l-2 border-gold-500 pl-4 text-sm leading-relaxed space-y-3 overflow-x-auto">
                 <ol class="list-decimal pl-5 space-y-3">
-                  ${solutions[idx].steps.map(step => `<li>${step}</li>`).join("")}
+                  ${solutions[idx].steps.map(step => `<li>${clean(step)}</li>`).join("")}
                 </ol>
-                <p class="font-semibold">Answer: ${solutions[idx].answer}</p>
+                ${(solutions[idx].images||[]).map(cmsImage).join("")}${cmsVideo(solutions[idx].video)}${solutions[idx].answer?`<p class="font-semibold">Answer: ${esc(solutions[idx].answer)}</p>`:""}
               </div>
             </details>` : ""}
         </article>
@@ -989,6 +1026,7 @@
       const initialHash = (window.location.hash || "").replace("#", "");
       const validTabs = ["lecture-notes", "updates", "pyqs", "practice", "concepts", "solution-pdfs", "founder"];
       switchTab(validTabs.includes(initialHash) ? initialHash : "pyqs");
+      loadCmsPractice();
     });
 
     // Ensure KaTeX renders cleanly after deferred scripts finish loading
