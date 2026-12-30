@@ -141,3 +141,17 @@ main,header{display:none}
   .worked>div{margin:8px 0;overflow-wrap:anywhere}
   .worked img{display:block;break-inside:avoid}
 }
+#account{padding:20px;border-top:4px solid #106ba5}
+#account h2{font:600 21px system-ui}
+#account p{margin:6px 0 12px;overflow-wrap:anywhere}
+#account p:empty{display:none}
+#authStatus[data-error=true]{color:#8d2517;background:#fff2ef;padding:10px;border-radius:6px}
+#fields{border:0;padding:0;margin:0;min-width:0}
+.authGrid{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end}
+.authGrid label{background:none;margin:0;padding:0 0 4px;font-size:14px;font-weight:600;cursor:default}
+.authGrid input{width:100%;min-width:0}
+.passwordRow{display:flex;gap:6px}
+#authLinks{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}
+#authLinks button,#reveal{background:none;color:#095887;padding:8px 0;font-size:14px;text-decoration:underline}
+#submitAuth{min-height:48px}
+@media(max-width:700px){.authGrid{grid-template-columns:minmax(0,1fr);gap:10px}}

@@ -26,10 +26,31 @@ input{accent-color:#172338}img{max-width:100%}
 #message{color:#942911}article{overflow:auto}small{font-weight:bold;letter-spacing:.06em}
 [hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="./practice.css?v=6">
+<link rel="stylesheet" href="./practice.css?v=8">
 <header><a href="../">← Deep Maths Academy</a><span>Testing</span></header>
 <main>
 <div id="home">
+<section id="account">
+<div class="row"><h2 id="accountTitle">Student sign-in</h2><button hidden id="logout">Sign out</button></div>
+<p id="identity" hidden></p>
+<p id="authStatus" role="status" aria-live="polite">Connecting to student accounts…</p>
+<button id="retry" hidden onclick="location.reload()">Reload</button>
+<form id="login" hidden>
+<fieldset id="fields">
+<div class="authGrid">
+<div id="mailBox"><label for="email">Email address</label><input id="email" name="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+<div id="passBox"><label for="password">Password</label><div class="passwordRow"><input id="password" name="password" type="password" required autocomplete="current-password"><button type="button" id="reveal">Show</button></div></div>
+<button id="submitAuth" type="submit">Sign in</button>
+</div>
+<div id="authLinks">
+<button type="button" data-mode="signup">Create account</button>
+<button type="button" data-mode="signin" hidden>Back to sign in</button>
+<button type="button" data-mode="reset">Forgot password?</button>
+<button type="button" data-mode="resend">Resend confirmation</button>
+</div>
+</fieldset>
+</form>
+</section>
 <h1>Build a practice test</h1>
 <p>Choose one or more chapters. Each question includes a worked solution after submission.</p>
 
@@ -42,16 +63,9 @@ input{accent-color:#172338}img{max-width:100%}
 <div id="sizes"></div><button id="begin" disabled>Start practice</button></div>
 <div id="details"></div>
 </div></section>
-<div id="account"></div>
+
 <h2>Academy exams</h2>
 <div id="catalog">Loading exams…</div>
-<form id="login" hidden>
-<p>Sign in to start or resume an exam and save your answers.</p>
-<div class="row"><input type="email" placeholder="Email address" aria-label="Email" required>
-<input type="password" placeholder="Password" aria-label="Password" required minlength="6">
-<button>Sign in</button><button value="new">Create account</button></div>
-</form>
-<button id="logout" hidden>Sign out</button>
 </div>
 <div id="instructions" hidden>
 <h1 id="introTitle"></h1>
@@ -102,9 +116,9 @@ input{accent-color:#172338}img{max-width:100%}
 <div id="printPaper"><img class="print-corner-logo" src="../logo.png" alt=""><img class="print-watermark-logo" src="../logo.png" alt=""><div class="print-watermark-text">DEEP MATHS ACADEMY</div>
 <div class="brand"><h2>Deep Maths Academy</h2>LEARN DEEP • THINK DEEP • PROVE DEEP<div id="meta"></div></div>
 <div id="printItems"></div></div>
-<script type="module" src="./testing.mjs?v=7"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script defer src="./vendor/supabase.js"></script>
+<script type="module" src="./testing.mjs?v=8"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}}</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </html>
