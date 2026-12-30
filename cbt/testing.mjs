@@ -20,8 +20,15 @@ $('try').onclick = () => {
   show('Exam demo', {
     state:{items}, remaining:()=>Math.max(0,end-performance.now()),
     answer(i,v){items[i-1].response=Array.isArray(v)?v.join(','):v},
-    submit(){return {submitted:true,max:3,score:Number(items[0].response==='a,c')+
-      Number(Number(items[1].response)===5)+Number(items[2].response==='false')}}
+    submit(){
+      const results=items.map((q,i)=>{
+        const answer=['a,c','5','false'][i]
+        const outcome=!q.response?'Skipped':(i===1?Number(q.response)===5:q.response===answer)?'Correct':'Wrong'
+        const marks=outcome==='Correct'?(i===1?2:4):outcome==='Wrong'&&i!==1?-0.5:0
+        return {...q,answer,outcome,marks,exam:'Academy demo',chapter:['Number Theory','Algebra','Real Analysis'][i]}
+      })
+      return {submitted:true,max:10,score:results.reduce((sum,q)=>sum+q.marks,0),results}
+    }
   },true)
 }
 
@@ -45,7 +52,7 @@ async function catalog(){
     const card=add($('catalog'),'section')
     add(card,'h2',t.title)
     add(card,'p',t.question_count+' questions · '+t.duration_minutes+' min · '+t.attempt_limit+' attempts')
-    add(card,'p','Correct +'+t.marks_correct+' · Incorrect '+t.marks_wrong+' · Blank 0')
+    add(card,'p','Choice +4 / −0.5 · NAT +2 / 0 · Blank 0')
     if(!session) continue
     const start=add(card,'button','Start or resume')
     start.onclick=async()=>{
@@ -87,8 +94,8 @@ function updated(update){
   $('questions').replaceChildren()
   $('result').hidden=false
   $('score').textContent='Score '+update.score+' / '+update.max
-  if(practice && !$('review').hasChildNodes()) review()
-  $('summary').textContent=demo?'Demo complete. The answers are A and C, 5, and False.':'Your exam has been submitted.'
+  if(!$('analysis').hasChildNodes()) analysis(update)
+  $('summary').textContent=demo?'Demo complete.':'Your exam has been submitted.'
   scrollTo(0,0)
 }
 
@@ -97,8 +104,8 @@ function show(title,session,isDemo){
   exam=session
   $('message').textContent=''
   $('home').hidden=true
-  if(exam.state.submitted) return updated(exam.state)
   $('title').textContent=title
+  if(exam.state.submitted) return updated(exam.state)
   $('paper').hidden=false
   $('save').textContent=demo?'Demo':'Autosave on'
   if(!demo) $('try').disabled=true
@@ -134,7 +141,9 @@ function render(q){
   const card=add($('questions'),'article')
   const number=q.position
   add(card,'small','QUESTION '+number+' / '+exam.state.items.length+' · '+q.format)
-  content(card,q)
+  const scheme=q.positive!=null?'+'+q.positive+' / '+q.negative:demo?(q.format==='NAT'?'+2 / 0':'+4 / −0.5'):'Earlier marking scheme'
+  add(card,'strong',scheme)
+  const options=promptOptions(card,q)
   function save(v){
     try{
       exam.answer(number,v)
@@ -159,7 +168,7 @@ function render(q){
   }else{
     const multi=q.format==='MSQ'
     if(multi) add(card,'p','Select all correct options.')
-    const choices=multi?['a','b','c','d']:['true','false']
+    const choices=multi?'abcd'.slice(0,options.length||4).split(''):['true','false']
     choices.forEach((value,i)=>{
       const label=add(card,'label')
       const field=add(label,'input')
@@ -168,9 +177,9 @@ function render(q){
       field.name='q'+number
       field.value=value
       field.checked=(q.response||'').split(',').includes(value)
-      const option=multi?q.options?.[i]:null
-      label.append(' '+value.toUpperCase()+' '+(option?.text||''))
-      picture(label,option?.image)
+      label.className='choice'
+      add(label,'b',value.toUpperCase())
+      if(multi && options[i]) label.append(options[i])
       field.onchange=()=>save(multi?fields.filter(f=>f.checked).map(f=>f.value):value)
     })
   }
@@ -192,7 +201,7 @@ $('finish').onclick=async()=>{
   catch(e){error(e);$('finish').disabled=false;$('questions').inert=false}
 }
 
-let practice=false, current=0
+let current=0
 const marked=new Set(), visited=new Set()
 async function builder(session){
   const {data,error:failure}=await db.rpc('cbt_chapters')
@@ -237,7 +246,7 @@ async function builder(session){
     begin.textContent=resume?'Resume practice':session?'Start practice':'Sign in to start'
     $('limits').textContent=resume?'Finish your current practice test before creating another.':
       selected.size+' chapters selected · '+total+' available · '+max+' maximum'
-    $('details').textContent=valid?2*count.value+' minutes · +1 correct · No negative marking':
+    $('details').textContent=valid?2*count.value+' minutes · Choice +4 / −0.5 · NAT +2 / 0':
       total?'Enter '+count.min+' to '+max+' questions.':'Chapters marked — have no eligible solved questions yet.'
   }
   count.oninput=()=>refresh()
@@ -257,7 +266,6 @@ async function builder(session){
     busy=true
     try{
       const paper=await openExam(db,resume?{resume:resume.id}:{p_chapters:chapters,p_count:+count.value},updated)
-      practice=true
       show('Chapter practice',paper,false)
     }catch(e){error(e)}
     finally{busy=false}
@@ -270,6 +278,7 @@ function content(card,q){
     FORBID_TAGS:['style','form','input','button'],FORBID_ATTR:['style','id','name']})
   else prompt.textContent=q.html
   picture(card,q.image)
+  return prompt
 }
 const statuses={unseen:'Not visited',visited:'Not answered',answered:'Answered',marked:'Marked for review',both:'Answered & marked for review'}
 function status(q){
@@ -334,22 +343,141 @@ function navigate(i){
   window.MathJax?.typesetPromise?.([$('questions')])
   $('paper').scrollIntoView()
 }
-async function review(){
-  const root=$('review')
-  add(root,'h2','Worked solutions')
-  const {data,error:failure}=await db.rpc('cbt_practice_review',{p_attempt:exam.id})
-  if(failure || !data) return add(root,'p','Unable to load solutions.')
-  for(const q of data){
-    const card=add(root,'article')
-    add(card,'small',q.position+' · '+q.chapter)
-    content(card,q)
-    for(const [i,opt] of (q.options||[]).entries()){
-      add(card,'p',String.fromCharCode(65+i)+'. '+(opt.text||''))
-      picture(card,opt.image)
-    }
-    add(card,'strong','Your answer: '+(q.response||'Blank')+' · Correct answer: '+q.answer)
-    for(const html of q.solution.steps||[]) content(card,{html})
-    for(const url of q.solution.images||[]) picture(card,url)
+
+// Only extract the final answer list. Earlier lists may contain hypotheses.
+function promptOptions(card,q){
+  const prompt=content(card,q)
+  if(q.format!=='MSQ') return []
+  const list=Array.from(prompt.querySelectorAll('ul,ol')).at(-1)
+  const rows=Array.from(list?.children||[])
+  if(rows.length>=2 && rows.length<=4 && rows.every((li,i)=>{
+    const letter=li.firstElementChild?.textContent.trim().toLowerCase()
+    return ['('+('abcd'[i])+')','('+(i+1)+')'].includes(letter)
+  })){
+    list.remove()
+    return rows.map(li=>{
+      li.firstElementChild.remove()
+      const option=document.createElement('div')
+      option.append(...li.childNodes)
+      return option
+    })
   }
-  window.MathJax?.typesetPromise?.([root])
+  return (q.options||[]).map(o=>{
+    const option=document.createElement('div')
+    option.textContent=o.text||''
+    picture(option,o.image)
+    return option
+  })
+}
+
+function questionCopy(card,q){
+  add(card,'small',['Q'+q.position,q.chapter,q.exam,q.year,q.format].filter(Boolean).join(' · '))
+  if(q.html==null){
+    add(card,'p','Exclusive question · Content restricted')
+    return
+  }
+  promptOptions(card,q).forEach((option,i)=>{
+    const line=add(card,'div')
+    line.className='choice'
+    add(line,'b','ABCD'[i]+'.')
+    line.append(option)
+  })
+  if(q.format==='TF') add(card,'p','True / False')
+}
+
+const percent=(a,b)=>b?Math.round(100*a/b)+'%':'—'
+const numberOf=(rows,outcome)=>rows.filter(q=>q.outcome===outcome).length
+function stats(rows){
+  const correct=numberOf(rows,'Correct'),wrong=numberOf(rows,'Wrong')
+  return {correct,wrong,skipped:rows.length-correct-wrong,accuracy:percent(correct,correct+wrong),
+    rate:correct/rows.length,marks:rows.reduce((n,q)=>n+q.marks,0)}
+}
+
+async function analysis(update){
+  const root=$('analysis')
+  root.textContent='Loading analysis…'
+  const rows=update.results || (await db.rpc('cbt_analysis',{p_attempt:exam.id})).data
+  if(!rows?.length){
+    root.textContent='Analysis unavailable. '
+    add(root,'button','Retry').onclick=()=>analysis(update)
+    return
+  }
+  root.replaceChildren()
+  const summary=stats(rows)
+  const metrics=add(root,'div')
+  metrics.className='metrics'
+  for(const [name,value] of Object.entries({Correct:summary.correct,Wrong:summary.wrong,Skipped:summary.skipped,
+      Accuracy:summary.accuracy,'Attempt rate':percent(summary.correct+summary.wrong,rows.length)})){
+    const tile=add(metrics,'div',name)
+    add(tile,'b',value)
+  }
+  add(root,'p','Accuracy counts attempted questions. Chapter rankings use correct answers out of all questions in this test, including skips.')
+  const chapters=[...new Set(rows.map(q=>q.chapter))].map(name=>{
+    const group=rows.filter(q=>q.chapter===name)
+    return {name,total:group.length,...stats(group)}
+  }).sort((a,b)=>b.rate-a.rate)
+  const names=rate=>chapters.filter(c=>c.rate===rate).map(c=>c.name).join(', ')
+  if(chapters[0].rate>0) add(root,'strong','Strongest on this test · '+names(chapters[0].rate))
+  const weak=chapters.filter(c=>c.rate<0.5)
+  add(root,'p','Below 50% correct · '+weak.length+(weak.length?' — '+weak.map(c=>c.name).join(', '):''))
+  const wrap=add(root,'div')
+  wrap.style.overflowX='auto'
+  const table=add(wrap,'table')
+  const head=add(table,'tr')
+  for(const col of ['Chapter','Correct','Wrong','Skipped','Accuracy','Marks']) add(head,'th',col)
+  for(const c of chapters){
+    const tr=add(table,'tr')
+    const cell=add(tr,'td',c.name)
+    const bar=add(cell,'progress')
+    bar.max=c.total
+    bar.value=c.correct
+    for(const v of [c.correct,c.wrong,c.skipped,c.accuracy,c.marks]) add(tr,'td',v)
+  }
+  const filters=add(root,'div')
+  filters.className='filters'
+  $('reviewTab').onclick=()=>showReview('All')
+  $('analysisTab').onclick=()=>switchView(false)
+  function switchView(review){
+    root.hidden=review
+    if(!review) root.append(filters)
+    $('review').hidden=!review
+    $('analysisTab').setAttribute('aria-pressed',!review)
+    $('reviewTab').setAttribute('aria-pressed',review)
+  }
+  switchView(false)
+  for(const key of ['All','Correct','Wrong','Skipped']){
+    add(filters,'button',key+' ('+(key==='All'?rows.length:numberOf(rows,key))+')').onclick=()=>showReview(key)
+  }
+  function showReview(filter){
+    switchView(true)
+    const review=$('review')
+    window.MathJax?.typesetClear?.([review])
+    review.replaceChildren(filters)
+    for(const b of filters.children) b.setAttribute('aria-pressed',b.textContent.startsWith(filter))
+    const group=rows.filter(q=>filter==='All'||q.outcome===filter)
+    if(!group.length) add(review,'p','No questions in this category.')
+    for(const q of group){
+      const card=add(review,'article')
+      add(card,'h3',q.outcome+' · '+(q.marks>0?'+':'')+q.marks+' marks')
+      questionCopy(card,q)
+      if(q.html==null) continue
+      add(card,'strong','Your answer: '+(q.response||'Blank')+' · Correct answer: '+q.answer)
+      for(const html of q.solution?.steps||[]) content(card,{html})
+      for(const url of q.solution?.images||[]) picture(card,url)
+    }
+    window.MathJax?.typesetPromise?.([review])
+    $('resultsNav').scrollIntoView()
+  }
+  $('download').hidden=!rows.some(q=>q.html!=null)
+  $('download').onclick=async()=>{
+    const paper=$('printItems')
+    if(!paper.children.length){
+      $('meta').textContent=$('title').textContent+' · '+rows.length+' questions · '+update.max+' marks'
+      for(const q of rows) questionCopy(add(paper,'article'),q)
+    }
+    await window.MathJax?.typesetPromise?.([paper])
+    await Promise.all([...paper.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})))
+    await document.fonts.ready
+    window.print()
+  }
 }

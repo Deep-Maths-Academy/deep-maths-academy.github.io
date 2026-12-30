@@ -38,3 +38,12 @@ The review RPC returns only the owner's submitted public practice snapshots.
 
 verify-practice.sql exercises selection and review inside a rolled-back transaction
 with the current academy chapter names. Run with a privileged test connection.
+
+## Format-specific marks and analysis
+
+Apply scoring.sql after practice.sql. This supersedes the one-point example above
+and the test-wide marking fields for new papers. MSQ (including MCQ) and TF earn
++4 or −0.5, NAT earns +2 or zero, and skips earn zero. In-progress papers without
+item rules keep their previous marks. Owner-only post-submission analysis ranks
+chapters by correct / total. Accuracy excludes skips. PDF export uses browser
+printing and contains only public question content, without solutions.
