@@ -25,7 +25,12 @@ $('try').onclick = () => {
         const answer=['a,c','5','false'][i]
         const outcome=!q.response?'Skipped':(i===1?Number(q.response)===5:q.response===answer)?'Correct':'Wrong'
         const marks=outcome==='Correct'?(i===1?2:4):outcome==='Wrong'&&i!==1?-0.5:0
-        return {...q,answer,outcome,marks,exam:'Academy demo',chapter:['Number Theory','Algebra','Real Analysis'][i]}
+        const steps=[
+          'The only positive divisors of 2 are 1 and 2. To test 13, check the primes up to its square root. Neither 2 nor 3 divides 13. The other choices are composite because 9 = 3 × 3 and 21 = 3 × 7.',
+          'Subtract 2 from both sides to obtain 3x = 15. Dividing by 3 gives x = 5.',
+          'The function f(x) = |x| is continuous at every real number. At zero its left derivative is −1 and its right derivative is 1. Since these differ, the derivative does not exist there.'
+        ]
+        return {...q,answer,outcome,marks,solution:{steps:[steps[i]]},exam:'Academy demo',chapter:['Number Theory','Algebra','Real Analysis'][i]}
       })
       return {submitted:true,max:10,score:results.reduce((sum,q)=>sum+q.marks,0),results}
     }
@@ -469,15 +474,53 @@ async function analysis(update){
     $('resultsNav').scrollIntoView()
   }
   $('download').hidden=!rows.some(q=>q.html!=null)
-  $('download').onclick=async()=>{
+  const download=$('download')
+  download.onclick=async()=>{
     const paper=$('printItems')
-    if(!paper.children.length){
-      $('meta').textContent=$('title').textContent+' · '+rows.length+' questions · '+update.max+' marks'
-      for(const q of rows) questionCopy(add(paper,'article'),q)
+    const label=download.textContent
+    download.disabled=true
+    download.textContent='Preparing PDF…'
+    try{
+      if(!paper.children.length){
+        $('meta').textContent=$('title').textContent+' · '+rows.length+' questions · '+update.max+' marks'
+        for(const q of rows) questionCopy(add(paper,'article'),q)
+        appendSolutions(paper,rows.filter(q=>q.html!=null))
+      }
+      await window.MathJax?.startup?.promise
+      await window.MathJax?.typesetPromise?.([paper])
+      await Promise.all([...$('printPaper').querySelectorAll('img')].map(img=>img.decode().catch(()=>{
+        img.alt='Image unavailable'
+      })))
+      await document.fonts.ready
+      window.print()
+    }catch(e){
+      error(e)
+    }finally{
+      download.disabled=false
+      download.textContent=label
     }
-    await window.MathJax?.typesetPromise?.([paper])
-    await Promise.all([...paper.querySelectorAll('img')].map(img=>img.decode().catch(()=>{})))
-    await document.fonts.ready
-    window.print()
   }
+}
+
+function appendSolutions(paper,questions){
+  add(paper,'h2','Answer Key')
+  const grid=add(paper,'div')
+  grid.className='keyGrid'
+  const answers=questions.map(q=>String(q.answer).toUpperCase().split(',').join(', '))
+  questions.forEach((q,i)=>{
+    const entry=add(grid,'div')
+    add(entry,'b','Q'+q.position+'  ')
+    entry.append(answers[i])
+  })
+  add(paper,'h2','Worked Solutions')
+  questions.forEach((q,i)=>{
+    const card=add(paper,'article')
+    card.className='worked'
+    add(card,'h3','Q'+q.position+' · '+answers[i]+' — '+q.chapter)
+    const steps=q.solution?.steps||[]
+    const images=q.solution?.images||[]
+    for(const html of steps) content(card,{html})
+    for(const url of images) picture(card,url)
+    if(!steps.length && !images.length) add(card,'p','No matching worked solution is available for this question.')
+  })
 }

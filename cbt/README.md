@@ -46,4 +46,4 @@ and the test-wide marking fields for new papers. MSQ (including MCQ) and TF earn
 +4 or −0.5, NAT earns +2 or zero, and skips earn zero. In-progress papers without
 item rules keep their previous marks. Owner-only post-submission analysis ranks
 chapters by correct / total. Accuracy excludes skips. PDF export uses browser
-printing and contains only public question content, without solutions.
+printing and contains only public question content, with the answer key and worked solutions after solutions.sql is applied.
