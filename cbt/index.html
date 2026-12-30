@@ -27,7 +27,7 @@ input{accent-color:#172338}img{max-width:100%}
 #message{color:#942911}article{overflow:auto}small{font-weight:bold;letter-spacing:.06em}
 [hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="./practice.css?v=4">
+<link rel="stylesheet" href="./practice.css?v=5">
 <header><a href="../">← Deep Maths Academy</a><span>Testing</span></header>
 <main>
 <div id="home">
@@ -38,7 +38,24 @@ input{accent-color:#172338}img{max-width:100%}
 <b>Numerical answer (NAT)</b> &nbsp; +2 correct · 0 wrong<br>
 <b>Skipped</b> &nbsp; 0 marks for every format.</p>
 <p>Tick all correct choices. Only an exact match scores credit. For NAT, enter an integer or decimal, without units. Answers marked for review still count. Clear a response to skip it. Answers save automatically during signed-in exams.</p>
-<p>Unless the question specifies otherwise, ℕ denotes natural numbers, ℤ integers, ℚ rationals, ℝ reals and ℂ complex numbers. ∈ means “belongs to”, ⊆ means “is a subset of”, ∀ means “for every” and ∃ means “there exists”.</p>
+<div class="notation">
+<h2>Notation and Conventions</h2>
+<ul>
+<li>Unless stated otherwise, $\mathbb N=\{0,1,2,\ldots\}$. We use $\mathbb Z$, $\mathbb Q$, $\mathbb R$ and $\mathbb C$ for the integers, rational numbers, real numbers and complex numbers, with their usual algebraic and metric structures.</li>
+<li>For $x>0$, $\log x$ denotes the natural logarithm.</li>
+<li>In a metric space $(X,d)$, the open ball of radius $r>0$ about $x$ is $B(x,r)=\{y\in X:d(x,y)&lt;r\}$.</li>
+<li>We equip $\mathbb R^n$ and its subsets with Euclidean distance. The norm $\|x\|$ is the distance from $x$ to the origin.</li>
+<li>Rings are associative with a multiplicative identity. Ring homomorphisms preserve the identity.</li>
+<li>$M_n(R)$ is the ring of $n\times n$ matrices over $R$. We write $I_n$ or $\mathrm{Id}$ for the identity matrix, $A^\top$ for the transpose, $\operatorname{tr}(A)$ for the trace and $\det(A)$ for the determinant.</li>
+<li>$\mathrm{GL}_n(R)$ is the group of invertible matrices in $M_n(R)$ under multiplication.</li>
+<li>We view $M_n(\mathbb R)$ and $M_n(\mathbb C)$ as real and complex vector spaces respectively, with the usual Euclidean topology. Their subsets carry the subspace topology.</li>
+<li>$R[x_1,\ldots,x_n]$ denotes the polynomial ring in $n$ variables over $R$.</li>
+<li>For a compact metric space $X$, $C(X,\mathbb R)$ is the space of continuous real-valued functions on $X$, with distance $d(f,g)=\sup_{x\in X}|f(x)-g(x)|$.</li>
+<li>$\#A$ denotes the cardinality of $A$. We write $\#A=\infty$ when $A$ is infinite.</li>
+<li>For $B\subseteq A$, the set difference is $A\setminus B=\{a\in A:a\notin B\}$.</li>
+<li>For a group $G$ and $S\subseteq G$, $\langle S\rangle$ is the smallest subgroup of $G$ containing $S$.</li>
+</ul>
+</div>
 </details>
 <section id="builder">
 <div class="row"><h2>Chapters</h2><button id="reset">Clear selection</button></div>
@@ -77,14 +94,14 @@ input{accent-color:#172338}img{max-width:100%}
 </div>
 <aside><strong>Question palette</strong><div id="legend"></div><div id="palette"></div></aside></div>
 </div>
-<section id="result" hidden><h1 id="score"></h1><p id="summary"></p><div class="row" id="resultsNav"><button id="analysisTab">Analysis</button><button id="reviewTab">Question review</button><button hidden id="download">Download test PDF</button></div>
+<section id="result" hidden><h1 id="score"></h1><p id="summary"></p><div class="row" id="resultsNav"><button id="analysisTab">Analysis</button><button id="reviewTab">Question review</button><button hidden id="download">Download PDF with solutions</button></div>
 <div id="analysis"></div><div id="review" hidden></div><a href="./">Return to Testing</a></section>
 <p id="message" role="alert"></p>
 </main>
 <div id="printPaper"><img class="print-corner-logo" src="../logo.png" alt=""><img class="print-watermark-logo" src="../logo.png" alt=""><div class="print-watermark-text">DEEP MATHS ACADEMY</div>
 <div class="brand"><h2>Deep Maths Academy</h2>LEARN DEEP • THINK DEEP • PROVE DEEP<div id="meta"></div></div>
 <div id="printItems"></div></div>
-<script type="module" src="./testing.mjs?v=4"></script>
+<script type="module" src="./testing.mjs?v=5"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}}</script>

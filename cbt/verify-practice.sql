@@ -3,7 +3,7 @@ select set_config('request.jwt.claim.sub',gen_random_uuid()::text,true);
 insert into auth.users(id) values(auth.uid());
 set local role authenticated;
 do $$
-declare aid uuid; paper jsonb; result jsonb;
+declare practice_id uuid; aid uuid; paper jsonb; result jsonb;
 begin
   begin
     perform public.cbt_practice(array['Real Analysis'],201);
@@ -26,8 +26,17 @@ begin
     then raise exception 'Invalid analysis'; end if;
   result:=public.cbt_practice_review(aid);
   if jsonb_array_length(result) is distinct from 30 then raise exception 'Review failed'; end if;
+  practice_id:=aid;
+  aid:=public.cbt_start((select id from public.cbt_tests where published and title like 'Free sample exam%' limit 1));
+  if public.cbt_analysis(aid) is not null then raise exception 'Early sample solutions'; end if;
+  perform public.cbt_sync(aid,0,'{}',true);
+  result:=public.cbt_analysis(aid);
+  if jsonb_array_length(result) is distinct from 5 or exists(
+    select from jsonb_array_elements(result) q
+    where q->>'answer' is null or q->>'solution' is null
+  ) then raise exception 'Sample solutions missing'; end if;
   perform set_config('request.jwt.claim.sub',gen_random_uuid()::text,true);
-  if public.cbt_analysis(aid) is not null or public.cbt_practice_review(aid) is not null then raise exception 'Review leaked'; end if;
+  if public.cbt_analysis(aid) is not null or public.cbt_practice_review(practice_id) is not null then raise exception 'Review leaked'; end if;
 end $$;
 select count(*) chapters,sum(available) solved from public.cbt_chapters();
 rollback;
