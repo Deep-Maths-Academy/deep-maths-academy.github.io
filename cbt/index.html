@@ -12,12 +12,11 @@ header{padding:22px 0;border-bottom:1px solid #dadbdc}
 h1,h2{font-family:Georgia,serif;line-height:1.15;margin:12px 0}
 h1{font-size:clamp(32px,6vw,48px);margin-top:34px}
 section,article{background:white;border:1px solid #dedede;padding:clamp(16px,4vw,32px);border-radius:18px;margin:18px 0}
-#demo{background:#162239;color:white;border:none}
 button,input{font:inherit;border:1px solid #bbc2ca;padding:10px 14px;border-radius:10px;max-width:100%}
 button{background:#172338;color:white;cursor:pointer;font-weight:600;border:none}
 button:hover{background:#334460}
 button:disabled{opacity:.55}
-#demo button,#finish{background:#f1c261;color:#181e2d}
+#finish{background:#f1c261;color:#181e2d}
 a{color:inherit;font-weight:600}
 label{display:block;background:#f4f6f9;margin:8px 0;padding:12px;border-radius:10px;cursor:pointer}
 label:has(:checked){background:#fff1c9;outline:1px solid #d69a24}
@@ -44,13 +43,6 @@ input{accent-color:#172338}img{max-width:100%}
 <div id="details"></div>
 </div></section>
 <div id="account"></div>
-<section id="demo">
-<small>FREE DEMO &nbsp; / &nbsp; NO SIGN-IN</small>
-<h2>Try the exam format</h2>
-<p>3 questions · 9 minutes by default · Instant score</p>
-<p>Try multiple selection, numerical entry and true or false. Demo answers stay in this page and reset on reload.</p>
-<button id="try">View demo instructions</button>
-</section>
 <h2>Academy exams</h2>
 <div id="catalog">Loading exams…</div>
 <form id="login" hidden>
@@ -110,7 +102,7 @@ input{accent-color:#172338}img{max-width:100%}
 <div id="printPaper"><img class="print-corner-logo" src="../logo.png" alt=""><img class="print-watermark-logo" src="../logo.png" alt=""><div class="print-watermark-text">DEEP MATHS ACADEMY</div>
 <div class="brand"><h2>Deep Maths Academy</h2>LEARN DEEP • THINK DEEP • PROVE DEEP<div id="meta"></div></div>
 <div id="printItems"></div></div>
-<script type="module" src="./testing.mjs?v=6"></script>
+<script type="module" src="./testing.mjs?v=7"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}}</script>
