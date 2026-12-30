@@ -11,6 +11,7 @@ with sync_playwright() as p:
  user=dict(id='abc',email='example@example.org',identities=[])
  def auth(r):
   path=r.request.url.split('?')[0].split('/')[-1]
+  if path=='settings':return r.fulfill(json={'external':{'google':False}})
   actions.append(path)
   if path=='signup':return r.fulfill(status=429,json={'code':429,'error_code':'over_email_send_rate_limit','msg':'email limit'})
   if path=='token':
@@ -60,3 +61,20 @@ with sync_playwright() as p:
  page.wait_for_selector('#login',state='hidden')
  assert not errors,errors
  print('Recovery passed')
+ # Simulate a signup callback and a fresh Google authorization.
+ from urllib.parse import urlsplit,parse_qs
+ url=urlsplit(sys.argv[1])
+ origin=url.scheme+'://'+url.netloc
+ page.evaluate("localStorage.removeItem('dma-student')")
+ page.goto(origin+'/?confirm#access_token=confirmed&refresh_token=fake&expires_in=3600&token_type=bearer&type=signup')
+ page.wait_for_selector('#authStatus:has-text("Email confirmed")')
+ assert page.url==origin+'/cbt/'
+ page.evaluate("localStorage.removeItem('dma-student')")
+ page.route('**/auth/v1/settings',lambda r:r.fulfill(json={'external':{'google':True}}))
+ page.route('**/auth/v1/authorize?**',lambda r:r.fulfill(body='Mock Google authorization'))
+ page.reload(wait_until='domcontentloaded')
+ page.click('#google')
+ page.wait_for_url('**/auth/v1/authorize?**')
+ params=parse_qs(urlsplit(page.url).query)
+ assert params['provider']==['google'] and params['redirect_to']==[origin+'/cbt/']
+ print('Email return and Google authorization passed')

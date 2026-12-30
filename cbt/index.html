@@ -37,6 +37,7 @@ input{accent-color:#172338}img{max-width:100%}
 <button id="retry" hidden onclick="location.reload()">Reload</button>
 <form id="login" hidden>
 <fieldset id="fields">
+<button type="button" hidden id="google" style="background:white;color:#202124;border:1px solid #747775;margin-bottom:14px">Continue with Google</button>
 <div class="authGrid">
 <div id="mailBox"><label for="email">Email address</label><input id="email" name="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false"></div>
 <div id="passBox"><label for="password">Password</label><div class="passwordRow"><input id="password" name="password" type="password" required autocomplete="current-password"><button type="button" id="reveal">Show</button></div></div>
@@ -117,7 +118,7 @@ input{accent-color:#172338}img{max-width:100%}
 <div class="brand"><h2>Deep Maths Academy</h2>LEARN DEEP • THINK DEEP • PROVE DEEP<div id="meta"></div></div>
 <div id="printItems"></div></div>
 <script defer src="./vendor/supabase.js"></script>
-<script type="module" src="./testing.mjs?v=10"></script>
+<script type="module" src="./testing.mjs?v=11"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}}</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>

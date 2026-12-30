@@ -30,12 +30,29 @@ export function authUnavailable(e){
   $('retry').hidden=false
 }
 
-export async function studentAccount(db,callback,ready){
+export async function studentAccount(db,callback,ready,googleEnabled){
   const mail=$('email'), pass=$('password'), form=$('login')
   const redirect=location.origin+'/cbt/'
   let mode, signedIn=false, sending=false
+  const google=$('google')
+  let available=false
+  function showGoogle(){
+    google.hidden=!available || !['signin','signup'].includes(mode)
+  }
+  google.onclick=async()=>{
+    if(sending||!available)return
+    sending=true
+    $('fields').disabled=true
+    notice('Opening Google…')
+    try{
+      const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect}})
+      if(error)throw error
+    }catch(e){notice(problem(e),true)}
+    finally{sending=false;$('fields').disabled=false}
+  }
   function choose(next){
     mode=next
+    showGoogle()
     const [title,action,help]=modes[mode]
     $('accountTitle').textContent=title
     $('submitAuth').textContent=action
@@ -108,8 +125,18 @@ export async function studentAccount(db,callback,ready){
   if(error)throw error
   display(session)
   if(callback.has('error')||callback.has('access_token'))history.replaceState(null,'',location.pathname)
-  if(callback.has('error'))notice(errors[callback.get('error_code')]||errors.otp_expired,true)
-  if(callback.get('type')==='recovery'&&session&&callback.has('access_token')){
+  if(callback.has('error')){
+    notice(callback.get('error_code')==='otp_expired'?errors.otp_expired:
+      'Sign-in did not finish. Try again or request a new confirmation email.',true)
+  }else if(callback.has('access_token')){
+    if(!session || session.access_token!==callback.get('access_token')){
+      notice('This sign-in link could not be verified. Please sign in again.',true)
+    }else if(callback.get('type')==='signup'){
+      notice('Email confirmed. Welcome to Deep Maths Academy! You can start a test below.')
+    }
+  }
+  if(!session)googleEnabled().then(enabled=>{available=enabled;showGoogle()}).catch(()=>{})
+  if(callback.get('type')==='recovery'&&session&&session.access_token===callback.get('access_token')){
     form.hidden=false
     choose('update')
     return
