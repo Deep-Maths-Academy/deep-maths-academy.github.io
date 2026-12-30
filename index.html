@@ -675,11 +675,18 @@
     }
 
     /* ---------------------- PYQs ---------------------- */
+let docRows=null;
+function pdfLink(raw){try{const u=new URL(raw,location.href);return u.protocol==='https:'?u.href:''}catch{return ''}}
+function drivePreview(raw){try{const u=new URL(raw);if(u.hostname!=='drive.google.com')return '';const id=u.pathname.match(/^\/file\/d\/([\w-]+)/)?.[1]||u.searchParams.get('id');if(!id||! /^[\w-]+$/.test(id))return '';const p=new URL('https://drive.google.com/file/d/'+id+'/preview');if(u.searchParams.has('resourcekey'))p.searchParams.set('resourcekey',u.searchParams.get('resourcekey'));return p.href}catch{return ''}}
+function pdfActions(raw,label){const url=pdfLink(raw);if(!url)return '';const preview=drivePreview(url);return '<a class="inline-flex px-3 py-2 text-sm font-semibold underline" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'+(preview?'<button type="button" class="px-3 py-2 text-sm underline" data-pdf-preview="'+esc(preview)+'" data-pdf-original="'+esc(url)+'">Preview</button>':'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pdf-preview]');if(!b)return;const d=document.getElementById('pdf-dialog');document.getElementById('pdf-frame').src=b.dataset.pdfPreview;document.getElementById('pdf-original').href=b.dataset.pdfOriginal;d.showModal()});
+async function loadDocuments(){try{let rows=[];for(let last=0;;){const res=await fetch('https://tyhnphpeodasjfbpnxuc.supabase.co/rest/v1/cms_documents?select=*&published=eq.true&order=id.asc&limit=200&id=gt.'+last,{headers:{apikey:'sb_publishable_FxltF6XBf4_zRHdlW5wBwg_wrAhW_46'},cache:'no-store'});if(!res.ok)throw Error('Document fetch failed');const b=await res.json();rows.push(...b);if(b.length<200)break;last=b.at(-1).id}docRows=rows;const sel=document.getElementById('pyq-exam-select');const old=sel.value;sel.replaceChildren(new Option('All Examinations','All'));for(const x of [...new Set(rows.filter(x=>x.kind==='paper').map(x=>x.category))])sel.add(new Option(x,x));if([...sel.options].some(x=>x.value===old))sel.value=old;renderPYQs();renderLectureNotes()}catch(e){console.warn(e)}}
+
     function renderPYQs() {
       const selectedExam = document.getElementById("pyq-exam-select").value;
       const query = (document.getElementById("pyq-search").value || "").toLowerCase();
 
-      const filtered = (typeof PYQ_PAPERS !== "undefined" ? PYQ_PAPERS : []).filter(p => {
+      const filtered = (docRows===null?(typeof PYQ_PAPERS !== "undefined" ? PYQ_PAPERS : []):docRows.filter(x=>x.kind==="paper").map(x=>({exam:x.category,year:x.year,title:x.title,paperPdfUrl:x.pdf_url,solutionPdfUrl:x.solution_url}))).filter(p => {
         const matchExam = selectedExam === "All" || p.exam === selectedExam;
         const matchQuery = p.title.toLowerCase().includes(query) || p.exam.toLowerCase().includes(query) || p.year.toLowerCase().includes(query);
         return matchExam && matchQuery;
@@ -695,19 +702,17 @@
         <tr class="hover:bg-ivory-50 dark:hover:bg-obsidian-900/50 transition-colors">
           <td class="py-4 px-5">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-gold-500/15 text-gold-700 dark:text-gold-300">${p.exam}</span>
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">${p.year}</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-gold-500/15 text-gold-700 dark:text-gold-300">${esc(p.exam)}</span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">${esc(p.year)}</span>
             </div>
-            <div class="font-medium text-obsidian-900 dark:text-white mt-1">${p.title}</div>
+            <div class="font-medium text-obsidian-900 dark:text-white mt-1">${esc(p.title)}</div>
           </td>
           <td class="py-4 px-5">
-            <a href="${p.paperPdfUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 hover:opacity-90 transition-opacity">
-              Open PDF &rarr;
-            </a>
+            ${pdfActions(p.paperPdfUrl,"Open PDF")}
           </td>
           <td class="py-4 px-5">
             ${p.solutionPdfUrl
-              ? `<a href="${p.solutionPdfUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gold-500/50 text-gold-700 dark:text-gold-300 hover:bg-gold-500/10 transition-colors">Solution PDF &rarr;</a>`
+              ? pdfActions(p.solutionPdfUrl,"Solution PDF")
               : `<span class="text-xs font-mono text-slate-400 dark:text-slate-500">Coming Soon</span>`
             }
           </td>
@@ -857,7 +862,7 @@
     /* ---------------------- LECTURE NOTES ---------------------- */
     function renderLectureNotes() {
       const container = document.getElementById("lecture-notes-container");
-      const notesList = typeof LECTURE_NOTES !== "undefined" ? LECTURE_NOTES : [];
+      const notesList = docRows===null?(typeof LECTURE_NOTES !== "undefined" ? LECTURE_NOTES : []):docRows.filter(x=>x.kind==="note").map(x=>({subject:x.category,title:x.title,meta:x.description,pdfUrl:x.pdf_url}));
       if (!notesList.length) {
         container.innerHTML = renderEmptyState("No Lecture Notes Uploaded Yet", "Subject-wise LaTeX and PDF lecture notes will appear here soon.");
         return;
@@ -867,11 +872,11 @@
           ${notesList.map(n => `
             <div class="p-5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
               <div>
-                <div class="text-xs font-mono text-gold-700 dark:text-gold-400">${n.subject}</div>
-                <h3 class="font-serif font-bold text-lg mt-1">${n.title}</h3>
-                <div class="text-xs text-slate-500 mt-1">${n.meta || ""}</div>
+                <div class="text-xs font-mono text-gold-700 dark:text-gold-400">${esc(n.subject)}</div>
+                <h3 class="font-serif font-bold text-lg mt-1">${esc(n.title)}</h3>
+                <div class="text-xs text-slate-500 mt-1">${esc(n.meta || "")}</div>
               </div>
-              <a href="${n.pdfUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950">Open PDF &rarr;</a>
+              ${pdfActions(n.pdfUrl,"Open PDF")}
             </div>
           `).join("")}
         </div>
@@ -887,6 +892,7 @@
       const validTabs = ["lecture-notes", "pyqs", "practice", "concepts", "founder"];
       switchTab(validTabs.includes(initialHash) ? initialHash : "pyqs");
       loadCmsPractice();
+      loadDocuments();
     });
 
     // Ensure KaTeX renders cleanly after deferred scripts finish loading
@@ -897,5 +903,5 @@
       }
     });
   </script>
-</body>
+<dialog id="pdf-dialog" style="width:min(96vw,1100px);height:90vh;padding:12px;background:white;color:#17243a;border-radius:12px"><form method="dialog" style="display:flex;justify-content:space-between"><a id="pdf-original" target="_blank" rel="noopener noreferrer">Open in Drive</a><button onclick="document.getElementById('pdf-frame').src='about:blank'">Close preview ×</button></form><iframe id="pdf-frame" title="PDF preview" style="width:100%;height:calc(100% - 40px);border:0"></iframe></dialog></body>
 </html>
