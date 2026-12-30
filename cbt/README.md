@@ -1,0 +1,27 @@
+# Phase 2 examination engine
+
+Run engine.sql once as the database owner against the existing Phase 1 Supabase schema after review. It expects an empty cbt_attempts table (verified during development). If attempts have since been created, pause and backfill their historical marking rules before enforcing NOT NULL. Keep cbt_private outside exposed schemas. No service key, scheduler or new service is required.
+
+Use an authenticated supabase-js client with a permanent account.
+
+```js
+import { openExam } from './session.mjs'
+const exam = await openExam(db, testId, update => {
+  if (update.error) console.error(update.error) // show save failure, reload if update.reload
+})
+// Check exam.state.submitted before displaying exam.state.items.
+// Sanitize authored HTML and validate image URLs before rendering.
+exam.answer(position, ['a', 'c']) // or decimal string, boolean, null to clear
+const result = await exam.submit()
+exam.close()
+```
+
+Opening a test resumes its unfinished attempt. Display remaining() in milliseconds. Saves are debounced 200 ms and submitted changes are flushed atomically. Only acknowledged responses survive disconnection. Wait for saves before navigating away. A stale revision requires reopening. After expiry only previously saved responses count. The next sync (heartbeat, submission or reopen) records the final score even if the browser was closed. No background job updates dormant rows. Reopen again to begin a permitted retake.
+
+Publication and validity gate new starts. Existing attempts retain their original deadline capped at valid_until. All permanent signed-in accounts can start published tests within the window. Mixed quotas round to the nearest whole question and shortages roll back. Empty filters match all. The live public_pool view classifies published CMS questions. Public practice answers remain public by design. Use active exclusive_questions for confidential material. Keep solutions out of prompts and options.
+
+MSQ compares exact sets (A–D or 1–4), NAT compares exact signed decimals, TF accepts true/false. Blank responses score zero. Only aggregate results are returned.
+
+Run the isolated PostgreSQL fixture from the repository root with
+`npm install --no-save --package-lock=false @electric-sql/pglite@0.6.4 && node cbt/test.mjs`.
+It substitutes auth and the Phase 1 schema, including a representative public pool row. It does not test hosted PostgREST or multi-connection contention.
