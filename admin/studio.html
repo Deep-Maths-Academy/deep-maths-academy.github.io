@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test series · Deep Maths Academy Admin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17243a;font:16px/1.5 system-ui}
+header{background:#14243c;color:white;padding:16px}a{color:inherit;font-weight:bold}
+main,nav{width:min(95%,960px);margin:auto}
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+section,article{background:white;border-radius:12px;padding:16px;margin:12px 0;border:1px solid #d5dfea}
+label{display:block;margin:8px 0;font-weight:600;flex:1;min-width:125px}
+input,select,button,textarea{max-width:100%;font:inherit;border-radius:7px;padding:9px;border:1px solid #9dabbc}
+input:not([type=checkbox]),textarea,select{display:block;width:100%}
+button{color:white;background:#185994;cursor:pointer;border:0}button:disabled{opacity:.5}
+.primary{background:#12684b}#status{background:#fff2ce;position:sticky;top:0;z-index:3;padding:10px}
+#status:empty{display:none}article{overflow:auto;overflow-wrap:anywhere;background:#f6f9fc}img{max-width:100%;max-height:250px}
+h2,h3{margin:6px 0}small{color:#415c78}#results{max-height:55vh;overflow:auto}
+</style>
+<header><nav><a href="./">← Admin</a><a href="#">Exclusive questions</a><a href="#creator">Custom test creator</a></nav></header>
+<main><div id="status" role="status">Checking admin access…</div>
+<div id="studio" hidden>
+<section id="bank">
+<h2>Exclusive test series questions</h2>
+<p>Private to the academy. Use $…$ for mathematics. Active questions can be selected for exams.</p>
+<form id="question">
+<div class="row"><label>Chapter<input name="chapter" required></label>
+<label>Type<select name="format"><option value="MSQ">MCQ / MSQ</option><option>NAT</option><option value="TF">True / False</option></select></label></div>
+<label>Question<textarea rows="3" name="html" required></textarea></label>
+<label>Illustration URL (optional)<input name="question_image" type="url" pattern="https://.*"></label>
+<div class="row" id="options"></div>
+<label>Answer<input name="answer" required></label><small id="hint"></small>
+<label>Private worked solution<textarea name="solution" rows="4"></textarea></label>
+<label><input type="checkbox" name="active" checked> Active</label>
+<div class="row"><button class="primary" id="saveQ">Save new question</button><button type="button" id="newQ">New / clear</button><button type="button" id="previewQ">Preview</button></div>
+<div id="example"></div>
+</form></section>
+<section id="creator" hidden>
+<h2>Custom test creator</h2>
+<div class="row"><label>Saved papers<select id="saved"></select></label><button id="load">Load</button><button id="newTest">New test</button><button id="hide">Unpublish</button></div>
+<form id="test">
+<label>Title<input name="title" required></label>
+<div class="row"><label>Duration (minutes)<input name="minutes" required type="number" min="1" max="600" value="60"></label>
+<label>Attempts per student<input name="attempts" required type="number" min="1" value="1"></label></div>
+<div class="row"><label>Opens (local time)<input type="datetime-local" name="start"></label><label>Closes (local time)<input type="datetime-local" name="end"></label></div>
+<p>Leave dates blank to open immediately with no closing date. Publishing makes the test available to all signed-in students.</p>
+<h3>Marking by format</h3><div id="defaults"></div>
+<button type="button" id="apply">Apply to selected questions</button>
+</form></section>
+<section>
+<h3 id="heading">Find questions</h3>
+<div class="row"><label id="source">Pool<select id="src"><option value="exclusive">Exclusive</option><option value="public">Public PYQs</option></select></label>
+<label>Search<input id="query" placeholder="Chapter, exam, ID or text"></label>
+<button id="find">Search</button></div>
+<div id="draw" class="row"><label>Random draw size<input type="number" min="1" max="200" value="10" id="size"></label><button id="random">Draw and add</button></div>
+<div id="results"></div><div class="row"><button id="prev">Previous</button><button id="next">Next</button></div>
+</section>
+<section id="selection" hidden><h2 id="total">Selected questions</h2>
+<p>Review the paper in order below. Individual marks override the defaults. A random draw is fixed when saved. Skipped questions earn zero.</p>
+<div class="row"><button form="test" value="draft">Save draft</button><button form="test" value="publish" class="primary">Save &amp; publish</button></div>
+<div id="items"></div></section>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script type="module" src="studio.mjs"></script></html>

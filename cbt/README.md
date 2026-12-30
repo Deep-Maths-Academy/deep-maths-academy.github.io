@@ -31,8 +31,8 @@ It substitutes auth and the Phase 1 schema, including a representative public po
 Apply practice.sql after engine.sql. A null test_id denotes a student-built paper.
 Public chapter counts use the same solved view as selection. A matching legacy
 solution, CMS solution text or solution image is required. Use 1–200 questions
-and at least one per chosen chapter. Each item earns one point and allows two
-minutes. One unfinished custom paper per student can be resumed. Review marks
+and at least one per chosen chapter. Default practice timing is three
+minutes per question, adjustable before starting. One unfinished custom paper per student can be resumed. Review marks
 and navigation persist within the browser tab. Responses persist in Supabase.
 The review RPC returns only the owner's submitted public practice snapshots.
 
@@ -47,3 +47,19 @@ and the test-wide marking fields for new papers. MSQ (including MCQ) and TF earn
 item rules keep their previous marks. Owner-only post-submission analysis ranks
 chapters by correct / total. Accuracy excludes skips. PDF export uses browser
 printing and contains only public question content, with the answer key and worked solutions after solutions.sql is applied.
+
+## Admin studio
+
+Apply studio.sql after solutions.sql. Admin links use the existing Admin session.
+The RPC verifies cms_private.cms_is_admin() on every call. Active exclusive
+questions can enter papers, while private solutions stay in the question bank.
+A draw samples the current search results when building the test. Paper references
+and order are fixed at save time. Question edits affect future attempts only.
+If a question is removed, deactivated or changes format, update the paper before
+students start it. Existing attempts retain their question and marking snapshots.
+Publishing lists a paper for all signed-in students, with the configured validity
+window, attempts and fixed duration. Saving as draft unpublishes a live paper.
+Student practice and demo durations accept 1–600 minutes before starting.
+
+Run test.mjs with PGlite for the isolated mixed-paper and scoring tests. The
+rollback script verify-practice.sql additionally checks student denial and timing.

@@ -11,7 +11,20 @@ begin
   exception when raise_exception then
     if sqlerrm like '%accepted%' then raise; end if;
   end;
+  begin
+    perform public.cbt_studio('list');
+    raise exception 'Student could access studio';
+  exception when raise_exception then
+    if sqlerrm<>'Administrator required' then raise; end if;
+  end;
+  aid:=public.cbt_practice(array['Measure Theory'],2,11);
+  if public.cbt_practice(array['Measure Theory'],2,30)<>aid or
+    (select deadline-started_at from public.cbt_attempts where id=aid) is distinct from interval '11 minutes'
+    then raise exception 'Practice override changed on resume'; end if;
+  perform public.cbt_sync(aid,0,'{}',true);
   aid:=public.cbt_practice(array['Complex Analysis','Measure Theory','Real Analysis'],30);
+  if (select deadline-started_at from public.cbt_attempts where id=aid) is distinct from interval '90 minutes'
+    then raise exception 'Wrong default timing'; end if;
   paper:=public.cbt_sync(aid);
   if public.cbt_practice_review(aid) is not null or paper::text like '%"solution":%'
     or jsonb_array_length(paper->'items')<>30

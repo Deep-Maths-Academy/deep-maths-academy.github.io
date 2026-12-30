@@ -9,9 +9,51 @@ const add = (parent, tag, text='') => {
 let db, exam, interval, demo, busy=false
 const error = e => $('message').textContent = e.message
 
-$('try').onclick = () => {
-  if(busy) return
-  const end = performance.now()+300000
+function instructions(title,count,start,{test,resume=false}={}){
+  if(busy)return
+  $('message').textContent=''
+  $('home').hidden=true
+  $('instructions').hidden=false
+  $('rules').open=true
+  $('introTitle').textContent=title
+  $('duration').textContent=resume?'Your original timer is still running':
+    count+' questions'+(test?' · '+test.duration_minutes+' minutes · '+test.attempt_limit+' attempts':'')
+  $('timeChoice').hidden=!!test||resume
+  $('minutes').value=3*count
+  $('standard').hidden=!!test?.marking
+  $('customRules').replaceChildren()
+  if(test?.marking){
+    const groups=new Map()
+    test.marking.forEach(({format,positive,negative},i)=>{
+      const rule=format+' · +'+positive+' correct / '+negative+' wrong'
+      if(!groups.has(rule))groups.set(rule,[])
+      groups.get(rule).push(i+1)
+    })
+    for(const [rule,positions] of groups)add($('customRules'),'p',rule+' · Q'+positions.join(', '))
+    add($('customRules'),'p','Skipped questions earn zero.')
+  }
+  $('warning').textContent=test?.valid_until?'Closes '+new Date(test.valid_until).toLocaleString()+'. The deadline cannot extend past closing.':''
+  $('back').onclick=()=>{
+    $('instructions').hidden=true
+    $('home').hidden=false
+    $('message').textContent=''
+    scrollTo(0,0)
+  }
+  $('launch').textContent=resume?'Resume test':test?'Begin or resume':'Begin test'
+  $('launch').onclick=async()=>{
+    if(busy||(!$('timeChoice').hidden&&!$('minutes').reportValidity()))return
+    busy=true
+    $('launch').disabled=$('back').disabled=true
+    try{await start(+$('minutes').value)}
+    catch(e){error(e);$('message').scrollIntoView()}
+    finally{busy=false;$('launch').disabled=$('back').disabled=false}
+  }
+  window.MathJax?.typesetPromise?.([$('rules')])
+  scrollTo(0,0)
+}
+$('try').onclick=()=>instructions('Exam demo',3,startDemo)
+function startDemo(minutes){
+  const end = performance.now()+minutes*60000
   const items = [
     {position:1,format:'MSQ',html:'Which numbers are prime?',options:['2','9','13','21'].map(text=>({text}))},
     {position:2,format:'NAT',html:'Solve 3x + 2 = 17. Enter x.'},
@@ -57,16 +99,11 @@ async function catalog(){
     const card=add($('catalog'),'section')
     add(card,'h2',t.title)
     add(card,'p',t.question_count+' questions · '+t.duration_minutes+' min · '+t.attempt_limit+' attempts')
-    add(card,'p','Choice +4 / −0.5 · NAT +2 / 0 · Blank 0')
-    if(!session) continue
-    const start=add(card,'button','Start or resume')
-    start.onclick=async()=>{
-      if(busy || !confirm('Resume or begin a timed attempt? The timer continues if you leave.')) return
-      busy=true
-      try{show(t.title,await openExam(db,t.id,updated),false)}
-      catch(e){error(e)}
-      finally{busy=false}
-    }
+    add(card,'p',t.marking?'Custom marking · See instructions':'Choice +4 / −0.5 · NAT +2 / 0 · Blank 0')
+    const start=add(card,'button','View instructions')
+    start.onclick=()=>instructions(t.title,t.question_count,async()=>{
+      show(t.title,await openExam(db,t.id,updated),false)
+    },{test:t})
   }
 }
 document.addEventListener('DOMContentLoaded',()=>catalog().catch(e=>{
@@ -105,6 +142,7 @@ function updated(update){
 }
 
 function show(title,session,isDemo){
+  $('instructions').hidden=true
   demo=isDemo
   exam=session
   $('message').textContent=''
@@ -248,10 +286,10 @@ async function builder(session){
     for(const b of $('sizes').children) b.disabled=+b.textContent>max||+b.textContent<selected.size
     const valid=total && count.value && count.validity.valid
     begin.disabled=!resume&&!valid
-    begin.textContent=resume?'Resume practice':session?'Start practice':'Sign in to start'
+    begin.textContent=resume?'Resume practice':session?'View practice instructions':'Sign in to start'
     $('limits').textContent=resume?'Finish your current practice test before creating another.':
       selected.size+' chapters selected · '+total+' available · '+max+' maximum'
-    $('details').textContent=valid?2*count.value+' minutes · Choice +4 / −0.5 · NAT +2 / 0':
+    $('details').textContent=valid?3*count.value+' minutes · Choice +4 / −0.5 · NAT +2 / 0':
       total?'Enter '+count.min+' to '+max+' questions.':'Chapters marked — have no eligible solved questions yet.'
   }
   count.oninput=()=>refresh()
@@ -267,13 +305,10 @@ async function builder(session){
     const chapters=[...selected.keys()]
     sessionStorage.setItem('practiceChoices',JSON.stringify({chapters,count:count.value}))
     if(!session){$('login').elements[0].focus();return}
-    if(busy || !confirm('Start or resume timed practice? The clock continues if you leave.')) return
-    busy=true
-    try{
-      const paper=await openExam(db,resume?{resume:resume.id}:{p_chapters:chapters,p_count:+count.value},updated)
-      show('Chapter practice',paper,false)
-    }catch(e){error(e)}
-    finally{busy=false}
+    instructions('Chapter practice',+count.value,async minutes=>{
+      const params=resume?{resume:resume.id}:{p_chapters:chapters,p_count:+count.value,p_minutes:minutes}
+      show('Chapter practice',await openExam(db,params,updated),false)
+    },{resume:!!resume})
   }
 }
 
