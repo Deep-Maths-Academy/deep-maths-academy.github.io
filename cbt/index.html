@@ -27,10 +27,22 @@ input{accent-color:#172338}img{max-width:100%}
 #message{color:#942911}article{overflow:auto}small{font-weight:bold;letter-spacing:.06em}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="./practice.css">
 <header><a href="../">← Deep Maths Academy</a><span>Testing</span></header>
 <main>
 <div id="home">
-<h1>Test your maths</h1>
+<h1>Build a practice test</h1>
+<p>Choose one or more chapters. Each question includes a worked solution after submission.</p>
+<section id="builder">
+<div class="row"><h2>Chapters</h2><button id="reset">Clear selection</button></div>
+<div id="chapters">Loading chapters…</div>
+<div id="settings">
+<strong id="limits" aria-live="polite"></strong>
+<div class="row"><div>Questions <input id="count" type="number" min="1" max="200" value="10" aria-label="Number of questions"></div>
+<div id="sizes"></div><button id="begin" disabled>Start practice</button></div>
+<div id="details"></div>
+</div></section>
+<div id="account"></div>
 <section id="demo">
 <small>FREE DEMO &nbsp; / &nbsp; NO SIGN-IN</small>
 <h2>Try the exam format</h2>
@@ -51,12 +63,17 @@ input{accent-color:#172338}img{max-width:100%}
 <div id="paper" hidden>
 <h2 id="title"></h2>
 <div class="row" id="bar"><span id="timer"></span><span id="save" role="status"></span><button id="finish">Submit</button></div>
+<div class="layout"><div class="workspace">
+<div class="strip">Mathematics <span id="progress"></span></div>
 <div id="questions"></div>
+<div class="actions"><button id="prev">Previous</button><button id="mark">Mark for Review &amp; Next</button><button id="clear">Clear Response</button><button id="next">Save &amp; Next</button></div>
 </div>
-<section id="result" hidden><h1 id="score"></h1><p id="summary"></p><a href="./">Return to Testing</a></section>
+<aside><strong>Question palette</strong><div id="legend"></div><div id="palette"></div></aside></div>
+</div>
+<section id="result" hidden><h1 id="score"></h1><p id="summary"></p><div id="review"></div><a href="./">Return to Testing</a></section>
 <p id="message" role="alert"></p>
 </main>
-<script type="module" src="./testing.mjs"></script>
+<script type="module" src="./testing.mjs?v=3"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}}</script>
