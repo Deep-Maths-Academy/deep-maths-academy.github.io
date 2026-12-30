@@ -1,6 +1,9 @@
 begin;
 select set_config('request.jwt.claim.sub',gen_random_uuid()::text,true);
 insert into auth.users(id) values(auth.uid());
+select set_config('app.fixture',gen_random_uuid()::text,true);
+insert into public.cbt_tests(id,title,question_count,duration_minutes,published)
+  values(current_setting('app.fixture')::uuid,'Verification fixture',5,15,true);
 set local role authenticated;
 do $$
 declare practice_id uuid; aid uuid; paper jsonb; result jsonb;
@@ -40,7 +43,7 @@ begin
   result:=public.cbt_practice_review(aid);
   if jsonb_array_length(result) is distinct from 30 then raise exception 'Review failed'; end if;
   practice_id:=aid;
-  aid:=public.cbt_start((select id from public.cbt_tests where published and title like 'Free sample exam%' limit 1));
+  aid:=public.cbt_start(current_setting('app.fixture')::uuid);
   if public.cbt_analysis(aid) is not null then raise exception 'Early sample solutions'; end if;
   perform public.cbt_sync(aid,0,'{}',true);
   result:=public.cbt_analysis(aid);

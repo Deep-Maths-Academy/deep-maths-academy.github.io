@@ -6,7 +6,7 @@ const add = (parent, tag, text='') => {
   parent.append(el)
   return el
 }
-let db, exam, interval, demo, busy=false
+let db, exam, interval, busy=false
 const error = e => $('message').textContent = e.message
 
 function instructions(title,count,start,{test,resume=false}={}){
@@ -51,34 +51,6 @@ function instructions(title,count,start,{test,resume=false}={}){
   window.MathJax?.typesetPromise?.([$('rules')])
   scrollTo(0,0)
 }
-$('try').onclick=()=>instructions('Exam demo',3,startDemo)
-function startDemo(minutes){
-  const end = performance.now()+minutes*60000
-  const items = [
-    {position:1,format:'MSQ',html:'Which numbers are prime?',options:['2','9','13','21'].map(text=>({text}))},
-    {position:2,format:'NAT',html:'Solve 3x + 2 = 17. Enter x.'},
-    {position:3,format:'TF',html:'Every continuous function is differentiable.'}
-  ]
-  show('Exam demo', {
-    state:{items}, remaining:()=>Math.max(0,end-performance.now()),
-    answer(i,v){items[i-1].response=Array.isArray(v)?v.join(','):v},
-    submit(){
-      const results=items.map((q,i)=>{
-        const answer=['a,c','5','false'][i]
-        const outcome=!q.response?'Skipped':(i===1?Number(q.response)===5:q.response===answer)?'Correct':'Wrong'
-        const marks=outcome==='Correct'?(i===1?2:4):outcome==='Wrong'&&i!==1?-0.5:0
-        const steps=[
-          'The only positive divisors of 2 are 1 and 2. To test 13, check the primes up to its square root. Neither 2 nor 3 divides 13. The other choices are composite because 9 = 3 × 3 and 21 = 3 × 7.',
-          'Subtract 2 from both sides to obtain 3x = 15. Dividing by 3 gives x = 5.',
-          'The function f(x) = |x| is continuous at every real number. At zero its left derivative is −1 and its right derivative is 1. Since these differ, the derivative does not exist there.'
-        ]
-        return {...q,answer,outcome,marks,solution:{steps:[steps[i]]},exam:'Academy demo',chapter:['Number Theory','Algebra','Real Analysis'][i]}
-      })
-      return {submitted:true,max:10,score:results.reduce((sum,q)=>sum+q.marks,0),results}
-    }
-  },true)
-}
-
 async function catalog(){
   if(!window.supabase) throw Error('Academy exams could not load. Refresh to retry.')
   db=supabase.createClient('https://tyhnphpeodasjfbpnxuc.supabase.co','sb_publishable_FxltF6XBf4_zRHdlW5wBwg_wrAhW_46',
@@ -89,7 +61,7 @@ async function catalog(){
   $('login').hidden=!!session
   $('logout').hidden=!session
   if(!session){
-    $("catalog").textContent="Free sample exam · Mixed mathematics · 5 questions · 10 minutes"
+    $("catalog").textContent="Sign in to see published academy exams."
     return
   }
   const {data,error:failure}=await db.from('cbt_tests').select('*').eq('published',true)
@@ -102,7 +74,7 @@ async function catalog(){
     add(card,'p',t.marking?'Custom marking · See instructions':'Choice +4 / −0.5 · NAT +2 / 0 · Blank 0')
     const start=add(card,'button','View instructions')
     start.onclick=()=>instructions(t.title,t.question_count,async()=>{
-      show(t.title,await openExam(db,t.id,updated),false)
+      show(t.title,await openExam(db,t.id,updated))
     },{test:t})
   }
 }
@@ -131,28 +103,26 @@ function updated(update){
   }
   clearInterval(interval)
   exam.close?.()
-  if(!demo) sessionStorage.removeItem('paper-'+exam.id)
+  sessionStorage.removeItem('paper-'+exam.id)
   $('paper').hidden=true
   $('questions').replaceChildren()
   $('result').hidden=false
   $('score').textContent='Score '+update.score+' / '+update.max
-  if(!$('analysis').hasChildNodes()) analysis(update)
-  $('summary').textContent=demo?'Demo complete.':'Your exam has been submitted.'
+  if(!$('analysis').hasChildNodes()) analysis()
+  $('summary').textContent= 'Your exam has been submitted.'
   scrollTo(0,0)
 }
 
-function show(title,session,isDemo){
+function show(title,session){
   $('instructions').hidden=true
-  demo=isDemo
   exam=session
   $('message').textContent=''
   $('home').hidden=true
   $('title').textContent=title
   if(exam.state.submitted) return updated(exam.state)
   $('paper').hidden=false
-  $('save').textContent=demo?'Demo':'Autosave on'
-  if(!demo) $('try').disabled=true
-  const saved=!demo && JSON.parse(sessionStorage.getItem('paper-'+exam.id)||'null')
+  $('save').textContent= 'Autosave on'
+  const saved=JSON.parse(sessionStorage.getItem('paper-'+exam.id)||'null')
   if(saved){
     for(const n of saved.marked) marked.add(n)
     for(const n of saved.visited) visited.add(n)
@@ -165,8 +135,7 @@ function show(title,session,isDemo){
     $('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
     if(!seconds){
       $('questions').hidden=true
-      if(demo) updated(exam.submit())
-      else $('timer').textContent='Time up'
+      $('timer').textContent='Time up'
     }
   }
   interval=setInterval(tick,500)
@@ -184,14 +153,14 @@ function render(q){
   const card=add($('questions'),'article')
   const number=q.position
   add(card,'small','QUESTION '+number+' / '+exam.state.items.length+' · '+q.format)
-  const scheme=q.positive!=null?'+'+q.positive+' / '+q.negative:demo?(q.format==='NAT'?'+2 / 0':'+4 / −0.5'):'Earlier marking scheme'
+  const scheme=q.positive!=null?'+'+q.positive+' / '+q.negative:'Earlier marking scheme'
   add(card,'strong',scheme)
   const options=promptOptions(card,q)
   function save(v){
     try{
       exam.answer(number,v)
       palette()
-      if(!demo) $('save').textContent='Saving…'
+      $('save').textContent='Saving…'
     }catch(e){error(e)}
   }
   const fields=[]
@@ -307,7 +276,7 @@ async function builder(session){
     if(!session){$('login').elements[0].focus();return}
     instructions('Chapter practice',+count.value,async minutes=>{
       const params=resume?{resume:resume.id}:{p_chapters:chapters,p_count:+count.value,p_minutes:minutes}
-      show('Chapter practice',await openExam(db,params,updated),false)
+      show('Chapter practice',await openExam(db,params,updated))
     },{resume:!!resume})
   }
 }
@@ -356,7 +325,7 @@ function navigate(i){
   current=i
   const q=items[i]
   visited.add(q.position)
-  if(!demo) sessionStorage.setItem('paper-'+exam.id,JSON.stringify({
+  sessionStorage.setItem('paper-'+exam.id,JSON.stringify({
     current,marked:[...marked],visited:[...visited]
   }))
   $('progress').textContent=i+1+' / '+items.length
@@ -433,13 +402,13 @@ function stats(rows){
     rate:correct/rows.length,marks:rows.reduce((n,q)=>n+q.marks,0)}
 }
 
-async function analysis(update){
+async function analysis(){
   const root=$('analysis')
   root.textContent='Loading analysis…'
-  const rows=update.results || (await db.rpc('cbt_analysis',{p_attempt:exam.id})).data
+  const rows=(await db.rpc('cbt_analysis',{p_attempt:exam.id})).data
   if(!rows?.length){
     root.textContent='Analysis unavailable. '
-    add(root,'button','Retry').onclick=()=>analysis(update)
+    add(root,'button','Retry').onclick=()=>analysis()
     return
   }
   root.replaceChildren()

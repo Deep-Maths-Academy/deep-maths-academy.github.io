@@ -59,7 +59,7 @@ If a question is removed, deactivated or changes format, update the paper before
 students start it. Existing attempts retain their question and marking snapshots.
 Publishing lists a paper for all signed-in students, with the configured validity
 window, attempts and fixed duration. Saving as draft unpublishes a live paper.
-Student practice and demo durations accept 1–600 minutes before starting.
+Student practice durations accept 1–600 minutes before starting.
 
 Run test.mjs with PGlite for the isolated mixed-paper and scoring tests. The
 rollback script verify-practice.sql additionally checks student denial and timing.
