@@ -109,7 +109,7 @@ function updated(update){
   $('questions').replaceChildren()
   $('result').hidden=false
   $('score').textContent='Score '+update.score+' / '+update.max
-  if(!$('analysis').hasChildNodes()) analysis()
+  if(!$('analysis').hasChildNodes()) analysis(update.max)
   $('summary').textContent= 'Your exam has been submitted.'
   scrollTo(0,0)
 }
@@ -411,13 +411,13 @@ function stats(rows){
     rate:correct/rows.length,marks:rows.reduce((n,q)=>n+q.marks,0)}
 }
 
-async function analysis(){
+async function analysis(maxScore){
   const root=$('analysis')
   root.textContent='Loading analysis…'
   const rows=(await db.rpc('cbt_analysis',{p_attempt:exam.id})).data
   if(!rows?.length){
     root.textContent='Analysis unavailable. '
-    add(root,'button','Retry').onclick=()=>analysis()
+    add(root,'button','Retry').onclick=()=>analysis(maxScore)
     return
   }
   root.replaceChildren()
@@ -495,7 +495,7 @@ async function analysis(){
     download.textContent='Preparing PDF…'
     try{
       if(!paper.children.length){
-        $('meta').textContent=$('title').textContent+' · '+rows.length+' questions · '+update.max+' marks'
+        $('meta').textContent=$('title').textContent+' · '+rows.length+' questions · '+maxScore+' marks'
         for(const q of rows) questionCopy(add(paper,'article'),q)
         appendSolutions(paper,rows.filter(q=>q.html!=null))
       }

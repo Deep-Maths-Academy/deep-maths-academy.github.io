@@ -13,6 +13,10 @@ with sync_playwright() as p:
     def serve(route):
         path = route.request.url.split('?')[0].split('/')[-1]
         data = {'cbt_attempts':[{'id':'test'}],'cbt_tests':[],'cbt_chapters':[]}
+        if path == 'cbt_analysis':
+            data[path] = [dict(position=i,format='TF',html='Question '+str(i),chapter='Algebra',
+                               exam='NBHM',year=2025,outcome='Skipped',marks=0,answer='true',
+                               solution={'steps':['Explanation '+str(i)]}) for i in range(1,6)]
         if path == 'cbt_sync':
             submit = route.request.post_data_json.get('p_submit',False)
             if submit:
@@ -40,3 +44,13 @@ with sync_playwright() as p:
     page.wait_for_selector('#result')
     assert len(submissions)==1
     print('Final question passed')
+    page.evaluate('() => { window.print = () => { window.printed = true } }')
+    page.click('#download')
+    page.wait_for_function("window.printed || document.querySelector('#message').textContent")
+    assert page.evaluate('!!window.printed'),page.inner_text('#message')
+    assert '20 marks' in page.text_content('#meta')
+    assert page.locator('.keyGrid div').count()==5
+    assert page.locator('.worked').count()==5
+    assert 'Explanation 5' in page.text_content('#printItems')
+    assert page.pdf(prefer_css_page_size=True).startswith(b'%PDF')
+    print('Solution PDF passed')
