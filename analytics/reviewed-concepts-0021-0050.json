@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "method": "Manual semantic review of question statements; not a verified solution key.",
+  "records": [
+    {
+      "id": 21,
+      "primary": "Separation axioms",
+      "supporting": [
+        "Compact Hausdorff normality",
+        "Second countability",
+        "Finite product topology"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 22,
+      "primary": "Second countability",
+      "supporting": [
+        "Separability"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 23,
+      "primary": "Compact subsets of Hausdorff spaces",
+      "supporting": [
+        "Closed sets"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 24,
+      "primary": "Product compactness",
+      "supporting": [
+        "Continuous projections"
+      ],
+      "status": "reviewed",
+      "confidence": "medium"
+    },
+    {
+      "id": 25,
+      "primary": "Second countability",
+      "supporting": [
+        "First countability",
+        "Connected subsets of the real line"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 26,
+      "primary": "Homeomorphisms",
+      "supporting": [
+        "Topological invariants",
+        "Graphs of continuous functions",
+        "Connectedness"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 27,
+      "primary": "Convergence in topological spaces",
+      "supporting": [
+        "Cofinite topology",
+        "Discrete topology",
+        "Nonunique limits"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 28,
+      "primary": "Closed sets",
+      "supporting": [
+        "Discrete topology",
+        "Weierstrass approximation theorem",
+        "Uniform convergence"
+      ],
+      "status": "reviewed",
+      "confidence": "medium"
+    },
+    {
+      "id": 29,
+      "primary": "Order properties of real numbers",
+      "supporting": [
+        "Monotonicity of squaring"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 30,
+      "primary": "Archimedean property",
+      "supporting": [
+        "Countable intersections of open sets"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 31,
+      "primary": "Closure",
+      "supporting": [
+        "Limit points",
+        "Closed sets"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 32,
+      "primary": "Heine–Borel theorem",
+      "supporting": [
+        "Compactness",
+        "Boundedness"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 33,
+      "primary": "Compactness preservation",
+      "supporting": [
+        "Continuous images"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 34,
+      "primary": "Hausdorff property",
+      "supporting": [
+        "Separation axioms"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 35,
+      "primary": "Homeomorphisms of finite spaces",
+      "supporting": [
+        "Permutations",
+        "Finite topologies"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 36,
+      "primary": "Proper maps",
+      "supporting": [
+        "Polynomial growth",
+        "Compact preimages",
+        "Local homeomorphisms",
+        "Connectedness"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 37,
+      "primary": "Dense subsets",
+      "supporting": [
+        "Subspace topology",
+        "Countability",
+        "Total disconnectedness"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 38,
+      "primary": "Connected components",
+      "supporting": [
+        "Graphs of continuous functions",
+        "Continuous roots"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 39,
+      "primary": "Connected components of open subsets of the real line",
+      "supporting": [
+        "Polynomial zeros",
+        "Polynomial growth"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 40,
+      "primary": "Isometries of the real line",
+      "supporting": [
+        "Extension by completeness",
+        "Reflections and translations"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 41,
+      "primary": "Dense open sets",
+      "supporting": [
+        "Countable subadditivity of measure",
+        "Density of rationals"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 42,
+      "primary": "Topologist’s sine curve",
+      "supporting": [
+        "Connectedness",
+        "Path connectedness",
+        "Closure of connected sets"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 43,
+      "primary": "Isolated points",
+      "supporting": [
+        "Second countability",
+        "Limit points"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 44,
+      "primary": "Connected components of open subsets of the real line",
+      "supporting": [
+        "Countability",
+        "Density of rationals"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 45,
+      "primary": "Dense subsets",
+      "supporting": [
+        "Rational cosets",
+        "Disjoint sets"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 46,
+      "primary": "Continuous surjections",
+      "supporting": [
+        "Space-filling curves",
+        "Path connectedness",
+        "Graphs of continuous functions"
+      ],
+      "status": "reviewed",
+      "confidence": "medium"
+    },
+    {
+      "id": 47,
+      "primary": "Heine–Borel theorem",
+      "supporting": [
+        "Quadratic forms",
+        "Definiteness",
+        "Empty set compactness"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 48,
+      "primary": "Connected components of matrix spaces",
+      "supporting": [
+        "Rank-one matrices",
+        "Diagonalizability",
+        "Sphere minus great circle",
+        "Compactness"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 49,
+      "primary": "Connectedness of quadratic surfaces",
+      "supporting": [
+        "Path connectedness",
+        "Quadratic forms"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 50,
+      "primary": "Proper maps",
+      "supporting": [
+        "Positive definite quadratic forms",
+        "Coercivity",
+        "Heine–Borel theorem"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    }
+  ],
+  "reviewNotes": [
+    {
+      "id": 24,
+      "note": "Product compactness converse requires nonempty factors."
+    },
+    {
+      "id": 28,
+      "note": "Ambient space for discrete metric option is not explicit."
+    },
+    {
+      "id": 29,
+      "note": "Potential chapter mismatch: elementary real-number order."
+    }
+  ]
+}

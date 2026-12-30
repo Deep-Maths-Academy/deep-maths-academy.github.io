@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "method": "Manual semantic review of question statements; not a verified solution key. First tag is primary; remaining tags are supporting or tested concepts.",
+  "records": [
+    {
+      "id": 1,
+      "primary": "Continuity and compactness",
+      "supporting": [
+        "Compactness preservation",
+        "Cauchy sequence preservation"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 2,
+      "primary": "Separability",
+      "supporting": [
+        "Dense subsets",
+        "Uncountable separated sets"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 3,
+      "primary": "Cofinite topology",
+      "supporting": [
+        "Hausdorff property",
+        "Compactness",
+        "Connectedness"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 4,
+      "primary": "Finite topologies",
+      "supporting": [
+        "Counting topologies"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 5,
+      "primary": "Compact-to-Hausdorff homeomorphism theorem",
+      "supporting": [
+        "Continuous bijections"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 6,
+      "primary": "Connected components",
+      "supporting": [
+        "Boundedness",
+        "Heine–Borel theorem"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 7,
+      "primary": "Open and closed sets",
+      "supporting": [
+        "Finite topologies",
+        "Clopen sets"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 8,
+      "primary": "Connectedness",
+      "supporting": [
+        "Polynomial discriminant",
+        "Continuous images"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 9,
+      "primary": "Compactness in function spaces",
+      "supporting": [
+        "Arzelà–Ascoli theorem",
+        "Equicontinuity",
+        "Uniform boundedness"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 10,
+      "primary": "Continuous bijections on intervals",
+      "supporting": [
+        "Strict monotonicity",
+        "Intermediate value theorem"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 11,
+      "primary": "Intersections of graphs",
+      "supporting": [
+        "Zeros of continuous functions"
+      ],
+      "status": "reviewed",
+      "confidence": "medium"
+    },
+    {
+      "id": 12,
+      "primary": "Connected components of matrix spaces",
+      "supporting": [
+        "Orthogonal group",
+        "Positive definite square root"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 13,
+      "primary": "Ultrametric spaces",
+      "supporting": [
+        "Strong triangle inequality",
+        "Metric balls"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 14,
+      "primary": "Tube lemma",
+      "supporting": [
+        "Product topology",
+        "Compactness"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 15,
+      "primary": "Tychonoff theorem",
+      "supporting": [
+        "Product topology",
+        "Product connectedness",
+        "Hausdorff property",
+        "Metrizability"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 16,
+      "primary": "Separation axioms",
+      "supporting": [
+        "Comparison of topologies",
+        "Cofinite topology"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 17,
+      "primary": "Cantor set",
+      "supporting": [
+        "Total disconnectedness",
+        "Separability",
+        "Closure of connected sets"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 18,
+      "primary": "Hereditary topological properties",
+      "supporting": [
+        "Separation axioms",
+        "Closed subsets of compact spaces"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 19,
+      "primary": "Cantor set",
+      "supporting": [
+        "Total disconnectedness",
+        "Separability",
+        "Closure of connected sets"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    },
+    {
+      "id": 20,
+      "primary": "Compactness in metric spaces",
+      "supporting": [
+        "Sequential compactness",
+        "Countable compactness",
+        "Connectedness"
+      ],
+      "status": "reviewed",
+      "confidence": "high"
+    }
+  ],
+  "possibleDuplicates": [
+    [
+      17,
+      19
+    ]
+  ]
+}

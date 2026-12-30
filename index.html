@@ -6,7 +6,7 @@
 
   <!-- PRIMARY SEO META TAGS -->
   <title>Deep Maths Academy | Higher Mathematics PYQs, Practice & Notes</title>
-  <meta name="description" content="Deep Maths Academy — Learn Deep • Think Deep • Prove Deep. Founded by Deep Mandal (M.Sc. Mathematics, IIT Gandhinagar). Previous Year Question Papers (PYQs), Chapter-Wise Practice, Exam Updates, Lecture Notes, and Solution PDFs for IIT JAM, CSIR NET, GATE, TIFR GS, NBHM, ISI, CMI, and CUET PG." />
+  <meta name="description" content="Deep Maths Academy — Learn Deep • Think Deep • Prove Deep. Founded by Deep Mandal (M.Sc. Mathematics, IIT Gandhinagar). Previous Year Question Papers (PYQs), Chapter-Wise Practice, Lecture Notes, and PYQ Solutions for IIT JAM, CSIR NET, GATE, TIFR GS, NBHM, ISI, CMI, and CUET PG." />
   <meta name="keywords" content="Deep Maths Academy, Deep Mandal, IIT JAM Mathematics PYQ, CSIR NET Mathematical Sciences PYQ, GATE Mathematics, TIFR GS Mathematics, NBHM, ISI M.Math, CMI, CUET PG, Higher Mathematics" />
   <meta name="author" content="Deep Mandal" />
   <meta name="robots" content="index, follow" />
@@ -277,7 +277,7 @@
           Most Asked Concepts
         </button>
         <button type="button" data-tab-btn="solution-pdfs" onclick="switchTab('solution-pdfs')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
-          Solution PDF
+          Solution PDFs
         </button>
         <button type="button" data-tab-btn="founder" onclick="switchTab('founder')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
           Founder &amp; CV
@@ -304,7 +304,6 @@
       <div id="lecture-notes-container"></div>
     </section>
 
-    <!-- TAB 2: UPDATES -->
     <section id="tab-updates" class="tab-panel hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
@@ -318,22 +317,14 @@
           <option value="Result Awaited">Result Awaited</option>
         </select>
       </div>
-
-      <!-- Sub-tabs inside Updates -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" data-update-cat="All" onclick="setUpdateCategory('All')" class="update-cat-btn px-4 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950">
-          All Updates
-        </button>
-        <button type="button" data-update-cat="exam" onclick="setUpdateCategory('exam')" class="update-cat-btn px-4 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold-500/50">
-          Exam Notifications
-        </button>
-        <button type="button" data-update-cat="phd" onclick="setUpdateCategory('phd')" class="update-cat-btn px-4 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold-500/50">
-          PhD Admission Updates
-        </button>
+        <button type="button" data-update-cat="All" onclick="setUpdateCategory('All')" class="update-cat-btn px-4 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950">All Updates</button>
+        <button type="button" data-update-cat="exam" onclick="setUpdateCategory('exam')" class="update-cat-btn px-4 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold-500/50">Exam Notifications</button>
+        <button type="button" data-update-cat="phd" onclick="setUpdateCategory('phd')" class="update-cat-btn px-4 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold-500/50">PhD Admission Updates</button>
       </div>
-
       <div id="updates-container" class="space-y-4"></div>
     </section>
+
 
     <!-- TAB 3: PREVIOUS YEAR QUESTIONS -->
     <section id="tab-pyqs" class="tab-panel space-y-6">
@@ -462,11 +453,10 @@
       <div id="practice-questions-container" class="space-y-4"></div>
     </section>
 
-    <!-- TAB 5: SOLUTION PDF -->
     <section id="tab-solution-pdfs" class="tab-panel hidden space-y-6">
       <div>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-900 dark:text-white">Solution PDFs</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Downloadable LaTeX &amp; annotated solution PDFs uploaded after solutions are published.</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Downloadable solutions for previous-year question papers.</p>
       </div>
       <div id="solution-pdfs-container"></div>
     </section>
@@ -720,12 +710,74 @@
       `;
     }
 
+    function setUpdateCategory(category) {
+      activeUpdateCategory = category;
+      document.querySelectorAll(".update-cat-btn").forEach(button => {
+        const isActive = button.dataset.updateCat === category;
+        button.className = isActive
+          ? "update-cat-btn px-4 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950"
+          : "update-cat-btn px-4 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold-500/50";
+      });
+      renderUpdates();
+    }
+
+    function renderUpdates() {
+      const status = document.getElementById("updates-status-filter").value;
+      const updates = (typeof EXAM_UPDATES !== "undefined" ? EXAM_UPDATES : []).filter(update =>
+        (status === "All" || update.status === status) &&
+        (activeUpdateCategory === "All" || (update.category || "exam") === activeUpdateCategory)
+      );
+      const container = document.getElementById("updates-container");
+
+      if (!updates.length) {
+        container.innerHTML = renderEmptyState("No Updates Found", "Check back soon for new exam or PhD admission notifications.");
+        return;
+      }
+
+      container.innerHTML = updates.map(update => {
+        const badgeClass = update.status === "Active"
+          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
+          : update.status === "Result Awaited"
+            ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30"
+            : "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30";
+        const officialUrl = update.officialUrl && update.officialUrl !== "#" ? pdfLink(update.officialUrl) : "";
+
+        return `
+          <article class="p-6 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-mono text-gold-700 dark:text-gold-400 font-semibold">${esc(update.tag)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${badgeClass}">${esc(update.status)}</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-obsidian-900 dark:text-white">${esc(update.exam)}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5">${esc(update.summary)}</p>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              ${(Array.isArray(update.dates) ? update.dates : []).map(date => `<li class="text-xs font-mono px-2.5 py-1 rounded-lg bg-ivory-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">${esc(date)}</li>`).join("")}
+            </ul>
+            <details class="mt-4 group">
+              <summary class="cursor-pointer text-xs font-semibold text-gold-700 dark:text-gold-400 hover:underline select-none">View Detailed Notification &amp; Pattern</summary>
+              <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-2">
+                <p>${esc(update.details)}</p>
+                ${officialUrl ? `<a href="${esc(officialUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-obsidian-900 dark:text-gold-300 underline">Visit Official Website &rarr;</a>` : ""}
+              </div>
+            </details>
+          </article>
+        `;
+      }).join("");
+    }
+
     /* ---------------------- PYQs ---------------------- */
+let docRows=null;
+function pdfLink(raw){try{const u=new URL(raw,location.href);return u.protocol==='https:'?u.href:''}catch{return ''}}
+function drivePreview(raw){try{const u=new URL(raw);if(u.hostname!=='drive.google.com')return '';const id=u.pathname.match(/^\/file\/d\/([\w-]+)/)?.[1]||u.searchParams.get('id');if(!id||! /^[\w-]+$/.test(id))return '';const p=new URL('https://drive.google.com/file/d/'+id+'/preview');if(u.searchParams.has('resourcekey'))p.searchParams.set('resourcekey',u.searchParams.get('resourcekey'));return p.href}catch{return ''}}
+function pdfActions(raw,label){const url=pdfLink(raw);if(!url)return '';const preview=drivePreview(url);return '<a class="inline-flex px-3 py-2 text-sm font-semibold underline" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'+(preview?'<button type="button" class="px-3 py-2 text-sm underline" data-pdf-preview="'+esc(preview)+'" data-pdf-original="'+esc(url)+'">Preview</button>':'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pdf-preview]');if(!b)return;const d=document.getElementById('pdf-dialog');document.getElementById('pdf-frame').src=b.dataset.pdfPreview;document.getElementById('pdf-original').href=b.dataset.pdfOriginal;d.showModal()});
+async function loadDocuments(){try{let rows=[];for(let last=0;;){const res=await fetch('https://tyhnphpeodasjfbpnxuc.supabase.co/rest/v1/cms_documents?select=*&published=eq.true&order=id.asc&limit=200&id=gt.'+last,{headers:{apikey:'sb_publishable_FxltF6XBf4_zRHdlW5wBwg_wrAhW_46'},cache:'no-store'});if(!res.ok)throw Error('Document fetch failed');const b=await res.json();rows.push(...b);if(b.length<200)break;last=b.at(-1).id}docRows=rows;const sel=document.getElementById('pyq-exam-select');const old=sel.value;sel.replaceChildren(new Option('All Examinations','All'));for(const x of [...new Set(rows.filter(x=>x.kind==='paper').map(x=>x.category))])sel.add(new Option(x,x));if([...sel.options].some(x=>x.value===old))sel.value=old;renderPYQs();renderLectureNotes();renderSolutionPdfs()}catch(e){console.warn(e)}}
+
     function renderPYQs() {
       const selectedExam = document.getElementById("pyq-exam-select").value;
       const query = (document.getElementById("pyq-search").value || "").toLowerCase();
 
-      const filtered = (typeof PYQ_PAPERS !== "undefined" ? PYQ_PAPERS : []).filter(p => {
+      const filtered = (docRows===null?(typeof PYQ_PAPERS !== "undefined" ? PYQ_PAPERS : []):docRows.filter(x=>x.kind==="paper").map(x=>({exam:x.category,year:x.year,title:x.title,paperPdfUrl:x.pdf_url,solutionPdfUrl:x.solution_url}))).filter(p => {
         const matchExam = selectedExam === "All" || p.exam === selectedExam;
         const matchQuery = p.title.toLowerCase().includes(query) || p.exam.toLowerCase().includes(query) || p.year.toLowerCase().includes(query);
         return matchExam && matchQuery;
@@ -741,19 +793,17 @@
         <tr class="hover:bg-ivory-50 dark:hover:bg-obsidian-900/50 transition-colors">
           <td class="py-4 px-5">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-gold-500/15 text-gold-700 dark:text-gold-300">${p.exam}</span>
-              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">${p.year}</span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-gold-500/15 text-gold-700 dark:text-gold-300">${esc(p.exam)}</span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">${esc(p.year)}</span>
             </div>
-            <div class="font-medium text-obsidian-900 dark:text-white mt-1">${p.title}</div>
+            <div class="font-medium text-obsidian-900 dark:text-white mt-1">${esc(p.title)}</div>
           </td>
           <td class="py-4 px-5">
-            <a href="${p.paperPdfUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950 hover:opacity-90 transition-opacity">
-              Open PDF &rarr;
-            </a>
+            ${pdfActions(p.paperPdfUrl,"Open PDF")}
           </td>
           <td class="py-4 px-5">
             ${p.solutionPdfUrl
-              ? `<a href="${p.solutionPdfUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gold-500/50 text-gold-700 dark:text-gold-300 hover:bg-gold-500/10 transition-colors">Solution PDF &rarr;</a>`
+              ? pdfActions(p.solutionPdfUrl,"Solution PDF")
               : `<span class="text-xs font-mono text-slate-400 dark:text-slate-500">Coming Soon</span>`
             }
           </td>
@@ -816,6 +866,7 @@
       const summary = document.getElementById("practice-summary");
       const printMeta = document.getElementById("print-paper-meta");
 
+      if (!practiceOrder.length && cmsRows !== null) { summary.textContent = "No published questions."; container.innerHTML = renderEmptyState("No Published Questions","Check again later."); return; }
       if (!practiceOrder.length) {
         summary.textContent = "Database not loaded yet.";
         container.innerHTML = renderEmptyState(
@@ -853,12 +904,12 @@
         console.warn("Solutions unavailable. Showing questions only.", error);
       }
       const solutions = shown.map(q => matchedSolution(q, solutionBank));
-      if (!solutionBank) {
+      if (!solutionBank && cmsRows === null) {
         summary.textContent += " | Solutions failed to load. Refresh the page to try again.";
       } else {
         summary.textContent += " | Solutions available: " + solutions.filter(Boolean).length + " of " + shown.length;
       }
-      if(cmsState==="offline") summary.textContent += " | Offline backup: recent edits may not appear.";
+      if(cmsState==="offline") summary.textContent += " | Offline backup: recent edits may not appear."; else if(cmsState==="loading") summary.textContent += " | Loading latest database…";
       const key = solutions.every(x=>x?.answer) ? `
         <section class="print-only hidden practice-card">
           <h2 class="font-bold mb-2">Answer key</h2>
@@ -899,73 +950,10 @@
       window.print();
     }
 
-    /* ---------------------- UPDATES ---------------------- */
-    function setUpdateCategory(cat) {
-      activeUpdateCategory = cat;
-      document.querySelectorAll(".update-cat-btn").forEach(btn => {
-        const isActive = btn.dataset.updateCat === cat;
-        btn.className = isActive
-          ? "update-cat-btn px-4 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950"
-          : "update-cat-btn px-4 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all bg-white dark:bg-obsidian-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-gold-500/50";
-      });
-      renderUpdates();
-    }
-
-    function renderUpdates() {
-      const status = document.getElementById("updates-status-filter").value;
-      const filtered = (typeof EXAM_UPDATES !== "undefined" ? EXAM_UPDATES : []).filter(u => {
-        const matchStatus = status === "All" || u.status === status;
-        const matchCat = activeUpdateCategory === "All" || (u.category || "exam") === activeUpdateCategory;
-        return matchStatus && matchCat;
-      });
-      const container = document.getElementById("updates-container");
-
-      if (!filtered.length) {
-        container.innerHTML = renderEmptyState("No Updates Found", "Check back soon for new exam or PhD admission notifications.");
-        return;
-      }
-
-      container.innerHTML = filtered.map(u => {
-        const badgeCls = u.status === "Active"
-          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
-          : u.status === "Result Awaited"
-          ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30"
-          : "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30";
-
-        return `
-          <article class="p-6 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-mono text-gold-700 dark:text-gold-400 font-semibold">${u.tag}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${badgeCls}">${u.status}</span>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-obsidian-900 dark:text-white">${u.exam}</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5">${u.summary}</p>
-
-            <ul class="mt-3 flex flex-wrap gap-2">
-              ${u.dates.map(d => `<li class="text-xs font-mono px-2.5 py-1 rounded-lg bg-ivory-100 dark:bg-obsidian-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">${d}</li>`).join("")}
-            </ul>
-
-            <details class="mt-4 group">
-              <summary class="cursor-pointer text-xs font-semibold text-gold-700 dark:text-gold-400 hover:underline select-none">
-                View Detailed Notification &amp; Pattern
-              </summary>
-              <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-2">
-                <p>${u.details}</p>
-                ${u.officialUrl && u.officialUrl !== "#"
-                  ? `<a href="${u.officialUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-obsidian-900 dark:text-gold-300 underline">Visit Official Website &rarr;</a>`
-                  : ""
-                }
-              </div>
-            </details>
-          </article>
-        `;
-      }).join("");
-    }
-
-    /* ---------------------- LECTURE NOTES & SOLUTION PDFs ---------------------- */
+    /* ---------------------- LECTURE NOTES ---------------------- */
     function renderLectureNotes() {
       const container = document.getElementById("lecture-notes-container");
-      const notesList = typeof LECTURE_NOTES !== "undefined" ? LECTURE_NOTES : [];
+      const notesList = docRows===null?(typeof LECTURE_NOTES !== "undefined" ? LECTURE_NOTES : []):docRows.filter(x=>x.kind==="note").map(x=>({subject:x.category,title:x.title,meta:x.description,pdfUrl:x.pdf_url}));
       if (!notesList.length) {
         container.innerHTML = renderEmptyState("No Lecture Notes Uploaded Yet", "Subject-wise LaTeX and PDF lecture notes will appear here soon.");
         return;
@@ -975,11 +963,11 @@
           ${notesList.map(n => `
             <div class="p-5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
               <div>
-                <div class="text-xs font-mono text-gold-700 dark:text-gold-400">${n.subject}</div>
-                <h3 class="font-serif font-bold text-lg mt-1">${n.title}</h3>
-                <div class="text-xs text-slate-500 mt-1">${n.meta || ""}</div>
+                <div class="text-xs font-mono text-gold-700 dark:text-gold-400">${esc(n.subject)}</div>
+                <h3 class="font-serif font-bold text-lg mt-1">${esc(n.title)}</h3>
+                <div class="text-xs text-slate-500 mt-1">${esc(n.meta || "")}</div>
               </div>
-              <a href="${n.pdfUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950">Open PDF &rarr;</a>
+              ${pdfActions(n.pdfUrl,"Open PDF")}
             </div>
           `).join("")}
         </div>
@@ -988,27 +976,33 @@
 
     function renderSolutionPdfs() {
       const container = document.getElementById("solution-pdfs-container");
-      const pyqs = typeof PYQ_PAPERS !== "undefined" ? PYQ_PAPERS : [];
-      const extra = typeof EXTRA_SOLUTION_PDFS !== "undefined" ? EXTRA_SOLUTION_PDFS : [];
-      const allSolPdfs = [
-        ...pyqs.filter(p => p.solutionPdfUrl),
-        ...extra
+      const staticPdfs = [
+        ...(typeof PYQ_PAPERS !== "undefined" ? PYQ_PAPERS : []).filter(paper => paper.solutionPdfUrl),
+        ...(typeof EXTRA_SOLUTION_PDFS !== "undefined" ? EXTRA_SOLUTION_PDFS : [])
       ];
+      const solutionPdfs = docRows === null
+        ? staticPdfs
+        : docRows.filter(item => item.kind === "paper" && item.solution_url).map(item => ({
+          exam: item.category,
+          year: item.year,
+          title: item.title,
+          solutionPdfUrl: item.solution_url
+        }));
 
-      if (!allSolPdfs.length) {
+      if (!solutionPdfs.length) {
         container.innerHTML = renderEmptyState("Solution PDFs Coming Soon", "Downloadable solution PDFs will be uploaded here after solutions are ready.");
         return;
       }
 
       container.innerHTML = `
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          ${allSolPdfs.map(s => `
+          ${solutionPdfs.map(solution => `
             <div class="p-5 rounded-2xl bg-white dark:bg-obsidian-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
               <div>
-                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-gold-500/15 text-gold-700 dark:text-gold-300">${s.exam} ${s.year || ""}</span>
-                <h3 class="font-serif font-bold text-base mt-2">${s.title}</h3>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-gold-500/15 text-gold-700 dark:text-gold-300">${esc(solution.exam)} ${esc(solution.year || "")}</span>
+                <h3 class="font-serif font-bold text-base mt-2">${esc(solution.title)}</h3>
               </div>
-              <a href="${s.solutionPdfUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-obsidian-900 dark:bg-gold-500 text-white dark:text-obsidian-950">Open Solution PDF &rarr;</a>
+              ${pdfActions(solution.solutionPdfUrl, "Open Solution PDF")}
             </div>
           `).join("")}
         </div>
@@ -1026,6 +1020,7 @@
       const validTabs = ["lecture-notes", "updates", "pyqs", "practice", "concepts", "solution-pdfs", "founder"];
       switchTab(validTabs.includes(initialHash) ? initialHash : "pyqs");
       loadCmsPractice();
+      loadDocuments();
     });
 
     // Ensure KaTeX renders cleanly after deferred scripts finish loading
@@ -1036,5 +1031,5 @@
       }
     });
   </script>
-</body>
+<dialog id="pdf-dialog" style="width:min(96vw,1100px);height:90vh;padding:12px;background:white;color:#17243a;border-radius:12px"><form method="dialog" style="display:flex;justify-content:space-between"><a id="pdf-original" target="_blank" rel="noopener noreferrer">Open in Drive</a><button onclick="document.getElementById('pdf-frame').src='about:blank'">Close preview ×</button></form><iframe id="pdf-frame" title="PDF preview" style="width:100%;height:calc(100% - 40px);border:0"></iframe></dialog></body>
 </html>
