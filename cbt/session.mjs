@@ -6,7 +6,9 @@ export async function openExam(db, test, onChange = () => {}) {
     return data
   }
 
-  const id = await rpc('cbt_start', {p_test: test})
+  const id = typeof test === 'object'
+    ? test.resume || await rpc('cbt_practice', test)
+    : await rpc('cbt_start', {p_test: test})
   const state = await rpc('cbt_sync', {p_attempt: id})
   const remaining = () => Math.max(0, end - performance.now())
   let end = performance.now() + (Date.parse(state.deadline) - Date.parse(state.now))

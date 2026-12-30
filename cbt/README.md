@@ -25,3 +25,16 @@ MSQ compares exact sets (A–D or 1–4), NAT compares exact signed decimals, TF
 Run the isolated PostgreSQL fixture from the repository root with
 `npm install --no-save --package-lock=false @electric-sql/pglite@0.6.4 && node cbt/test.mjs`.
 It substitutes auth and the Phase 1 schema, including a representative public pool row. It does not test hosted PostgREST or multi-connection contention.
+
+## Chapter practice
+
+Apply practice.sql after engine.sql. A null test_id denotes a student-built paper.
+Public chapter counts use the same solved view as selection. A matching legacy
+solution, CMS solution text or solution image is required. Use 1–200 questions
+and at least one per chosen chapter. Each item earns one point and allows two
+minutes. One unfinished custom paper per student can be resumed. Review marks
+and navigation persist within the browser tab. Responses persist in Supabase.
+The review RPC returns only the owner's submitted public practice snapshots.
+
+verify-practice.sql exercises selection and review inside a rolled-back transaction
+with the current academy chapter names. Run with a privileged test connection.
