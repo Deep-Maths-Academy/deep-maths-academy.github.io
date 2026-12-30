@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+  <script>
+    // Handle student auth returns when Supabase falls back to the site root.
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1))
+      if ((params.has('access_token') && params.has('refresh_token')) ||
+          (params.has('error') && params.has('error_description'))) {
+        location.replace('/cbt/' + location.hash)
+      }
+    })()
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 

@@ -1,4 +1,4 @@
-import {studentAccount,authUnavailable} from './auth.mjs'
+import {studentAccount,authUnavailable} from './auth.mjs?v=2'
 import {openExam} from './session.mjs?v=3'
 const $ = id => document.getElementById(id)
 const add = (parent, tag, text='') => {
@@ -87,9 +87,14 @@ async function catalog(session){
 async function connect(){
   const callback=new URLSearchParams(location.hash.slice(1))
   if(!window.supabase)throw Error('Student sign-in could not load. Please open this page in Chrome or Safari and reload.')
-  db=supabase.createClient('https://tyhnphpeodasjfbpnxuc.supabase.co','sb_publishable_FxltF6XBf4_zRHdlW5wBwg_wrAhW_46',
+  const project='https://tyhnphpeodasjfbpnxuc.supabase.co'
+  const apiKey='sb_publishable_FxltF6XBf4_zRHdlW5wBwg_wrAhW_46'
+  db=supabase.createClient(project,apiKey,
     {auth:{storageKey:'dma-student'}})
-  await studentAccount(db,callback,ready)
+  await studentAccount(db,callback,ready,async()=>{
+    const response=await fetch(project+'/auth/v1/settings',{headers:{apikey:apiKey},cache:'no-store'})
+    return response.ok && (await response.json()).external?.google===true
+  })
 }
 connect().catch(authUnavailable)
 
