@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing | Deep Maths Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f3;color:#182033;font:16px/1.6 system-ui}
+main,header{width:min(760px,92%);margin:auto}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid #dadbdc}
+h1,h2{font-family:Georgia,serif;line-height:1.15;margin:12px 0}
+h1{font-size:clamp(32px,6vw,48px);margin-top:34px}
+section,article{background:white;border:1px solid #dedede;padding:clamp(16px,4vw,32px);border-radius:18px;margin:18px 0}
+#demo{background:#162239;color:white;border:none}
+button,input{font:inherit;border:1px solid #bbc2ca;padding:10px 14px;border-radius:10px;max-width:100%}
+button{background:#172338;color:white;cursor:pointer;font-weight:600;border:none}
+button:hover{background:#334460}
+button:disabled{opacity:.55}
+#demo button,#finish{background:#f1c261;color:#181e2d}
+a{color:inherit;font-weight:600}
+label{display:block;background:#f4f6f9;margin:8px 0;padding:12px;border-radius:10px;cursor:pointer}
+label:has(:checked){background:#fff1c9;outline:1px solid #d69a24}
+input{accent-color:#172338}img{max-width:100%}
+#bar{position:sticky;top:0;background:#162239;color:white;padding:12px;border-radius:10px;z-index:3}
+#timer{font: bold 20px monospace}
+#message{color:#942911}article{overflow:auto}small{font-weight:bold;letter-spacing:.06em}
+[hidden]{display:none!important}
+</style>
+<header><a href="../">← Deep Maths Academy</a><span>Testing</span></header>
+<main>
+<div id="home">
+<h1>Test your maths</h1>
+<section id="demo">
+<small>FREE DEMO &nbsp; / &nbsp; NO SIGN-IN</small>
+<h2>Try the exam format</h2>
+<p>3 questions · 5 minutes · Instant score</p>
+<p>Try multiple selection, numerical entry and true or false. Demo answers stay in this page and reset on reload.</p>
+<button id="try">Start demo</button>
+</section>
+<h2>Academy exams</h2>
+<div id="catalog">Loading exams…</div>
+<form id="login" hidden>
+<p>Sign in to start or resume an exam and save your answers.</p>
+<div class="row"><input type="email" placeholder="Email address" aria-label="Email" required>
+<input type="password" placeholder="Password" aria-label="Password" required minlength="6">
+<button>Sign in</button><button value="new">Create account</button></div>
+</form>
+<button id="logout" hidden>Sign out</button>
+</div>
+<div id="paper" hidden>
+<h2 id="title"></h2>
+<div class="row" id="bar"><span id="timer"></span><span id="save" role="status"></span><button id="finish">Submit</button></div>
+<div id="questions"></div>
+</div>
+<section id="result" hidden><h1 id="score"></h1><p id="summary"></p><a href="./">Return to Testing</a></section>
+<p id="message" role="alert"></p>
+</main>
+<script type="module" src="./testing.mjs"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</html>
