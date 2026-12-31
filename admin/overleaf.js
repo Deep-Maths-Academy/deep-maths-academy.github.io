@@ -91,7 +91,26 @@ function renderLists(source){
   return html
 }
 
+// Expand the academy's delimiters with balanced arguments, including nested sets.
+function paperMath(source,depth=0){
+  if(depth>32)throw Error('Too many nested delimiters.')
+  const token=/\\(abs|norm)\b/g
+  let match,out='',pos=0
+  while((match=token.exec(source))){
+    const [body,end]=group(source,token.lastIndex)
+    const bar=match[1]==='abs'?'|':'\\Vert '
+    out+=source.slice(pos,match.index)+'\\left'+bar+paperMath(body,depth+1)+'\\right'+bar
+    token.lastIndex=pos=end
+  }
+  return (out+source.slice(pos)).replace(/\\ep\b/g,'\\varepsilon')
+}
 function convertOverleaf(input) {
+  input=input.trim().replace(/^\\begin\{mcq\}(?:\[[^\]]*\])?([\s\S]*)\\end\{mcq\}$/,'$1')
+    .replace(/\\mcq(?:grid|row)\b/g,'\\mcqcol')
+    .replace(/\\(?:begin|end)\{question\}/g,'')
+    .replace(/\\begin\{enumerate\}\s*\[[^\]\n]*\]/g,'\\begin{enumerate}')
+    .replace(/\\ensuremath\s*\{([^{}]*)\}/g,(_,v)=>'$'+v+'$')
+  if(/\\(?:begin|end)\{mcq\}/.test(input))throw Error('Paste one complete mcq block or use Bulk paper import.')
   if (/<\/(?:div|p|strong|em|span|u|code|b|i)>|<br\s*\/?>/i.test(input))
     return {html:formatExisting(input),options:[]}
   // Chat exports may escape punctuation as well as adding a backslash per line.
@@ -105,6 +124,7 @@ function convertOverleaf(input) {
     .replace(/\\([RNZQC])(?![A-Za-z])/g,'\\mathbb{$1}').trim()
   if (/\\(?:documentclass|usepackage|newcommand|begin\{document\})/.test(text))
     throw Error('Paste just one question, without the document preamble.')
+  text=paperMath(text)
   let converted = '', cursor = 0
   for (const match of text.matchAll(/\\mat(?![A-Za-z])/g)) {
     if (match.index < cursor) continue
@@ -135,8 +155,9 @@ function convertOverleaf(input) {
 
 // Convert raw solution fragments only. Preserve existing HTML on repeat clicks.
 function convertSolution(input) {
+  input=input.replace(/\\(?:begin|end)\{solution\}/g,'')
   if (!input.trim()) throw Error('Paste your Overleaf solution first.')
-  if (/\\mcqcol\b/.test(input)) throw Error('Paste only the solution here. Import choices in the question field.')
+  if (/\\mcq(?:col|grid|row)\b/.test(input)) throw Error('Paste only the solution here. Import choices in the question field.')
   const {html} = convertOverleaf(input)
   const result = html.replace(/\\begin\{proof\}(?:[ \t]*\[([^\]]*)\])?([\s\S]*?)\\end\{proof\}/g, (_,title,body)=>{
     const heading = title?.trim() || 'Proof'
