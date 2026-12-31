@@ -2,12 +2,12 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <script>
-    // Handle student auth returns when Supabase falls back to the site root.
+    // Discard returned student auth tokens while the testing UI is paused.
     (() => {
       const params = new URLSearchParams(location.hash.slice(1))
       if ((params.has('access_token') && params.has('refresh_token')) ||
           (params.has('error') && params.has('error_description'))) {
-        location.replace('/cbt/' + location.hash)
+        history.replaceState(null, "", location.pathname + location.search)
       }
     })()
   </script>
@@ -274,7 +274,6 @@
         <button type="button" data-tab-btn="lecture-notes" onclick="switchTab('lecture-notes')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
           Lecture Notes
         </button>
-        <a href="./cbt/" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap">Testing</a>
         <button type="button" data-tab-btn="pyqs" onclick="switchTab('pyqs')" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all">
           Previous Year Questions
         </button>
@@ -589,7 +588,6 @@
   <script src="notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script src="questions.js"></script>
-  <script src="csir-dec-2026.js"></script>
   <script src="solutions.js?v=0360c3713041"></script>
 
   <!-- UI RENDERING ENGINE -->
@@ -611,7 +609,7 @@
         const rows=[];let last=0;
         for(;;){
           const u=new URL("https://tyhnphpeodasjfbpnxuc.supabase.co/rest/v1/cms_questions");
-          u.searchParams.set("select","id,chapter,exam,year,tag,source_question,html,answer,legacy_solution,question_image,options,solution_html,solution_images,youtube_url");
+          u.searchParams.set("select","id,chapter,exam,year,tag,html,answer,legacy_solution,question_image,options,solution_html,solution_images,youtube_url");
           u.searchParams.set("published","eq.true");u.searchParams.set("id","gt."+last);u.searchParams.set("order","id.asc");u.searchParams.set("limit","250");
           const response=await fetch(u,{headers:{apikey:"sb_publishable_FxltF6XBf4_zRHdlW5wBwg_wrAhW_46"},cache:"no-store",signal:AbortSignal.timeout(20000)});
           if(!response.ok)throw Error("Database request failed");
@@ -732,23 +730,8 @@ async function loadDocuments(){try{let rows=[];for(let last=0;;){const res=await
 
     /* ---------------------- CHAPTER-WISE QUESTIONS ---------------------- */
     function initPracticeFilters() {
-      const qs = cmsRows ?? (typeof PRACTICE_QUESTIONS !== "undefined" ? [...PRACTICE_QUESTIONS] : []);
-      if (cmsRows === null && typeof CSIR_DEC_2026 !== "undefined") {
-        const ids = new Set(qs.map(q => q.id));
-        qs.push(...CSIR_DEC_2026.filter(q => !ids.has(q.id)));
-      }
-      // Feature the latest sitting above the previously posted TIFR CAM 2027 paper.
-      // A subsequent paper with a later year takes precedence automatically.
-      const december = q => q.tag === "CSIR NET DEC 2026";
-      const lastDecemberId = Math.max(0, ...qs.filter(december).map(q => q.id));
-      const feature = !qs.some(q => Number(q.year) > 2026 && q.id > lastDecemberId);
-      const number = q => Number(q.source_question?.match(/\d+$/)?.[0]) || q.id;
-      practiceOrder = [...qs].sort((a,b) => {
-        if (december(a) && december(b)) return number(a) - number(b);
-        const priority = Number(december(b)) - Number(december(a));
-        const years = (Number(b.year) || 0) - (Number(a.year) || 0);
-        return feature ? priority || years : years || priority;
-      });
+      const qs = cmsRows ?? (typeof PRACTICE_QUESTIONS !== "undefined" ? PRACTICE_QUESTIONS : []);
+      practiceOrder = [...qs].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
 
       const chapSelect = document.getElementById("practice-chapter-select");
       const chapters = [...new Set(qs.map(q => q.chapter))];
