@@ -26,13 +26,17 @@ h2,h3{margin:6px 0}small{color:#415c78}#results{max-height:55vh;overflow:auto}
 <div class="row"><label>Chapter<input name="chapter" required></label>
 <label>Type<select name="format"><option value="MSQ">MCQ / MSQ</option><option>NAT</option><option value="TF">True / False</option></select></label></div>
 <label>Question<textarea rows="3" name="html" required></textarea></label>
+<button type="button" id="convertTex">Convert Overleaf question &amp; preview</button>
 <label>Illustration URL (optional)<input name="question_image" type="url" pattern="https://.*"></label>
 <div class="row" id="options"></div>
+<button type="button" id="convertOptions">Convert Overleaf options &amp; preview</button>
 <label>Answer<input name="answer" required></label><small id="hint"></small>
 <label>Private worked solution<textarea name="solution" rows="4"></textarea></label>
+<button type="button" id="convertSolution">Convert Overleaf solution &amp; preview</button>
+<div id="conversion" role="status"></div>
 <label><input type="checkbox" name="active" checked> Active</label>
 <div class="row"><button class="primary" id="saveQ">Save new question</button><button type="button" id="newQ">New / clear</button><button type="button" id="previewQ">Preview</button></div>
-<div id="example"></div>
+<div id="example" style="overflow:auto"></div>
 </form></section>
 <section id="creator" hidden>
 <h2>Custom test creator</h2>
@@ -63,4 +67,5 @@ h2,h3{margin:6px 0}small{color:#415c78}#results{max-height:55vh;overflow:auto}
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}}</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<script type="module" src="studio.mjs"></script></html>
+<script src="overleaf.js?v=studio1"></script>
+<script type="module" src="studio.mjs?v=studio1"></script></html>
