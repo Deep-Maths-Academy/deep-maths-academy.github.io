@@ -14,13 +14,17 @@ panel.innerHTML=String.raw`
 #paper output{display:block;padding:10px 0;font-weight:600}
 </style>
 <div class="actions"><h2>Bulk paper import</h2><button class="secondary" id="closePaper">Close</button></div>
-<form id="paper">
+<button hidden id="cancelRead" class="danger">Cancel extraction and remove file</button>
+<form id="paper" novalidate>
 <fieldset>
 <p>Choose a PDF, scan or .tex file, or paste a numbered paper. Extraction runs on this device. Closing the importer keeps your work until you reload or sign out.</p>
 <div class="grid"><label>Exam<input name="exam" list="paperExams" placeholder="TIFR CAM" required></label>
 <label>Year<input name="year" inputmode="numeric" pattern="[0-9]{4}" placeholder="2027" required></label></div>
 <datalist id="paperExams"></datalist><datalist id="paperChapters"></datalist>
 <label>Paper<input name="file" type="file" accept=".pdf,.tex,.txt,image/jpeg,image/png,image/webp"></label>
+<div class="actions"><button type="button" id="clearFile" class="secondary">Remove selected file</button>
+<button type="button" id="clearReview" class="danger">Clear paper and review</button></div>
+<small>Removing a file keeps extracted questions. Clearing the review discards only this unsaved batch.</small>
 <label><input name="force" type="checkbox"> Use English OCR even on pages with selectable text (slower)</label>
 <label>Paste LaTeX or text<textarea name="source" placeholder="1. First question
 (A) … (B) … (C) … (D) …
@@ -32,7 +36,7 @@ Solution: …
 <output id="paperMsg" aria-live="polite"></output>
 <div id="review" hidden>
 <p>Check the numbering, symbols, options and any page breaks against the original. OCR and PDF text can lose fractions, signs and exponents. Remove headers and keys. For a difficult formula, use the crop after checking its boundaries.</p>
-<div id="cards"></div>
+<output id="totals" aria-live="polite"></output><div id="cards"></div>
 <button type="button" id="publishPaper">Publish approved questions</button>
 </div>
 </fieldset></form>`
@@ -58,7 +62,28 @@ $('bulk').onclick=async()=>{
   }catch(e){say('Suggestions unavailable. Enter the chapter and exam manually.')}
 }
 $('logout').addEventListener('click',()=>{if(!pending){reset();form.reset();panel.hidden=true}})
+let reading
+$('clearFile').onclick=()=>{
+  inputs.file.value=''
+  say('File removed. You can paste LaTeX or keep reviewing the current questions.')
+}
+$('clearReview').onclick=()=>{
+  if((rows.length||inputs.source.value)&&!confirm('Discard this local paper and review? Published questions will stay unchanged.'))return
+  reset()
+  inputs.file.value=inputs.source.value=''
+  say('Review cleared.')
+}
+$('cancelRead').onclick=()=>{
+  reading?.abort()
+  reading=null
+  reset()
+  inputs.file.value=''
+  $('cancelRead').hidden=true
+  lock(false)
+  say('Extraction cancelled. File removed.')
+}
 function reset(){
+  window.MathJax?.typesetClear?.([cards])
   for(const r of rows)if(r.src)URL.revokeObjectURL(r.src)
   rows=[];pages=[];cards.replaceChildren();$('review').hidden=true;say('')
 }
@@ -70,6 +95,7 @@ function lock(value){
 }
 function count(){
   const n=rows.filter(r=>r.state==='Approved').length
+  $('totals').textContent=n+' approved · '+rows.filter(r=>r.state==='Skipped').length+' skipped · '+rows.filter(r=>r.state==='Review').length+' awaiting review'
   $('publishPaper').disabled=!n
   $('publishPaper').textContent='Publish approved questions ('+n+')'
   $('review').hidden=!rows.length
@@ -78,7 +104,7 @@ window.addEventListener('beforeunload',e=>{
   if(pending||rows.some(r=>r.state==='Approved'||r.state==='Review')){e.preventDefault();e.returnValue=''}
 })
 const cdn='https://cdn.jsdelivr.net/npm/'
-async function readPages(file){
+async function readPages(file,signal,pages){
   let pdf,worker,photo
   const lines=[]
   try{
@@ -87,8 +113,10 @@ async function readPages(file){
       lib.GlobalWorkerOptions.workerSrc=cdn+'pdfjs-dist@4.10.38/build/pdf.worker.min.mjs'
       pdf=await lib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise
     }else photo=await createImageBitmap(file)
+    signal.throwIfAborted()
     const total=pdf?.numPages||1
     for(let i=0;i<total;i++){
+      signal.throwIfAborted()
       say('Reading page '+(i+1)+' of '+total+'…')
       const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
       let words=[]
@@ -111,6 +139,7 @@ async function readPages(file){
       }
       pages.push(await new Promise(resolve=>canvas.toBlob(resolve,'image/png')))
       if(inputs.force.checked||words.length<2){
+        signal.throwIfAborted()
         say('Recognizing page '+(i+1)+' of '+total+'…')
         try{
           if(!worker){
@@ -121,7 +150,11 @@ async function readPages(file){
             })
             worker=await Tesseract.createWorker('eng',1,{langPath:cdn+'@tesseract.js-data/eng@1.0.0/4.0.0_best_int'})
           }
+          signal.throwIfAborted()
+          const stop=()=>worker.terminate()
+          signal.addEventListener('abort',stop,{once:true})
           const result=await worker.recognize(canvas)
+          signal.removeEventListener('abort',stop)
           words=result.data.lines.map(l=>({x:l.bbox.x0,y:l.bbox.y0,t:l.text.trim()}))
         }catch{words=[]}
       }
@@ -192,6 +225,14 @@ function parse(t){
     solution=t.slice(sol.index+sol[0].length).replace(/\\end\{solution\}/g,'').trim()
     t=t.slice(0,sol.index)
   }
+  const block=/\\begin\{(?:onepar)?choices\}([\s\S]*?)\\end\{(?:onepar)?choices\}\s*$/.exec(t)
+  if(block){
+    const entries=block[1].split(/\\(?:choice|CorrectChoice)\b/)
+    if(!entries[0].trim()&&entries.length>2){
+      options=entries.slice(1)
+      t=t.slice(0,block.index)
+    }
+  }
   const mcq=t.indexOf('\\mcqcol')
   if(mcq>=0){
     try{
@@ -203,7 +244,7 @@ function parse(t){
       if(t.slice(pos).trim())throw Error()
       t=t.slice(0,mcq)
     }catch{options=[]}
-  }else{
+  }else if(!options.length){
     const parts=t.split(/(?:^|\s)(?:\(([A-F])\)|([A-F])[.)]\s+)/i)
     if(parts.length>=7&&!t.includes('\\begin{enumerate}')){
       for(let i=1;i<parts.length;i+=3){
@@ -239,9 +280,13 @@ async function crop(f){
 }
 const bounds=['start','end','top','bottom','left','right']
 function add(part){
-  const data=parse(pages.length?mathDraft(part.body):part.body)
+  const data=parse(pages.length?mathDraft(part.body).replace(/(?<!\\)%/g,'\\%'):part.body)
   const el=document.createElement('article')
   el.innerHTML=`<h3></h3>
+  <div class="actions"><button type="button" data-k="convert">Convert Overleaf &amp; preview</button>
+  <button type="button" class="secondary" data-k="restore" hidden>Restore question</button>
+  <button type="button" class="danger" data-k="remove">Remove question</button></div>
+  <div class="content">
   <div class="original"><div class="source"><img loading="lazy" alt="Original question crop"></div>
   <details><summary>Adjust crop or split a page manually</summary>
   <small>Use Add manually for another crop. Coordinates are percentages from the top and left.</small>
@@ -256,10 +301,10 @@ function add(part){
   <small>For a crop with printed choices, use A, B, C, D on separate lines as response labels.</small>
   <label>Correct answer (optional)<input data-k="answer"></label>
   <label>Solution · editable LaTeX<textarea data-k="solution"></textarea></label>
-  <div class="preview"></div><output></output>
+  <div class="preview"></div><output aria-live="polite"></output>
   <div class="actions"><button type="button" class="secondary" data-k="show">Preview</button>
   <button type="button" data-k="approve">Approve</button>
-  <button type="button" class="secondary" data-k="skip">Skip</button></div>`
+  <button type="button" class="secondary" data-k="skip">Skip</button></div></div>`
   const f=k=>el.querySelector('[data-k="'+k+'"]'), note=el.querySelector('output'), view=el.querySelector('.preview')
   f('type').innerHTML=$('question_type').innerHTML
   el.querySelector('.grid').innerHTML=bounds.map(k=>'<label>'+k+(k==='start'||k==='end'?' page':' %')+'<input data-k="'+k+'" type="number" step="any"></label>').join('')
@@ -270,11 +315,14 @@ function add(part){
   function state(value){
     row.state=el.dataset.state=value
     el.querySelector('h3').textContent='Question '+f('num').value+' · '+value
+    el.querySelector('.content').hidden=f('convert').hidden=value==='Skipped'
+    f('restore').hidden=value!=='Skipped'
+    f('approve').textContent=value==='Approved'?'Undo approval':'Approve'
     count()
   }
   state('Review')
   function invalidate(){
-    state('Review');row.data=null;view.replaceChildren();note.textContent=''
+    window.MathJax?.typesetClear?.([view]);state('Review');row.data=null;view.replaceChildren();note.textContent=''
   }
   el.oninput=e=>{
     invalidate()
@@ -287,6 +335,7 @@ function add(part){
     f('recrop').disabled=true
     try{
       const blob=await crop(f)
+      if(!el.isConnected)return
       const img=el.querySelector('img')
       if(img.src)URL.revokeObjectURL(img.src)
       img.src=row.src=URL.createObjectURL(blob);row.blob=blob
@@ -295,39 +344,71 @@ function add(part){
   f('recrop').onclick=row.refresh
   el.querySelector('.original').hidden=!pages.length
   f('skip').onclick=()=>{invalidate();state('Skipped')}
-  function preview(approve){
+  f('restore').onclick=invalidate
+  f('remove').onclick=()=>{
+    if(!confirm('Remove this question from this review only?'))return
     invalidate()
+    if(row.src)URL.revokeObjectURL(row.src)
+    rows=rows.filter(item=>item!==row)
+    el.remove()
+    count()
+    if(!rows.length)say('All questions removed from the review.')
+  }
+  function preview(approve){
+    window.MathJax?.typesetClear?.([view])
+    view.replaceChildren()
+    note.textContent=''
     try{
       const val=k=>f(k).value.trim()
       const image=f('image').checked
       if(image&&!row.blob)throw Error('Update and review the crop first.')
       if(!image&&!val('body'))throw Error('Enter question text or choose the crop.')
-      const convert=t=>{
-        if(/<\/?(?:div|p|strong|em|span|u|code|b|i|br|img|svg|iframe|style|script)\b[^>]*>/i.test(t))throw Error('Use plain text or LaTeX without HTML.')
-        const result=convertOverleaf(t)
-        if(result.options.length)throw Error('Move each choice to the options field.')
-        return safe(result.html)
+      // Keep the editable TeX intact. Preview and publication use the same conversion.
+      function tex(t){
+        if(/<\/?(?:div|p|strong|em|span|u|code|b|i|br|img|svg|iframe|style|script)(?:\s[^>]*)?\/?>/i.test(t.replace(/\$[^$]*\$|\\\[[\s\S]*?\\\]/g,'')))
+          throw Error('Use LaTeX or plain text without HTML.')
+        return t.replace(/\\(?:begin|end)\{(?:question|solution)\}/g,'')
+          .replace(/\\begin\{enumerate\}\s*\[[^\]\n]*\]/g,'\\begin{enumerate}')
+          .replace(/\\ensuremath\s*\{([^{}]*)\}/g,(_,v)=>'$'+v+'$')
       }
-      const html=image?'':convert(val('body'))
-      const options=val('options').split('\n').filter(s=>s.trim()).map(s=>({text:convert(s),image:null}))
-      if(/<\/?(?:div|p|strong|em|span|u|code|b|i|br|img|svg|iframe|style|script)\b[^>]*>/i.test(val('solution')))throw Error('Use LaTeX without HTML in the solution.')
-      const solution_html=val('solution')?safe(convertSolution(val('solution'))):''
+      const result=image?{html:'',options:[]}:convertOverleaf(tex(val('body')))
+      const html=safe(result.html)
+      if(!image&&!html.trim())throw Error('Please enter a question.')
+      if(result.options.length&&val('options'))throw Error('Keep choices either in the question or in Options, not both.')
+      const choices=result.options.length?result.options.map(o=>o.text):val('options').split('\n').filter(s=>s.trim())
+      const options=choices.map(t=>({text:safe(convertOverleaf(tex(t)).html),image:null}))
+      const solution_html=val('solution')?safe(convertSolution(tex(val('solution')))):''
       view.innerHTML=safe(html+options.map((o,i)=>'<p>'+String.fromCharCode(65+i)+'. '+o.text+'</p>').join('')+(solution_html?'<hr>'+solution_html:''))
       if(image)view.prepend(el.querySelector('img').cloneNode())
-      typeset(view)
-      if(!approve)return
+      const show=async()=>{
+        await window.MathJax?.startup?.promise
+        if(!window.MathJax?.typesetPromise)throw Error('Math preview unavailable. Check the connection and retry.')
+        await MathJax.typesetPromise([view])
+        if(view.querySelector('mjx-merror,[data-mjx-error]'))note.textContent='Check the highlighted maths before publishing.'
+      }
+      show().catch(e=>note.textContent=e.message)
+      if(!approve){
+        note.textContent=(image?'Crop selected.':'Converted to website format. Your editable LaTeX is preserved.')+(row.state==='Approved'?' Still approved.':'')
+        view.scrollIntoView({block:'center'})
+        return
+      }
       if(!val('chapter')||!val('num'))throw Error('Choose a chapter and question number.')
       if(['MCQ','MSQ'].includes(val('type'))&&options.length<2)throw Error('Provide the response choices or change the question type.')
       row.data={html,options,solution_html,answer:val('answer'),chapter:val('chapter'),tag:'Q'+val('num'),question_type:val('type'),published:true,question_image:null,solution_images:[]}
       state('Approved')
-    }catch(e){note.textContent=e.message}
+      note.textContent='Approved for batch publishing. Editing this question resets approval.'
+    }catch(e){note.textContent=e.message;note.scrollIntoView({block:'center'})}
   }
   f('show').onclick=()=>preview(false)
-  f('approve').onclick=()=>preview(true)
+  f('convert').onclick=()=>{
+    if(f('image').checked){f('image').checked=false;invalidate()}
+    preview(false)
+  }
+  f('approve').onclick=()=>row.state==='Approved'?invalidate():preview(true)
   return row
 }
 $('blankRow').onclick=async()=>{
-  const r=add({n:rows.length+1,body:''})
+  const r=add({n:1+Math.max(rows.length,...rows.map(r=>Number(r.f('num')?.value)||0)),body:''})
   if(pages.length)await r.refresh()
   r.el.scrollIntoView()
 }
@@ -336,23 +417,32 @@ form.onsubmit=async e=>{
   const file=inputs.file.files[0]
   if(!file&&!inputs.source.value.trim())return say('Select a file or paste a paper.')
   if(rows.length&&!confirm('Replace this review and all unsaved edits?'))return
+  if(pending)return
   reset();lock(true)
+  reading=new AbortController()
+  const {signal}=reading
+  $('cancelRead').hidden=false
   try{
-    const lines=file&&!/\.(txt|tex)$/i.test(file.name)?await readPages(file):texLines(file?await file.text():inputs.source.value)
+    const lines=file&&!/\.(txt|tex)$/i.test(file.name)?await readPages(file,signal,pages):texLines(file?await file.text():inputs.source.value)
+    signal.throwIfAborted()
     const parts=split(lines)
     if(parts.length>300)throw Error('Please split this paper into smaller files (up to 300 questions).')
     for(const part of parts){
       const row=add(part)
       if(pages.length)await row.refresh()
+      signal.throwIfAborted()
     }
     say(parts.length+' candidate questions. '+(lines.some(l=>l.empty)?'Some pages had no readable text. Use their crops. ':'')+'Review every question before publishing.')
-  }catch(e){report(e)}finally{lock(false)}
+  }catch(e){if(!signal.aborted)report(e)}finally{
+    if(!signal.aborted){reading=null;$('cancelRead').hidden=true;lock(false)}
+  }
 }
 $('publishPaper').onclick=async()=>{
   if(!inputs.exam.reportValidity()||!inputs.year.reportValidity())return
   const exam=inputs.exam.value.trim(),year=inputs.year.value
   const approved=rows.filter(r=>r.state==='Approved')
-  if(!exam||!approved.length)return
+  if(!exam)return say('Enter an exam name.')
+  if(!approved.length)return
   lock(true)
   try{
     const tags=approved.map(r=>r.data.tag)
