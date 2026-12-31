@@ -1,10 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14243c"><meta name="apple-mobile-web-app-capable" content="yes"><title>Deep Maths Academy | Admin</title><style>
 *{box-sizing:border-box}body{font:16px system-ui;margin:0;background:#f1f5f9;color:#17243a}header{background:#14243c;color:white;padding:18px}main{max-width:1100px;margin:auto;padding:16px}section{background:white;border:1px solid #dbe3ed;border-radius:12px;padding:16px;margin-bottom:16px}label{display:block;font-weight:600;margin:10px 0 4px}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #aab8ca;border-radius:7px;max-width:100%}input,select,textarea{width:100%}textarea{min-height:100px}button{background:#174a83;color:white;cursor:pointer;margin:4px 0}button:disabled{opacity:.5}button.secondary{background:#536477}button.danger{background:#a32323}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.item{border-bottom:1px solid #ddd;padding:12px 0}.preview{overflow:auto;padding:12px;background:#f8fafc}img{max-width:100%}[hidden]{display:none!important}#status{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#536477}</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script><script src="overleaf.js?v=studio1"></script></head><body><header><strong>Deep Maths Academy</strong> · Administration <button id="installApp" hidden>Install app</button></header><main><p id="status" role="status" aria-live="polite"></p><section id="login"><h2>Administrator sign in</h2><form id="loginForm"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button>Sign in</button></form></section><div id="workspace" hidden><section><div class="actions"><a href="studio.html" style="padding:10px;color:#174a83;font-weight:bold">Exclusive questions</a><a href="studio.html#creator" style="padding:10px;color:#174a83;font-weight:bold">Custom test creator</a><a href="documents.html" style="padding:10px;color:#174a83;font-weight:bold">Lecture notes &amp; PYQ papers</a><button id="bulk">Bulk paper import</button><button id="openAnswers">CSIR NET DEC 2026 · Add answers</button><button id="new">New question</button><button id="backup" class="secondary">Export JSON backup</button><button id="logout" class="secondary">Sign out</button></div><section id="paperAnswers" hidden>
-<div class="actions"><h2>CSIR NET DEC 2026 · Answer key</h2><button id="closeAnswers" class="secondary">Close</button></div>
-<p>Open a question number to check the options. Use the original paper positions A–D or 1–4. For Part C, enter one or more choices such as A,C. Save each row separately. Saved answers are visible to students immediately for published questions.</p>
-<strong id="answerProgress" role="status"></strong><div id="answerRows"></div></section>
-<div class="grid"><div><label for="search">Search text or ID</label><input id="search"></div><div><label for="chapterFilter">Chapter</label><input id="chapterFilter"></div><div><label for="examFilter">Exam</label><input id="examFilter"></div><div><label for="state">Status</label><select id="state"><option value="">All</option><option value="true">Published</option><option value="false">Draft</option></select></div></div><button id="find">Search</button><div id="list"></div><div class="actions"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section><section id="editor" hidden><h2 id="heading"></h2><form id="editForm"><div class="grid"><div><label for="chapter">Chapter</label><input id="chapter" required></div><div><label for="exam">Exam</label><input id="exam" required></div><div><label for="year">Year</label><input id="year" inputmode="numeric" pattern="[0-9]{4}" placeholder="e.g. 2027"></div><div><label for="tag">Tag</label><input id="tag" placeholder="Exam and year"><small>Automatic unless edited. Clear to restore the default.</small></div><div><label for="question_type">Type</label><select id="question_type"><option>unspecified</option><option>MCQ</option><option>MSQ</option><option>NAT</option><option>subjective</option></select></div></div><label for="html">Question text / HTML / LaTeX (legacy options may be included)</label><textarea id="html" rows="7"></textarea>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script><script src="overleaf.js?v=studio1"></script></head><body><header><strong>Deep Maths Academy</strong> · Administration <button id="installApp" hidden>Install app</button></header><main><p id="status" role="status" aria-live="polite"></p><section id="login"><h2>Administrator sign in</h2><form id="loginForm"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button>Sign in</button></form></section><div id="workspace" hidden><section><div class="actions"><a href="studio.html" style="padding:10px;color:#174a83;font-weight:bold">Exclusive questions</a><a href="studio.html#creator" style="padding:10px;color:#174a83;font-weight:bold">Custom test creator</a><a href="documents.html" style="padding:10px;color:#174a83;font-weight:bold">Lecture notes &amp; PYQ papers</a><button id="bulk">Bulk paper import</button><button id="new">New question</button><button id="backup" class="secondary">Export JSON backup</button><button id="logout" class="secondary">Sign out</button></div><div class="grid"><div><label for="search">Search text or ID</label><input id="search"></div><div><label for="chapterFilter">Chapter</label><input id="chapterFilter"></div><div><label for="examFilter">Exam</label><input id="examFilter"></div><div><label for="state">Status</label><select id="state"><option value="">All</option><option value="true">Published</option><option value="false">Draft</option></select></div></div><button id="find">Search</button><div id="list"></div><div class="actions"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section><section id="editor" hidden><h2 id="heading"></h2><form id="editForm"><div class="grid"><div><label for="chapter">Chapter</label><input id="chapter" required></div><div><label for="exam">Exam</label><input id="exam" required></div><div><label for="year">Year</label><input id="year" inputmode="numeric" pattern="[0-9]{4}" placeholder="e.g. 2027"></div><div><label for="tag">Tag</label><input id="tag" placeholder="Exam and year"><small>Automatic unless edited. Clear to restore the default.</small></div><div><label for="question_type">Type</label><select id="question_type"><option>unspecified</option><option>MCQ</option><option>MSQ</option><option>NAT</option><option>subjective</option></select></div></div><label for="html">Question text / HTML / LaTeX (legacy options may be included)</label><textarea id="html" rows="7"></textarea>
 <button type="button" class="secondary" id="convertTex">Convert Overleaf &amp; preview</button>
 <small>Paste one LaTeX question before converting. Both editors support \textbf, \emph, \medskip and \mathbb{R}. Questions also support \R, \mat{…}, enumerate and four \mcqcol choices. Review before publishing.</small>
 <p role="status" id="conversion"></p><label for="qfile">Question screenshot</label><input id="qfile" type="file" accept="image/png,image/jpeg,image/webp"><div id="qmedia"></div><h3>Separate options</h3><div id="options"></div><button type="button" id="addOption">Add option</button><button type="button" class="secondary" id="convertOptions">Convert Overleaf options &amp; preview</button><label for="answer">Correct answer</label><input id="answer"><label for="solution_html">Solution text / HTML / LaTeX</label><textarea id="solution_html" rows="9" aria-describedby="solutionHint"></textarea>
@@ -18,108 +14,9 @@
 <small>Preview checks your changes. Publish updates the student site. Save draft hides the entire question. The correct answer, images and video are separate.</small><label for="youtube_url">YouTube solution URL (optional)</label><input id="youtube_url" type="url" placeholder="https://www.youtube.com/watch?v=..." ><small>Paste a video, Shorts or share link. Leave blank if unavailable.</small><div id="videoPreview"></div><label for="sfile">Handwritten solution images</label><input id="sfile" type="file" multiple accept="image/png,image/jpeg,image/webp"><div id="smedia"></div><div class="actions"><button type="button" id="previewBtn" class="secondary">Preview</button><button type="submit" value="draft">Save draft</button><button type="submit" value="publish">Publish</button><button type="button" id="remove" class="danger">Delete question</button></div></form><div id="preview" class="preview"></div></section></div></main>
 <script>
 const db=supabase.createClient('https://tyhnphpeodasjfbpnxuc.supabase.co','sb_publishable_FxltF6XBf4_zRHdlW5wBwg_wrAhW_46');const $=id=>document.getElementById(id);let current=null,page=0,opts=[],qimg=null,simgs=[],busy=false;const fields=['chapter','exam','year','tag','question_type','html','answer','solution_html'];const status=s=>$('status').textContent=s;const safe=s=>DOMPurify.sanitize(s||'');const fail=e=>status(e.message||String(e));const typeset=el=>window.MathJax?.typesetPromise?.([el]).catch(()=>{});async function run(fn){if(busy)return;busy=true;try{await fn()}catch(e){fail(e)}finally{busy=false}}function check(r){if(r.error)throw r.error;return r.data}
-const paperTag='CSIR NET DEC 2026'
-const answerRows=$('answerRows')
-let answerQuestions=[]
-function progress(){
-  const done=answerQuestions.filter(q=>q.answer?.trim()).length
-  $('answerProgress').textContent=done+' of '+answerQuestions.length+' answers saved'
-}
-function answerCard(q){
-  const row=document.createElement('div')
-  row.className='item'
-  const number=q.source_question?.match(/\d+$/)?.[0]
-  const title='Q'+number+' · Part '+(q.question_type==='MCQ'?'B':'C')
-  const details=document.createElement('details')
-  const summary=document.createElement('summary')
-  summary.textContent=title+' · '+q.question_type+' · '+q.chapter+' · #'+q.id
-  summary.style.cursor='pointer'
-  details.append(summary)
-  details.ontoggle=()=>{
-    if(!details.open||details.children.length>1)return
-    const body=document.createElement('div')
-    body.className='preview'
-    body.innerHTML=safe(q.html)
-    q.options.forEach((o,i)=>{
-      const choice=document.createElement('p')
-      choice.innerHTML='ABCD'[i]+'. '+safe(o.text)
-      body.append(choice)
-    })
-    details.append(body)
-    typeset(body)
-  }
-  const bar=document.createElement('form')
-  bar.className='actions'
-  const field=document.createElement('input')
-  field.style.width='120px'
-  field.setAttribute('aria-label','Answer for '+title)
-  field.value=q.answer||''
-  field.placeholder=q.question_type==='MCQ'?'A':'A,C'
-  const save=document.createElement('button')
-  save.textContent='Save answer'
-  const note=document.createElement('span')
-  note.setAttribute('role','status')
-  note.textContent=q.answer?'Saved':'No answer'
-  field.oninput=()=>note.textContent='Unsaved'
-  bar.onsubmit=async e=>{
-    e.preventDefault()
-    const raw=field.value.trim().toUpperCase()
-    if(!/^[A-D1-4](?:[ ,;]*[A-D1-4])*$/.test(raw)){
-      note.textContent='Enter A–D or 1–4.';return
-    }
-    const keys=raw.replace(/[ ,;]/g,'').replace(/[1-4]/g,d=>'ABCD'[Number(d)-1]).split('')
-    if(new Set(keys).size!==keys.length||q.question_type==='MCQ'&&keys.length!==1){
-      note.textContent=q.question_type==='MCQ'?'Choose one option.':'Remove repeated options.';return
-    }
-    const answer=keys.sort().join(',')
-    field.disabled=save.disabled=true
-    note.textContent='Saving…'
-    try{
-      const saved=check(await db.from('cms_questions').update({answer}).eq('id',q.id)
-        .eq('tag',paperTag).eq('updated_at',q.updated_at).select('answer,updated_at').maybeSingle())
-      if(!saved||saved.answer!==answer)throw Error('Not saved. Reload to check for changes or sign in again as admin.')
-      Object.assign(q,saved)
-      if(current?.id===q.id){current.answer=answer;$('answer').value=answer}
-      field.value=answer
-      note.textContent='Saved ✓'
-      progress()
-    }catch(err){note.textContent='Save failed. '+err.message}
-    finally{field.disabled=save.disabled=false}
-  }
-  bar.append(field,save,note)
-  row.append(details,bar)
-  answerRows.append(row)
-}
-async function loadAnswers(){
-  $('paperAnswers').hidden=false
-  $('answerProgress').textContent='Loading questions…'
-  try{
-    answerQuestions=check(await db.from('cms_questions')
-      .select('id,chapter,source_question,question_type,html,options,answer,updated_at')
-      .eq('tag',paperTag).order('id'))
-    window.MathJax?.typesetClear?.([answerRows])
-    answerRows.replaceChildren()
-    answerQuestions.forEach(answerCard)
-    progress()
-  }catch(e){$('answerProgress').textContent=e.message}
-}
-$('openAnswers').onclick=async()=>{
-  if(!answerRows.children.length)await loadAnswers()
-  $('paperAnswers').hidden=false
-  $('paperAnswers').scrollIntoView()
-}
-$('closeAnswers').onclick=()=>$('paperAnswers').hidden=true
-$('logout').addEventListener('click',()=>{
-  answerRows.replaceChildren()
-  answerQuestions=[]
-  $('paperAnswers').hidden=true
-})
-async function session(){const {data:{session}}=await db.auth.getSession();$('login').hidden=!!session;$('workspace').hidden=!session;if(session){
-  if(new URLSearchParams(location.search).get('answers')==='csir-dec-2026')await $('openAnswers').onclick()
-  await load()
-}}
+async function session(){const {data:{session}}=await db.auth.getSession();$('login').hidden=!!session;$('workspace').hidden=!session;if(session)await load()}
 $('loginForm').onsubmit=e=>{e.preventDefault();run(async()=>{check(await db.auth.signInWithPassword({email:$('email').value,password:$('password').value}));$('password').value='';await session();status('Signed in. Write access is enforced by database policies.')})};$('logout').onclick=()=>run(async()=>{check(await db.auth.signOut());$('editor').hidden=true;await session();status('Signed out')});
-async function load(){let q=db.from('cms_questions').select('id,chapter,exam,year,tag,source_question,html,published,answer',{count:'exact'});const s=$('search').value.trim();if(s)q=/^\d+$/.test(s)?q.eq('id',s):q.ilike('html','%'+s+'%');if($('chapterFilter').value)q=q.ilike('chapter','%'+$('chapterFilter').value+'%');if($('examFilter').value)q=q.ilike('exam','%'+$('examFilter').value+'%');if($('state').value)q=q.eq('published',$('state').value==='true');const r=await q.order('year',{ascending:false,nullsFirst:false}).order('id').range(page*25,page*25+24);const rows=check(r);$('list').replaceChildren();for(const x of rows){const el=document.createElement('div');el.className='item';const title=document.createElement('strong');title.textContent='#'+x.id+' · '+x.chapter+' · '+(x.tag||x.exam+' '+x.year)+(x.source_question?' · '+x.source_question:'')+' · '+(x.published?'Published':'Draft');const p=document.createElement('div');const temp=document.createElement('div');temp.innerHTML=safe(x.html);p.textContent=temp.textContent.slice(0,220);const b=document.createElement('button');b.textContent='Edit';b.onclick=()=>run(async()=>open(check(await db.from('cms_questions').select('*').eq('id',x.id).single())));el.append(title,p,b);$('list').append(el)}$('page').textContent='Page '+(page+1)+' · '+r.count+' questions';$('prev').disabled=page===0;$('next').disabled=(page+1)*25>=r.count}
+async function load(){let q=db.from('cms_questions').select('id,chapter,exam,year,html,published,answer',{count:'exact'});const s=$('search').value.trim();if(s)q=/^\d+$/.test(s)?q.eq('id',s):q.ilike('html','%'+s+'%');if($('chapterFilter').value)q=q.ilike('chapter','%'+$('chapterFilter').value+'%');if($('examFilter').value)q=q.ilike('exam','%'+$('examFilter').value+'%');if($('state').value)q=q.eq('published',$('state').value==='true');const r=await q.order('year',{ascending:false,nullsFirst:false}).order('id').range(page*25,page*25+24);const rows=check(r);$('list').replaceChildren();for(const x of rows){const el=document.createElement('div');el.className='item';const title=document.createElement('strong');title.textContent='#'+x.id+' · '+x.chapter+' · '+x.exam+' '+x.year+' · '+(x.published?'Published':'Draft');const p=document.createElement('div');const temp=document.createElement('div');temp.innerHTML=safe(x.html);p.textContent=temp.textContent.slice(0,220);const b=document.createElement('button');b.textContent='Edit';b.onclick=()=>run(async()=>open(check(await db.from('cms_questions').select('*').eq('id',x.id).single())));el.append(title,p,b);$('list').append(el)}$('page').textContent='Page '+(page+1)+' · '+r.count+' questions';$('prev').disabled=page===0;$('next').disabled=(page+1)*25>=r.count}
 $('find').onclick=()=>run(async()=>{page=0;await load()});$('prev').onclick=()=>run(async()=>{page--;await load()});$('next').onclick=()=>run(async()=>{page++;await load()});$('new').onclick=()=>open(null);
 let initialSolution=''
 function loadSolution(question){
