@@ -310,19 +310,6 @@ async function crop(f){
   return new Promise(resolve=>output.toBlob(resolve,'image/png'))
 }
 const bounds=['start','end','top','bottom','left','right']
-// Expand the academy's delimiters with balanced arguments, including nested sets.
-function paperMath(source,depth=0){
-  if(depth>32)throw Error('Too many nested delimiters.')
-  const token=/\\(abs|norm)\b/g
-  let match,out='',pos=0
-  while((match=token.exec(source))){
-    const [body,end]=group(source,token.lastIndex)
-    const bar=match[1]==='abs'?'|':'\\Vert '
-    out+=source.slice(pos,match.index)+'\\left'+bar+paperMath(body,depth+1)+'\\right'+bar
-    token.lastIndex=pos=end
-  }
-  return (out+source.slice(pos)).replace(/\\ep\b/g,'\\varepsilon')
-}
 function add(part){
   const data=parse(pages.length?mathDraft(part.body).replace(/(?<!\\)%/g,'\\%'):part.body)
   const el=document.createElement('article')
@@ -345,6 +332,7 @@ function add(part){
   <small>For a crop with printed choices, use A, B, C, D on separate lines as response labels.</small>
   <label>Correct answer (optional)<input data-k="answer"></label>
   <label>Solution · editable LaTeX<textarea data-k="solution"></textarea></label>
+  <button type="button" class="secondary" data-k="convertSolution">Convert Overleaf solution &amp; preview</button>
   <div class="preview"></div><output aria-live="polite"></output>
   <div class="actions"><button type="button" class="secondary" data-k="show">Preview</button>
   <button type="button" data-k="approve">Approve</button>
@@ -398,12 +386,26 @@ function add(part){
     count()
     if(!rows.length)say('All questions removed from the review.')
   }
-  function preview(approve){
+  function preview(approve,solutionOnly=false){
     window.MathJax?.typesetClear?.([view])
     view.replaceChildren()
     note.textContent=''
     try{
       const val=k=>f(k).value.trim()
+      const show=async()=>{
+        await window.MathJax?.startup?.promise
+        if(!window.MathJax?.typesetPromise)throw Error('Math preview unavailable. Check the connection and retry.')
+        await MathJax.typesetPromise([view])
+        if(view.querySelector('mjx-merror,[data-mjx-error]'))note.textContent='Check the highlighted maths before publishing.'
+      }
+      if(solutionOnly){
+        if(!val('solution'))throw Error('Enter a solution first.')
+        view.innerHTML=safe(convertSolution(tex(val('solution'))))
+        note.textContent='Solution preview. Your editable LaTeX is preserved.'
+        show().catch(e=>note.textContent=e.message)
+        view.scrollIntoView({block:'center'})
+        return
+      }
       const image=f('image').checked
       if(image&&!row.blob)throw Error('Update and review the crop first.')
       if(!image&&!val('body'))throw Error('Enter question text or choose the crop.')
@@ -411,7 +413,7 @@ function add(part){
       function tex(t){
         if(/<\/?(?:div|p|strong|em|span|u|code|b|i|br|img|svg|iframe|style|script)(?:\s[^>]*)?\/?>/i.test(t.replace(/\$[^$]*\$|\\\[[\s\S]*?\\\]/g,'')))
           throw Error('Use LaTeX or plain text without HTML.')
-        return paperMath(t).replace(/\\(?:begin|end)\{(?:question|solution)\}/g,'')
+        return t.replace(/\\(?:begin|end)\{(?:question|solution)\}/g,'')
           .replace(/\\begin\{enumerate\}\s*\[[^\]\n]*\]/g,'\\begin{enumerate}')
           .replace(/\\ensuremath\s*\{([^{}]*)\}/g,(_,v)=>'$'+v+'$')
       }
@@ -424,12 +426,6 @@ function add(part){
       const solution_html=val('solution')?safe(convertSolution(tex(val('solution')))):''
       view.innerHTML=safe(html+options.map((o,i)=>'<p>'+String.fromCharCode(65+i)+'. '+o.text+'</p>').join('')+(solution_html?'<hr>'+solution_html:''))
       if(image)view.prepend(el.querySelector('img').cloneNode())
-      const show=async()=>{
-        await window.MathJax?.startup?.promise
-        if(!window.MathJax?.typesetPromise)throw Error('Math preview unavailable. Check the connection and retry.')
-        await MathJax.typesetPromise([view])
-        if(view.querySelector('mjx-merror,[data-mjx-error]'))note.textContent='Check the highlighted maths before publishing.'
-      }
       show().catch(e=>note.textContent=e.message)
       if(!approve){
         note.textContent=(image?'Crop selected.':'Converted to website format. Your editable LaTeX is preserved.')+(row.state==='Approved'?' Still approved.':'')
@@ -443,6 +439,7 @@ function add(part){
       note.textContent='Approved for batch publishing. Editing this question resets approval.'
     }catch(e){note.textContent=e.message;note.scrollIntoView({block:'center'})}
   }
+  f('convertSolution').onclick=()=>preview(false,true)
   f('show').onclick=()=>preview(false)
   f('convert').onclick=()=>{
     if(f('image').checked){f('image').checked=false;invalidate()}
