@@ -20,6 +20,7 @@ panel.innerHTML=String.raw`
 <p>Choose a PDF, scan or .tex file, or paste a numbered paper. Extraction runs on this device. Closing the importer keeps your work until you reload or sign out.</p>
 <div class="grid"><label>Exam<input name="exam" list="paperExams" placeholder="TIFR CAM" required></label>
 <label>Year<input name="year" inputmode="numeric" pattern="[0-9]{4}" placeholder="2027" required></label></div>
+<label>Automatic tag for all questions<input id="paperTag" readonly></label>
 <datalist id="paperExams"></datalist><datalist id="paperChapters"></datalist>
 <label>Paper<input name="file" type="file" accept=".pdf,.tex,.txt,image/jpeg,image/png,image/webp"></label>
 <div class="actions"><button type="button" id="clearFile" class="secondary">Remove selected file</button>
@@ -41,6 +42,9 @@ Solution: …
 </div>
 </fieldset></form>`
 const form=$('paper'), inputs=form.elements, cards=$('cards'), msg=$('paperMsg')
+inputs.exam.oninput=inputs.year.oninput=()=>{
+  $('paperTag').value=examTag(inputs.exam.value,inputs.year.value)
+}
 let rows=[], pages=[], pending=false, loaded=false
 const say=t=>msg.textContent=t
 const report=e=>say(e.message||String(e))
@@ -434,7 +438,7 @@ function add(part){
       }
       if(!val('chapter')||!val('num'))throw Error('Choose a chapter and question number.')
       if(['MCQ','MSQ'].includes(val('type'))&&options.length<2)throw Error('Provide the response choices or change the question type.')
-      row.data={html,options,solution_html,answer:val('answer'),chapter:val('chapter'),tag:'Q'+val('num'),question_type:val('type'),published:true,question_image:null,solution_images:[]}
+      row.data={html,options,solution_html,answer:val('answer'),chapter:val('chapter'),source_question:'Q'+val('num'),question_type:val('type'),published:true,question_image:null,solution_images:[]}
       state('Approved')
       note.textContent='Approved for batch publishing. Editing this question resets approval.'
     }catch(e){note.textContent=e.message;note.scrollIntoView({block:'center'})}
@@ -486,10 +490,10 @@ $('publishPaper').onclick=async()=>{
   if(!approved.length)return
   lock(true)
   try{
-    const tags=approved.map(r=>r.data.tag)
-    if(new Set(tags).size!==tags.length)throw Error('Use distinct question numbers for this paper.')
-    const existing=check(await db.from('cms_questions').select('tag').eq('exam',exam).eq('year',year).in('tag',tags))
-    if(existing.length)throw Error('Already in this exam and year — '+existing.map(q=>q.tag).join(', ')+'. Skip duplicates or correct the numbers.')
+    const numbers=approved.map(r=>r.data.source_question)
+    if(new Set(numbers).size!==numbers.length)throw Error('Use distinct question numbers for this paper.')
+    const existing=check(await db.from('cms_questions').select('source_question').eq('exam',exam).eq('year',year).in('source_question',numbers))
+    if(existing.length)throw Error('Already in this exam and year — '+existing.map(q=>q.source_question).join(', ')+'. Skip duplicates or correct the numbers.')
     const images=approved.filter(r=>r.f('image').checked)
     if(!confirm('Publish '+approved.length+' questions for '+exam+' '+year+' including '+images.length+' public crops? Check every crop for answers before continuing.'))return
     for(const r of images){
@@ -498,10 +502,10 @@ $('publishPaper').onclick=async()=>{
       }
       r.data.question_image=r.url
     }
-    check(await db.from('cms_questions').insert(approved.map(r=>({...r.data,exam,year}))))
+    check(await db.from('cms_questions').insert(approved.map(r=>({...r.data,exam,year,tag:examTag(exam,year)}))))
     for(const r of approved){
       r.state='Published'
-      r.el.replaceChildren(document.createTextNode(r.data.tag+' · Published in '+r.data.chapter))
+      r.el.replaceChildren(document.createTextNode(r.data.source_question+' · Published in '+r.data.chapter))
     }
     count();say('Published '+approved.length+(approved.length===1?' question.':' questions.'));await load()
   }catch(e){report(e)}finally{lock(false);msg.scrollIntoView()}
