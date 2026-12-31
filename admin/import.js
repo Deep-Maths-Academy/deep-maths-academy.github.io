@@ -31,7 +31,7 @@ panel.innerHTML=String.raw`
 Answer: B
 Solution: …
 2. Next question"></textarea></label>
-<small>Start each question on a new line with 1., Q2, \question or an outer \item. Supports \mcqcol, \begin{solution} and \begin{proof}. A selected file takes priority.</small>
+<small>For \begin{mcq}[Section A, Q.1] … \end{mcq} blocks, use \mcqgrid, \mcqrow or \mcqcol. For other formats, start each question on a new line with 1., Q2, \question or an outer \item. Supports \mcqcol, \begin{solution} and \begin{proof}. A selected file takes priority.</small>
 <div class="actions"><button>Extract questions</button><button type="button" class="secondary" id="blankRow">Add manually</button></div>
 <output id="paperMsg" aria-live="polite"></output>
 <div id="review" hidden>
@@ -184,6 +184,29 @@ async function readPages(file,signal,pages){
 function texLines(raw){
   let text=raw.split('\\begin{document}').pop().split('\\end{document}')[0]
     .replace(/(?<!\\)%[^\n]*/g,'').replace(/\\(?:begin|end)\{questions\}/g,'')
+  // Explicit question environments take precedence over inner statement lists.
+  if(/\\(?:begin|end)\s*\{mcq\}/.test(text)){
+    const blocks=[]
+    let current=null
+    for(const marker of text.matchAll(/\\(begin|end)\s*\{mcq\}/g)){
+      if(marker[1]==='begin'){
+        if(current!==null)throw Error('Missing \\end{mcq} before question '+(blocks.length+2))
+        current=marker.index+marker[0].length
+      }else{
+        if(current===null)throw Error('Found \\end{mcq} without a matching opening.')
+        const raw=text.slice(current,marker.index).trim()
+        const label=/^\[([^\]\n]+)\]/.exec(raw)
+        const header=label?.[1]||''
+        const n=header.match(/\bQ(?:uestion)?\s*\.?\s*(\d+)/i)?.[1]||header.match(/^\d+$/)?.[0]||blocks.length+1
+        const section=header.match(/\bSection\s+([\w-]+)/i)?.[1]||''
+        const body=raw.slice(label?.[0].length||0).trim()
+        blocks.push({n,section,body})
+        current=null
+      }
+    }
+    if(current!==null)throw Error('Missing \\end{mcq} at the end of question '+(blocks.length+1))
+    return blocks
+  }
   if(!/^\s*(?:\\question\b|(?:Q\.?\s*)?\d+[.)])/mi.test(text)){
     let level=0
     text=text.replace(/\\(?:begin\{enumerate\}(?:\[[^\]]*\])?|end\{enumerate\}|item\b)/g,m=>{
@@ -195,6 +218,7 @@ function texLines(raw){
   return text.split(/\r?\n/).map(t=>({t:t.trim()}))
 }
 function split(lines){
+  if(lines[0]?.body!==undefined)return lines
   const starts=[]
   // Keep numbered proof steps and nested statements together in exam sources.
   const explicit=lines.some(l=>/^\\question\b/.test(l.t))
@@ -233,6 +257,13 @@ function parse(t){
       t=t.slice(0,block.index)
     }
   }
+  // Only a final True/False pair is a choice list. Keep statement lists in the stem.
+  const tf=/\\begin\{enumerate\}\s*\\item\s*(?:\[[^\]]*\])?\s*(True|False)\.?\s*\\item\s*(?:\[[^\]]*\])?\s*(True|False)\.?\s*\\end\{enumerate\}\s*$/i.exec(t)
+  if(tf&&tf[1].toLowerCase()!==tf[2].toLowerCase()){
+    options=[tf[1],tf[2]]
+    t=t.slice(0,tf.index)
+  }
+  t=t.replace(/\\mcq(?:grid|row)\b/g,'\\mcqcol')
   const mcq=t.indexOf('\\mcqcol')
   if(mcq>=0){
     try{
@@ -254,7 +285,7 @@ function parse(t){
       if(options.length)t=parts[0]
     }
   }
-  const type=/select all|one or more|option\(s\)|multiple correct/i.test(t)?'MSQ':options.length?'MCQ':/numerical answer|\bNAT\b/i.test(t)?'NAT':'unspecified'
+  const type=/statements are (?:true|correct|the correct)|select all|one or more|option\(s\)|multiple correct/i.test(t)?'MSQ':options.length?'MCQ':/numerical answer|\bNAT\b/i.test(t)?'NAT':'unspecified'
   return {body:t.trim(),options:options.map(s=>s.trim().replace(/\s*\n\s*/g,' ')).join('\n'),solution,answer,type}
 }
 async function crop(f){
@@ -279,6 +310,19 @@ async function crop(f){
   return new Promise(resolve=>output.toBlob(resolve,'image/png'))
 }
 const bounds=['start','end','top','bottom','left','right']
+// Expand the academy's delimiters with balanced arguments, including nested sets.
+function paperMath(source,depth=0){
+  if(depth>32)throw Error('Too many nested delimiters.')
+  const token=/\\(abs|norm)\b/g
+  let match,out='',pos=0
+  while((match=token.exec(source))){
+    const [body,end]=group(source,token.lastIndex)
+    const bar=match[1]==='abs'?'|':'\\Vert '
+    out+=source.slice(pos,match.index)+'\\left'+bar+paperMath(body,depth+1)+'\\right'+bar
+    token.lastIndex=pos=end
+  }
+  return (out+source.slice(pos)).replace(/\\ep\b/g,'\\varepsilon')
+}
 function add(part){
   const data=parse(pages.length?mathDraft(part.body).replace(/(?<!\\)%/g,'\\%'):part.body)
   const el=document.createElement('article')
@@ -314,7 +358,7 @@ function add(part){
   for(const [k,v] of Object.entries(values))f(k).value=v
   function state(value){
     row.state=el.dataset.state=value
-    el.querySelector('h3').textContent='Question '+f('num').value+' · '+value
+    el.querySelector('h3').textContent=(part.section?'Section '+part.section+' · ':'')+'Question '+f('num').value+' · '+value
     el.querySelector('.content').hidden=f('convert').hidden=value==='Skipped'
     f('restore').hidden=value!=='Skipped'
     f('approve').textContent=value==='Approved'?'Undo approval':'Approve'
@@ -367,11 +411,11 @@ function add(part){
       function tex(t){
         if(/<\/?(?:div|p|strong|em|span|u|code|b|i|br|img|svg|iframe|style|script)(?:\s[^>]*)?\/?>/i.test(t.replace(/\$[^$]*\$|\\\[[\s\S]*?\\\]/g,'')))
           throw Error('Use LaTeX or plain text without HTML.')
-        return t.replace(/\\(?:begin|end)\{(?:question|solution)\}/g,'')
+        return paperMath(t).replace(/\\(?:begin|end)\{(?:question|solution)\}/g,'')
           .replace(/\\begin\{enumerate\}\s*\[[^\]\n]*\]/g,'\\begin{enumerate}')
           .replace(/\\ensuremath\s*\{([^{}]*)\}/g,(_,v)=>'$'+v+'$')
       }
-      const result=image?{html:'',options:[]}:convertOverleaf(tex(val('body')))
+      const result=image?{html:'',options:[]}:convertOverleaf(tex(val('body')).replace(/\\mcq(?:row|grid)\b/g,'\\mcqcol'))
       const html=safe(result.html)
       if(!image&&!html.trim())throw Error('Please enter a question.')
       if(result.options.length&&val('options'))throw Error('Keep choices either in the question or in Options, not both.')
@@ -432,7 +476,7 @@ form.onsubmit=async e=>{
       if(pages.length)await row.refresh()
       signal.throwIfAborted()
     }
-    say(parts.length+' candidate questions. '+(lines.some(l=>l.empty)?'Some pages had no readable text. Use their crops. ':'')+'Review every question before publishing.')
+    say(parts.length+' candidate questions. '+(parts[0]?.section?'Only content inside mcq blocks was imported. ':'')+(lines.some(l=>l.empty)?'Some pages had no readable text. Use their crops. ':'')+'Review every question before publishing.')
   }catch(e){if(!signal.aborted)report(e)}finally{
     if(!signal.aborted){reading=null;$('cancelRead').hidden=true;lock(false)}
   }
