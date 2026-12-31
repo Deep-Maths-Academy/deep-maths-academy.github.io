@@ -55,3 +55,22 @@ function convertOverleaf(input) {
   if (!html.trim()) throw Error('Paste your question first.')
   return {html,options}
 }
+
+// Convert raw solution fragments only. Preserve existing HTML on repeat clicks.
+function convertSolution(input) {
+  if (!input.trim()) throw Error('Paste your Overleaf solution first.')
+  if (/<\/?[a-z][^>]*>/i.test(input.replace(/\$[^$]*\$|\\\[[\s\S]*?\\\]/g,'')))
+    throw Error('This solution contains HTML. Use Preview or replace it with raw Overleaf text first.')
+  if (/\\mcqcol\b/.test(input)) throw Error('Paste only the solution here. Import choices in the question field.')
+  const {html} = convertOverleaf(input)
+  const result = html.replace(/\\begin\{proof\}(?:[ \t]*\[([^\]]*)\])?([\s\S]*?)\\end\{proof\}/g, (_,title,body)=>{
+    const heading = title?.trim() || 'Proof'
+    const proof = body.replace(/\\(?:qedhere|qed)\b/g,'').trim()
+    if (!proof) throw Error('Add the proof text before converting.')
+    const end = /(?:□|\\(?:square|Box)\s*(?:\$|\\\]|\\\)))$/.test(proof) ? '' : ' □'
+    return '<div><em>'+heading+(/[.!?]$/.test(heading)?'':'.')+'</em> '+proof+end+'</div>'
+  })
+  if (/\\(?:begin|end)\{proof\}/.test(result))
+    throw Error('Match each \\begin{proof} with \\end{proof}.')
+  return result
+}
