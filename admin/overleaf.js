@@ -1,5 +1,5 @@
 // Translate the academy's question fragment syntax. Never execute TeX commands.
-function convertOverleaf(input) {
+
   function group(source, start) {
     while (/\s/.test(source[start] || '')) start++
     if (source[start] !== '{') throw Error('Expected a braced argument near ' + source.slice(start, start + 24))
@@ -12,7 +12,64 @@ function convertOverleaf(input) {
     throw Error('Missing closing brace in the pasted question.')
   }
 
-  const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const escapeTex = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+// Leave equations intact for MathJax and KaTeX. Only translate prose.
+function formatProse(source, depth=0) {
+  if(depth>32) throw Error('Too many nested text commands.')
+  const tags={textbf:'strong',textit:'em',emph:'em',underline:'u',texttt:'code',textrm:'span',textnormal:'span',text:'span'}
+  const gaps={smallskip:'3pt',medskip:'6pt',bigskip:'12pt'}
+  const token=/\\\$|\$\$[\s\S]*?\$\$|\$(?:\\.|[^$\\])*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\\begin\{(align\*?|equation\*?|gather\*?)\}[\s\S]*?\\end\{\1\}|\\([a-zA-Z]+)|\\\\/g
+  let out='', cursor=0, match
+  while((match=token.exec(source))){
+    out+=source.slice(cursor,match.index)
+    const [raw,env,name]=match
+    const arg=source.slice(token.lastIndex).match(/^\s*\{/)
+    if(Object.hasOwn(tags,name) && arg){
+      const [body,end]=group(source,token.lastIndex)
+      out+='<'+tags[name]+'>'+formatProse(body,depth+1)+'</'+tags[name]+'>'
+      token.lastIndex=end
+    }else if(Object.hasOwn(gaps,name)){
+      out+='<span style="display:block;height:'+gaps[name]+'"></span>'
+    }else if(name==='mathbb'||name==='mathbf'||name==='mathcal'){
+      if(arg){
+        const [body,end]=group(source,token.lastIndex)
+        out+='$'+raw+'{'+body+'}$'
+        token.lastIndex=end
+      }else{
+        const letter=/^\s*([a-zA-Z])/.exec(source.slice(token.lastIndex))
+        if(!letter) throw Error('Add a letter in braces after '+raw)
+        out+='$'+raw+'{'+letter[1]+'}$'
+        token.lastIndex+=letter[0].length
+      }
+    }else if(name==='par') out+='<br><br>'
+    else if(raw==='\\\\'||name==='newline'||name==='linebreak') out+='<br>'
+    else if(name==='noindent') out+=''
+    else if(env) out+='\\['+raw.replace(/\\(begin|end)\{(?:align|equation|gather)\*?\}/g,(tag,side)=>tag.includes('equation')?'':'\\'+side+'{'+(env.startsWith('align')?'aligned':'gathered')+'}')+'\\]'
+    else out+=raw
+    cursor=token.lastIndex
+  }
+  return out+source.slice(cursor)
+}
+
+// Existing converted fragments can contain HTML. Process text nodes only.
+function formatExisting(input){
+  const template=document.createElement('template')
+  template.innerHTML=DOMPurify.sanitize(input)
+  const walker=document.createTreeWalker(template.content,NodeFilter.SHOW_TEXT)
+  const nodes=[]
+  while(walker.nextNode()) nodes.push(walker.currentNode)
+  for(const node of nodes){
+    if(!node.data.includes('\\')) continue
+    const part=document.createElement('template')
+    part.innerHTML=formatProse(escapeTex(node.data.replace(/\\([RNZQC])(?![A-Za-z])/g,'\\mathbb{$1}')))
+    node.replaceWith(part.content)
+  }
+  return template.innerHTML
+}
+
+function convertOverleaf(input) {
+  if (/<\/(?:div|p|strong|em|span|u|code|b|i)>|<br\s*\/?>/i.test(input))
+    return {html:formatExisting(input),options:[]}
   let text = input.replace(/\r\n?/g,'\n').replace(/&#(?:x20|32);/gi,' ')
     .replace(/(^|[^\\])\\[ \t]*$/gm,'$1')
     .replace(/^([ \t]*)\\\\([\[\]])/gm,'$1\\$2')
@@ -36,13 +93,13 @@ function convertOverleaf(input) {
     for (let i=0;i<4;i++) {
       const [value,next] = group(text,end)
       if (!value) throw Error('Each choice must contain text.')
-      options.push({text:value.replace(/\s*\n\s*/g,' '),image:null})
+      options.push({text:formatProse(escapeTex(value)).replace(/\s*\n\s*/g,' '),image:null})
       end = next
     }
     if (text.slice(end).trim()) throw Error('Place the four choice arguments at the end of the question.')
     text = text.slice(0,choices.index).trim()
   }
-  const html = escape(text).replace(/\\begin\{enumerate\}([\s\S]*?)\\end\{enumerate\}/g,(_,body)=>{
+  const html = escapeTex(text).replace(/\\begin\{enumerate\}([\s\S]*?)\\end\{enumerate\}/g,(_,body)=>{
     const [before,...items] = body.split(/\\item(?![A-Za-z])/)
     if (before.trim() || !items.length) throw Error('Use a simple enumerate list with one \\item per statement.')
     return items.map((item,i)=>{
@@ -53,14 +110,12 @@ function convertOverleaf(input) {
   if (/\\(?:begin|end)\{enumerate\}|\\item\b|\\mat\b/.test(html))
     throw Error('Check the list or matrix syntax. Nested lists and nested matrix macros are unsupported.')
   if (!html.trim()) throw Error('Paste your question first.')
-  return {html,options}
+  return {html:formatProse(html),options}
 }
 
 // Convert raw solution fragments only. Preserve existing HTML on repeat clicks.
 function convertSolution(input) {
   if (!input.trim()) throw Error('Paste your Overleaf solution first.')
-  if (/<\/?[a-z][^>]*>/i.test(input.replace(/\$[^$]*\$|\\\[[\s\S]*?\\\]/g,'')))
-    throw Error('This solution contains HTML. Use Preview or replace it with raw Overleaf text first.')
   if (/\\mcqcol\b/.test(input)) throw Error('Paste only the solution here. Import choices in the question field.')
   const {html} = convertOverleaf(input)
   const result = html.replace(/\\begin\{proof\}(?:[ \t]*\[([^\]]*)\])?([\s\S]*?)\\end\{proof\}/g, (_,title,body)=>{
