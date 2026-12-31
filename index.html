@@ -732,7 +732,7 @@ async function loadDocuments(){try{let rows=[];for(let last=0;;){const res=await
     /* ---------------------- CHAPTER-WISE QUESTIONS ---------------------- */
     function initPracticeFilters() {
       const qs = cmsRows ?? (typeof PRACTICE_QUESTIONS !== "undefined" ? PRACTICE_QUESTIONS : []);
-      practiceOrder = [...qs];
+      practiceOrder = [...qs].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
 
       const chapSelect = document.getElementById("practice-chapter-select");
       const chapters = [...new Set(qs.map(q => q.chapter))];
