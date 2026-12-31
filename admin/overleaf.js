@@ -67,9 +67,37 @@ function formatExisting(input){
   return template.innerHTML
 }
 
+// Use explicit labels so bullets survive the public site's CSS reset and printing.
+function renderLists(source){
+  const stack=[]
+  const html=source.replace(/\\(begin|end)\{(itemize|enumerate)\}|\\item\b(?:[ \t]*\[([^\]]*)\])?/g,(raw,action,kind,label)=>{
+    const list=stack.at(-1)
+    if(action==='begin'){
+      stack.push({kind,count:0})
+      return '<div style="padding-left:1em">'
+    }
+    if(action==='end'){
+      if(list?.kind!==kind)throw Error('Check the matching opening for '+raw+'.')
+      if(!list.count)throw Error('Add a \\item inside '+kind+'.')
+      stack.pop()
+      return '</div></div>'
+    }
+    if(!list)throw Error('Place \\item inside itemize or enumerate.')
+    const prefix=list.count++?'</div>':''
+    const marker=label??(list.kind==='itemize'?'•':list.count+'.')
+    return prefix+'<div><strong>'+marker+'</strong> '
+  })
+  if(stack.length)throw Error('Missing \\end{'+stack.at(-1).kind+'}.')
+  return html
+}
+
 function convertOverleaf(input) {
   if (/<\/(?:div|p|strong|em|span|u|code|b|i)>|<br\s*\/?>/i.test(input))
     return {html:formatExisting(input),options:[]}
+  // Chat exports may escape punctuation as well as adding a backslash per line.
+  if(/\\(?:\r?\n|$)/.test(input)&&(/&#(?:x20|32);/i.test(input)||/\\\\\[\\\r?\n/.test(input))){
+    input=input.replace(/\\\\([!|])/g,'\\$1').replace(/\\_/g,'_').replace(/^((?:\s|&#x20;|&#32;)*)\\=/gmi,'$1=')
+  }
   let text = input.replace(/\r\n?/g,'\n').replace(/&#(?:x20|32);/gi,' ')
     .replace(/(^|[^\\])\\[ \t]*$/gm,'$1')
     .replace(/^([ \t]*)\\\\([\[\]])/gm,'$1\\$2')
@@ -99,16 +127,8 @@ function convertOverleaf(input) {
     if (text.slice(end).trim()) throw Error('Place the four choice arguments at the end of the question.')
     text = text.slice(0,choices.index).trim()
   }
-  const html = escapeTex(text).replace(/\\begin\{enumerate\}([\s\S]*?)\\end\{enumerate\}/g,(_,body)=>{
-    const [before,...items] = body.split(/\\item(?![A-Za-z])/)
-    if (before.trim() || !items.length) throw Error('Use a simple enumerate list with one \\item per statement.')
-    return items.map((item,i)=>{
-      const label = /^\s*\[([^\]]*)\]/.exec(item)
-      return '<div><strong>'+(label?label[1]:(i+1)+'.')+'</strong> '+item.slice(label?label[0].length:0).trim()+'</div>'
-    }).join('\n')
-  })
-  if (/\\(?:begin|end)\{enumerate\}|\\item\b|\\mat\b/.test(html))
-    throw Error('Check the list or matrix syntax. Nested lists and nested matrix macros are unsupported.')
+  const html = renderLists(escapeTex(text))
+  if (/\\mat\b/.test(html)) throw Error('Expand nested \\mat commands before converting.')
   if (!html.trim()) throw Error('Paste your question first.')
   return {html:formatProse(html),options}
 }
